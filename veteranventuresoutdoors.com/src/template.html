@@ -32,7 +32,7 @@ nav.scroll a{flex:none;color:#f1ead9;text-decoration:none;font-weight:600;font-s
 nav.scroll a:hover{color:var(--gold)}
 </style>
 <div class="top"><div class="wrap"><span>Store preview for Veteran Ventures Outdoors · 22 A Day 5K — not for sale yet</span><span>Store by <b>Center Stage HQ</b></span></div></div>
-<nav class="scroll" aria-label="Sections"><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#shop">The collection</a><a href="#story">The mission</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#register">Register</a><a href="#donate">Donate</a><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#shop">The collection</a><a href="#story">The mission</a></nav>
 
 <style>
 .hero{background:radial-gradient(120% 90% at 50% 0%,#56603d 0%,var(--red) 45%,var(--deep) 100%);color:#f1ead9;overflow:hidden}
@@ -48,8 +48,8 @@ nav.scroll a:hover{color:var(--gold)}
   <div>
     <div id="heroLogo" style="width:min(220px,60%);margin:0 0 10px"></div><h1>22 A Day Event store</h1>
     <p>Official merch for the Veteran Ventures Outdoors 22 A Day 5K. The race tee comes in Coyote Brown, with the full race design on the front and a subdued flag look. Honor. Support. Prevent.</p>
-    <a class="cta" href="#shop">Shop the race collection</a><a class="cta ghost" href="#studio">Design your own</a>
-    <div class="addr">Buffalo River Resort · Race-day details coming soon</div>
+    <a class="cta" href="#register">Register to race</a><a class="cta ghost" href="#shop">Shop the race gear</a>
+    <div class="addr">Saturday, March 13, 2027 · Buffalo River Resort, Lobelville, TN</div>
   </div>
   <div class="marq" id="heroArt"></div>
 </div></section>
@@ -63,10 +63,64 @@ nav.scroll a:hover{color:var(--gold)}
 @keyframes pulse{50%{opacity:.25}}
 </style>
 <section class="tonight"><div class="wrap">
-  <div><small><span class="live"></span>Race day</small><img id="evBanner" alt="22 A Day Event" style="display:block;width:min(520px,100%);height:auto;border-radius:8px;margin:6px 0"><h2 style="font-size:20px">22 A Day 5K · Buffalo River Resort</h2><small>Registration opens soon</small></div>
-  <a class="cta" style="background:#1d2017;color:#f6efdf" href="#shop">Get the race tee</a>
+  <div><small><span class="live"></span>Race day</small><img id="evBanner" alt="22 A Day Event" style="display:block;width:min(520px,100%);height:auto;border-radius:8px;margin:6px 0"><h2 style="font-size:20px">22 A Day 5K · Buffalo River Resort</h2><small>Saturday, March 13, 2027 · 5K run, walk or ruck · Live music, speakers and food trucks</small></div>
+  <a class="cta" style="background:#1d2017;color:#f6efdf" href="#register">Register to race</a>
 </div></section>
 
+<style>
+.reg{background:var(--deep);color:#f1ead9}
+.reg h2,.don h2{font-size:clamp(30px,4.4vw,44px)}
+.reg .lead{color:#d8cbb0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:18px 0}
+.rcard{position:relative;text-align:left;background:#23261b;border:2px solid #3a3e2c;border-radius:14px;padding:16px;color:#f1ead9;min-height:150px}
+.rcard[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.rcard b{display:block;font-family:Oswald,Inter,sans-serif;font-size:20px}
+.rcard .pr{font-family:'Black Ops One',Impact,sans-serif;font-size:32px;color:var(--gold);margin:4px 0}
+.rcard small{display:block;color:#cfc4ab;font-size:14px;line-height:1.4}
+.rcard .tg{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;background:var(--gold);color:#1d2017;padding:2px 8px;border-radius:999px}
+.rform{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.rform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.rform input,.rform select{min-height:48px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
+.rform .full{grid-column:1/-1}
+.addon{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px!important;font-weight:600}
+.addon input{min-height:24px;width:24px;height:24px}
+.tot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tot b{font-family:'Black Ops One',Impact,sans-serif;font-size:34px}
+.rmsg{font-size:14px;color:var(--mute);margin:0}
+.don .amts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.don .amts button{min-height:48px;min-width:72px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:17px}
+.don .amts button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f6efdf}
+.don .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;max-width:640px}
+.don input{min-height:48px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;background:var(--paper);color:var(--ink);width:100%}
+</style>
+<section class="reg band" id="register"><div class="wrap">
+  <h2>Register to race</h2>
+  <p class="lead">Saturday, March 13, 2027 at Buffalo River Resort in Lobelville, Tennessee. Pick how you're coming, add the PT Challenge if you're up for it, and you're in. Every entry gets a race bib and a check-in QR code by email.</p>
+  <div class="rgrid" id="rtypes" role="group" aria-label="Runner type"></div>
+  <form class="rform" id="rform" novalidate>
+    <label class="full">Email<input id="rEmail" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+    <label>First name<input id="rFirst" autocomplete="given-name" required></label>
+    <label>Last name<input id="rLast" autocomplete="family-name" required></label>
+    <label>Phone<input id="rPhone" type="tel" autocomplete="tel" placeholder="(615) 555-0123"></label>
+    <label>Shirt size<select id="rSize"><option value="">Pick a size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option></select></label>
+    <label>Veteran or active duty?<select id="rVet"><option value="">Choose one</option><option>Veteran</option><option>Active duty</option><option>Military family</option><option>Supporter</option></select></label>
+    <label class="addon full" id="ptWrap"><input id="rPT" type="checkbox"> Add the Military PT Challenge (+$15): push-ups, sit-ups and run times on the leaderboard</label>
+    <div class="tot full"><span>Your total <span class="rmsg" id="rSel"></span></span><b id="rTotal">$35</b></div>
+    <button class="cta full" type="submit" id="rGo">Continue to checkout</button>
+    <p class="rmsg full" id="rMsg">Registering adds you to the Veteran Ventures Outdoors race list for your bib, check-in QR and race-day updates.</p>
+  </form>
+</div></section>
+<section class="don band" id="donate"><div class="wrap">
+  <h2>Support the mission</h2>
+  <p class="lead">Can't make it to Lobelville? You can still back the 22 A Day Event and the veterans it's for.</p>
+  <div class="box">
+    <div class="amts" id="dAmts" role="group" aria-label="Donation amount"></div>
+    <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Other amount ($)<input id="dOther" type="number" min="1" step="1" inputmode="numeric" placeholder="Any amount"></label>
+    <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Email<input id="dEmail" type="email" autocomplete="email" placeholder="you@email.com"></label>
+    <button class="cta" type="button" id="dGo">Donate $22</button>
+    <p class="rmsg" id="dMsg">Every gift goes to Veteran Ventures Outdoors for the 22 A Day Event.</p>
+  </div>
+</div></section>
 <style>
 .studio h2,.sec h2{font-size:clamp(30px,4.4vw,44px)}
 .lead{color:var(--mute);margin:8px 0 20px;max-width:46em}
@@ -231,6 +285,7 @@ footer b{color:var(--gold)}
   <h2>Honor. Support. Prevent.</h2>
   <div class="step"><b>The 22 A Day 5K</b><p>Veteran Ventures Outdoors hosts the 22 A Day 5K at Buffalo River Resort in honor of veterans.</p></div>
   <div class="step"><b>Why it matters</b><p>The name comes from the "22 a day" figure that first brought national attention to veteran suicide. Every step on race day is for them.</p></div>
+  <div class="step"><b>Need to talk now?</b><p>The Veterans Crisis Line is free and confidential, 24 hours a day: dial 988 and press 1, or text 838255.</p></div>
   <div class="step"><b>Wear the mission</b><p>The race tee, finisher pieces and crew gear keep the message going long after race day.</p></div>
 </div></section>
 <section class="ship band"><div class="wrap">
@@ -402,6 +457,20 @@ $('big').addEventListener('pointerdown',e=>{if(!S.edit)return;const m=e.target.c
 $('big').addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)/drag.w,ddy=(e.clientY-drag.y)/drag.w;if(Math.abs(ddx)+Math.abs(ddy)>.01)drag.moved=true;if(!drag.moved)return;const {a}=curAdj();a.dx=drag.dx+ddx;a.dy=drag.dy+ddy;clampA(a);const o=$('big').querySelector('.main');drawBig();syncAdj()});
 $('big').addEventListener('pointerup',e=>{if(drag&&drag.moved){drag=null;e.stopPropagation();suppress=true;setTimeout(()=>suppress=false,0);return}drag=null});
 let suppress=false;window.__adj=1;syncAdj();
+
+{const RT=[{k:'5k',n:'5K Run / Walk',p:35,d:'Timed 5K course, race bib and finisher medal.',tg:'Most popular'},{k:'ruck',n:'5K Ruck',p:35,d:'Ruck the course with your pack. Ruck division recognition.',tg:'Bring the weight'},{k:'spec',n:'Spectator',p:0,d:'Come cheer. Free RSVP so we can plan for you.',tg:'Free'}];
+let rk='5k';const rt=document.getElementById('rtypes');
+const draw=()=>{rt.innerHTML=RT.map(r=>`<button type="button" class="rcard" aria-pressed="${r.k===rk}" data-rk="${r.k}"><span class="tg">${r.tg}</span><b>${r.n}</b><div class="pr">${r.p?'$'+r.p:'Free'}</div><small>${r.d}</small></button>`).join('');const r=RT.find(x=>x.k===rk),pt=document.getElementById('rPT');document.getElementById('ptWrap').style.display=r.p?'':'none';if(!r.p)pt.checked=false;const tot=r.p+(pt.checked?15:0);document.getElementById('rTotal').textContent=tot?'$'+tot:'Free';document.getElementById('rSel').textContent='· '+r.n+(pt.checked?' + PT Challenge':'');document.getElementById('rGo').textContent=tot?'Continue to checkout':'RSVP free'};
+rt.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(b){rk=b.dataset.rk;draw()}});document.getElementById('rPT').addEventListener('change',draw);draw();
+const okE=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+document.getElementById('rform').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('rMsg');const em=document.getElementById('rEmail').value.trim();
+ if(!okE(em)){m.textContent='Enter a valid email first.';m.style.color='#b22234';document.getElementById('rEmail').focus();return}
+ if(!document.getElementById('rFirst').value.trim()||!document.getElementById('rLast').value.trim()){m.textContent='Add your first and last name.';m.style.color='#b22234';return}
+ m.style.color='';m.textContent='Registration opens soon. Checkout is being set up, so nothing was charged or saved yet.'});
+const DA=[22,50,100,250];let da=22;const dEl=document.getElementById('dAmts');
+const dd=()=>{dEl.innerHTML=DA.map(a=>`<button type="button" aria-pressed="${a===da}" data-da="${a}">$${a}</button>`).join('');const o=+document.getElementById('dOther').value;const amt=o>0?Math.round(o):da;document.getElementById('dGo').textContent='Donate $'+amt};
+dEl.addEventListener('click',e=>{const b=e.target.closest('[data-da]');if(b){da=+b.dataset.da;document.getElementById('dOther').value='';dd()}});document.getElementById('dOther').addEventListener('input',dd);dd();
+document.getElementById('dGo').addEventListener('click',()=>{const m=document.getElementById('dMsg');if(!okE(document.getElementById('dEmail').value.trim())){m.textContent='Enter a valid email first.';m.style.color='#b22234';return}m.style.color='';m.textContent='Donations open soon. Checkout is being set up, so nothing was charged yet.'});}
 const CSHQ={gate:false,live:false,client:'veteran-ventures-outdoors',clientName:'Veteran Ventures Outdoors',endpoint:''};
 const gate=$('gate'),gk='cshq_joined_'+CSHQ.client;
 if(!CSHQ.gate&&!CSHQ.live)gate.hidden=true;
