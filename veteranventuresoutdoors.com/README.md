@@ -7,7 +7,7 @@
   `python3 src/build.py src/template.html src/art_block.js src/garments.json index.html`
 
 ## Go-live switch
-In `src/template.html`, `const CSHQ={live:false,...,endpoint:''}`.
+In `src/template.html`, `const CSHQ={gate:false,live:false,...,endpoint:''}`. `gate:false` = open review mode (no email screen). For launch: set `endpoint` and `live:true` (email required, no skip).
 Set `endpoint` to the CSHQ client database address and `live:true` to make the email gate required (no skip).
 Every email is sent with `client: veteran-ventures-outdoors`, the page and the time.
 

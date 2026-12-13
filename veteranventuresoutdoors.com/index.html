@@ -486,8 +486,9 @@ $('big').addEventListener('pointerdown',e=>{if(!S.edit)return;const m=e.target.c
 $('big').addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)/drag.w,ddy=(e.clientY-drag.y)/drag.w;if(Math.abs(ddx)+Math.abs(ddy)>.01)drag.moved=true;if(!drag.moved)return;const {a}=curAdj();a.dx=drag.dx+ddx;a.dy=drag.dy+ddy;clampA(a);const o=$('big').querySelector('.main');drawBig();syncAdj()});
 $('big').addEventListener('pointerup',e=>{if(drag&&drag.moved){drag=null;e.stopPropagation();suppress=true;setTimeout(()=>suppress=false,0);return}drag=null});
 let suppress=false;window.__adj=1;syncAdj();
-const CSHQ={live:false,client:'veteran-ventures-outdoors',clientName:'Veteran Ventures Outdoors',endpoint:''};
+const CSHQ={gate:false,live:false,client:'veteran-ventures-outdoors',clientName:'Veteran Ventures Outdoors',endpoint:''};
 const gate=$('gate'),gk='cshq_joined_'+CSHQ.client;
+if(!CSHQ.gate&&!CSHQ.live)gate.hidden=true;
 const gmsg=$('gform').querySelector('small');
 if(CSHQ.live){$('gskip').remove();gmsg.textContent='Joining adds you to the '+CSHQ.clientName+' email list for race updates and new drops.';
  try{if(localStorage.getItem(gk))gate.hidden=true}catch(_){}}
