@@ -39,6 +39,7 @@ nav.scroll a:hover{color:var(--gold)}
 .hero{background:radial-gradient(120% 90% at 50% 0%,#56603d 0%,var(--red) 45%,var(--deep) 100%);color:#f1ead9;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:clamp(24px,5vw,56px)}
 .hero h1{font-size:clamp(34px,5.4vw,52px);color:#f6efdf}
+.hero .flyer{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .hero p{color:#e3d9c2;max-width:34em;margin:14px 0 22px}
 .ghost{background:transparent;color:#f1ead9;border:2px solid #e3d9c2;margin-left:8px}
 .addr{font-size:14px;color:#d8cbb0;margin-top:18px}
@@ -47,12 +48,12 @@ nav.scroll a:hover{color:var(--gold)}
 </style>
 <section class="hero"><div class="wrap">
   <div>
-    <div id="heroLogo" style="width:min(220px,60%);margin:0 0 10px"></div><h1>22 A Day Event store</h1>
-    <p>Official merch for the Veteran Ventures Outdoors 22 A Day 5K. The race tee comes in Coyote Brown, with the full race design on the front and a subdued flag look. Honor. Support. Prevent.</p>
+    <h1>22 A Day Event store</h1>
+    <p>Run, walk or ruck the 22 A Day 5K in honor of the 22 veterans we lose each day. Register, donate and grab official race gear right here. Honor. Support. Prevent.</p>
     <a class="cta" href="#register">Register to race</a><a class="cta ghost" href="#shop">Shop the race gear</a>
     <div class="addr">Saturday, March 13, 2027 · Buffalo River Resort, Lobelville, TN</div>
   </div>
-  <div class="marq" id="heroArt"></div>
+  <img class="marq flyer" src="flyer.jpg" width="1024" height="1536" alt="22 A Day Event flyer: 5K run, walk or ruck, Saturday March 13, 2027 at Buffalo River Resort, Lobelville TN">
 </div></section>
 
 <style>
@@ -518,7 +519,7 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  if(b.dataset.flip){const i=+b.dataset.flip;st[i].v=st[i].v==='front'?'back':'front';$('cs'+i).innerHTML=gar(i)}
  else if(b.dataset.zoom){openZoom(b.closest('.stage'))}
  else if(b.dataset.c){const i=+b.dataset.i;st[i].cw=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===st[i].cw));$('cs'+i).innerHTML=gar(i);$('cn'+i).textContent=P[i].cw[st[i].cw][0]}});
-$('heroLogo').innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="Veteran Ventures Outdoors logo">${ART.vvoLogo('#f1ead9','#c7a774')}</svg>`;$('evBanner').src=BRAND.banner;$('heroArt').innerHTML=view('tee',0,B.tee.pl.front,'#b89b72','race',['#1b1a17','#1b1a17'],'print','Official 22 A Day race tee in Coyote Brown');
+$('evBanner').src=BRAND.banner;
 $('gcrown').innerHTML=`<svg viewBox="0 0 300 300" width="96" height="96">${ART.vvoLogo('#1d2017','#c7a774')}</svg>`;
 
 const Z={el:null,svgs:[],i:0,z:1};
