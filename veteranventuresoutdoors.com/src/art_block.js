@@ -8,11 +8,11 @@ const OS='font-family="Oswald" font-weight="700"';
 const star=(cx,cy,r,f)=>{let d='';for(let n=0;n<10;n++){const rr=n%2?r*.42:r,t=Math.PI/5*n-Math.PI/2;d+=(n?'L':'M')+(cx+rr*Math.cos(t)).toFixed(1)+' '+(cy+rr*Math.sin(t)).toFixed(1)}return `<path d="${d}Z" fill="${f}"/>`};
 const peaks=(cx,cy,s,f,a)=>`<g transform="translate(${cx} ${cy}) scale(${s})"><path d="M-80 30 L-36 -22 L-18 -2 L10 -40 L80 30 Z" fill="${f}"/><path d="M10 -40 L-2 -24 L6 -20 L14 -28 L22 -22 Z" fill="${a}"/><path d="M-36 -22 L-44 -12 L-38 -10 L-32 -16 Z" fill="${a}"/></g>`;
 const ART={
- race:(i,a)=>`<g fill="${i}">${T(150,62,36,'VETERAN VENTURES',`${ST} textLength="272" lengthAdjust="spacingAndGlyphs"`)}
-  <rect x="16" y="78" width="78" height="4"/><rect x="206" y="78" width="78" height="4"/>${T(150,90,24,'OUTDOORS',`${ST} letter-spacing="2"`)}
+ race:(i,a)=>`<g transform="translate(25.5 25.5) scale(0.83)"><g fill="${i}">${T(150,62,36,'VETERAN VENTURES',`${ST} textLength="272" lengthAdjust="spacingAndGlyphs"`)}
+  <rect x="16" y="78" width="70" height="4"/><rect x="214" y="78" width="70" height="4"/>${T(150,90,24,'OUTDOORS',`${ST} textLength="108" lengthAdjust="spacingAndGlyphs"`)}
   ${T(150,156,70,'22 A DAY',`${BO} textLength="270" lengthAdjust="spacingAndGlyphs"`)}<rect x="16" y="168" width="268" height="5"/>
   <rect x="16" y="203" width="66" height="5"/><rect x="218" y="203" width="66" height="5"/>${T(150,236,74,'5K',`${BO} textLength="118" lengthAdjust="spacingAndGlyphs"`)}
-  ${T(150,272,19,'HONOR&#160;&#160;&#160;&#160;&#160;SUPPORT&#160;&#160;&#160;&#160;&#160;PREVENT',`${ST} textLength="270" lengthAdjust="spacingAndGlyphs"`)}</g>${star(103,265,7,a)}${star(197,265,7,a)}`,
+  ${T(56,272,19,'HONOR',`${ST} textLength="66" lengthAdjust="spacingAndGlyphs"`)}${T(150,272,19,'SUPPORT',`${ST} textLength="76" lengthAdjust="spacingAndGlyphs"`)}${T(244,272,19,'PREVENT',`${ST} textLength="76" lengthAdjust="spacingAndGlyphs"`)}</g>${star(103,265,7,a)}${star(197,265,7,a)}</g>`,
  flag:(i,a)=>{let s='';for(let n=0;n<13;n+=2)s+=`<rect x="22" y="${82+n*10.4}" width="256" height="10.4" fill="${i}"/>`;let d='';for(let r=0;r<5;r++)for(let c=0;c<6;c++)d+=star(36+c*17+(r%2?8:0),96+r*13,4.2,a);
   return `${s}<rect x="22" y="82" width="112" height="72.8" fill="${i}"/>${d}<rect x="22" y="82" width="256" height="135.2" fill="none" stroke="${i}" stroke-width="3"/>`},
  twentyTwo:(i,a)=>`${star(150,46,22,i)}<rect x="60" y="44" width="56" height="5" fill="${i}"/><rect x="184" y="44" width="56" height="5" fill="${i}"/>${T(150,206,176,'22',`${BO} fill="${i}"`)}
