@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Founder jacket editor · Center Stage HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Yellowtail&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#9b1b25;--gold:#e0ad45;--cream:#f7eedb;--deep:#1a0408}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--deep);color:#f7ecdc;font:15px/1.45 Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+h1{font:400 24px/1.1 Rye,Georgia,serif;margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:12px max(12px,3vw) 40px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tip{color:#e3c8b4;font-size:14px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.stagebox{background:#f3ece2;border-radius:16px;padding:8px;position:sticky;top:8px;z-index:2}
+.stage{position:relative;width:100%;aspect-ratio:1;touch-action:none;overflow:hidden;border-radius:10px}
+.stage>img.base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.guide{position:absolute;border:1.5px dashed #18a558;pointer-events:none;border-radius:2px}
+.guide span{position:absolute;left:0;top:-16px;font:700 10px Inter,sans-serif;color:#18a558;white-space:nowrap}
+.item{position:absolute;touch-action:none;cursor:move}
+.item>.c{position:absolute;inset:0;pointer-events:none}
+.item>.c>*{width:100%;height:100%;display:block}
+.item.sel{outline:1.5px solid #2b8cff;outline-offset:1px}
+.item.out{outline:2px solid #e3342f}
+.h{position:absolute;right:-9px;bottom:-9px;width:22px;height:22px;border-radius:50%;background:#2b8cff;border:2px solid #fff;display:none;touch-action:none;cursor:nwse-resize}
+.item.sel .h{display:block}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.btn{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #7a3a44;background:transparent;color:#f7ecdc;font-weight:600}
+.btn[aria-pressed=true],.btn.pri{background:var(--gold);color:#2a0d12;border-color:var(--gold)}
+.panel{background:#2a0a10;border:1px solid #4a1a22;border-radius:14px;padding:12px}
+.panel h2{font:700 13px Oswald,Inter,sans-serif;letter-spacing:.14em;color:var(--gold);margin:4px 0 8px}
+.add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.add button{background:#3a1018;border:1px solid #5a2630;border-radius:10px;color:#f7ecdc;padding:6px 4px;font-size:12px;display:grid;gap:4px;justify-items:center}
+.add button img,.add button svg{height:34px;max-width:100%}
+.sel-info{font-size:13px;color:#e3c8b4;min-height:38px}
+.warn{color:#ff8a80}
+textarea{width:100%;min-height:110px;background:#12030a;color:#f7ecdc;border:1px solid #4a1a22;border-radius:10px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;-webkit-user-select:text;user-select:text}
+.ok{color:#8be38b;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Founder jacket editor</h1>
+    <div class="row" role="group" aria-label="Side"><button class="btn" data-side="back" aria-pressed="true">Back</button><button class="btn" data-side="front" aria-pressed="false">Front</button>
+    <button class="btn" data-col="bw" aria-pressed="true">Black</button><button class="btn" data-col="rw" aria-pressed="false">Red</button></div></div>
+  <p class="tip">Drag anything to move it. Tap it, then drag the blue dot to resize. The green dashed box is the most Apliiq can print in that spot (13.5" × 15"). Anything outside it turns red. When it looks right, tap <b>Copy my layout</b> and paste it in the chat.</p>
+  <div class="grid">
+    <div class="stagebox"><div class="stage" id="stage"><img class="base" id="base" alt="Jacket"></div></div>
+    <div>
+      <div class="panel"><h2>ADD A PIECE</h2><div class="add" id="add"></div></div>
+      <div class="panel" style="margin-top:10px"><h2>SELECTED</h2><div class="sel-info" id="info">Tap a piece on the jacket.</div>
+        <div class="row"><button class="btn" id="up">Bring forward</button><button class="btn" id="down">Send back</button><button class="btn" id="del">Remove</button></div>
+        <div class="row"><button class="btn" id="lock">Keep shape: on</button></div></div>
+      <div class="panel" style="margin-top:10px"><h2>SEND IT</h2>
+        <div class="row"><button class="btn pri" id="copy">Copy my layout</button><button class="btn" id="reset">Start over</button></div>
+        <div class="ok" id="okmsg"></div>
+        <textarea id="out" readonly aria-label="Your layout"></textarea></div>
+    </div>
+  </div>
+</div>
+<script>
+const PPI=11.6; // mockup pixels per inch (480px frame, size L)
+const BOX={back:[[161.5,81,157,174,'Back print · 13.5" × 15"']],front:[[241,128,157,174,'Left chest · 13.5" × 15"'],[82,128,157,174,'Right chest · 13.5" × 15"']]};
+const R='#9b1b25',G='#c9963a',P='#f7eedb';
+const crown=(f,s)=>`<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet"><path d="M10 58 L6 18 L30 38 L50 8 L70 38 L94 18 L90 58 Z" fill="${f}" stroke="${s}" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="56" width="80" height="10" rx="2" fill="${s}"/><circle cx="6" cy="16" r="5" fill="${s}"/><circle cx="50" cy="7" r="5" fill="${s}"/><circle cx="94" cy="16" r="5" fill="${s}"/></svg>`;
+const LIB={
+ card:{label:'Card',ar:156/173,free:true,svg:()=>`<svg viewBox="0 0 156 173" preserveAspectRatio="none"><rect x="1.2" y="1.2" width="153.6" height="170.6" rx="11" fill="${P}" stroke="${G}" stroke-width="2.4"/><rect x="8" y="8" width="140" height="157" rx="7" fill="none" stroke="${R}" stroke-width="1.5"/><rect x="12" y="12" width="132" height="149" rx="5" fill="none" stroke="${G}" stroke-width=".7"/></svg>`},
+ k:{label:'K corner',ar:.62,svg:()=>`<svg viewBox="0 0 31 50" preserveAspectRatio="xMidYMid meet"><text x="15.5" y="22" font-family="Rye,Georgia,serif" font-size="24" fill="${R}" text-anchor="middle">K</text><g transform="translate(3 28) scale(.25)">${crown('#f2d58a',G).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`},
+ crown:{label:'Crown',ar:100/70,svg:()=>crown('#f2d58a',G)},
+ palace:{label:'Palace',ar:3.2,svg:()=>`<svg viewBox="0 0 160 50" preserveAspectRatio="xMidYMid meet"><text x="80" y="40" font-family="Yellowtail,cursive" font-size="44" fill="${R}" text-anchor="middle">Palace</text></svg>`},
+ palaceGold:{label:'Palace gold',ar:3.2,svg:()=>`<svg viewBox="0 0 160 50" preserveAspectRatio="xMidYMid meet"><text x="80" y="40" font-family="Yellowtail,cursive" font-size="44" fill="#e0ad45" stroke="#f4e6cf" stroke-width="1" text-anchor="middle">Palace</text></svg>`},
+ qr:{label:'Our barcode',ar:1,img:'qr.png',frame:true},
+ wordmark:{label:'CS▸HQ',ar:1069/296,img:'wordmark.png'},
+ badge:{label:'CSHQ badge',ar:1,img:'badge.png'},
+ stacked:{label:'Center Stage',ar:347/283,img:'stacked.png'},
+ tape:{label:'Tape',ar:500/58,img:'tape.png'},
+ roadcase:{label:'Road case',ar:1,img:'roadcase.png'},
+ text:{label:'Text',ar:5,svg:o=>`<svg viewBox="0 0 200 40" preserveAspectRatio="xMidYMid meet"><text x="100" y="28" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="${o.color||'#e0ad45'}" text-anchor="middle">${(o.text||'MUSIC VALLEY').replace(/[<&]/g,'')}</text></svg>`}
+};
+const START={back:[{t:'card',x:162,y:82,w:156,h:173},{t:'k',x:172,y:94,w:20,h:32},{t:'k',x:288,y:212,w:20,h:32,rot:180},{t:'crown',x:221,y:94,w:38,h:27},{t:'palace',x:190,y:118,w:100,h:31},{t:'qr',x:201,y:155,w:78,h:78}],
+ front:[{t:'crown',x:283,y:146,w:44,h:31},{t:'wordmark',x:145,y:152,w:60,h:17}]};
+let S={side:'back',col:'bw',lock:true,items:{back:[],front:[]}},sel=null,uid=0;
+const st=document.getElementById('stage'),$=id=>document.getElementById(id);
+function load(){try{const j=JSON.parse(localStorage.getItem('fjEditor')||'null');if(j&&j.items){S=j;S.items.back.forEach(i=>i.id=++uid);S.items.front.forEach(i=>i.id=++uid);return}}catch(e){}reset(false)}
+function save(){try{localStorage.setItem('fjEditor',JSON.stringify(S))}catch(e){}}
+function reset(r=true){S.items={back:START.back.map(i=>({...i,id:++uid})),front:START.front.map(i=>({...i,id:++uid}))};sel=null;if(r)draw()}
+function content(it){const L=LIB[it.t];if(L.img)return L.frame?`<div style="width:100%;height:100%;background:${R};border-radius:7%;padding:6%"><img src="${L.img}" style="width:100%;height:100%" alt=""></div>`:`<img src="${L.img}" alt="">`;return L.svg(it)}
+function inBox(it){return BOX[S.side].some(b=>it.x>=b[0]-.5&&it.y>=b[1]-.5&&it.x+it.w<=b[0]+b[2]+.5&&it.y+it.h<=b[1]+b[3]+.5)}
+function draw(){const k=st.clientWidth/480;$('base').src=`satin-${S.col}-${S.side}.png`;
+ st.querySelectorAll('.item,.guide').forEach(e=>e.remove());
+ BOX[S.side].forEach(b=>{const g=document.createElement('div');g.className='guide';Object.assign(g.style,{left:b[0]*k+'px',top:b[1]*k+'px',width:b[2]*k+'px',height:b[3]*k+'px'});g.innerHTML=`<span>${b[4]}</span>`;st.appendChild(g)});
+ S.items[S.side].forEach(it=>{const d=document.createElement('div');d.className='item'+(sel===it.id?' sel':'')+(inBox(it)?'':' out');d.dataset.id=it.id;
+  Object.assign(d.style,{left:it.x*k+'px',top:it.y*k+'px',width:it.w*k+'px',height:it.h*k+'px',transform:it.rot?`rotate(${it.rot}deg)`:''});
+  d.innerHTML=`<div class="c">${content(it)}</div><div class="h"></div>`;st.appendChild(d)});
+ const it=cur();$('info').innerHTML=it?`<b>${LIB[it.t].label}</b> · ${(it.w/PPI).toFixed(1)}" wide × ${(it.h/PPI).toFixed(1)}" tall${inBox(it)?'':' · <span class="warn">outside the print area</span>'}${it.t==='text'?`<br><button class="btn" id="edtxt" style="margin-top:6px">Edit text</button>`:''}`:'Tap a piece on the jacket.';
+ const e=$('edtxt');if(e)e.onclick=()=>{const v=prompt('Text on the jacket',it.text||'MUSIC VALLEY');if(v!=null){it.text=v.slice(0,40);draw()}};
+ $('lock').textContent='Keep shape: '+(S.lock?'on':'off');
+ document.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===S.side));document.querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.col===S.col));
+ out();save()}
+function cur(){return S.items[S.side].find(i=>i.id===sel)}
+function out(){const r=n=>Math.round(n*10)/10;const pack=s=>S.items[s].map(i=>({piece:LIB[i.t].label,x_in:r((i.x-BOX[s][0][0])/PPI),y_in:r((i.y-BOX[s][0][1])/PPI),w_in:r(i.w/PPI),h_in:r(i.h/PPI),...(i.rot?{rotate:i.rot}:{}),...(i.text?{text:i.text}:{}),in_print_area:BOX[s].some(b=>i.x>=b[0]-.5&&i.y>=b[1]-.5&&i.x+i.w<=b[0]+b[2]+.5&&i.y+i.h<=b[1]+b[3]+.5),_px:[r(i.x),r(i.y),r(i.w),r(i.h)]}));
+ $('out').value='FOUNDER JACKET LAYOUT\n'+JSON.stringify({color:S.col==='bw'?'black':'red',back:pack('back'),front:pack('front')},null,1)}
+// adding
+$('add').innerHTML=Object.entries(LIB).map(([k,L])=>`<button type="button" data-add="${k}">${L.img?`<img src="${L.img}" alt="">`:L.svg({})}<span>${L.label}</span></button>`).join('');
+$('add').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const L=LIB[b.dataset.add];const w=b.dataset.add==='card'?120:b.dataset.add==='tape'?120:60,h=w/L.ar;const bx=BOX[S.side][0];const it={t:b.dataset.add,x:bx[0]+bx[2]/2-w/2,y:bx[1]+bx[3]/2-h/2,w,h,id:++uid};if(it.t==='text')it.text='MUSIC VALLEY';S.items[S.side].push(it);sel=it.id;draw()};
+// dragging and resizing
+let drag=null;
+st.addEventListener('pointerdown',e=>{const d=e.target.closest('.item');if(!d){sel=null;draw();return}const it=S.items[S.side].find(i=>i.id==d.dataset.id);sel=it.id;const k=st.clientWidth/480;
+ drag={it,mode:e.target.classList.contains('h')?'size':'move',sx:e.clientX,sy:e.clientY,o:{...it},k};st.setPointerCapture(e.pointerId);draw();e.preventDefault()});
+st.addEventListener('pointermove',e=>{if(!drag)return;const {it,o,k}=drag,dx=(e.clientX-drag.sx)/k,dy=(e.clientY-drag.sy)/k;
+ if(drag.mode==='move'){it.x=o.x+dx;it.y=o.y+dy}else{let w=Math.max(8,o.w+dx),h=Math.max(8,o.h+dy);if(S.lock&&!LIB[it.t].free){const ar=o.w/o.h;if(Math.abs(dx)>Math.abs(dy))h=w/ar;else w=h*ar}it.w=w;it.h=h}
+ const el=st.querySelector(`.item[data-id="${it.id}"]`);Object.assign(el.style,{left:it.x*k+'px',top:it.y*k+'px',width:it.w*k+'px',height:it.h*k+'px'});el.classList.toggle('out',!inBox(it));
+ $('info').innerHTML=`<b>${LIB[it.t].label}</b> · ${(it.w/PPI).toFixed(1)}" wide × ${(it.h/PPI).toFixed(1)}" tall${inBox(it)?'':' · <span class="warn">outside the print area</span>'}`});
+const end=()=>{if(drag){drag=null;draw()}};st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+// controls
+document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{S.side=b.dataset.side;sel=null;draw()});
+document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{S.col=b.dataset.col;draw()});
+$('del').onclick=()=>{S.items[S.side]=S.items[S.side].filter(i=>i.id!==sel);sel=null;draw()};
+$('up').onclick=()=>{const a=S.items[S.side],i=a.findIndex(x=>x.id===sel);if(i>-1&&i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]];draw()}};
+$('down').onclick=()=>{const a=S.items[S.side],i=a.findIndex(x=>x.id===sel);if(i>0){[a[i],a[i-1]]=[a[i-1],a[i]];draw()}};
+$('lock').onclick=()=>{S.lock=!S.lock;draw()};
+$('reset').onclick=()=>{if(confirm('Start over with the current King card design?'))reset()};
+$('copy').onclick=async()=>{const t=$('out').value;try{await navigator.clipboard.writeText(t);$('okmsg').textContent='Copied. Paste it in the chat.'}catch(e){$('out').focus();$('out').select();$('okmsg').textContent='Select the text below, copy it, and paste it in the chat.'}};
+addEventListener('resize',draw);
+load();draw();
+</script>
+</body>
+</html>
