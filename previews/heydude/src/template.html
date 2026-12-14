@@ -105,7 +105,7 @@ nav.scroll a:hover{color:var(--gold)}
     <div class="friends"><h3>TOP FRIENDS &amp; PARTNERS</h3><div class="frow" id="pFriends"></div></div>
   </div>
 </header>
-<nav class="ptabs" aria-label="Page sections"><a href="#feat">In stock</a><a href="#studio">Merch studio</a><a href="#logos">Logo</a><a href="#shop">Made to order</a><a href="#story">Our story</a><a href="#cshq">Center Stage HQ</a></nav>
+<nav class="ptabs" aria-label="Page sections"><a href="#feat">In stock</a><a href="#collab">HEYDUDE × CSHQ</a><a href="#studio">Merch studio</a><a href="#logos">Logo</a><a href="#shop">Made to order</a><a href="#story">Our story</a><a href="#cshq">Center Stage HQ</a></nav>
 
 <style>#feat .stage.isk{aspect-ratio:4/3}.isk{background:#fff}.isk img{width:100%;height:100%;object-fit:contain;padding:10% 6%;display:block;background:#fff}#feat .tag{background:var(--gold);color:#141215}</style>
 <section class="shop band sec" id="feat"><div class="wrap">
@@ -114,6 +114,19 @@ nav.scroll a:hover{color:var(--gold)}
   __INSTOCK__
 </div></section>
 
+<style>
+section.shop.collabs{background:#141215;color:#f2efe8}.collabs .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}#collab .stage.isk{aspect-ratio:16/8}#collab .isk img{padding:3% 2%}.collabs h2{color:#f7f5f0}.collabs h2 em{font-style:normal;color:#f2c230}.collabs .lead{color:#cfcfcf}
+.looks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.looks button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4a4a;background:transparent;color:#f2efe8;font-weight:700}
+.looks button[aria-pressed=true]{background:#f2c230;border-color:#f2c230;color:#141215}
+.collabs .card{background:#f7f6f2;color:#141215;border:0}.collabs .coll,.collabs .desc{color:#5e6366}
+</style>
+<section class="shop band sec collabs" id="collab"><div class="wrap">
+  <h2>HEYDUDE <em>× Center Stage HQ</em></h2>
+  <p class="lead">Concept collab: real HEYDUDE shoes with a woven CSHQ patch. The QR patch scans straight to Center Stage HQ, so every pair is a walking ticket into the app. Pick a look.</p>
+  <div class="looks" role="group" aria-label="Patch look"><button type="button" data-l="a" aria-pressed="true">A · CSHQ logo</button><button type="button" data-l="b" aria-pressed="false">B · QR code</button><button type="button" data-l="c" aria-pressed="false">C · Logo + QR</button></div>
+  <div class="grid"><article class="card"><div class="stage isk"><span class="tag" style="background:#f2c230;color:#141215">HEYDUDE × CSHQ</span><img class="collab" data-s="40700" src="shoes/40700-a.jpg" alt="Wally Stretch Canvas with Center Stage HQ patch, concept"></div><div class="info"><p class="coll">Concept collab · not a real product yet</p><h3>Wally Stretch Canvas × CSHQ</h3><p class="desc">Light Grey. Real HEYDUDE shoe with a woven Center Stage HQ patch on the side.</p></div></article><article class="card"><div class="stage isk"><span class="tag" style="background:#f2c230;color:#141215">HEYDUDE × CSHQ</span><img class="collab" data-s="41898" src="shoes/41898-a.jpg" alt="Wally Stretch Sox with Center Stage HQ patch, concept"></div><div class="info"><p class="coll">Concept collab · not a real product yet</p><h3>Wally Stretch Sox × CSHQ</h3><p class="desc">Black / White. Real HEYDUDE shoe with a woven Center Stage HQ patch on the side.</p></div></article><article class="card"><div class="stage isk"><span class="tag" style="background:#f2c230;color:#141215">HEYDUDE × CSHQ</span><img class="collab" data-s="45434" src="shoes/45434-a.jpg" alt="Wendy Stretch Jersey with Center Stage HQ patch, concept"></div><div class="info"><p class="coll">Concept collab · not a real product yet</p><h3>Wendy Stretch Jersey × CSHQ</h3><p class="desc">Black. Real HEYDUDE shoe with a woven Center Stage HQ patch on the side.</p></div></article></div>
+</div></section>
+<script>document.querySelector('.looks').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;document.querySelectorAll('.looks button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('img.collab').forEach(i=>i.src='shoes/'+i.dataset.s+'-'+b.dataset.l+'.jpg')});</script>
 <style>
 .menus{background:repeating-linear-gradient(90deg,#3b2414 0 3px,#4a2d19 3px 70px,#43291a 70px 74px,#523220 74px 140px);color:#f2efe8;position:relative}
 .menus::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(255,200,120,.16),rgba(0,0,0,.45))}
