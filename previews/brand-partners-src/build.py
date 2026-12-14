@@ -15,11 +15,7 @@ BRANDS = [
       line='The loudest shoe in the room, on the loudest street in Music City.',
       facts=['Owns HEYDUDE too, so one partner covers two brands.','Built for comfort, made to be customized with charms.','Fans love showing them off. We put them on stage.'],
       themes=[('Lime','#132a13','#8cc63f','#f1f7e8'),('Night','#121212','#ffd23f','#f6f2e6'),('Pool','#0f2a44','#5ec8f2','#ecf6fb')]),
- dict(slug='heydude', name='HEYDUDE', short='HD', kind='Footwear · casual slip-ons',
-      font="'Oswald',sans-serif", send='3 pairs of HEYDUDE',kids='10 pairs',shop='https://www.heydude.com',gear=[('slip','Wally (men)','The classic slip-on'),('slip','Wendy (women)','Light and easy'),('sneaker','Sneakers','Lace-ups for long days'),('boot','Boots','Slip-on boots for colder nights')],about='Light, casual slip-ons founded in Italy in 2008, now part of Crocs, Inc.', each='HEYDUDE slip-ons',
-      line='Easy shoes for long nights: load-in to last call.',
-      facts=['Started in Italy in 2008, now part of the Crocs family.','Light, slip-on and made for being on your feet all night.','A natural fit for musicians and the crowds that follow them.'],
-      themes=[('Denim','#1c2b45','#d9b382','#f3efe7'),('Sand','#2b2620','#e7c59a','#f7f1e8'),('Smoke','#202326','#9fb4c7','#eef1f4')]),
+ # HEYDUDE moved to previews/heydude/src (store system build), Dec 14 2026
 ]
 FOUNDERS = [('CJ','CJ Johnson','Founder · artist, TN Wolves'),('KH','Keith Hopkins','Co-founder'),('BV','Big Vinny','Co-founder · Overall Attractions')]
 
