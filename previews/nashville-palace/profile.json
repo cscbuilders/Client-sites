@@ -578,12 +578,12 @@
     "style": "3610",
     "qty": 3,
     "looks": {
-     "A": "King of the Palace: King card about 10.5 x 15 in, no background, K corners, gold crown and Palace script, scan code in a road case in the open middle, NASHVILLE under it",
-     "B": "Two-faced King: real face-card layout, crown and Palace up top and mirrored upside down at the bottom, scan code in a road case at the center split",
-     "C": "Road case card: the card itself built like a road case (steel corners, rivet line), Palace up top, big scan code in a steel frame, NASHVILLE PALACE stenciled under it"
+     "A": "Taped King: King card built like a road case, Palace crown and script, big scan code in a steel frame, NASHVILLE PALACE, TAKE CENTER STAGE tape across the bottom holding the card on",
+     "B": "Road case: same size as the card, handle, steel corners, rivets, Palace crown and script, big scan code, NASHVILLE PALACE, TAKE CENTER STAGE tape across the bottom",
+     "C": "Road case card: the King card with no tape"
     },
     "default_look": "A",
-    "front": "Palace crown left chest (about 6 in), CS>HQ wordmark right chest (about 6 in)",
+    "front": "Center Stage HQ wordmark left chest, Palace crown right chest, even and about 4 in wide",
     "back_print_max_in": [
      13.5,
      15
