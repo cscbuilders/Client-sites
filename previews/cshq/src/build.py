@@ -11,10 +11,10 @@ BACK=(art('a_back.png'),art('a_back_d.png'))
 LOGO=u('/mnt/user-data/uploads/5a3f3fe2-image.png')
 C={'black':('Black','#1a1718'),'white':('White','#f4f4f2'),'heather':('Grey heather','#9a9a9a'),'army':('Army','#5b5a3c'),'char':('Charcoal','#4b4b4f'),'navy':('Navy','#1b2440')}
 # boxes: (cx, top, maxW, maxH) as fractions of the 480px frame
-B={'tee':(['tee-front','tee-back'],(.502,.31,.28,.30),(.503,.29,.32,.42)),
-   'long':(['longsleeve-front','longsleeve-back'],(.501,.30,.28,.30),(.496,.29,.32,.42)),
-   'hood':(['hoodie-front','hoodie-back'],(.504,.375,.25,.22),(.496,.37,.34,.40)),
-   'jkt':(['jacket-front','jacket-back'],(.665,.31,.11,.11),(.505,.28,.36,.42))}
+B={'tee':(['tee-front','tee-back'],(.502,.33,.28,.30),(.503,.31,.32,.42)),
+   'long':(['longsleeve-front','longsleeve-back'],(.501,.32,.28,.30),(.496,.31,.32,.42)),
+   'hood':(['hoodie-front','hoodie-back'],(.504,.39,.24,.20),(.496,.385,.34,.40)),
+   'jkt':(['jacket-front','jacket-back'],(.665,.32,.11,.11),(.505,.30,.36,.42))}
 GAR=[('tee','Heavyweight Tee',['black','white']),('long','Long Sleeve Tee',['black','heather']),('hood','Pullover Hoodie',['black','heather']),('jkt','Lightweight Bomber',['black','army'])]
 LOGOS=[('badge','The CSHQ Badge','The square stage-plate badge with the sound-wave C and lightning Q.'),
        ('word','The Rock-On Wordmark','CENTER STAGE HQ with the rock-on hand in the A, straight off the road case.'),
