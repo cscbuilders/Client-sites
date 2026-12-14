@@ -5,6 +5,7 @@ Live: https://previews.centerstagehq.app/duck-blind/
 
 Built Dec 13, 2026 with the client-merch-store system, replacing the Dec 12 Lovable draft (plain text art, bad placement).
 
+- Review mode: no email gate in the preview (gate code kept, turn it on at go-live).
 - Brand: the bar's real logo file (green beveled block letters #569c44 / #1e2a16, cream script #f3e7a6). Headings in Graduate, script in Sacramento.
 - Three looks (A black + green default, B marsh paper, C mallard green + brown) switchable at the top.
 - In stock: the bar's three existing items (Mallard hat, Marsh Tee, University crewneck, $40 each) with their real product photos, tagged "In stock · ships from Duck Blind". Confirm price, sizes and who ships before any sale.
