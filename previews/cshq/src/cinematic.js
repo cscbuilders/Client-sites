@@ -52,7 +52,8 @@ const sweep=it=>{const s=it.classList.contains('is-back')?2:1;
 
 document.querySelectorAll('.item').forEach(it=>{
   const glow=document.createElement('span');glow.className='glow';const bleed=document.createElement('span');bleed.className='bleed';
-  it.append(glow,bleed);
+  const halo=document.createElement('span');halo.className='halo';
+  it.append(halo,glow,bleed);it.style.setProperty('--d',(-Math.random()*7).toFixed(2)+'s');
   const views=it.querySelector('.views');
   // front/back switch from the existing Front / Back labels
   const labels=[...it.querySelectorAll('.cw .fb span')].slice(0,2).map(s=>s.textContent);

@@ -121,6 +121,19 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:3px}
 .ft{position:relative;padding:40px 4vw;color:var(--mute);font-size:14px}
 .ft::before{content:"";position:absolute;left:4vw;right:4vw;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,24,.28),transparent)}
 
+
+/* always-on rim glow that breathes */
+.item .halo{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;
+box-shadow:0 0 0 1.5px rgba(255,226,140,.7),0 0 26px 2px rgba(245,197,24,.55),0 0 70px 4px rgba(245,197,24,.28);
+animation:halo 4.8s ease-in-out var(--d,0s) infinite}
+@keyframes halo{0%,100%{opacity:.45}50%{opacity:1}}
+.item.hot .halo{animation-duration:2.4s}
+.item .bleed{animation:bloom 4.8s ease-in-out var(--d,0s) infinite}
+@keyframes bloom{0%,100%{filter:blur(18px) brightness(.85)}50%{filter:blur(20px) brightness(1.4)}}
+/* continuous slow metallic sweep on every logo */
+.sheen{animation:sheen 7.5s cubic-bezier(.45,0,.2,1) var(--d,0s) infinite}
+@keyframes sheen{0%{transform:translateX(0)}38%,100%{transform:translateX(66.667%)}}
+
 /* reveal fallback if the motion library can't load */
 .js .lh,.js .item{opacity:0;animation:fbIn 1s var(--ease) 2.2s forwards}
 
