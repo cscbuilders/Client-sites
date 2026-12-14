@@ -299,6 +299,26 @@ nav.scroll a:not(.nlogo):not(.ncta)::after{left:10px;right:10px}
 @media(max-width:1480px){nav.scroll a[href="#logos"],nav.scroll a[href="#work"]{display:none}}
 nav.scroll{scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
 @media(max-width:640px){.top .wrap>span:first-child{display:none}.kick{letter-spacing:.22em!important}}
+
+/* how-it-works links + free mockup form */
+.howlink{display:inline-block;margin-top:12px;color:var(--y);font-weight:700;font-size:14px;text-decoration:none}.howlink span{transition:transform .3s}.howlink:hover span{display:inline-block;transform:translateX(4px)}
+.demos{color:var(--mute);font-size:14px;margin:0 0 12px}.demos a{color:var(--y)}
+.mock{background:linear-gradient(180deg,transparent,rgba(245,197,24,.06));border-top:1px solid rgba(245,197,24,.25);padding:56px clamp(16px,4vw,48px)}
+.mwrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.mock h2{font-size:clamp(32px,4.6vw,52px);line-height:1}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px;color:var(--mute)}
+.ticks li::before{content:"✓";color:var(--y);font-weight:700;margin-right:10px}
+.mform{background:#141316;border:1px solid rgba(245,197,24,.4);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 40px rgba(245,197,24,.1)}
+.mform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.mform small{color:var(--mute);font-weight:400}
+.mform input,.mform select,.mform textarea{background:#0f0e10;border:1px solid #2a2620;color:var(--cr);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+.mform input:focus,.mform select:focus,.mform textarea:focus{outline:2px solid var(--y);outline-offset:1px;border-color:transparent}
+.mform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mform button:disabled{opacity:.6}
+.msg{margin:0;color:#ff8b7a;font-size:14px;min-height:1em}
+.done h3{color:var(--y);font-size:30px;margin-bottom:8px}.done p{color:var(--mute);margin:0}.done b{color:var(--cr)}
+
+@media(max-width:900px){.mwrap{grid-template-columns:1fr}}
 </style><script>document.documentElement.classList.add("js")</script><script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script></head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><image id="tee-front" data-g="tee-front" width="480" height="480"/><image id="tee-back" data-g="tee-back" width="480" height="480"/><image id="longsleeve-front" data-g="longsleeve-front" width="480" height="480"/><image id="longsleeve-back" data-g="longsleeve-back" width="480" height="480"/><image id="hoodie-front" data-g="hoodie-front" width="480" height="480"/><image id="hoodie-back" data-g="hoodie-back" width="480" height="480"/><image id="jacket-front" data-g="jacket-front" width="480" height="480"/><image id="jacket-back" data-g="jacket-back" width="480" height="480"/><symbol id="s-badge_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="badge_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-badge_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="badge_d" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-cs_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="cs_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-cs_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="cs_d" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-wide_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="wide_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-wide_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="wide_d" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-clean_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="clean_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-clean_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="clean_d" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-road_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="road_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-road_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="road_d" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-plate_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="plate_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-plate_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="plate_d" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-case_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="case_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-qr_l" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="qr_l" width="100" height="100" preserveAspectRatio="none"/></symbol><symbol id="s-qr_d" viewBox="0 0 100 100" preserveAspectRatio="none"><image data-lg="qr_d" width="100" height="100" preserveAspectRatio="none"/></symbol><filter id="g1a1718" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb(26,23,24)" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter><filter id="g5b5a3c" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb(91,90,60)" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter><filter id="g9a9a9a" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb(154,154,154)" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter><filter id="gf4f4f2" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb(244,244,242)" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter><linearGradient id="sheenG" x1="0" y1="0" x2="1" y2=".35"><stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset=".5" stop-color="#fffaf0" stop-opacity="1"/><stop offset=".53" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset=".60" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="raise" x="-8%" y="-8%" width="116%" height="124%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/><feSpecularLighting in="b" surfaceScale="2.4" specularConstant="1" specularExponent="18" lighting-color="#fff1c8" result="s"><feDistantLight azimuth="240" elevation="50"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="sh"/><feComposite in="SourceGraphic" in2="sh" operator="arithmetic" k2="1" k3=".5" result="lit"/><feOffset in="SourceAlpha" dx=".6" dy="1.8" result="o"/><feGaussianBlur in="o" stdDeviation="1.4" result="ob"/><feFlood flood-color="#000" flood-opacity=".5"/><feComposite in2="ob" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge></filter></defs></svg><style>
@@ -334,19 +354,24 @@ nav.scroll a:hover{color:var(--gold)}
   <div class="sgrid2">
     <article class="svc rv" data-d="0"><i class="ic"><svg viewBox="0 0 24 24"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-1 1.5-2.4 2-4 2S9 4.5 8 3Z"/></svg></i>
       <h3>Merch stores</h3><p>A full line designed around your brand, sold on your own site. Every piece is made when it's ordered and shipped straight to the buyer, so you never hold a box of inventory.</p>
-      <small>Why it works: you earn on every sale without spending a dollar up front.</small></article>
+      <small>Why it works: you earn on every sale without spending a dollar up front.</small>
+      <a class="howlink" href="#studio">Try the merch studio <span>→</span></a></article>
     <article class="svc rv" data-d="1"><i class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>
       <h3>Websites, domains &amp; hosting</h3><p>We lock down your domain, build the site and keep it online. No tech headaches, no five different logins. It's yours, and we keep it running.</p>
-      <small>Why it works: one partner owns the whole thing, start to finish.</small></article>
+      <small>Why it works: one partner owns the whole thing, start to finish.</small>
+      <a class="howlink" href="demo/website.html">See a sample site <span>→</span></a></article>
     <article class="svc rv" data-d="2"><i class="ic"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3v4Z"/><path d="M15 4v12" stroke-dasharray="2 2"/></svg></i>
       <h3>Event pages &amp; tickets</h3><p>Ticket types, sign-ups, add-ons and donations on one page, with a race-gear or event-merch store right beside them.</p>
-      <small>Why it works: fans buy the ticket and the shirt in the same visit.</small></article>
+      <small>Why it works: fans buy the ticket and the shirt in the same visit.</small>
+      <a class="howlink" href="demo/events.html">See a sample event page <span>→</span></a></article>
     <article class="svc rv" data-d="3"><i class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.8-.2 4.9 1.4 5.5 4.4"/></svg></i>
       <h3>Your customer list</h3><p>Every shopper, runner and donor joins your list on the way in. That list is yours, and it's the most valuable thing your business owns.</p>
-      <small>Why it works: you can reach every fan again, for free.</small></article>
+      <small>Why it works: you can reach every fan again, for free.</small>
+      <a class="howlink" href="demo/customers.html">See the customer list <span>→</span></a></article>
     <article class="svc rv" data-d="0"><i class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="5" ry="4.5"/><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="9" r="2"/></svg></i>
       <h3>Your own assistant bot</h3><p>A personal assistant built in your brand and already trained on your business. It learns how you run day to day, answers customers and handles the busywork. Veteran Ventures Outdoors got Sarge, a K9, and Bluff, a buffalo for the Buffalo River.</p>
-      <small>Why it works: it's like hiring help that already knows your business.</small></article>
+      <small>Why it works: it's like hiring help that already knows your business.</small>
+      <a class="howlink" href="demo/crm.html">See the CRM and assistant <span>→</span></a></article>
     <article class="svc rv" data-d="1"><i class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l7 5V5L6 10H3Z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></i>
       <h3>Targeted outreach program</h3><p>We research the best-fit sponsors and supporters for your event or cause, then reach out to 250 of them for you. $100, or about 40 cents each.</p>
       <small>Why it works: real sponsor leads without you spending nights on research.</small></article>
@@ -515,11 +540,22 @@ nav.scroll a:hover{color:var(--gold)}
   </div>
 </div></section>
 
-<section class="contact band" id="contact"><div class="wrap rv">
-  <h2>Ready to take center stage?</h2>
-  <p class="lead">Get a free store preview built around your brand. No setup fee, no inventory, no pressure.</p>
-  <div class="ctas"><a class="cta" href="tel:+16157793799">Call or text 615-779-3799</a><a class="cta ghost" href="/business/#contact">Request a free preview</a></div>
-</div></section>
+<section class="mock band" id="contact"><div class="mwrap">
+ <div class="mcopy"><span class="eyebrow">Free mockup</span><p class="demos">See how it works: <a href="demo/crm.html">CRM</a> · <a href="demo/customers.html">Customer list</a> · <a href="demo/events.html">Events &amp; tickets</a> · <a href="demo/website.html">Websites</a></p><h2>See yours before you spend a dime.</h2>
+ <p class="lead">Tell us about your business and we'll build a free mockup of your store, site or event page in your own brand, then send it to your inbox.</p>
+ <ul class="ticks"><li>Built around your real logo and colors</li><li>No setup fee, no inventory, no pressure</li><li>Questions? <a href="mailto:hello@centerstagehq.app">hello@centerstagehq.app</a> or <a href="tel:+16157793799">615-779-3799</a></li></ul></div>
+ <form class="mform" id="mform" novalidate>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required></label>
+  <label>Business name<input name="business" autocomplete="organization"></label>
+  <label>What should we mock up?<select name="want"><option>Merch store</option><option>Website</option><option>Event and ticket page</option><option>CRM and customer list</option><option selected>All of it</option></select></label>
+  <label>Website or social link <small>(optional)</small><input name="site" placeholder="instagram.com/yourbusiness"></label>
+  <label>Anything we should know? <small>(optional)</small><textarea name="notes" rows="3"></textarea></label>
+  <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="cta" type="submit">Get my free mockup</button>
+  <p class="msg" role="status" aria-live="polite"></p>
+ </form></div></section>
+<script src="demo/mockup.js" defer></script>
 <footer><div class="wrap"><span>Center Stage HQ · Nashville, Tennessee · centerstagehq.app</span><span>Wolfpack Music Group · Overall Attractions · Center Stage Foundation</span></div></footer>
 <style>
 .gate{position:fixed;inset:0;background:rgba(30,5,10,.78);display:grid;place-items:center;padding:16px;z-index:9}

@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events and tickets · Center Stage HQ</title><meta name="description" content="See what a Center Stage HQ event and ticket page looks like.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="demo.css"></head><body>
+<header class="bar"><a class="home" href="../">← Center Stage HQ</a><nav><a href="crm.html">CRM</a><a href="customers.html">Customer list</a><a href="events.html" aria-current="page">Events &amp; tickets</a><a href="website.html">Websites</a><a href="../#studio">Merch studio</a></nav><a class="mini" href="#mockup">Free mockup</a></header>
+<section class="intro"><span class="eyebrow">How it works · Events & tickets</span><h1>One page for tickets, merch and donations.</h1><p class="lead">Ticket types, add-ons, donations and an event store, all on one page in your brand, with every buyer added to your list.</p><p class="note">Sample business shown: <b>Rusty Spur Saloon</b>, a made-up Nashville honky-tonk. Your version is built around your brand.</p></section>
+<section class="app"><div class="evgrid">
+ <div class="flyer"><div class="fly"><span class="fdate">EVERY FRIDAY · 8 PM</span><b>FRIDAY NIGHT LIVE</b><i>at the Rusty Spur</i><span class="fband">Three bands · Line dancing · $2 drafts till 9</span></div></div>
+ <div class="tix card"><h3>Get your tickets</h3>
+  <div class="ttype" data-p="20"><div><b>General admission</b><span>Standing room, all night</span></div><b>$20</b><div class="step"><button type="button" aria-label="Less">−</button><output>2</output><button type="button" aria-label="More">+</button></div></div>
+  <div class="ttype" data-p="120"><div><b>VIP table for 4</b><span>Reserved table + first round</span></div><b>$120</b><div class="step"><button type="button" aria-label="Less">−</button><output>0</output><button type="button" aria-label="More">+</button></div></div>
+  <h4>Add-ons</h4>
+  <div class="ttype" data-p="28"><div><b>Event tee</b><span>Picked up at the door, or shipped</span></div><b>$28</b><div class="step"><button type="button" aria-label="Less">−</button><output>1</output><button type="button" aria-label="More">+</button></div></div>
+  <div class="ttype don"><div><b>Add a donation</b><span>Supports the local music fund</span></div><div class="dchips"><button type="button" class="chip" data-d="5">$5</button><button type="button" class="chip on" data-d="10">$10</button><button type="button" class="chip" data-d="25">$25</button></div></div>
+  <div class="tot"><span>Total</span><b>$78.00</b></div>
+  <button class="cta wide" type="button">Continue to checkout</button><p class="mute small">Sample page. Buyers enter their email first, so every ticket holder joins your list.</p></div>
+</div></section>
+<script>(()=>{const t=document.querySelector('.tix');const calc=()=>{let s=0;t.querySelectorAll('.ttype[data-p]').forEach(r=>s+=r.dataset.p*r.querySelector('output').value);const d=t.querySelector('.dchips .on');if(d)s+=+d.dataset.d;t.querySelector('.tot b').textContent='$'+s.toFixed(2)};
+t.querySelectorAll('.step').forEach(st=>{const o=st.querySelector('output');st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.value=Math.max(0,Math.min(10,+o.value+(b.getAttribute('aria-label')==='More'?1:-1)));calc()})});
+t.querySelector('.dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('.dchips button').forEach(x=>x.classList.toggle('on',x===b&&!b.classList.contains('on')?true:x===b?false:false));calc()});calc()})();</script>
+<section class="why"><div class="wcols">
+ <div><h3>Tickets and merch together</h3><p>Fans buy the ticket and the shirt in the same visit, so you sell more without a second ask.</p></div>
+ <div><h3>Donations right on the page</h3><p>Raising money for a cause? Donations sit next to the tickets and show up in your dashboard.</p></div>
+ <div><h3>See it live</h3><p>The 22 A Day veterans 5K runs on exactly this setup: sign-ups, ticket types, donations and a race-gear store. <a href="https://veteranventuresoutdoors.com">Visit veteranventuresoutdoors.com →</a></p></div>
+</div></section><section class="mock" id="mockup"><div class="mwrap">
+ <div class="mcopy"><span class="eyebrow">Free mockup</span><h2>See yours before you spend a dime.</h2>
+ <p class="lead">Tell us about your business and we'll build a free mockup of your store, site or event page in your own brand, then send it to your inbox.</p>
+ <ul class="ticks"><li>Built around your real logo and colors</li><li>No setup fee, no inventory, no pressure</li><li>Questions? <a href="mailto:hello@centerstagehq.app">hello@centerstagehq.app</a> or <a href="tel:+16157793799">615-779-3799</a></li></ul></div>
+ <form class="mform" id="mform" novalidate>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required></label>
+  <label>Business name<input name="business" autocomplete="organization"></label>
+  <label>What should we mock up?<select name="want"><option>Merch store</option><option>Website</option><option>Event and ticket page</option><option>CRM and customer list</option><option selected>All of it</option></select></label>
+  <label>Website or social link <small>(optional)</small><input name="site" placeholder="instagram.com/yourbusiness"></label>
+  <label>Anything we should know? <small>(optional)</small><textarea name="notes" rows="3"></textarea></label>
+  <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="cta" type="submit">Get my free mockup</button>
+  <p class="msg" role="status" aria-live="polite"></p>
+ </form></div></section>
+<footer class="ft">Center Stage HQ · 1818 Church Street · Nashville, Tennessee · <a href="mailto:hello@centerstagehq.app">hello@centerstagehq.app</a></footer>
+<script src="mockup.js"></script></body></html>
