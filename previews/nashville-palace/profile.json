@@ -578,9 +578,9 @@
     "style": "3610",
     "qty": 3,
     "looks": {
-     "A": "Palace classic: crown left chest, CSHQ badge right chest; big Palace script on back, small scan code at hem",
-     "B": "Co-brand: crown left chest, scan code patch right chest; Palace script over a big CSHQ badge on back",
-     "C": "Marquee: crown left chest, CSHQ badge right chest; lit Palace marquee sign on back, small scan code at hem"
+     "A": "Headliner: Palace crown left chest, CS>HQ wordmark right chest; back: TAKE CENTER STAGE tape strip over the big CENTER STAGE HQ stencil, small scan code at hem",
+     "B": "Varsity: big slanted Palace script on the left front, CS>HQ wordmark right chest; back: Palace crown script with the tape strip underneath, small scan code at hem",
+     "C": "Road case: Palace script left chest, scan code patch right chest; back: full-color Center Stage HQ road case"
     },
     "default_look": "A"
    },
