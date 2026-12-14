@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riley Green's Duck Blind store preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Sacramento&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#2f5a26;--deep:#0b0e09;--gold:#f3e7a6;--grn:#569c44;--on:#0f1a0c;--paper:#121710;--card:#1a2117;--ink:#f3eedc;--mute:#b3b9a3;--line:#2f3a2a;--stage:#eceae2;--alt:#0f130d}
+:root[data-look=b]{color-scheme:light;--red:#1e2a16;--deep:#1e2a16;--gold:#569c44;--on:#fffbe8;--paper:#f6f0dc;--card:#fffdf4;--ink:#1e2a16;--mute:#5c6450;--line:#ddd3b6;--stage:#efe9d6;--alt:#ece4c9}
+:root[data-look=c]{color-scheme:dark;--red:#5a3a1c;--deep:#16241a;--gold:#d9a441;--grn:#3f7a4a;--on:#1a1206;--paper:#0f1c14;--card:#17271d;--ink:#f4ead2;--mute:#b9b49c;--line:#2c4234;--stage:#ebe5d6;--alt:#0b160f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Graduate,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,select,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(28px,5vw,60px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:var(--on);font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#000;color:#f3eedc;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:8px;flex-wrap:wrap}
+.top b{color:var(--gold);font-weight:600}
+nav.scroll{background:var(--red);display:flex;gap:4px;overflow-x:auto;padding:0 max(16px,4vw)}
+nav.scroll a{flex:none;color:#f3eedc;text-decoration:none;font-weight:600;font-size:14px;padding:12px 12px;min-height:44px}
+nav.scroll a:hover{color:var(--gold)}
+</style>
+<div class="top"><div class="wrap"><span>Concept preview by Center Stage HQ for Riley Green's Duck Blind — not for sale</span><span class="looks" role="group" aria-label="Page look">Look <button type="button" data-look="a" aria-pressed="true">A</button><button type="button" data-look="b" aria-pressed="false">B</button><button type="button" data-look="c" aria-pressed="false">C</button></span></div></div>
+<nav class="scroll" aria-label="Sections"><a href="#instock">In stock</a><a href="#menu">Eat &amp; drink</a><a href="#shop">The collection</a><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#story">Our story</a></nav>
+
+<style>
+.hero{background:radial-gradient(110% 80% at 70% 10%,#24361d 0%,#0e140b 55%,#000 100%);color:#f3eedc;overflow:hidden}
+:root[data-look=b] .hero{background:radial-gradient(110% 80% at 70% 10%,#2f4426 0%,#1e2a16 70%)}
+:root[data-look=c] .hero{background:radial-gradient(110% 80% at 70% 10%,#5a3a1c 0%,#16241a 60%,#0b160f 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:clamp(24px,5vw,56px)}
+.hero h1{font-size:clamp(30px,5vw,50px);color:#fffbe8}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:#569c44;color:#0f1a0c;margin-bottom:12px}
+.fol{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px;font-size:14px;color:#cfd3bf}
+.fol button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #569c44;background:transparent;color:#f3eedc;font-weight:700}
+.fol button[aria-pressed=true]{background:#569c44;color:#0f1a0c}
+.looks{display:inline-flex;gap:4px;align-items:center}.looks button{min-width:30px;min-height:26px;border-radius:999px;border:1px solid #569c44;background:transparent;color:#f3eedc;font-size:12px;font-weight:700}.looks button[aria-pressed=true]{background:#569c44;color:#000}
+.hero p{color:#dfe2cf;max-width:34em;margin:14px 0 22px}
+.ghost{background:transparent;color:#f3eedc;border:2px solid #f3e7a6;margin-left:8px}
+.addr{font-size:14px;color:#cfd3bf;margin-top:18px}
+.marq img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.marq{order:-1;max-width:290px;margin:0 auto}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="badge">● Venue</span>
+    <h1>Riley Green's Duck Blind</h1>
+    <p>Game days, live music and Riley's BBQ Shack on Division Street. Scan, shop the bar's own gear, order food from your table, and pick up merch made just for you.</p>
+    <a class="cta" href="#instock">Shop the gear</a><a class="cta ghost" href="#menu">See the menu</a>
+    <div class="fol"><button type="button" id="follow" aria-pressed="false">+ Follow</button><span>Partner: <b style="color:#f3e7a6">Losers Midtown</b></span></div>
+    <div class="addr">1913 Division St · Midtown, Nashville</div>
+  </div>
+  <div class="marq" id="heroArt"></div>
+</div></section>
+
+<style>
+.tonight{background:var(--grn,#569c44);color:#0f1a0c}
+:root[data-look=b] .tonight{background:#569c44}
+.tonight .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:16px}
+.tonight h2{font-size:clamp(22px,3vw,30px)}
+.tonight small{display:block;font-size:13px}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e23b2e;margin-right:8px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<section class="tonight"><div class="wrap">
+  <div><small><span class="live"></span>On stage tonight · 8 PM</small><h2>Tonight's band</h2><small>Sample listing · game day on every screen</small></div>
+  <a class="cta" style="background:#0f1a0c;color:#f3e7a6" href="#shop">Shop the band's merch on CSHQ</a>
+</div></section>
+
+
+<style>
+.instock{background:var(--alt)}
+.isgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.iscard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.iscard img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#fff}
+.iscard .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.stk{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#569c44;color:#0f1a0c}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}.sizes button{min-width:44px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600}.sizes button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--on)}
+.buy{min-height:46px;border-radius:12px;border:0;background:var(--gold);color:var(--on);font-weight:700}
+</style>
+<section class="instock band sec" id="instock"><div class="wrap">
+  <h2>In stock at the Duck Blind</h2>
+  <p class="lead">The bar's own gear, bought right here and shipped from the Duck Blind. Same tees and hats you see behind the bar.</p>
+  <div class="isgrid" id="isgrid"></div>
+</div></section>
+
+<style>
+.menuband{background:linear-gradient(180deg,var(--paper),var(--alt))}
+.mwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+@media(max-width:860px){.mwrap{grid-template-columns:1fr}}
+.lodge{position:relative;display:block;width:100%;text-align:left;cursor:pointer;border:0;padding:0;background:none;color:inherit;transform:rotate(-1.2deg);transition:transform .25s}
+.lodge:hover{transform:rotate(0) scale(1.01)}
+.sheet{background:#1b2416;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(120% 80% at 50% 0%,#2a3a21,#141b10);color:#f3e7a6;border-radius:10px;padding:26px 26px 22px;border:3px solid #569c44;box-shadow:0 0 0 6px #0b0e09,0 0 0 8px #569c44,0 24px 40px rgba(0,0,0,.45);font-family:Oswald,Inter,sans-serif}
+.sheet .mh{text-align:center;border-bottom:2px dashed #569c44;padding-bottom:12px;margin-bottom:12px}
+.sheet .mh i{font-family:Sacramento,cursive;font-style:normal;font-size:40px;line-height:1;display:block}
+.sheet .mh b{font-family:Graduate,serif;font-weight:400;font-size:34px;color:#76c25e;text-shadow:2px 2px 0 #0b0e09;display:block;letter-spacing:1px}
+.sheet .mh small{letter-spacing:4px;font-size:12px;color:#d9d0a0}
+.sheet h4{font-family:Graduate,serif;font-weight:400;font-size:20px;color:#76c25e;margin:12px 0 4px}
+.sheet .ln{display:flex;gap:8px;align-items:baseline;font-size:17px;letter-spacing:.5px;color:#f3e7a6}
+.sheet .ln span{flex:1;border-bottom:2px dotted rgba(243,231,166,.35);transform:translateY(-4px)}
+.sheet .ln em{font-style:normal;font-size:13px;color:#cfc690}
+.sheet .note{font-size:12px;color:#cfc690;margin:12px 0 0;letter-spacing:.5px;font-family:Inter,sans-serif}
+.tap{position:absolute;right:14px;bottom:-14px;background:#f3e7a6;color:#0f1a0c;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.ways{display:grid;gap:12px;margin-top:18px}
+.way{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.way b{display:block;font-family:Oswald,Inter,sans-serif;font-size:18px}
+.way p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.way .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#569c44;color:#0f1a0c;font-size:22px}
+.up{font-size:11px;font-weight:700;background:var(--gold);color:var(--on);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.order{position:fixed;inset:0;z-index:11;background:rgba(0,0,0,.78);display:grid;place-items:end center}
+.order[hidden]{display:none}
+.obox{background:var(--paper);color:var(--ink);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 18px 22px;border-top:6px solid #569c44}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--paper);padding:14px 0 10px;z-index:1}
+.ohead h3{font-size:24px}
+.ohead button,.oitem button,.ofoot button{min-height:44px;min-width:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;padding:0 14px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.tabs2 button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.tabs2 button[aria-pressed=true]{background:#569c44;color:#0f1a0c;border-color:#569c44}
+.oitem{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.oitem b{font-family:Oswald,Inter,sans-serif;font-size:18px}.oitem p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.osec{font-family:Graduate,serif;font-size:18px;color:#569c44;margin:16px 0 0}
+.ofoot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.ofoot .cta{flex:1}
+@media print{body>*{display:none!important}#printMenu{display:block!important}}
+#printMenu{display:none}
+#printMenu .sheet{transform:none;box-shadow:none;max-width:680px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+<section class="menuband band sec" id="menu"><div class="wrap mwrap">
+  <div>
+    <h2>Eat &amp; drink</h2>
+    <p class="lead">Riley's BBQ Shack cooks for the Duck Blind and Losers next door. Tap the menu to order.</p>
+    <div class="ways">
+      <div class="way"><span class="ic">📱</span><div><b>Order from your phone <span class="up">Upsell</span></b><p>Contactless. Order and pay from the table, and add a hat or tee to the same tab.</p></div></div>
+      <div class="way"><span class="ic">🍺</span><div><b>Order with bar staff</b><p>Build your order here, then show the ticket to your bartender or server.</p></div></div>
+    </div>
+    <p style="margin-top:16px"><button class="cta ghost" type="button" id="printBtn" style="margin-left:0;color:var(--ink);border-color:var(--line)">🖨 Print the menu</button></p>
+  </div>
+  <button class="lodge" type="button" id="openMenu" aria-label="Open the full ordering menu"><div class="sheet" id="sheet"></div><span class="tap">Tap to order →</span></button>
+</div></section>
+<div id="printMenu"></div>
+<div class="order" id="order" hidden role="dialog" aria-modal="true" aria-labelledby="ot">
+  <div class="obox">
+    <div class="ohead"><h3 id="ot">Riley's BBQ Shack</h3><button type="button" id="oclose">Close</button></div>
+    <div class="tabs2" role="group" aria-label="How to order"><button type="button" data-ow="phone" aria-pressed="true">📱 From my phone</button><button type="button" data-ow="staff" aria-pressed="false">🍺 With bar staff</button></div>
+    <div id="olist"></div>
+    <div class="ofoot"><span id="ocount" class="mini">Nothing added yet</span><button class="cta" type="button" id="osend">Send order</button></div>
+    <p class="mini" id="onote" style="margin:10px 0 0">Concept preview: no order is sent and nothing is charged.</p>
+  </div>
+</div>
+<style>
+.shop{background:var(--paper)}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 4px;margin-bottom:14px}
+.chips button{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.stage{position:relative;aspect-ratio:1;background:var(--stage)}
+.stage svg{width:100%;height:100%;display:block}
+.flip{position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0f1a0c;font-size:13px;font-weight:700}
+.tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;background:#1e2a16;color:#f3e7a6;padding:4px 10px;border-radius:999px}
+.tag.hold{background:#5b5b5b}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:19px}
+.coll,.desc{font-size:13px;color:var(--mute);margin:0}.desc{font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.sw{display:flex;gap:6px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:6px;background:var(--card)}
+.sw button span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sw button[aria-pressed=true]{border-color:var(--gold)}
+.price{font-family:Oswald,Inter,sans-serif;font-size:22px;font-weight:700}
+.pre{min-height:44px;border-radius:10px;border:1.5px dashed var(--line);background:transparent;color:var(--mute);font-size:14px;font-weight:600}
+</style>
+<section class="shop band sec" id="shop"><div class="wrap">
+  <h2>Made-to-order collection</h2>
+  <p class="lead">Nineteen new pieces in seven collections, each in three colorways, made when you order and shipped to your door.</p>
+  <div class="chips" id="chips" role="group" aria-label="Collections"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.studio h2,.sec h2{font-size:clamp(30px,4.4vw,44px)}
+.lead{color:var(--mute);margin:8px 0 20px;max-width:46em}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}.sgrid>div:first-child{position:sticky;top:0;z-index:3;background:var(--paper);padding-bottom:8px}.sgrid .big{aspect-ratio:auto;height:44vh;width:100%}}
+@media(min-width:861px){.sgrid>div:first-child{position:sticky;top:12px}}
+.big{background:var(--stage);border-radius:18px;border:1px solid var(--line);position:relative;aspect-ratio:1;overflow:hidden}
+.big.two{aspect-ratio:2/1.08}
+.big svg{flex:1;height:100%;width:100%}
+.big .main,.sv .main{width:100%;height:100%;cursor:zoom-in}
+.big .main svg,.sv .main svg{width:100%;height:100%;display:block}
+.thumb{position:absolute;right:10px;bottom:10px;width:30%;aspect-ratio:1;border-radius:12px;border:2px solid var(--line);background:var(--stage);padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb span{position:absolute;left:0;right:0;bottom:0;font-size:12px;font-weight:700;background:rgba(11,14,9,.85);color:#f3eedc;padding:2px 0}
+.zbtn{position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0f1a0c;font-size:13px;font-weight:700}
+.sv{position:absolute;inset:0}
+.big .vlab{position:absolute;top:14px;left:14px;max-width:60%;font-size:13px;font-weight:600;color:var(--mute)}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.ctrl label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.ctrl select{min-height:48px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;background:var(--paper);color:var(--ink)}
+.cols{display:flex;flex-wrap:wrap;gap:6px}
+.cols button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);padding:4px;background:var(--card)}
+.cols button span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.cols button[aria-pressed=true]{border-color:var(--grn,#569c44);box-shadow:0 0 0 2px var(--gold)}
+.adj{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;margin:0}
+.adj legend{font-weight:600;font-size:14px;padding:0 6px}
+.adj label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-weight:600;font-size:14px}
+.adj input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--gold)}
+.adjb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adjb button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600}
+.big.editing .main{touch-action:none}
+.lstrip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px}
+.lstrip button{flex:none;width:64px;height:64px;border-radius:12px;border:2px solid var(--line);background:#0b0e09;padding:4px;scroll-snap-align:start}
+.lstrip button:nth-child(3n+2){background:#f3eedc}
+.lstrip button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.lstrip svg{width:100%;height:100%;display:block}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 10px 2px rgba(118,194,94,.55)}50%{box-shadow:0 0 0 2px var(--gold),0 0 22px 8px rgba(118,194,94,.85)}}
+.ebtn{position:absolute;left:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--gold);color:var(--on);font-size:14px;font-weight:700;animation:glow 1.6s ease-in-out infinite;z-index:2}
+.ebtn.on{background:#2f6b3a;color:#fff;animation:none;box-shadow:0 0 0 2px #fff}
+.ebtn2{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--gold);color:var(--on);font-weight:700;animation:glow 1.6s ease-in-out infinite}
+.ebtn2.on{background:#2f6b3a;color:#fff;animation:none}
+.big .main{cursor:zoom-in}.big.editing .main{cursor:move;outline:2px dashed var(--gold);outline-offset:-6px;border-radius:14px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:600}
+.chk{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#2f6b3a;color:#fff}
+.chk.q{background:#8a6a1c}
+.pp{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pp b{font-family:Oswald,Inter,sans-serif;font-size:30px}
+.mini{font-size:13px;color:var(--mute)}
+</style>
+<section class="studio band" id="studio"><div class="wrap">
+  <h2>Merch studio</h2>
+  <p class="lead">Pick any Duck Blind logo or graphic and see it on every product, in every color, placement and finish. Every product, color, print spot and finish here comes from our live production catalog.</p>
+  <div class="sgrid">
+    <div><div class="lstrip" id="lstrip" role="group" aria-label="Pick a logo"></div><div class="big" id="big"></div></div>
+    <form class="ctrl" id="ctrl" onsubmit="return false">
+      <label>Design<select id="selD"></select></label>
+      <label>Product<select id="selP"></select></label>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Garment color · <span id="colName"></span></div><div class="cols" id="cols" role="group" aria-label="Garment color"></div></div>
+      <label>Placement<select id="selPl"></select></label>
+      <fieldset class="adj"><legend>Logo placement · <span id="adjSide">front</span></legend>
+        <p class="mini" style="margin:0">The logo starts in the suggested spot for this product. Tap the glowing button to move or resize it.</p>
+        <div class="adjb"><button type="button" id="adjEdit" class="ebtn2">Edit placement</button><button type="button" id="adjReset">Back to suggested spot</button></div>
+        <div id="adjBody" hidden>
+        <label>Size <span id="vSc">100%</span><input id="rSc" type="range" min="50" max="100" step="5" value="100"></label>
+        <label>Left / right<input id="rX" type="range" min="-8" max="8" step="1" value="0"></label>
+        <label>Up / down<input id="rY" type="range" min="-8" max="8" step="1" value="0"></label>
+        <p class="mini" style="margin:4px 0 0">Drag the logo on the preview too. 100% is the full standard print size for that spot, so it can only get smaller.</p>
+        </div>
+      </fieldset>
+      <label>Finish<select id="selF"><option value="print">Screen-style print</option><option value="distress">Vintage distressed print</option><option value="emb">Embroidery</option><option value="patch">Sewn patch</option></select></label>
+      <label>Ink colors<select id="selI"><option value="auto">Auto match</option><option value="green">Blind green &amp; cream</option><option value="cream">Cream &amp; green</option><option value="dark">Marsh dark &amp; green</option><option value="black">Black &amp; green</option><option value="white">White &amp; green</option><option value="blaze">Cream &amp; blaze orange</option></select></label>
+      <dl class="spec" id="spec"></dl>
+      <div class="pp"><span class="mini">Suggested retail</span><b id="price"></b></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.every{background:var(--alt)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ecard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;color:var(--ink)}
+.ecard[aria-pressed=true]{border-color:var(--grn,#569c44);box-shadow:0 0 0 2px var(--gold)}
+.ecard .s{aspect-ratio:1;background:var(--stage)}
+.ecard svg{width:100%;height:100%;display:block}
+.ecard div.t{padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.3}
+.ecard small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fbar button,.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
+.fbar button[aria-pressed=true],.chips button[aria-pressed=true]{background:#569c44;border-color:#569c44;color:#0f1a0c}
+</style>
+<section class="every band sec" id="every"><div class="wrap">
+  <h2>Every product, one design</h2>
+  <p class="lead">The design you picked, on all <span id="pcount"></span> products. Tap one to open it in the studio.</p>
+  <div class="fbar" id="fbar" role="group" aria-label="Product type"></div>
+  <div class="egrid" id="egrid"></div>
+</div></section>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lcard{border-radius:14px;border:1.5px solid var(--line);padding:10px;background:#0b0e09;color:#f3eedc;text-align:center}
+.lcard:nth-child(3n+2){background:#f3eedc;color:#1e2a16}.lcard:nth-child(3n){background:#1b2416}
+.lcard svg{width:100%;aspect-ratio:1;display:block}
+.lcard span{display:block;font-size:13px;font-weight:600;margin-top:4px}
+.lcard[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<section class="band sec" id="logos"><div class="wrap">
+  <h2>The logo suite</h2>
+  <p class="lead">The Duck Blind's own sign plus original marks and graphics built from the bar's name, its Division Street home and its kitchen. Tap any one to load it in the studio.</p>
+  <h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:20px;margin:6px 0 10px">Logos and marks</h3>
+  <div class="lgrid" id="lgL"></div>
+  <h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:20px;margin:22px 0 10px">Graphics</h3>
+  <div class="lgrid" id="lgG"></div>
+  <h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:20px;margin:22px 0 10px">Pending approval</h3>
+  <p class="lead" style="margin-top:-4px">Ideas that need the owners' written OK before they go on sale.</p>
+  <div class="lgrid" id="lgR"></div>
+</div></section>
+
+<style>
+.story{background:#000;color:#f3eedc}
+.story .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.story h2{font-size:clamp(28px,4vw,40px);color:#fffbe8;grid-column:1/-1}
+.step b{display:block;font-family:Oswald,Inter,sans-serif;color:#76c25e;font-size:20px;margin-bottom:4px}
+.step p{margin:0;color:#d9dcc8}
+.ship .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.ship .wrap>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ship b{font-family:Oswald,Inter,sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.ship p{margin:0;color:var(--mute);font-size:15px}
+footer{background:#1e2a16;color:#d9dcc8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:20px}
+footer b{color:#f3e7a6}
+</style>
+<section class="story band" id="story"><div class="wrap">
+  <h2>From Winners to the Duck Blind</h2>
+  <div class="step"><b>Sept 3, 2024</b><p>Riley Green and Steve Ford opened the Duck Blind at 1913 Division St, in the space that was Winners.</p></div>
+  <div class="step"><b>Still a Winner</b><p>The old Winners bar top and stage stayed, so the room keeps its history.</p></div>
+  <div class="step"><b>Riley's BBQ Shack</b><p>In 2025 the bar added Riley's BBQ Shack, cooking ribs, pulled pork and burgers for the Duck Blind and Losers, plus weekend brunch.</p></div>
+  <div class="step"><b>Next stop</b><p>A second Duck Blind is planned for Gatlinburg. The same store works there on day one.</p></div>
+</div></section>
+<section class="ship band"><div class="wrap">
+  <div><b>Ships home</b><p>Bought it on game day or back home a year later, every order ships to your door.</p></div>
+  <div><b>Made when you order</b><p>New pieces are printed or embroidered just for you, with a Duck Blind neck print.</p></div>
+  <div><b>Back the band</b><p>Every band that plays the Duck Blind has its own store a tap away.</p></div>
+</div></section>
+<footer><div class="wrap"><span>Riley Green's Duck Blind · 1913 Division St · Nashville</span><span>Powered by <b>Center Stage HQ</b></span></div></footer>
+
+<style>
+.gate{position:fixed;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;z-index:9}
+.gate[hidden]{display:none}
+.gbox{background:var(--paper);color:var(--ink);border-radius:18px;max-width:420px;width:100%;padding:24px;text-align:center;border-top:6px solid #569c44}
+.gbox h2{font-size:30px;margin:6px 0 8px}
+.gbox p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.gbox input{width:100%;min-height:48px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 14px;background:var(--card);color:var(--ink);margin-bottom:10px}
+.gbox .cta{width:100%}
+.gbox small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
+.skip{background:none;border:0;color:var(--mute);text-decoration:underline;margin-top:6px;min-height:44px}
+</style>
+<style>
+.zoom{position:fixed;inset:0;background:rgba(5,8,4,.95);z-index:10;display:flex;flex-direction:column}
+.zoom[hidden]{display:none}
+.zbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;color:#f3eedc}
+.zbar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1.5px solid #3c4a35;background:#1a2117;color:#f3eedc;font-weight:700}
+.zbar button[aria-pressed=true]{background:#569c44;color:#0f1a0c;border-color:var(--gold)}
+.zbar .g{display:flex;gap:6px;align-items:center}
+#zimg{flex:1;overflow:auto;background:#eceae2;touch-action:pan-x pan-y pinch-zoom}
+#zimg svg{display:block;margin:0 auto;max-width:none}
+#zlev{min-width:48px;text-align:center;font-weight:700}
+</style>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoomed preview">
+  <div class="zbar"><div class="g" id="zv"></div><div class="g"><button type="button" id="zout" aria-label="Zoom out">−</button><span id="zlev">100%</span><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zclose">Close</button></div></div>
+  <div id="zimg"></div>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <form class="gbox" id="gform">
+    <div id="gcrown"></div>
+    <h2 id="gt">Welcome to the Blind</h2>
+    <p>Join the Duck Blind list to open the store and menu, see tonight's band and get first pick of new drops.</p>
+    <input id="gemail" type="email" placeholder="Your email" autocomplete="email" required>
+    <button class="cta" type="submit">Join the show</button>
+    <small>Concept preview: nothing is saved or sent. Any email opens it.</small>
+  </form>
+</div>
+
+<script>
+{
+const RAW=__IMGS__;
+const IMG={};for(const k in RAW){const b=atob(RAW[k].split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:'image/png'}))}
+__ART__
+const BRAND=__BRAND__;
+const DES=[
+ ['Logos','logo','Duck Blind sign (the bar\'s own logo)'],['Logos','logoPlate','Duck Blind sign on a black plate'],['Logos','mark','DB badge'],['Logos','duckMark','Flying mallard'],['Logos','est','Est. 2024 shield'],['Logos','huntClub','Hunt Club badge'],
+ ['Graphics','mallard','Mallard over the sign lettering'],['Graphics','feetDown','Feet Down, Cold Ones Up'],['Graphics','firstLight','First Light, Last Call'],['Graphics','duckCall','Call Your Shot'],['Graphics','gameDay','Saturdays in the Blind'],['Graphics','bigScreen','Game Day HQ'],['Graphics','bbq','Riley\'s BBQ Shack badge'],['Graphics','ribs','Ribs, pulled pork, cold beer'],['Graphics','division','Greetings from Division St.'],['Graphics','winner','Still a Winner'],['Graphics','crew','Blind Crew'],['Graphics','tag','Crew name tag'],['Graphics','merry','Merry Mallard'],
+ ['Pending approval','carl','Carl the Cowboy Corgi']
+];
+const C={black:['Black','#1a1718'],white:['White','#f4f4f2'],navy:['Navy','#1b2440'],red:['Red','#9b2a33'],army:['Army','#5b5a3c'],maroon:['Maroon','#5e1a24'],sand:['Sandstone','#d6c4a3'],bone:['Bone','#e8e0cf'],heather:['Grey heather','#9a9a9a'],char:['Charcoal heather','#4b4b4f'],forest:['Forest green','#24402f'],khaki:['Classic khaki','#b8a47e'],steel:['Steel','#6b7178'],yellow:['Safety yellow','#e6d32b'],graphite:['Graphite','#4a4c50'],aqua:['Aqua','#7fc7c4'],blush:['Blush','#e8b9b0'],smoke:['Smoke','#8d8f92'],pink:['Pink','#e9a6b8'],royal:['Royal','#1d3c8f'],olive:['Olive','#59603f'],stone:['Stone','#cbbd9f'],chambray:['Blue chambray','#7d93b0'],indigo:['Indigo denim','#2f3e5c'],bdenim:['Black denim','#2c2d31'],hgw:['Heather grey / white','#a3a3a3'],wnavy:['White / navy','#f4f4f2'],bchar:['Black / charcoal','#232224'],wblack:['White / black','#f4f4f2'],dgreen:['Dark green','#23412f'],cnavy:['Classic navy','#1f2a44']};
+const B={
+ tee:{img:['tee-front','tee-back'],pl:{chest:[0,.635,.31,.13],front:[0,.5,.40,.36],back:[1,.5,.40,.42]}},
+ long:{img:['longsleeve-front','longsleeve-back'],pl:{chest:[0,.625,.33,.12],front:[0,.5,.42,.34],back:[1,.5,.42,.38]}},
+ hood:{img:['hoodie-front','hoodie-back'],pl:{chest:[0,.64,.42,.11],front:[0,.5,.50,.26],back:[1,.5,.57,.33]}},
+ jkt:{img:['jacket-front','jacket-back'],pl:{chest:[0,.655,.34,.12],back:[1,.5,.44,.40]}},
+ cap:{img:['cap-front','cap-back'],pl:{front:[0,.5,.37,.19],back:[1,.5,.37,.14]}},
+ bean:{img:['beanie-front'],pl:{front:[0,.5,.655,.15]}},
+ buck:{img:['bucket-front'],pl:{front:[0,.5,.37,.17]}}
+};
+const PL={chest:'Left chest',front:'Front center',back:'Full back',both:'Left chest + full back',leg:'Left leg'};
+const PR=[
+ ['Tees','Garment-dyed heavy tee','tee','1717',0,'yes',['black','white'],34,['F','B'],['print','emb','patch']],
+ ['Fleece','Pullover hoodie','hood','SS4500',0,'yes',['black','navy','red','white','army','char','sand','forest','maroon','bone','heather'],68,['F','B'],['print','emb','patch']],
+ ['Jackets','Lightweight bomber','jkt','EXP52BMR',28.1,'yes',['black','army'],115,['F','B'],['print','emb','patch']],
+ ['Headwear','Bio-washed dad hat','cap','VC300A',6.5,'yes',['black','navy','red','maroon','khaki','stone','white','olive','forest','pink','royal'],32,['F','B'],['print','emb','patch']],
+ ['Headwear','Chunky knit beanie','bean','SP90',9.45,'yes',['char','black','navy','maroon'],30,['F'],['patch']],
+ ['Headwear','Chambray bucket hat','buck','BA676',8.5,'yes',['chambray','indigo','bdenim'],34,['F'],['print','emb','patch']]
+];
+const INK={green:['#569c44','#f3e7a6'],cream:['#f3e7a6','#569c44'],dark:['#1e2a16','#569c44'],black:['#111111','#569c44'],white:['#ffffff','#569c44'],blaze:['#f3e7a6','#e2711d']};
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.3*(n>>16)+.59*((n>>8)&255)+.11*(n&255))/255};
+function inkFor(g,mode){if(mode!=='auto')return INK[mode];const L=lum(g);return L>.36?INK.dark:L<.16?INK.green:INK.cream}
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs">
+<filter id="fEmb" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4 .12" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feDropShadow in="d" dx=".8" dy="1.2" stdDeviation=".8" flood-opacity=".55"/></filter>
+<filter id="fDis"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</defs></svg>`);
+const filt=new Set();
+function fid(hex){const id='g'+hex.slice(1);if(!filt.has(id)){filt.add(id);const n=parseInt(hex.slice(1),16);
+ document.getElementById('defs').insertAdjacentHTML('beforeend',`<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb(${n>>16},${(n>>8)&255},${n&255})" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>`)}return id}
+function art(key,i,a,fin,g){let inner=ART[key](i,a);
+ if(fin==='patch'){const bg='#1e2a16',ii='#f3e7a6',aa='#569c44';inner=`<rect x="6" y="6" width="288" height="288" rx="34" fill="${bg}" stroke="${aa}" stroke-width="8"/><rect x="18" y="18" width="264" height="264" rx="26" fill="none" stroke="${aa}" stroke-width="2.5" stroke-dasharray="7 5"/><g transform="translate(36 36) scale(.76)">${ART[key](ii,aa)}</g>`;return `<g filter="url(#fEmb)">${inner}</g>`}
+ if(fin==='emb')return `<g filter="url(#fEmb)">${inner}</g>`;
+ if(fin==='distress')return `<g filter="url(#fDis)" opacity=".92">${inner}</g>`;
+ return `<g opacity=".95">${inner}</g>`}
+function view(blank,side,slot,gHex,key,ink,fin,label,adj){const b=B[blank],img=b.img[side]||b.img[0];const W=480;let ov='';if(slot){const A=adj||{sc:1,dx:0,dy:0};const w=slot[3]*W*A.sc,x=(slot[1]+A.dx)*W-w/2,y=(slot[2]+A.dy)*W-w/2;ov=`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 300 300">${art(key,ink[0],ink[1],fin,gHex)}</svg>`}
+ return `<svg viewBox="0 0 480 480" role="img" aria-label="${label}"><image href="${IMG[img]}" width="480" height="480" filter="url(#${fid(gHex)})"/>${ov}</svg>`}
+function placements(blank,pr){const all=Object.keys(B[blank].pl);let p=all;if(pr){p=all.filter(k=>k==='back'?pr[8].includes('B'):pr[8].includes('F'))}if(p.includes('chest')&&p.includes('back'))p.push('both');return p}
+function defPl(blank,pr){const p=placements(blank,pr);return p.includes('both')?'both':p.includes('chest')?'chest':p[0]}
+function sides(blank,plc){const b=B[blank],pl=b.pl;let f=null,k=null;
+ if(plc==='both'){f=pl.chest;k=pl.back}else if(plc==='back'){k=pl.back}else if(pl[plc]&&pl[plc][0]===1){k=pl[plc]}else{f=pl[plc]}
+ return {f,k,hasBack:b.img.length>1}}
+function stage(blank,g,key,ink,fin,plc,label,swap,adj){const s=sides(blank,plc);const fv=view(blank,0,s.f,g,key,ink,fin,label+' front',adj&&adj.f),bv=s.hasBack?view(blank,1,s.k,g,key,ink,fin,label+' back',adj&&adj.k):'';
+ const main=swap&&bv?bv:fv,th=swap&&bv?fv:bv;
+ return `<div class="main" data-zoom="1">${main}</div>${th?`<button type="button" class="thumb" data-swap="1" aria-label="Show ${swap?'front':'back'}">${th}<span>${swap?'Front':'Back'}</span></button>`:''}<button type="button" class="zbtn" data-zoom="1" aria-label="Zoom in">⤢ Zoom</button>`}
+const S={d:'logo',p:0,c:'',pl:'',f:'print',i:'auto',filter:'All',swap:false,edit:false,adj:{f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}}};
+const $=id=>document.getElementById(id);
+$('selD').innerHTML=['Logos','Graphics','Pending approval'].map(g=>`<optgroup label="${g}">${DES.filter(d=>d[0]===g).map(d=>`<option value="${d[1]}">${d[2]}</option>`).join('')}</optgroup>`).join('');
+const cats=[...new Set(PR.map(p=>p[0]))];
+$('selP').innerHTML=cats.map(c=>`<optgroup label="${c}">${PR.map((p,n)=>p[0]===c?`<option value="${n}">${p[1]}</option>`:'').join('')}</optgroup>`).join('');
+function syncProduct(keepPl){const pr=PR[S.p];if(!pr[6].includes(S.c))S.c=pr[6][0];const pls=placements(pr[2],pr);if(!keepPl||!pls.includes(S.pl))S.pl=defPl(pr[2],pr);
+ $('selPl').innerHTML=pls.map(p=>`<option value="${p}"${p===S.pl?' selected':''}>${PL[p]}</option>`).join('');
+ $('cols').innerHTML=pr[6].map(c=>`<button type="button" aria-label="${C[c][0]}" aria-pressed="${c===S.c}" data-col="${c}"><span style="background:${C[c][1]}"></span></button>`).join('')}
+function syncFinish(){const pr=PR[S.p];const small=['cap','bean','buck'].includes(pr[2])||S.pl==='chest';const ok={print:pr[9].includes('print'),distress:pr[9].includes('print'),emb:pr[9].includes('emb')&&small,patch:pr[9].includes('patch')&&small};const sel=$('selF');const lab={print:'Screen-style print',distress:'Vintage distressed print',emb:'Embroidery',patch:'Sewn patch'};[...sel.options].forEach(o=>{o.disabled=!ok[o.value];o.textContent=lab[o.value]+(ok[o.value]?'':pr[9].includes(o.value==='distress'?'print':o.value)?' (chest or hats only)':' (not offered on this item)')});if(!ok[S.f]){S.f=Object.keys(ok).find(k=>ok[k]);sel.value=S.f}}
+function drawBig(){syncFinish();const pr=PR[S.p],g=C[S.c][1],ink=inkFor(g,S.i);
+ const dd=DES.find(d=>d[1]===S.d),dn=dd[2]+(dd[0].startsWith('Pending')?' · pending approval':'');$('big').innerHTML=stage(pr[2],g,S.d,ink,S.f,S.pl,pr[1],S.swap,S.adj)+`<span class="vlab">${dn} · ${pr[1]} · ${C[S.c][0]}</span><button type="button" class="ebtn${S.edit?' on':''}" data-edit="1" aria-pressed="${S.edit}">${S.edit?'✓ Done editing':'✥ Edit placement'}</button>`;$('big').classList.toggle('editing',S.edit);$('adjBody').hidden=!S.edit;$('adjEdit').textContent=S.edit?'Done editing':'Edit placement';$('adjEdit').classList.toggle('on',S.edit);$('colName').textContent=C[S.c][0];
+ $('spec').innerHTML=`<dt>Product</dt><dd>${pr[1]}${pr[3]?' · '+pr[3]:''}</dd><dt>Catalog</dt><dd><span class="chk">In catalog</span></dd><dt>Base cost</dt><dd>${pr[4]?'From $'+pr[4].toFixed(2):'Quote in CSHQ account'}</dd><dt>Print spots</dt><dd>${pr[8].map(x=>x==='F'?'Front':'Back').join(' · ')}</dd><dt>Placement</dt><dd>${PL[S.pl]}</dd><dt>Finish</dt><dd>${$('selF').selectedOptions[0].text}</dd>`;
+ $('price').textContent='$'+pr[7]}
+function drawEvery(){const list=PR.map((p,n)=>[p,n]).filter(([p])=>S.filter==='All'||p[0]===S.filter);$('pcount').textContent=PR.length;
+ $('fbar').innerHTML=['All',...cats].map(c=>`<button type="button" aria-pressed="${c===S.filter}" data-f="${c}">${c}</button>`).join('');
+ $('egrid').innerHTML=list.map(([p,n])=>{const g=C[p[6][0]][1],pl=placements(p[2],p),k=pl.includes('front')?'front':pl.includes('chest')?'chest':pl[0],s=B[p[2]].pl[k];return `<button class="ecard" type="button" aria-pressed="${n===S.p}" data-p="${n}"><div class="s">${view(p[2],s[0],s,g,S.d,inkFor(g,S.i),S.f,p[1])}</div><div class="t">${p[1]}<small>${C[p[6][0]][0]} · $${p[7]}</small></div></button>`}).join('')}
+function drawLogos(){const mk=g=>DES.filter(d=>d[0]===g).map((d,n)=>{const bg=n%3===1?'light':'dark';const ink=bg==='light'?INK.dark:INK.green;return `<button class="lcard" type="button" aria-pressed="${d[1]===S.d}" data-d="${d[1]}"><svg viewBox="0 0 300 300">${ART[d[1]](ink[0],ink[1])}</svg><span>${d[2]}</span></button>`}).join('');$('lgL').innerHTML=mk('Logos');$('lgG').innerHTML=mk('Graphics');$('lgR').innerHTML=mk('Pending approval')}
+function drawStrip(){$('lstrip').innerHTML=DES.map((d,n)=>{const ink=n%3===1?INK.dark:INK.green;return `<button type="button" aria-label="${d[2]}" title="${d[2]}" aria-pressed="${d[1]===S.d}" data-d="${d[1]}"><svg viewBox="0 0 300 300">${ART[d[1]](ink[0],ink[1])}</svg></button>`}).join('')}
+function all(){drawStrip();$('selD').value=S.d;$('selP').value=S.p;drawBig();drawEvery();drawLogos();if(window.__adj)syncAdj()}
+$('selD').addEventListener('change',e=>{S.d=e.target.value;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};S.pl=defPl(PR[S.p][2],PR[S.p]);syncProduct(true);all()});
+$('selP').addEventListener('change',e=>{S.p=+e.target.value;S.swap=false;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncProduct(false);all()});
+$('selPl').addEventListener('change',e=>{S.pl=e.target.value;S.swap=false;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};drawBig();syncAdj()});
+$('big').addEventListener('click',e=>{if(suppress)return;if(e.target.closest('[data-edit]')){S.edit=!S.edit;drawBig();syncAdj()}else if(e.target.closest('[data-swap]')){S.swap=!S.swap;drawBig();syncAdj()}else if(e.target.closest('.zbtn')||(!S.edit&&e.target.closest('.main'))){openZoom($('big'))}});
+$('selF').addEventListener('change',e=>{S.f=e.target.value;drawBig();drawEvery()});
+$('selI').addEventListener('change',e=>{S.i=e.target.value;drawBig();drawEvery()});
+$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;S.c=b.dataset.col;syncProduct(true);drawBig()});
+$('fbar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;S.filter=b.dataset.f;drawEvery()});
+$('egrid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.p=+b.dataset.p;syncProduct(false);all();$('studio').scrollIntoView({behavior:'smooth'})});
+const pickD=e=>{const b=e.target.closest('[data-d]');if(!b)return;S.d=b.dataset.d;S.pl=defPl(PR[S.p][2],PR[S.p]);syncProduct(true);all();$('studio').scrollIntoView({behavior:'smooth'})};
+$('lgL').addEventListener('click',pickD);$('lgR').addEventListener('click',pickD);$('lstrip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.d=b.dataset.d;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncProduct(true);all()});$('lgG').addEventListener('click',pickD);
+S.p=0;syncProduct(false);all();
+
+/* curated collection */
+const POS={tee:'tee',hoodie:'hood',jacket:'jkt',hat:'cap',beanie:'bean',bucket:'buck'};
+const SL={tee:{c:'chest',m:'front',b:'back'},hood:{c:'chest',m:'front',b:'back'},jkt:{c:'chest',m:'chest',b:'back'},cap:{c:'front',m:'front',b:'back'},bean:{c:'front',m:'front',b:null},buck:{c:'front',m:'front',b:null}};
+const COLLS=['All',...new Set(P.map(x=>x.c))];
+const st=P.map(()=>({cw:0,v:'front'}));let coll='All';
+function gar(i){const x=P[i],s=st[i],cw=x.cw[s.cw],bl=POS[x.t];const fk=x.f[1]==='c'?SL[bl].c:SL[bl].m;const b=B[bl];
+ const fv=view(bl,0,b.pl[fk],cw[1],x.f[0],[cw[2],cw[3]],x.fin||'print',x.n+' front'),bv=b.img.length>1?view(bl,1,x.b?b.pl[SL[bl].b]:null,cw[1],x.b?x.b[0]:'mark',[cw[2],cw[3]],'print',x.n+' back'):'';
+ if(b.img.length<2||(!x.b&&bl==='cap'))return `<div class="main" data-zoom="1">${fv}</div><button`+` type="button" class="zbtn" data-zoom="1" aria-label="Zoom in">⤢ Zoom</button>`;const m=s.v==='back'?bv:fv,th=s.v==='back'?fv:bv;return `<div class="main" data-zoom="1">${m}</div><button type="button" class="thumb" data-flip="${i}" aria-label="Show ${s.v==='back'?'front':'back'}">${th}<span>${s.v==='back'?'Front':'Back'}</span></button><button type="button" class="zbtn" data-zoom="1" aria-label="Zoom in">⤢ Zoom</button>`}
+function card(x,i){const s=st[i];return `<article class="card"><div class="stage">${x.hold?'<span class="tag hold">Pending approval</span>':`<span class="tag">${x.c}</span>`}<div class="sv" id="cs${i}">${gar(i)}</div></div><div class="info"><p class="coll">${x.c}</p><h3>${x.n}</h3><p class="desc">${x.d}</p><div class="row"><div class="sw" role="group" aria-label="Colorways">${x.cw.map((c,j)=>`<button type="button" aria-label="${c[0]}" aria-pressed="${j===s.cw}" data-i="${i}" data-c="${j}"><span style="background:${c[1]}"></span></button>`).join('')}</div><div class="price">$${x.p}</div></div><p class="coll" id="cn${i}">${x.cw[s.cw][0]}</p><button class="pre" type="button">Preview only, not for sale yet</button></div></article>`}
+function rCol(){$('chips').innerHTML=COLLS.map(c=>`<button type="button" aria-pressed="${c===coll}" data-coll="${c}">${c}</button>`).join('');$('grid').innerHTML=P.map((x,i)=>coll==='All'||x.c===coll?card(x,i):'').join('')}
+rCol();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-coll]');if(!b)return;coll=b.dataset.coll;rCol()});
+$('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz){openZoom(mz.closest('.stage'));return}const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.flip){const i=+b.dataset.flip;st[i].v=st[i].v==='front'?'back':'front';$('cs'+i).innerHTML=gar(i)}
+ else if(b.dataset.zoom){openZoom(b.closest('.stage'))}
+ else if(b.dataset.c){const i=+b.dataset.i;st[i].cw=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===st[i].cw));$('cs'+i).innerHTML=gar(i);$('cn'+i).textContent=P[i].cw[st[i].cw][0]}});
+$('heroArt').innerHTML=`<img src="${BRAND.logo}" alt="Riley Green's Duck Blind logo">`;
+$('gcrown').innerHTML=`<div style="background:#0b0e09;border-radius:14px;width:120px;margin:0 auto"><img src="${BRAND.logo}" alt="" width="120" height="120" style="display:block"></div>`;
+/* in stock: the bar's own merch, real product photos, ships from the venue */
+const IS=[{n:'Riley Green Mallard hat',img:'is2',p:40,sz:null,d:'Embroidered flying mallard on a two-tone cap.'},{n:'Duck Blind Marsh Tee',img:'is3',p:40,sz:['S','M','L','XL','2XL'],d:'Cream tee with the marsh sunrise back print.'},{n:'RG Duck Blind University crewneck',img:'is1',p:40,sz:['S','M','L','XL','2XL'],d:'Grey crewneck with the Duck Blind University front.'}];
+$('isgrid').innerHTML=IS.map((x,i)=>`<article class="iscard"><img src="${BRAND[x.img]}" alt="${x.n}" loading="lazy"><div class="info"><span class="stk">In stock · ships from Duck Blind</span><h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:19px">${x.n}</h3><p class="desc">${x.d}</p>${x.sz?`<div class="sizes" role="group" aria-label="Size">${x.sz.map((z,j)=>`<button type="button" aria-pressed="${j===1}" data-sz="${i}">${z}</button>`).join('')}</div>`:'<p class="mini" style="margin:0">One size</p>'}<div class="row"><span class="price">$${x.p}</span></div><button class="buy" type="button">Add to bag · preview</button></div></article>`).join('');
+$('isgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sz]');if(b){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+/* menu: only items the bar has published; prices come from the venue */
+const MENU=[['From the Smoker','',[['Ribs','House BBQ'],['Pulled Pork Sandwich','House BBQ'],['Burgers','Off the grill']]],['On the Side','',[['BBQ Sides','Ask about today\'s sides']]],['Weekend Brunch','Saturday & Sunday until 3 PM',[['Southern Brunch','Weekends until 3 PM']]],['Behind the Bar','',[['Beer & Cocktails','Ask your bartender']]]];
+function sheet(){return `<div class="mh"><i>Riley Green's</i><b>BBQ SHACK</b><small>INSIDE THE DUCK BLIND · DIVISION ST</small></div>${MENU.map(s=>`<h4>${s[0]}</h4>${s[1]?`<div class="ln" style="font-size:13px;color:#cfc690">${s[1]}</div>`:''}${s[2].map(it=>`<div class="ln">${it[0]}<span></span><em>${it[1]}</em></div>`).join('')}`).join('')}<p class="note">Sample menu from the bar's published items. Full menu and prices load from the Duck Blind.</p>`}
+$('sheet').innerHTML=sheet();$('printMenu').innerHTML=`<div class="sheet">${sheet()}</div>`;
+const ORD={};let ow='phone';
+function drawOrder(){$('olist').innerHTML=MENU.map((s,si)=>`<p class="osec">${s[0]}</p>${s[2].map((it,ii)=>{const k=si+'_'+ii,q=ORD[k]||0;return `<div class="oitem"><div><b>${it[0]}</b><p>${it[1]} · price from venue</p></div><div style="display:flex;gap:6px;align-items:center">${q?`<button type="button" data-q="${k}" data-d="-1" aria-label="Remove one">−</button><b>${q}</b>`:''}<button type="button" data-q="${k}" data-d="1" aria-label="Add ${it[0]}">${q?'+':'Add'}</button></div></div>`}).join('')}`).join('');
+ const n=Object.values(ORD).reduce((a,b)=>a+b,0);$('ocount').textContent=n?n+' item'+(n>1?'s':'')+' added':'Nothing added yet';$('osend').textContent=ow==='phone'?'Pay & send to kitchen':'Show ticket to bar staff';
+ document.querySelectorAll('[data-ow]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ow===ow))}
+$('openMenu').addEventListener('click',()=>{drawOrder();$('order').hidden=false;$('oclose').focus()});
+$('oclose').addEventListener('click',()=>{$('order').hidden=true});
+$('order').addEventListener('click',e=>{if(e.target.id==='order'){$('order').hidden=true;return}const b=e.target.closest('button');if(!b)return;if(b.dataset.ow){ow=b.dataset.ow;drawOrder()}else if(b.dataset.q){ORD[b.dataset.q]=Math.max(0,(ORD[b.dataset.q]||0)+ +b.dataset.d);drawOrder()}else if(b.id==='osend'){$('onote').textContent=ow==='phone'?'Preview: this is where the guest pays and the kitchen gets the ticket.':'Preview: ticket #'+(100+Math.floor(Math.random()*900))+'. Show this screen to your bartender.'}});
+$('printBtn').addEventListener('click',()=>window.print());
+$('follow').addEventListener('click',e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'✓ Following':'+ Follow'});
+document.querySelectorAll('[data-look]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.dataset.look=b.dataset.look;document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+
+const Z={el:null,svgs:[],i:0,z:1};
+function openZoom(host){const svgs=[...host.querySelectorAll(':scope .main > svg, :scope .thumb > svg')];if(!svgs.length)return;Z.svgs=svgs.map(s=>s.outerHTML);const lab=svgs.map(s=>/ back$/.test(s.getAttribute('aria-label')||'')?'Back':'Front');Z.i=0;Z.z=1;$('zv').innerHTML=Z.svgs.map((s,n)=>`<button type="button" data-zi="${n}" aria-pressed="${n===0}">${lab[n]}</button>`).join('');drawZ();$('zoom').hidden=false;$('zclose').focus()}
+function drawZ(){$('zimg').innerHTML=Z.svgs[Z.i];const s=$('zimg').firstElementChild;s.style.width=(Z.z*100)+'%';s.style.height='auto';$('zlev').textContent=Math.round(Z.z*100)+'%';$('zv').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===Z.i))}
+$('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='zoom'||b&&b.id==='zclose'){$('zoom').hidden=true;return}if(!b)return;if(b.id==='zin'){Z.z=Math.min(4,Z.z+.5);drawZ()}else if(b.id==='zout'){Z.z=Math.max(1,Z.z-.5);drawZ()}else if(b.dataset.zi){Z.i=+b.dataset.zi;drawZ()}});
+$('zimg').addEventListener('dblclick',()=>{Z.z=Z.z>=3?1:Z.z+1;drawZ()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('zoom').hidden=true;$('order').hidden=true}});
+
+function curAdj(){const s=sides(PR[S.p][2],S.pl);const showBack=S.swap&&s.hasBack;const key=(showBack&&s.k)||(!showBack&&!s.f&&s.k)?'k':'f';return {key,a:S.adj[key]}}
+function syncAdj(){const {key,a}=curAdj();const lim=(key==='f'&&(S.pl==='chest'||S.pl==='both'))?4:8;['rX','rY'].forEach(id=>{$(id).min=-lim;$(id).max=lim});$('adjSide').textContent=key==='k'?'back':'front';$('rSc').value=Math.round(a.sc*100);$('rX').value=Math.round(a.dx*100);$('rY').value=Math.round(a.dy*100);$('vSc').textContent=Math.round(a.sc*100)+'%'}
+const clampA=a=>{const chest=(S.pl==='chest'||S.pl==='both')&&a===S.adj.f;const lim=chest?.04:.08;a.sc=Math.min(1,Math.max(.5,a.sc));a.dx=Math.min(lim,Math.max(-lim,a.dx));a.dy=Math.min(lim,Math.max(-lim,a.dy))};
+['rSc','rX','rY'].forEach(id=>$(id).addEventListener('input',()=>{const {a}=curAdj();a.sc=$('rSc').value/100;a.dx=$('rX').value/100;a.dy=$('rY').value/100;clampA(a);$('vSc').textContent=Math.round(a.sc*100)+'%';drawBig()}));
+$('adjReset').addEventListener('click',()=>{S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncAdj();drawBig()});
+$('adjEdit').addEventListener('click',()=>{S.edit=!S.edit;drawBig();syncAdj()});
+let drag=null;
+$('big').addEventListener('pointerdown',e=>{if(!S.edit)return;const m=e.target.closest('.main');if(!m)return;const r=m.getBoundingClientRect();const {a}=curAdj();drag={x:e.clientX,y:e.clientY,w:r.width,dx:a.dx,dy:a.dy,moved:false,id:e.pointerId};m.setPointerCapture(e.pointerId)});
+$('big').addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)/drag.w,ddy=(e.clientY-drag.y)/drag.w;if(Math.abs(ddx)+Math.abs(ddy)>.01)drag.moved=true;if(!drag.moved)return;const {a}=curAdj();a.dx=drag.dx+ddx;a.dy=drag.dy+ddy;clampA(a);const o=$('big').querySelector('.main');drawBig();syncAdj()});
+$('big').addEventListener('pointerup',e=>{if(drag&&drag.moved){drag=null;e.stopPropagation();suppress=true;setTimeout(()=>suppress=false,0);return}drag=null});
+let suppress=false;window.__adj=1;syncAdj();
+const gate=$('gate');$('gform').addEventListener('submit',e=>{e.preventDefault();gate.hidden=true});
+}
+</script>
+</body>
+</html>
