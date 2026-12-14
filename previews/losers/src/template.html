@@ -380,7 +380,7 @@ const B={
  long:{img:['longsleeve-front','longsleeve-back'],pl:{chest:[0,.625,.33,.12],front:[0,.5,.42,.34],back:[1,.5,.42,.38]}},
  hood:{img:['hoodie-front','hoodie-back'],pl:{chest:[0,.64,.42,.11],front:[0,.5,.50,.26],back:[1,.5,.57,.33]}},
  jkt:{img:['jacket-front','jacket-back'],pl:{chest:[0,.655,.34,.12],back:[1,.5,.44,.40]}},
- cap:{img:['cap-front','cap-back'],pl:{front:[0,.5,.37,.19],back:[1,.5,.37,.14]}},
+ cap:{img:['cap-front','cap-back'],pl:{front:[0,.5,.405,.30],back:[1,.5,.37,.14]}},
  bean:{img:['beanie-front'],pl:{front:[0,.5,.655,.15]}},
  buck:{img:['bucket-front'],pl:{front:[0,.5,.37,.17]}},
  satin:{img:['satin-bw-front','satin-bw-back'],photo:{'#18181b':['satin-bw-front','satin-bw-back'],'#b01220':['satin-rw-front','satin-rw-back']},pl:{chest:[0,.635,.33,.11],back:[1,.5,.32,.23]}}
@@ -410,7 +410,7 @@ function art(key,i,a,fin,g){let inner=ART[key](i,a);
  if(fin==='emb')return `<g filter="url(#fEmb)">${inner}</g>`;
  if(fin==='distress')return `<g filter="url(#fDis)" opacity=".92">${inner}</g>`;
  return `<g opacity=".95">${inner}</g>`}
-function view(blank,side,slot,gHex,key,ink,fin,label,adj){const b=B[blank];let img=b.img[side]||b.img[0];if(b.photo){const v=b.photo[gHex]||Object.values(b.photo)[0];img=v[side]||v[0]}const W=480;let ov='';if(slot){const A=adj||{sc:1,dx:0,dy:0};const w=slot[3]*W*A.sc,x=(slot[1]+A.dx)*W-w/2,y=(slot[2]+A.dy)*W-w/2;ov=`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 300 300">${art(key,ink[0],ink[1],fin,gHex)}</svg>`}
+function view(blank,side,slot,gHex,key,ink,fin,label,adj){const b=B[blank];let img=b.img[side]||b.img[0];if(b.photo){const v=b.photo[gHex]||Object.values(b.photo)[0];img=v[side]||v[0]}const W=480;let ov='';if(slot){const A=adj||{sc:1,dx:0,dy:0};const w=slot[3]*W*A.sc*((blank==='cap'&&fin==='patch')?.66:1),x=(slot[1]+A.dx)*W-w/2,y=(slot[2]+A.dy)*W-w/2;ov=`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 300 300">${art(key,ink[0],ink[1],fin,gHex)}</svg>`}
  return `<svg viewBox="0 0 480 480" role="img" aria-label="${label}"><image href="${IMG[img]}" width="480" height="480"${b.photo?'':` filter="url(#${fid(gHex)})"`}/>${ov}</svg>`}
 function placements(blank,pr){const all=Object.keys(B[blank].pl);let p=all;if(pr){p=all.filter(k=>k==='back'?pr[8].includes('B'):pr[8].includes('F'))}if(p.includes('chest')&&p.includes('back'))p.push('both');return p}
 function defPl(blank,pr){const p=placements(blank,pr);return p.includes('both')?'both':p.includes('chest')?'chest':p[0]}
