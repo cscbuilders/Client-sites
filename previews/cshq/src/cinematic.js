@@ -74,9 +74,11 @@ document.querySelectorAll('.item').forEach(it=>{
     const from=side*180,to=side?720:360;
     it.querySelectorAll('.fb').forEach(f=>{if(f.closest('.cw').hidden)A(f,{rotateY:0},{duration:0})});
     const f=it.querySelector('.cw:not([hidden]) .fb');
-    A(views,{scale:[1,.94,.94,1]},{duration:3.2,times:[0,.2,.8,1],ease:'easeInOut'});
-    const a=A(f,{rotateY:[from,to]},{type:'spring',stiffness:22,damping:9,mass:2.2,restDelta:.5});
-    setTimeout(()=>{side=0;it.classList.remove('is-back');t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='0'));A(pill,{x:'0%'},soft)},1400);
+    A(views,{scale:[1,.94,.94,1]},{duration:3.6,times:[0,.2,.8,1],ease:'easeInOut'});
+    const a=A(f,{rotateY:[from,to]},{duration:3.6,ease:[.65,0,.35,1]});
+    const show=k=>{t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===k));A(pill,{x:k?'100%':'0%'},soft)};
+    if(!from)setTimeout(()=>show(1),1300);
+    setTimeout(()=>{side=0;it.classList.remove('is-back');show(0)},2300);
     (a&&a.then?a:Promise.resolve()).then(()=>{A(f,{rotateY:0},{duration:0});spinning=false;sweep(it)})};
   it._recent=()=>Date.now()-lastSpin<5000;
   it.querySelectorAll('.fb').forEach(f=>f.addEventListener('click',()=>flip(side?0:1)));
