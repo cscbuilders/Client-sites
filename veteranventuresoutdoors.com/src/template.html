@@ -66,6 +66,49 @@ nav.scroll a:hover{color:var(--gold)}
 </style>
 <section class="tonight"><div class="wrap">
   <div><small><span class="live"></span>Race day</small><img id="evBanner" alt="22 A Day Event" style="display:block;width:min(520px,100%);height:auto;border-radius:8px;margin:6px 0"><h2 style="font-size:20px">22 A Day 5K · Buffalo River Resort</h2><small>Saturday, March 13, 2027 · 5K run, walk or ruck · Live music, speakers and food trucks</small></div>
+  <div class="bluff"><div class="bluffArt"><svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bluff, the Buffalo River guide">
+<defs>
+ <linearGradient id="bfFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4a2a16"/></linearGradient>
+ <linearGradient id="bfMane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8703f"/><stop offset="1" stop-color="#6d4220"/></linearGradient>
+</defs>
+<ellipse cx="110" cy="232" rx="74" ry="7" fill="#000" opacity=".18"/>
+<!-- body + pack straps -->
+<path d="M40 238 C40 180 66 156 110 156 C154 156 180 180 180 238 Z" fill="url(#bfMane)"/>
+<path d="M70 238 L80 170 M150 238 L140 170" stroke="#c0272d" stroke-width="10" stroke-linecap="round"/>
+<rect x="74" y="196" width="14" height="9" rx="2" fill="#2b1d14"/><rect x="132" y="196" width="14" height="9" rx="2" fill="#2b1d14"/>
+<!-- bandana -->
+<path d="M70 158 Q110 176 150 158 L136 182 Q110 196 84 182 Z" fill="#c0272d"/>
+<circle cx="96" cy="172" r="2" fill="#fff"/><circle cx="110" cy="178" r="2" fill="#fff"/><circle cx="124" cy="172" r="2" fill="#fff"/>
+<!-- horns -->
+<path d="M58 70 C30 66 18 44 30 24 C34 44 48 52 66 54 Z" fill="#efe3c6" stroke="#b8a77f" stroke-width="2"/>
+<path d="M162 70 C190 66 202 44 190 24 C186 44 172 52 154 54 Z" fill="#efe3c6" stroke="#b8a77f" stroke-width="2"/>
+<!-- curly mane top -->
+<g fill="url(#bfMane)">
+ <circle cx="80" cy="50" r="18"/><circle cx="100" cy="40" r="20"/><circle cx="122" cy="40" r="20"/><circle cx="142" cy="50" r="18"/>
+ <circle cx="66" cy="70" r="16"/><circle cx="154" cy="70" r="16"/>
+</g>
+<!-- face -->
+<path d="M110 56 C146 56 162 84 160 112 C158 142 140 162 110 164 C80 162 62 142 60 112 C58 84 74 56 110 56 Z" fill="url(#bfFur)"/>
+<!-- ears -->
+<ellipse cx="56" cy="96" rx="16" ry="9" fill="#5a3418" transform="rotate(-20 56 96)"/>
+<ellipse cx="164" cy="96" rx="16" ry="9" fill="#5a3418" transform="rotate(20 164 96)"/>
+<!-- beanie -->
+<path d="M78 52 C80 30 94 20 110 20 C126 20 140 30 142 52 Z" fill="#3f4a2c"/>
+<rect x="74" y="46" width="72" height="12" rx="5" fill="#2e361d"/>
+<circle cx="110" cy="16" r="7" fill="#c7a774"/>
+<!-- eyes -->
+<ellipse cx="90" cy="98" rx="10" ry="11" fill="#fff"/><ellipse cx="130" cy="98" rx="10" ry="11" fill="#fff"/>
+<circle cx="91" cy="100" r="6.5" fill="#1f130b"/><circle cx="129" cy="100" r="6.5" fill="#1f130b"/>
+<circle cx="93" cy="97" r="2.3" fill="#fff"/><circle cx="131" cy="97" r="2.3" fill="#fff"/>
+<path d="M78 84 Q90 78 100 86" stroke="#2b1709" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M142 84 Q130 78 120 86" stroke="#2b1709" stroke-width="4" fill="none" stroke-linecap="round"/>
+<!-- snout -->
+<ellipse cx="110" cy="134" rx="32" ry="22" fill="#9c6a45"/>
+<ellipse cx="98" cy="130" rx="6" ry="4.5" fill="#2b1709"/><ellipse cx="122" cy="130" rx="6" ry="4.5" fill="#2b1709"/>
+<path d="M94 144 Q110 156 126 144" stroke="#2b1709" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- beard tuft -->
+<path d="M98 160 Q110 182 122 160 Z" fill="#6d4220"/>
+</svg></div><div class="bluffSay"><b>Bluff</b>See you at Buffalo River Resort! Bring your ruck.</div></div>
   <a class="cta" style="background:#1d2017;color:#f6efdf" href="#register">Register to race</a>
 </div></section>
 
@@ -488,5 +531,67 @@ $('gform').addEventListener('submit',async e=>{e.preventDefault();const em=$('ge
 $('gskip')?.addEventListener('click',()=>{if(!CSHQ.live)gate.hidden=true});
 }
 </script>
+
+<style>
+.bluff{display:flex;align-items:center;gap:10px}.bluffArt{width:96px;flex:none}.bluffArt svg{width:96px;height:auto;display:block}
+.bluffSay{background:#f6efdf;color:#1d2017;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;max-width:220px;position:relative}
+.bluffSay b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7a4a2a}
+.bluffSay:before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#f6efdf;border-left:0}
+#sarge{position:fixed;right:14px;bottom:14px;z-index:60;font-family:inherit}
+#sargeBtn{width:84px;height:84px;border-radius:50%;border:3px solid #c7a774;background:#1d2017;padding:4px 4px 0;overflow:hidden;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4);display:block}
+#sargeBtn svg{width:100%;height:auto;display:block;margin-top:2px}
+#sargeCard{position:absolute;right:0;bottom:96px;width:min(300px,calc(100vw - 28px));background:#f6efdf;color:#1d2017;border-radius:16px;padding:14px 16px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:none}
+#sarge.open #sargeCard{display:block}
+#sargeCard h4{margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#3f4a2c}
+#sargeCard p{margin:0 0 10px;font-size:15px;line-height:1.4}
+#sargeCard .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sargeCard .go a{display:block;text-align:center;padding:10px 6px;border-radius:10px;background:#3f4a2c;color:#f6efdf;font-weight:700;font-size:14px;text-decoration:none}
+#sargeCard .go a.red{background:#b22234}
+#sargeX{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#5f604f}
+@media(max-width:760px){.bluff{margin:6px 0}}
+</style>
+<div id="sarge" aria-live="polite"><div id="sargeCard" role="dialog" aria-label="Sarge, your guide"><button id="sargeX" aria-label="Close">&times;</button><h4>Sarge &middot; your guide</h4><p>Hey, I'm Sarge! I'll get you squared away for 22 A Day. Where do you want to head?</p><div class="go"><a class="red" href="#register">Register</a><a href="#donate">Donate</a><a href="#shop">Shop gear</a><a href="#story">The mission</a></div></div><button id="sargeBtn" aria-label="Open Sarge, your guide"><svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sarge, the Veteran Ventures K9 guide">
+<defs>
+ <linearGradient id="sgFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ad6c"/><stop offset="1" stop-color="#b9783f"/></linearGradient>
+ <linearGradient id="sgVest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6a3a"/><stop offset="1" stop-color="#3c4626"/></linearGradient>
+</defs>
+<ellipse cx="110" cy="232" rx="70" ry="7" fill="#000" opacity=".18"/>
+<!-- body with vest -->
+<path d="M48 238 C48 182 70 160 110 160 C150 160 172 182 172 238 Z" fill="url(#sgFur)"/>
+<path d="M56 238 C58 192 78 172 110 172 C142 172 162 192 164 238 Z" fill="url(#sgVest)"/>
+<rect x="88" y="188" width="44" height="30" rx="5" fill="#2e361d" stroke="#c7a774" stroke-width="2"/>
+<text x="110" y="210" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="20" fill="#d0232b">22</text>
+<path d="M62 200 L84 186 M158 200 L136 186" stroke="#2e361d" stroke-width="7" stroke-linecap="round"/>
+<!-- dog tags -->
+<path d="M96 162 Q110 182 124 162" fill="none" stroke="#9aa1a8" stroke-width="2"/>
+<rect x="103" y="176" width="10" height="15" rx="3" fill="#d9dde1" stroke="#7d838a" stroke-width="1" transform="rotate(-8 108 183)"/>
+<rect x="109" y="177" width="10" height="15" rx="3" fill="#c3c8cd" stroke="#7d838a" stroke-width="1" transform="rotate(9 114 184)"/>
+<!-- ears -->
+<path d="M58 78 L44 14 L92 52 Z" fill="#9a5f2e"/><path d="M60 70 L52 28 L84 54 Z" fill="#3a2418"/>
+<path d="M162 78 L176 14 L128 52 Z" fill="#9a5f2e"/><path d="M160 70 L168 28 L136 54 Z" fill="#3a2418"/>
+<!-- head -->
+<path d="M110 40 C150 40 172 66 170 104 C168 138 146 164 110 166 C74 164 52 138 50 104 C48 66 70 40 110 40 Z" fill="url(#sgFur)"/>
+<!-- black mask -->
+<path d="M110 100 C126 100 136 116 136 134 C136 152 125 165 110 165 C95 165 84 152 84 134 C84 116 94 100 110 100 Z" fill="#2b1d14"/>
+<path d="M110 70 C116 70 120 92 120 100 L100 100 C100 92 104 70 110 70 Z" fill="#3a2418" opacity=".55"/>
+<!-- boonie hat -->
+<path d="M68 56 C70 36 90 26 110 26 C130 26 150 36 152 56 Z" fill="#5b6a3a"/>
+<path d="M52 58 Q110 44 168 58 Q170 66 160 66 Q110 56 60 66 Q50 66 52 58 Z" fill="#4a5630"/>
+<rect x="70" y="48" width="80" height="7" fill="#2e361d"/>
+<circle cx="110" cy="38" r="3" fill="#2e361d"/>
+<!-- eyes -->
+<ellipse cx="88" cy="98" rx="11" ry="12" fill="#fff"/><ellipse cx="132" cy="98" rx="11" ry="12" fill="#fff"/>
+<circle cx="90" cy="100" r="7" fill="#3b2412"/><circle cx="130" cy="100" r="7" fill="#3b2412"/>
+<circle cx="92" cy="97" r="2.5" fill="#fff"/><circle cx="132" cy="97" r="2.5" fill="#fff"/>
+<path d="M76 82 Q88 76 99 84" stroke="#3a2418" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M144 82 Q132 76 121 84" stroke="#3a2418" stroke-width="4" fill="none" stroke-linecap="round"/>
+<!-- muzzle -->
+<ellipse cx="110" cy="136" rx="20" ry="16" fill="#3d2a1e"/>
+<path d="M98 118 Q110 112 122 118 Q122 128 110 131 Q98 128 98 118 Z" fill="#111"/>
+<ellipse cx="106" cy="119" rx="3" ry="1.8" fill="#555"/>
+<path d="M110 131 L110 140 M110 140 Q100 148 92 142 M110 140 Q120 148 128 142" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M102 145 Q110 162 118 145 Z" fill="#e8737a"/><path d="M110 147 L110 156" stroke="#c4525a" stroke-width="1.5"/>
+</svg></button></div>
+<script>(function(){var s=document.getElementById("sarge");function t(o){s.classList.toggle("open",o)}document.getElementById("sargeBtn").onclick=function(){t(!s.classList.contains("open"))};document.getElementById("sargeX").onclick=function(){t(false)};s.querySelectorAll(".go a").forEach(function(a){a.addEventListener("click",function(){t(false)})});try{if(!sessionStorage.getItem("sargeSeen")){setTimeout(function(){t(true);sessionStorage.setItem("sargeSeen","1")},2500)}}catch(e){}})();</script>
 </body>
 </html>
