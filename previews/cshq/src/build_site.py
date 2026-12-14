@@ -112,7 +112,7 @@ TOP = TOP.replace('Concept preview by Center Stage HQ for Nashville Palace — n
 TOP = TOP.replace('<span>Store by <b>Center Stage HQ</b></span>', '<span>Call or text <b>615-779-3799</b></span>')
 TOP = re.sub(r'<nav class="scroll"[^>]*>.*?</nav>', ('<nav class="scroll" aria-label="Sections"><a class="nlogo" href="#top"><img src="' + LOGO + '" alt="Center Stage HQ"></a>'
        '<a href="#services">Services</a><a href="#studio">Merch studio</a><a href="#shop">The collection</a><a href="#logos">Logo suite</a>'
-       '<a href="#wolfpack">Wolfpack Music</a><a href="#oa">Overall Attractions</a><a href="#foundation">Foundation</a><a href="#work">Our work</a><a class="ncta" href="#contact">Work with us</a></nav>'), TOP, flags=re.S)
+       '<a href="#oa">Overall Attractions</a><a href="#foundation">Foundation</a><a href="#wolfpack">Wolfpack Music</a><a href="#work">Our work</a><a class="ncta" href="#contact">Work with us</a></nav>'), TOP, flags=re.S)
 STUDIO = re.sub(r'<p class="lead">Pick any .*?</p>', '<p class="lead">Pick any Center Stage HQ logo and see it on every product, in every color, placement and finish. Every product, color, print spot and finish here comes straight from our print partner\'s live catalog.</p>', STUDIO, flags=re.S)
 STUDIO = re.sub(r'<select id="selI">.*?</select>', '<select id="selI"><option value="auto">Auto match</option><option value="gold">Cream &amp; gold ink</option><option value="red">Black &amp; gold ink</option></select>', STUDIO, flags=re.S)
 LOGOS = re.sub(r'<section class="band sec" id="logos">.*?</div></section>', (
