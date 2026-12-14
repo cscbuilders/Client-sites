@@ -455,7 +455,7 @@ const B={
  cap:{img:['cap-front','cap-back'],pl:{front:[0,.5,.37,.19],back:[1,.5,.37,.14]}},
  bean:{img:['beanie-front'],pl:{front:[0,.5,.655,.15]}},
  buck:{img:['bucket-front'],pl:{front:[0,.5,.37,.17]}},
- satin:{img:['satin-bw-front','satin-bw-back'],photo:{'#18181b':['satin-bw-front','satin-bw-back'],'#b01220':['satin-rw-front','satin-rw-back']},pl:{chest:[0,.635,.33,.11],back:[1,.5,.36,.40]}}
+ satin:{img:['satin-bw-front','satin-bw-back'],photo:{'#18181b':['satin-bw-front','satin-bw-back'],'#b01220':['satin-rw-front','satin-rw-back']},pl:{chest:[0,.635,.33,.11],back:[1,.5,.32,.23]}}
 };
 const PL={chest:'Left chest',front:'Front center',back:'Full back',both:'Left chest + full back',leg:'Left leg'};
 const PR=[
@@ -555,15 +555,15 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  const LOOKS=[
   {n:'A · Headliner',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: a "TAKE CENTER STAGE" gaffer-tape strip across the shoulders over the big CENTER STAGE HQ stencil, with a small scan code at the hem.',
    f:c=>ov(.64,.335,.15,art('crownMark',c[1],c[2],'print',c[0]))+pa(.355,.34,.17,'cshq-wordmark',3.61),
-   b:c=>pa(.5,.235,.42,'cshq-tape',8.62,-4)+pa(.5,.475,.33,'cshq-stacked',1.226)+pic(.5,.735,.085,'cshq-qr')},
+   b:c=>pa(.5,.228,.22,'cshq-tape',8.62,-4)+pa(.5,.335,.18,'cshq-stacked',1.226)+pic(.5,.445,.045,'cshq-qr')},
   {n:'B · Varsity',d:'Front: a big "Palace" varsity script slanted across the left side, CS▸HQ wordmark on the right chest. Back: the Palace crown script with the gaffer-tape strip slapped across underneath, and a small scan code at the hem.',
-   f:c=>ovr(.66,.45,.28,-14,art('scriptWord',c[1],c[2],'print',c[0]))+pa(.355,.34,.15,'cshq-wordmark',3.61),
-   b:c=>ov(.5,.37,.40,art('script',c[1],c[2],'print',c[0]))+pa(.5,.6,.44,'cshq-tape',8.62,5)+pic(.5,.745,.075,'cshq-qr')},
+   f:c=>ovr(.615,.44,.25,-14,art('scriptWord',c[1],c[2],'print',c[0]))+pa(.355,.34,.15,'cshq-wordmark',3.61),
+   b:c=>ov(.5,.315,.24,art('script',c[1],c[2],'print',c[0]))+pa(.5,.415,.22,'cshq-tape',8.62,4)+pic(.5,.452,.04,'cshq-qr')},
   {n:'C · Road case',d:'Front: "Palace" script on the left chest, scan code patch on the right chest. Back: the full Center Stage HQ road case, printed in full color.',
    f:c=>ov(.64,.335,.19,art('scriptWord',c[1],c[2],'print',c[0]))+pic(.36,.335,.095,'cshq-qr'),
-   b:c=>pa(.5,.47,.355,'cshq-roadcase',1)}];let lk=0;
+   b:c=>pa(.5,.32,.23,'cshq-roadcase',1)}];let lk=0;
  function jacket(side){const c=FC[fc],img=B.satin.photo[c[0]][side],L=LOOKS[lk];
-  return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}, look ${L.n}"><image href="${IMG[img]}" width="480" height="480"/>${side?L.b(c):L.f(c)}</svg>`}
+  const G=window.__guide?(side?'<rect x="184.8" y="96" width="110.4" height="124.8" fill="none" stroke="#0f0" stroke-width="1"/>':'<rect x="241" y="120" width="110.4" height="124.8" fill="none" stroke="#0f0"/><rect x="128.6" y="120" width="110.4" height="124.8" fill="none" stroke="#0ff"/>'):'';return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}, look ${L.n}"><image href="${IMG[img]}" width="480" height="480"/>${side?L.b(c):L.f(c)}${G}</svg>`}
  function hat(side){const g='#1a1718';const base=`<image href="${IMG[B.cap.img[side]]}" width="480" height="480" filter="url(#${fid(g)})"/>`;const s=B.cap.pl[side?'back':'front'];
   const o=side?pic(s[1],s[2],s[3]*.9,'cshq-badge'):ov(s[1],s[2],s[3],art('crown','#e0ad45','#f4e6cf','emb',g));
   return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder hat ${side?'back':'front'}">${base}${o}</svg>`}
