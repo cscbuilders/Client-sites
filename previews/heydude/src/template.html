@@ -32,7 +32,7 @@ nav.scroll{background:var(--red);display:flex;gap:4px;overflow-x:auto;padding:0 
 nav.scroll a{flex:none;color:#f2efe8;text-decoration:none;font-weight:600;font-size:14px;padding:12px 12px;min-height:44px}
 nav.scroll a:hover{color:var(--gold)}
 </style>
-<div class="top"><div class="wrap"><span>Concept preview by Center Stage HQ for HEYDUDE · not for sale</span><span>Store by <b>Center Stage HQ</b></span></div></div>
+<div class="top"><div class="wrap"><span>Concept preview by Center Stage HQ for HEYDUDE · not for sale</span><span style="display:inline-flex;align-items:center;gap:8px">Store by <img class="cswm" alt="Center Stage HQ" height="18"></span></div></div>
 
 
 <style>
@@ -105,7 +105,7 @@ nav.scroll a:hover{color:var(--gold)}
     <div class="friends"><h3>TOP FRIENDS &amp; PARTNERS</h3><div class="frow" id="pFriends"></div></div>
   </div>
 </header>
-<nav class="ptabs" aria-label="Page sections"><a href="#feat">In stock</a><a href="#studio">Merch studio</a><a href="#logos">Logo</a><a href="#shop">Made to order</a><a href="#story">Our story</a></nav>
+<nav class="ptabs" aria-label="Page sections"><a href="#feat">In stock</a><a href="#studio">Merch studio</a><a href="#logos">Logo</a><a href="#shop">Made to order</a><a href="#story">Our story</a><a href="#cshq">Center Stage HQ</a></nav>
 
 <style>#feat .stage.isk{aspect-ratio:4/3}.isk{background:#fff}.isk img{width:100%;height:100%;object-fit:contain;padding:10% 6%;display:block;background:#fff}#feat .tag{background:var(--gold);color:#141215}</style>
 <section class="shop band sec" id="feat"><div class="wrap">
@@ -322,6 +322,35 @@ footer{background:var(--red);color:#e2e2e2;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:20px}
 footer b{color:var(--gold)}
 </style>
+<style>
+.cshq{background:radial-gradient(90% 120% at 20% 0%,#1d1d1f 0%,#0b0b0c 70%);color:#f2efe8;position:relative;overflow:hidden}
+.cshq .tape{display:block;width:min(420px,80%);height:auto;margin:0 auto 22px;transform:rotate(-1.5deg)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+.cshq .rc{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.cshq h2{font-size:clamp(26px,3.6vw,38px);color:#f7f5f0}
+.cshq h2 em{font-style:normal;color:#f2c230}
+.cshq p{color:#cfcfcf;max-width:34em}
+.cpair{display:flex;align-items:center;gap:14px;margin:6px 0 16px;flex-wrap:wrap}
+.cpair img{height:64px;width:auto}.cpair b{font:700 28px 'Barlow Condensed',sans-serif;color:#8a8a8a}
+.qrbox{display:flex;gap:16px;align-items:center;background:#f2efe8;color:#141215;border-radius:16px;padding:14px;border:3px solid #f2c230;max-width:430px;margin-top:16px}
+.qrbox img{width:132px;height:132px;flex:none}
+.qrbox b{display:block;font:700 22px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.qrbox span{font-size:14px;color:#4a4a4a}
+.cshq .cta.y{background:#f2c230;color:#141215;margin-top:16px}
+</style>
+<section class="cshq band" id="cshq"><div class="wrap">
+  <div class="cgrid">
+    <img class="rc csrc" alt="Center Stage HQ road case logo">
+    <div>
+      <div class="cpair"><img class="hdb" alt="HEYDUDE"><b>×</b><img class="csbadge" alt="Center Stage HQ"></div>
+      <h2>HEYDUDE on <em>Center Stage HQ</em></h2>
+      <p>Center Stage HQ is the home base for Nashville artists, venues and the brands behind them. Follow HEYDUDE in the app to shop their gear and new drops.</p>
+      <div class="qrbox"><img class="csqr" alt="QR code to open Center Stage HQ"><div><b>Scan to take center stage</b><span>Point your phone camera here to open Center Stage HQ.</span></div></div>
+      <a class="cta y" href="https://previews.centerstagehq.app/go" target="_blank" rel="noopener">Open Center Stage HQ</a>
+    </div>
+  </div>
+</div></section>
 <section class="story band" id="story"><div class="wrap">
   <h2>Comfort, the easy way</h2>
   <div class="step"><b>Since 2008</b><p>HEYDUDE was founded in 2008 to rethink casual shoes around freedom, comfort and simplicity.</p></div>
@@ -332,9 +361,8 @@ footer b{color:var(--gold)}
   <div><b>Ships home</b><p>In-stock shoes and gear ship from HEYDUDE. Made-to-order pieces ship to your door.</p></div>
   <div><b>Made when you order</b><p>Each piece is printed or embroidered just for you.</p></div>
   <div><b>Their logo only</b><p>Every made-to-order piece uses HEYDUDE's own badge logo.</p></div>
-  <div style="display:flex;gap:14px;align-items:center"><img id="qrImg" alt="Center Stage HQ QR code" width="96" height="96" style="border-radius:8px;background:#fff;flex:none"><div><b>Scan for Center Stage HQ</b><p>Follow HEYDUDE in the CSHQ app.</p></div></div>
 </div></section>
-<footer><div class="wrap"><span>HEYDUDE, part of Crocs Inc. · heydude.com · concept preview</span><span>Powered by <b>Center Stage HQ</b></span></div></footer>
+<footer><div class="wrap"><span>HEYDUDE, part of Crocs Inc. · heydude.com · concept preview</span><span style="display:inline-flex;align-items:center;gap:10px">Powered by <img class="cswm" alt="Center Stage HQ" height="22"></span></div></footer>
 
 <style>
 .gate{position:fixed;inset:0;background:rgba(10,10,10,.78);display:grid;place-items:center;padding:16px;z-index:9}
@@ -484,11 +512,11 @@ const PROFILE=__PROFILE__;
  $('pLogo').src=IMG['hd-badge'];$('pLogo').alt=bp.name;$('pName').textContent=bp.name;$('pRole').textContent=bp.default_role.toUpperCase();
  $('pHandle').textContent=`@${bp.slug} · ${bp.location}`;$('pHead').textContent=bp.headline;
  $('pHl').innerHTML=bp.highlights.map(h=>`<span>${h}</span>`).join('');
- $('pFriends').innerHTML=PROFILE.top_friends.map(f=>`<a class="fr" href="${f.url}"><i>${f.initials||'CS'}</i>${f.name}</a>`).join('')+['Add a partner','Add a partner'].map(x=>`<span class="fr open"><i>+</i>${x}</span>`).join('');
+ $('pFriends').innerHTML=PROFILE.top_friends.map(f=>`<a class="fr" href="${f.url}"><i${f.name==='Center Stage HQ'?` style="background:#141215 url(${IMG['cshq-badge']}) center/78% no-repeat"`:''}>${f.name==='Center Stage HQ'?'':(f.initials||'CS')}</i>${f.name}</a>`).join('')+['Add a partner','Add a partner'].map(x=>`<span class="fr open"><i>+</i>${x}</span>`).join('');
  $('pFollow').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'✓ Following':'+ Follow'});
 })();
-$('qrImg').src=IMG['cshq-qr'];
-$('gcrown').innerHTML=`<img src="${IMG['hd-badge']}" alt="HEYDUDE" width="130">`;
+$('gcrown').innerHTML=`<div style="display:flex;justify-content:center;align-items:center;gap:12px"><img src="${IMG['hd-badge']}" alt="HEYDUDE" width="110"><b style="color:var(--mute)">×</b><img src="${IMG['cshq-badge']}" alt="Center Stage HQ" width="70" style="background:#141215;border-radius:12px;padding:4px"></div>`;
+[['cswm','cshq-wordmark'],['cstape','cshq-tape'],['csrc','cshq-roadcase'],['csbadge','cshq-badge'],['csqr','cshq-qr'],['hdb','hd-badge']].forEach(([c,k])=>document.querySelectorAll('.'+c).forEach(e=>e.src=IMG[k]));
 
 const Z={el:null,svgs:[],i:0,z:1};
 function openZoom(host){const svgs=[...host.querySelectorAll(':scope .main > svg, :scope .thumb > svg')];if(!svgs.length)return;Z.svgs=svgs.map(s=>s.outerHTML);const lab=svgs.map(s=>/ back$/.test(s.getAttribute('aria-label')||'')?'Back':'Front');Z.i=0;Z.z=1;$('zv').innerHTML=Z.svgs.map((s,n)=>`<button type="button" data-zi="${n}" aria-pressed="${n===0}">${lab[n]}</button>`).join('');drawZ();$('zoom').hidden=false;$('zclose').focus()}
