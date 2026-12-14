@@ -73,7 +73,7 @@ def deal(b):
 <div class="cover"><div class="big">{e(b['short'])}</div></div>
 <div class="head"><div class="av">{e(b['short'])}</div><div class="who"><span class="pill">BRAND PARTNER</span><h1>{e(b['name'])}</h1><div class="kind">{e(b['kind'])}</div></div></div>
 <div class="acts"><button class="btn b1" id="fol">Follow</button><button class="btn b2">Message</button></div>
-<div class="stats"><span><b id="fc">0</b> followers</span><span><b>4</b> partners</span><span><b>3</b> founders wearing</span></div>
+<div class="stats"><span><b id="fc">0</b> followers</span><span><b>4</b> partners</span></div>
 <div class="themes">Look <span id="tb"></span></div>
 <h2>Top friends &amp; partners</h2>
 <div class="friends"><div class="fr"><div class="c"><img src="{BADGE}" alt="Center Stage HQ"></div>CSHQ</div>{fr}<div class="fr open"><div class="c">+</div>Open</div></div>
@@ -135,19 +135,15 @@ def brand(b):
 <div class="acts"><button class="btn b1" id="fol">Follow</button>{shop}<button class="btn b2">Message</button></div>
 <div class="stats"><span><b id="fc">0</b> followers</span><span><b>4</b> partners</span><span><b>3</b> founders wearing</span></div>
 <div class="themes">Look <span id="tb"></span></div>
-<div class="tabs"><a href="#gear">Gear</a><a href="#worn">Worn by</a><a href="#academy">Academy</a><a href="#about">About</a></div>
+<div class="tabs"><a href="#gear">Gear</a><a href="#about">About</a></div>
 <h2>Top friends &amp; partners</h2>
-<div class="friends"><div class="fr"><div class="c"><img src="{BADGE}" alt="Center Stage HQ"></div>CSHQ</div>{fr}<div class="fr"><div class="c" style="background:#ffd23f;color:#1a1440">CSBA</div>Academy</div><div class="fr open"><div class="c">+</div>Open</div></div>
+<div class="friends"><div class="fr"><div class="c"><img src="{BADGE}" alt="Center Stage HQ"></div>CSHQ</div><div class="fr open"><div class="c">+</div>Open</div></div>
 <h2 id="gear">The gear</h2><div class="gear">{gear}</div>
-<h2 id="worn">Worn by Center Stage HQ</h2><div class="fd">{fd}</div>
-<h2 id="academy">Building the next class</h2>
-<div class="spon"><div class="bd">&#9733;</div><div><b>Founding sponsor · Center Stage Build Academy</b><span>Gear for the first graduating class of young app builders, summer 2027. Center Stage Build Academy Inc. is our nonprofit.</span></div></div>
 <h2 id="about">About</h2><div class="about">{e(b['about'])}</div>
-<h2>Why it fits Center Stage</h2><div class="facts">{facts}</div>
 <h2>Follow on CSHQ</h2>
 <div class="qr"><img src="{QR}" alt="Center Stage HQ QR code"><div><b>Scan to follow {e(b['name'])}</b><span>Get drops, see where the founders wear it next, and shop the gear.</span></div></div>
 <footer>Center Stage HQ · Nashville, TN · Concept preview. {e(b['name'])} is not affiliated with Center Stage HQ until a partnership is agreed.</footer>
-</div><a class="fab" href="deal.html">See the partner deal &rsaquo;</a>
+</div>
 <script>
 const T={themes};const tb=document.getElementById('tb');
 function set(i){{const [n,b1,b2,b3]=T[i];const r=document.documentElement.style;r.setProperty('--b1',b1);r.setProperty('--b2',b2);r.setProperty('--b3',b3);
@@ -161,5 +157,4 @@ root = sys.argv[1]
 for b in BRANDS:
     d = os.path.join(root, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(brand(b))
-    open(os.path.join(d, 'deal.html'), 'w').write(deal(b))
     print('built', d)

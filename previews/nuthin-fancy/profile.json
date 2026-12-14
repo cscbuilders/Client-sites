@@ -15,7 +15,7 @@
   "highlights": [
    "Hats first",
    "Hunt · Fish · Golf",
-   "Founding brand partner"
+   "Made to order"
   ],
   "theme": {
    "primary": "#2f3a24",
@@ -29,41 +29,6 @@
    "name": "Center Stage HQ",
    "url": "../cshq/",
    "initials": "CS"
-  },
-  {
-   "name": "CJ",
-   "url": "#",
-   "initials": "CJ"
-  },
-  {
-   "name": "Keith",
-   "url": "#",
-   "initials": "KH"
-  },
-  {
-   "name": "Vinny",
-   "url": "#",
-   "initials": "BV"
-  },
-  {
-   "name": "Build Academy",
-   "url": "https://centerstagebuildacademy.org",
-   "initials": "BA"
   }
- ],
- "founding_offer": {
-  "status": "proposed",
-  "kind": "brand",
-  "price_cents": 0,
-  "price_label": "3 founder caps",
-  "setup_fee_waived": true,
-  "ask": "3 founder caps for the CSHQ founders (marketing, not a donation)",
-  "nonprofit_ask": "10 hats donated to Center Stage Build Academy's first graduating class (summer 2027); this part is the donation",
-  "looks": {
-   "A": "Crest: NF crest embroidered front, CSHQ badge back",
-   "B": "Patch: NF patch front, CSHQ wordmark back",
-   "C": "Trucker: NF trucker mark front, NF × CSHQ mark back"
-  },
-  "default_look": "A"
- }
+ ]
 }
