@@ -108,7 +108,7 @@ nav.scroll a:hover{color:var(--gold)}
 
 <section class="feat band" id="feat"><div class="wrap">
   <h2>Wear the Palace</h2>
-  <p class="lead">Two favorites to start: the marquee tee and the crown dad hat. Made when you order and shipped to your door.</p>
+  <p class="lead">Start with the jacket the Palace is known for: our satin take on it, in the same shiny nylon satin, with varsity stripes. Plus the marquee tee and crown dad hat. Made when you order and shipped to your door.</p>
   <div class="fgrid" id="fgrid"></div>
 </div></section>
 
@@ -293,7 +293,7 @@ nav.scroll a:hover{color:var(--gold)}
 </style>
 <section class="shop band sec" id="shop"><div class="wrap">
   <h2>The collection</h2>
-  <p class="lead">Eighteen made-to-order pieces in eight collections, each with three colorways. The Randy Travis tribute pieces go on sale only with written approval from the Travis family and his team.</p>
+  <p class="lead">Nineteen made-to-order pieces in eight collections, each with three colorways. The Randy Travis tribute pieces go on sale only with written approval from the Travis family and his team.</p>
   <div class="chips" id="chips" role="group" aria-label="Collections"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -393,7 +393,7 @@ const DES=[
  ['Logos','crown','Crown crest'],['Logos','script','Palace script'],['Logos','monogram','NP monogram'],['Logos','crownMark','Crown mark'],['Logos','marquee','Marquee sign'],['Logos','neon','Neon script'],['Logos','buckle','Belt buckle'],['Logos','pick','Guitar pick'],['Logos','pennant','Pennant'],['Logos','matchbook','Matchbook'],['Logos','est1977','Est. 1977 shield'],
  ['Graphics','tooCountry','Too Country'],['Graphics','tooSleeve','Too Country since day one'],['Graphics','catfish','Palace Kitchen catfish'],['Graphics','catbeer','Catfish & cold beer'],['Graphics','dish','Dish crew'],['Graphics','boots','Line dance club'],['Graphics','twostep','Two-step society'],['Graphics','hq','Honky Tonk HQ'],['Graphics','floor','Dance floor'],['Graphics','valley','Music Valley sunburst'],['Graphics','postcard','Greetings from Music Valley'],['Graphics','ticket','Admit one ticket'],['Graphics','horseshoe','Lucky at the Palace'],['Graphics','crew','Palace crew'],['Graphics','merry','Merry from Music Valley'],['Graphics','marqueeLights','Holiday marquee'],['Randy (pending approval)','randy','Randy script'],['Randy (pending approval)','liveAlbum','Randy Ray live 1983'],['Randy (pending approval)','catfishLegend','Catfish cook to legend'],['Randy (pending approval)','plaque','Randy Travis Room plaque'],['Randy (pending approval)','legends','Palace legends']
 ];
-const C={black:['Black','#1a1718'],white:['White','#f4f4f2'],navy:['Navy','#1b2440'],red:['Red','#9b2a33'],army:['Army','#5b5a3c'],maroon:['Maroon','#5e1a24'],sand:['Sandstone','#d6c4a3'],bone:['Bone','#e8e0cf'],heather:['Grey heather','#9a9a9a'],char:['Charcoal heather','#4b4b4f'],forest:['Forest green','#24402f'],khaki:['Classic khaki','#b8a47e'],steel:['Steel','#6b7178'],yellow:['Safety yellow','#e6d32b'],graphite:['Graphite','#4a4c50'],aqua:['Aqua','#7fc7c4'],blush:['Blush','#e8b9b0'],smoke:['Smoke','#8d8f92'],pink:['Pink','#e9a6b8'],royal:['Royal','#1d3c8f'],olive:['Olive','#59603f'],stone:['Stone','#cbbd9f'],chambray:['Blue chambray','#7d93b0'],indigo:['Indigo denim','#2f3e5c'],bdenim:['Black denim','#2c2d31'],hgw:['Heather grey / white','#a3a3a3'],wnavy:['White / navy','#f4f4f2'],bchar:['Black / charcoal','#232224'],wblack:['White / black','#f4f4f2'],dgreen:['Dark green','#23412f'],cnavy:['Classic navy','#1f2a44']};
+const C={satinbw:['Black / white trim','#18181b'],satinrw:['Red / white trim','#b01220'],black:['Black','#1a1718'],white:['White','#f4f4f2'],navy:['Navy','#1b2440'],red:['Red','#9b2a33'],army:['Army','#5b5a3c'],maroon:['Maroon','#5e1a24'],sand:['Sandstone','#d6c4a3'],bone:['Bone','#e8e0cf'],heather:['Grey heather','#9a9a9a'],char:['Charcoal heather','#4b4b4f'],forest:['Forest green','#24402f'],khaki:['Classic khaki','#b8a47e'],steel:['Steel','#6b7178'],yellow:['Safety yellow','#e6d32b'],graphite:['Graphite','#4a4c50'],aqua:['Aqua','#7fc7c4'],blush:['Blush','#e8b9b0'],smoke:['Smoke','#8d8f92'],pink:['Pink','#e9a6b8'],royal:['Royal','#1d3c8f'],olive:['Olive','#59603f'],stone:['Stone','#cbbd9f'],chambray:['Blue chambray','#7d93b0'],indigo:['Indigo denim','#2f3e5c'],bdenim:['Black denim','#2c2d31'],hgw:['Heather grey / white','#a3a3a3'],wnavy:['White / navy','#f4f4f2'],bchar:['Black / charcoal','#232224'],wblack:['White / black','#f4f4f2'],dgreen:['Dark green','#23412f'],cnavy:['Classic navy','#1f2a44']};
 const B={
  tee:{img:['tee-front','tee-back'],pl:{chest:[0,.635,.31,.13],front:[0,.5,.40,.36],back:[1,.5,.40,.42]}},
  long:{img:['longsleeve-front','longsleeve-back'],pl:{chest:[0,.625,.33,.12],front:[0,.5,.42,.34],back:[1,.5,.42,.38]}},
@@ -401,10 +401,12 @@ const B={
  jkt:{img:['jacket-front','jacket-back'],pl:{chest:[0,.655,.34,.12],back:[1,.5,.44,.40]}},
  cap:{img:['cap-front','cap-back'],pl:{front:[0,.5,.37,.19],back:[1,.5,.37,.14]}},
  bean:{img:['beanie-front'],pl:{front:[0,.5,.655,.15]}},
- buck:{img:['bucket-front'],pl:{front:[0,.5,.37,.17]}}
+ buck:{img:['bucket-front'],pl:{front:[0,.5,.37,.17]}},
+ satin:{img:['satin-bw-front','satin-bw-back'],photo:{'#18181b':['satin-bw-front','satin-bw-back'],'#b01220':['satin-rw-front','satin-rw-back']},pl:{chest:[0,.635,.33,.11],back:[1,.5,.42,.40]}}
 };
 const PL={chest:'Left chest',front:'Front center',back:'Full back',both:'Left chest + full back',leg:'Left leg'};
 const PR=[
+ ['Jackets','Satin varsity jacket','satin','3610',50.75,'yes',['satinbw','satinrw'],145,['F','B'],['print','patch']],
  ['Tees','Garment-dyed heavy tee','tee','1717',0,'yes',['black','white'],34,['F','B'],['print','emb','patch']],
  ['Fleece','Pullover hoodie','hood','SS4500',0,'yes',['black','navy','red','white','army','char','sand','forest','maroon','bone','heather'],68,['F','B'],['print','emb','patch']],
  ['Jackets','Lightweight bomber','jkt','EXP52BMR',28.1,'yes',['black','army'],115,['F','B'],['print','emb','patch']],
@@ -427,8 +429,8 @@ function art(key,i,a,fin,g){let inner=ART[key](i,a);
  if(fin==='emb')return `<g filter="url(#fEmb)">${inner}</g>`;
  if(fin==='distress')return `<g filter="url(#fDis)" opacity=".92">${inner}</g>`;
  return `<g opacity=".95">${inner}</g>`}
-function view(blank,side,slot,gHex,key,ink,fin,label,adj){const b=B[blank],img=b.img[side]||b.img[0];const W=480;let ov='';if(slot){const A=adj||{sc:1,dx:0,dy:0};const w=slot[3]*W*A.sc,x=(slot[1]+A.dx)*W-w/2,y=(slot[2]+A.dy)*W-w/2;ov=`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 300 300">${art(key,ink[0],ink[1],fin,gHex)}</svg>`}
- return `<svg viewBox="0 0 480 480" role="img" aria-label="${label}"><image href="${IMG[img]}" width="480" height="480" filter="url(#${fid(gHex)})"/>${ov}</svg>`}
+function view(blank,side,slot,gHex,key,ink,fin,label,adj){const b=B[blank];let img=b.img[side]||b.img[0];if(b.photo){const v=b.photo[gHex]||Object.values(b.photo)[0];img=v[side]||v[0]}const W=480;let ov='';if(slot){const A=adj||{sc:1,dx:0,dy:0};const w=slot[3]*W*A.sc,x=(slot[1]+A.dx)*W-w/2,y=(slot[2]+A.dy)*W-w/2;ov=`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 300 300">${art(key,ink[0],ink[1],fin,gHex)}</svg>`}
+ return `<svg viewBox="0 0 480 480" role="img" aria-label="${label}"><image href="${IMG[img]}" width="480" height="480"${b.photo?'':` filter="url(#${fid(gHex)})"`}/>${ov}</svg>`}
 function placements(blank,pr){const all=Object.keys(B[blank].pl);let p=all;if(pr){p=all.filter(k=>k==='back'?pr[8].includes('B'):pr[8].includes('F'))}if(p.includes('chest')&&p.includes('back'))p.push('both');return p}
 function defPl(blank,pr){const p=placements(blank,pr);return p.includes('both')?'both':p.includes('chest')?'chest':p[0]}
 function sides(blank,plc){const b=B[blank],pl=b.pl;let f=null,k=null;
@@ -470,8 +472,8 @@ $('lgL').addEventListener('click',pickD);$('lgR').addEventListener('click',pickD
 S.p=0;syncProduct(false);all();
 
 /* curated collection */
-const POS={tee:'tee',hoodie:'hood',jacket:'jkt',crew:'long',hat:'cap'};
-const SL={tee:{c:'chest',m:'front',b:'back'},hood:{c:'chest',m:'front',b:'back'},jkt:{c:'chest',m:'chest',b:'back'},long:{c:'chest',m:'front',b:'back'},cap:{c:'front',m:'front',b:'back'}};
+const POS={tee:'tee',hoodie:'hood',jacket:'jkt',crew:'long',hat:'cap',satin:'satin'};
+const SL={tee:{c:'chest',m:'front',b:'back'},hood:{c:'chest',m:'front',b:'back'},jkt:{c:'chest',m:'chest',b:'back'},long:{c:'chest',m:'front',b:'back'},cap:{c:'front',m:'front',b:'back'},satin:{c:'chest',m:'chest',b:'back'}};
 const COLLS=['All',...new Set(P.map(x=>x.c))];
 const st=P.map(()=>({cw:0,v:'front'}));let coll='All';
 function gar(i){const x=P[i],s=st[i],cw=x.cw[s.cw],bl=POS[x.t];const fk=x.f[1]==='c'?SL[bl].c:SL[bl].m;const b=B[bl];
@@ -486,7 +488,7 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  else if(b.dataset.zoom){openZoom(b.closest('.stage'))}
  else if(b.dataset.c){const i=+b.dataset.i;st[i].cw=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===st[i].cw));$('cs'+i).innerHTML=gar(i);$('cn'+i).textContent=P[i].cw[st[i].cw][0]}});
 /* featured shirt + hat */
-(function(){const pick=[P.findIndex(x=>x.n==='Marquee tee'),P.findIndex(x=>x.n==='Crown dad hat')].filter(i=>i>=0);
+(function(){const pick=[P.findIndex(x=>x.n==='Palace satin jacket'),P.findIndex(x=>x.n==='Marquee tee'),P.findIndex(x=>x.n==='Crown dad hat')].filter(i=>i>=0);
  $('fgrid').innerHTML=pick.map(i=>{const x=P[i],cw=x.cw[0],bl=POS[x.t],b=B[bl];const showBack=!!x.b&&x.t!=='hat';
   const slot=showBack?b.pl[SL[bl].b]:b.pl[x.f[1]==='c'?SL[bl].c:SL[bl].m];const key=showBack?x.b[0]:x.f[0];
   return `<article class="fcard"><div class="stage">${view(bl,showBack?1:0,slot,cw[1],key,[cw[2],cw[3]],showBack?'print':(x.fin||'print'),x.n)}</div><div class="info"><h3>${x.n}</h3><p class="desc" style="margin:0;color:var(--mute)">${x.d.replace(/ Style [^.]+\./,'')} Three colorways.</p><div class="row"><span class="price">$${x.p}</span><a class="cta" href="#shop">See colors</a></div></div></article>`}).join('')})();

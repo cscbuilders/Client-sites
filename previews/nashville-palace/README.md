@@ -16,3 +16,9 @@ menu (price_cents), ordering modes, featured merch and top friends, so it can be
 into the app as-is. build.py inlines it into index.html, menu.html (order page) and
 menu-print.html (letter-size honky-tonk menus, food + drinks). The same sheet renders the
 menu previews on the profile page (src/menu_sheet.js).
+
+Dec 13 (later): added the 3610 satin varsity jacket (nylon satin, same material as the Palace's
+own jackets) as the first made-to-order piece. Blank photos are the real 3610 product shots,
+cut out and shown in its two catalog colors (Black/White, Red/White) as untinted photos
+(`B.satin.photo` maps garment color to its own image; maker's neck label blanked for private label).
+Transfer print and patches only, no embroidery.
