@@ -10,7 +10,7 @@ Built Dec 13, 2026 with the client-merch-store system, replacing the Dec 12 Lova
 - Three looks (A black + green default, B marsh paper, C mallard green + brown) switchable at the top.
 - In stock: the bar's three existing items (Mallard hat, Marsh Tee, University crewneck, $40 each) with their real product photos, tagged "In stock · ships from Duck Blind". Confirm price, sizes and who ships before any sale.
 - Eat & drink: printed-look Riley's BBQ Shack menu (only items the bar has published: ribs, pulled pork, burgers, sides, weekend brunch until 3 PM). No prices yet; get the real menu from the venue. Tap opens ordering with two ways (phone = upsell, or ticket for bar staff). Print button prints the sheet.
-- Made-to-order line: 19 pieces on blanks that have real garment photos only (tee, hoodie, bomber, dad hat, beanie, bucket hat). Carl the Cowboy Corgi tee is held for the owners' OK.
+- Made-to-order line (Dec 13 rework): 16 loud college-crowd pieces starring Drake, the new mascot: Get Ducked Up, Tailgate King, Camo block, West End Edition (black + gold), House Divided (crimson vs orange, no school names), and Red Clay Edition = Riley's version (JSU QB1 07, Jacksonville Ala.) held for his team's OK. No school names or logos anywhere (licensing). Art in src/art_bold.js.
 - Placement uses the calibrated `B` table untouched. Every card was screenshot-checked front and back, desktop and phone, zero console errors.
 
 Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json src/brand.json index.html`
