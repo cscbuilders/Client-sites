@@ -162,6 +162,7 @@ nav.scroll a:hover{color:var(--gold)}
   <div class="fdeal">
     <div>
       <div class="fgear" id="fgear"></div>
+      <div class="fcols" role="group" aria-label="Jacket look"><span>Look:</span><button type="button" data-lk="0" aria-pressed="true">A · Palace classic</button><button type="button" data-lk="1" aria-pressed="false">B · Co-brand</button><button type="button" data-lk="2" aria-pressed="false">C · Marquee</button></div>
       <div class="fcols" role="group" aria-label="Jacket color"><span>Jacket:</span><button type="button" data-fc="0" aria-pressed="true">Black, gold ink</button><button type="button" data-fc="1" aria-pressed="false">Red, cream ink</button><button type="button" data-fc="2" aria-pressed="false">Black, cream ink</button></div>
       <p class="fspec">Founder jacket: nylon satin baseball jacket, Palace crown on the left chest, Center Stage HQ badge on the right chest, Palace script and a scan-for-the-store code on the back. Founder hat: Palace crown embroidered on the front, Center Stage HQ badge on the back.</p>
     </div>
@@ -549,16 +550,24 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
 (function(){const FC=[['#18181b','#e0ad45','#f4e6cf'],['#b01220','#f4e6cf','#e0ad45'],['#18181b','#f4e6cf','#e0ad45']];let fc=0;
  const ov=(x,y,w,inner)=>`<svg x="${x*480-w*240}" y="${y*480-w*240}" width="${w*480}" height="${w*480}" viewBox="0 0 300 300">${inner}</svg>`;
  const pic=(x,y,w,key)=>`<image href="${IMG[key]}" x="${x*480-w*240}" y="${y*480-w*240}" width="${w*480}" height="${w*480}"/>`;
- function jacket(side){const c=FC[fc],img=B.satin.photo[c[0]][side];let o='';
-  if(side===0){o=ov(.635,.33,.11,art('crown',c[1],c[2],'print',c[0]))+pic(.365,.33,.10,'cshq-badge')}
-  else{o=ov(.5,.33,.30,art('script',c[1],c[2],'print',c[0]))+`<text x="240" y="234" text-anchor="middle" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="8.6" letter-spacing="1.4" fill="${c[1]}">FOUNDING PARTNERS · CENTER STAGE HQ</text>`+pic(.5,.60,.17,'cshq-qr')+`<text x="240" y="336" text-anchor="middle" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="9" letter-spacing="2" fill="${c[2]}">SCAN FOR THE STORE</text>`}
-  return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}"><image href="${IMG[img]}" width="480" height="480"/>${o}</svg>`}
+ const LOOKS=[
+  {n:'A · Palace classic',d:'Front: Palace crown on the left chest, Center Stage HQ badge on the right chest. Back: one big Palace script, like the jackets on the Palace floor, with a small scan code at the hem.',
+   f:c=>ov(.64,.335,.15,art('crownMark',c[1],c[2],'print',c[0]))+pic(.36,.335,.105,'cshq-badge'),
+   b:c=>ov(.5,.45,.42,art('script',c[1],c[2],'print',c[0]))+pic(.5,.72,.095,'cshq-qr')},
+  {n:'B · Co-brand',d:'Front: Palace crown on the left chest, scan code patch on the right chest. Back: Palace script over a big Center Stage HQ badge.',
+   f:c=>ov(.64,.335,.15,art('crownMark',c[1],c[2],'print',c[0]))+pic(.36,.335,.095,'cshq-qr'),
+   b:c=>ov(.5,.36,.34,art('script',c[1],c[2],'print',c[0]))+`<path d="M196 ${.535*480} H226 M254 ${.535*480} H284" stroke="${c[1]}" stroke-width="2"/><text x="240" y="${.535*480+5}" text-anchor="middle" font-family="Rye,Georgia,serif" font-size="15" fill="${c[1]}">×</text>`+pic(.5,.665,.15,'cshq-badge')},
+  {n:'C · Marquee',d:'Front: Palace crown on the left chest, Center Stage HQ badge on the right chest. Back: the lit-up Palace marquee sign, with a small scan code at the hem.',
+   f:c=>ov(.64,.335,.15,art('crownMark',c[1],c[2],'print',c[0]))+pic(.36,.335,.105,'cshq-badge'),
+   b:c=>ov(.5,.45,.37,art('marquee','#6b0f1f','#f6d27a','print',c[0]))+pic(.5,.725,.09,'cshq-qr')}];let lk=0;
+ function jacket(side){const c=FC[fc],img=B.satin.photo[c[0]][side],L=LOOKS[lk];
+  return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}, look ${L.n}"><image href="${IMG[img]}" width="480" height="480"/>${side?L.b(c):L.f(c)}</svg>`}
  function hat(side){const g='#1a1718';const base=`<image href="${IMG[B.cap.img[side]]}" width="480" height="480" filter="url(#${fid(g)})"/>`;const s=B.cap.pl[side?'back':'front'];
   const o=side?pic(s[1],s[2],s[3]*.9,'cshq-badge'):ov(s[1],s[2],s[3],art('crown','#e0ad45','#f4e6cf','emb',g));
   return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder hat ${side?'back':'front'}">${base}${o}</svg>`}
  function draw(){$('fgear').innerHTML=`<div class="gs">${jacket(0)}<span>Jacket front</span></div><div class="gs">${jacket(1)}<span>Jacket back</span></div><div class="gs">${hat(0)}<span>Hat front</span></div><div class="gs">${hat(1)}<span>Hat back</span></div>`;
-  document.querySelectorAll('[data-fc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fc===fc))}
- document.querySelector('.fcols').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;fc=+b.dataset.fc;draw()});
+  document.querySelectorAll('[data-fc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fc===fc));document.querySelectorAll('[data-lk]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lk===lk));document.querySelector('.fspec').textContent='Founder jacket, look '+LOOKS[lk].n+'. '+LOOKS[lk].d+' Founder hat: Palace crown embroidered on the front, Center Stage HQ badge on the back.'}
+ document.querySelectorAll('.fcols').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-fc],[data-lk]');if(!b)return;if(b.dataset.fc!=null)fc=+b.dataset.fc;else lk=+b.dataset.lk;draw()}));
  $('faccept').addEventListener('click',()=>{$('faccept').textContent='✓ Founding deal accepted';$('fnote').textContent='Concept preview: nothing was sent. We will follow up to confirm sizes.'});
  window.__drawFounders=draw;draw()})();
 /* profile header from CSHQ profile data */

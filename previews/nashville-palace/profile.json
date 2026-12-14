@@ -577,15 +577,12 @@
     "item": "Founder satin jacket",
     "style": "3610",
     "qty": 3,
-    "front": [
-     "Palace crown, left chest",
-     "Center Stage HQ badge, right chest"
-    ],
-    "back": [
-     "Palace script",
-     "FOUNDING PARTNERS · CENTER STAGE HQ",
-     "Scan-for-the-store code"
-    ]
+    "looks": {
+     "A": "Palace classic: crown left chest, CSHQ badge right chest; big Palace script on back, small scan code at hem",
+     "B": "Co-brand: crown left chest, scan code patch right chest; Palace script over a big CSHQ badge on back",
+     "C": "Marquee: crown left chest, CSHQ badge right chest; lit Palace marquee sign on back, small scan code at hem"
+    },
+    "default_look": "A"
    },
    {
     "item": "Founder dad hat",
