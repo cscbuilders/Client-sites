@@ -20,11 +20,11 @@ const ART={
 };
 const CWD=[['Black','#1a1718','#f2efe8','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b'],['Army','#5b5a3c','#f2efe8','#fa633b']];
 const P=[
- {c:'Hats',n:'NF logo dad hat',t:'hat',p:32,d:'Embroidered NF logo on the front. Style VC300A.',fin:'emb',f:['nfLogo','m'],b:null,cw:[['Black','#1a1718','#f2efe8','#fa633b'],['Stone','#cbbd9f','#121212','#fa633b'],['Olive','#59603f','#f2efe8','#fa633b']]},
- {c:'Tees',n:'NF chest logo tee',t:'tee',p:34,d:'NF logo on the left chest. Style 1717.',f:['nfLogo','c'],b:null,cw:[['Black','#1a1718','#f2efe8','#fa633b'],['White','#f4f4f2','#121212','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b']]},
- {c:'Tees',n:'NF big logo tee',t:'tee',p:34,d:'Small NF on the chest, big NF across the back. Style 1717.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['White','#f4f4f2','#121212','#fa633b'],['Army','#5b5a3c','#f2efe8','#fa633b']]},
- {c:'Tees',n:'NF logo long sleeve',t:'crew',p:42,d:'NF on the chest and across the back.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['White','#f4f4f2','#121212','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b']]},
- {c:'Layers',n:'NF logo hoodie',t:'hoodie',p:68,d:'NF on the chest, big NF on the back. Style SS4500.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['Army','#5b5a3c','#f2efe8','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b']]},
- {c:'Layers',n:'NF front logo hoodie',t:'hoodie',p:68,d:'Big NF across the front. Style SS4500.',f:['nfLogo','m'],b:null,cw:[['Heather grey','#9a9a9a','#121212','#fa633b'],['Black','#1a1718','#f2efe8','#fa633b'],['Forest','#24402f','#f2efe8','#fa633b']]},
+ {c:'Hats',n:'NF logo dad hat',t:'hat',p:40,d:'Embroidered NF logo on the front. Style VC300A.',fin:'emb',f:['nfLogo','m'],b:null,cw:[['Black','#1a1718','#f2efe8','#fa633b'],['Stone','#cbbd9f','#121212','#fa633b'],['Olive','#59603f','#f2efe8','#fa633b']]},
+ {c:'Tees',n:'NF chest logo tee',t:'tee',p:36,d:'NF logo on the left chest. Style 1717.',f:['nfLogo','c'],b:null,cw:[['Black','#1a1718','#f2efe8','#fa633b'],['White','#f4f4f2','#121212','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b']]},
+ {c:'Tees',n:'NF big logo tee',t:'tee',p:36,d:'Small NF on the chest, big NF across the back. Style 1717.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['White','#f4f4f2','#121212','#fa633b'],['Army','#5b5a3c','#f2efe8','#fa633b']]},
+ {c:'Tees',n:'NF logo long sleeve',t:'crew',p:40,d:'NF on the chest and across the back.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['White','#f4f4f2','#121212','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b']]},
+ {c:'Layers',n:'NF logo hoodie',t:'hoodie',p:70,d:'NF on the chest, big NF on the back. Style SS4500.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['Army','#5b5a3c','#f2efe8','#fa633b'],['Bone','#e8e0cf','#121212','#fa633b']]},
+ {c:'Layers',n:'NF front logo hoodie',t:'hoodie',p:70,d:'Big NF across the front. Style SS4500.',f:['nfLogo','m'],b:null,cw:[['Heather grey','#9a9a9a','#121212','#fa633b'],['Black','#1a1718','#f2efe8','#fa633b'],['Forest','#24402f','#f2efe8','#fa633b']]},
  {c:'Layers',n:'NF bomber',t:'jacket',p:115,d:'NF on the chest and back. Style EXP52BMR.',f:['nfLogo','c'],b:['nfLogo','m'],cw:[['Black','#1a1718','#f2efe8','#fa633b'],['Army','#5b5a3c','#f2efe8','#fa633b'],['Black, white','#1a1718','#f2efe8','#fa633b']]}
 ];
