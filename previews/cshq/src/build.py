@@ -44,7 +44,7 @@ for lk,lt,ld in LOGOS:
 used=sorted({C[c][1] for _,_,cols in GAR for c in cols})
 defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+''.join(f'<image id="{k}" href="{G[k]}" width="480" height="480"/>' for k in ['tee-front','tee-back','longsleeve-front','longsleeve-back','hoodie-front','hoodie-back','jacket-front','jacket-back'])+''.join(filt(h) for h in used)+'</defs></svg>'
 css=open('style.css').read()
-html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Center Stage HQ Merch</title><meta name="description" content="Official Center Stage HQ merch: tees, long sleeves, hoodies and bombers."><style>{css}</style></head><body>{defs}
+html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Center Stage HQ Merch</title><meta name="description" content="Official Center Stage HQ merch: tees, long sleeves, hoodies and bombers."><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap"><style>{css}</style></head><body>{defs}
 <header class="top"><img src="{LOGO}" alt="Center Stage HQ"></header>
 <section class="hero"><p class="kick">Official merch</p><h1>Take Center Stage</h1><p>Three logos, four garments. Every back carries the code that brought you here, so every shirt sends the next fan home base.</p></section>
 {''.join(cards)}
