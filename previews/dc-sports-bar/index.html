@@ -32,7 +32,7 @@ nav.scroll a{flex:none;color:#f7ecdc;text-decoration:none;font-weight:600;font-s
 nav.scroll a:hover{color:var(--gold)}
 </style>
 <div class="top"><div class="wrap"><span>Concept preview by Center Stage HQ for DC Sports Bar &amp; Grill — not for sale</span><span>Store by <b>Center Stage HQ</b></span></div></div>
-<nav class="scroll" aria-label="Sections"><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#shop">The collection</a><a href="#story">Our story</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#gear">Top gear</a><a href="#menu">Menu</a><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#shop">The collection</a><a href="#story">Our story</a></nav>
 
 <style>
 .hero{background:radial-gradient(120% 90% at 50% 0%,#3a3a3a 0%,var(--red) 45%,var(--deep) 100%);color:#f4f4f2;overflow:hidden}
@@ -46,14 +46,81 @@ nav.scroll a:hover{color:var(--gold)}
 </style>
 <section class="hero"><div class="wrap">
   <div>
-    <h1>DC Sports Bar &amp; Grill store preview</h1>
-    <p>A Center Stage HQ concept for the DC: 12 designs built on your real logo and the Tennessee tri-stars, and an 18-piece line made for game days, show nights and Dickson pride.</p>
-    <a class="cta" href="#studio">Open the merch studio</a><a class="cta ghost" href="#shop">See the collection</a>
+    <h1>Eat, drink and rep the DC.</h1>
+    <p>Everything at DC Sports Bar &amp; Grill in one place: our gear, the full menu and what's on tonight. Scan, browse and order without asking a thing.</p>
+    <a class="cta" href="#menu">See the menu</a><a class="cta ghost" href="#gear">Shop DC gear</a>
     <div class="addr">267 Dickson Plaza Dr · Dickson, Tennessee</div>
   </div>
   <div class="marq" id="heroArt"></div>
 </div></section>
 
+
+<style>
+.gear .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ftile{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ftile .fs{background:var(--stage);aspect-ratio:1}
+.ftile .fs svg{width:100%;height:100%;display:block}
+.ftile .fi{padding:16px 18px 18px;display:grid;gap:6px}
+.ftile h3{font-size:24px}
+.ftile .fr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ftile .fp{font-family:Oswald,Inter,sans-serif;font-size:26px;font-weight:700}
+.gear .more{margin-top:16px;text-align:center}
+@media(max-width:640px){.gear .fg{grid-template-columns:1fr 1fr;gap:10px}.ftile h3{font-size:17px}.ftile .fi{padding:10px 12px 12px}.ftile .fp{font-size:20px}.ftile .desc2{display:none}.ftile .cta{min-height:42px;padding:0 14px;font-size:14px}}
+</style>
+<section class="gear band sec" id="gear"><div class="wrap">
+  <h2>Top DC gear</h2>
+  <p class="lead">Our two best sellers. Made when you order and shipped to your door, no lines at the bar.</p>
+  <div class="fg" id="fgrid"></div>
+  <div class="more"><a class="cta ghost" style="border:2px solid var(--gold);color:var(--ink);background:transparent" href="#shop">See all 18 pieces</a></div>
+</div></section>
+
+<style>
+.menu{background:var(--deep);color:#f4f4f2}
+.menu .lead{color:#c9c9c9}
+.menu .lunch{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--gold);color:#fff;border-radius:16px;padding:14px 18px;margin:6px 0 18px}
+.menu .lunch b{font-family:Fredoka,Oswald,sans-serif;font-size:22px}
+.mtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.mtabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3a3a3a;background:transparent;color:#f4f4f2;font-weight:600}
+.mtabs button[aria-pressed=true]{background:#f4f4f2;color:#141414;border-color:#f4f4f2}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mi{background:#161616;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px}
+.mi h3{font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mi p{margin:6px 0 0;color:#bdbdbd;font-size:15px}
+.mi .hot{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold);color:#fff;border-radius:999px;padding:2px 8px}
+.mi.drink{border-style:dashed}
+.macts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.macts .cta.alt{background:#f4f4f2;color:#141414}
+.omode{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.omode button{min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid #3a3a3a;background:#161616;color:#f4f4f2;font-weight:700}
+.omode button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.mi{position:relative}.mi .add{margin-top:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#f4f4f2;color:#141414;font-weight:700}
+.mi .q{display:inline-flex;align-items:center;gap:10px;margin-top:10px}.mi .q button{width:40px;height:40px;border-radius:50%;border:0;background:#f4f4f2;color:#141414;font-weight:700;font-size:18px}
+.obar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;min-height:54px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.odraw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.odraw[hidden]{display:none}
+.obox{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;display:grid;gap:12px}
+.obox h3{font-size:24px}.orow{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.orow .q button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700}
+.obox label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.obox input,.obox textarea,.obox select{min-height:46px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:8px 12px;background:var(--paper);color:var(--ink)}
+.ofee{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.osent{text-align:center;display:grid;gap:10px;padding:10px 0}
+.osent .big2{font-size:54px}
+.mnote{font-size:13px;color:#9a9a9a;margin-top:12px}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="menu band sec" id="menu"><div class="wrap">
+  <h2>The menu</h2>
+  <p class="lead">Burgers off the open flame, wings, pasta and hand-cut steaks, right off the DC kitchen.</p>
+  <div class="lunch"><div><b>Lunch specials</b><br><span>Full meals for $9.99 at lunchtime</span></div><a class="cta" style="background:#141414;color:#fff" href="tel:+16153757023">Call (615) 375-7023</a></div>
+  <div class="omode" role="group" aria-label="How do you want to order?"><button type="button" id="omPhone" aria-pressed="true">📱 Order from my phone</button><button type="button" id="omServer" aria-pressed="false">🙋 Order with my server</button></div>
+  <div class="mtabs" id="mtabs" role="group" aria-label="Menu sections"></div>
+  <div class="mgrid" id="mgrid"></div>
+  <div class="macts"><a class="cta" href="tel:+16153757023">Call to order</a><a class="cta alt" href="https://www.doordash.com/store/dickson-sports-bar-and-grill-dickson-34409517/" target="_blank" rel="noopener">Order delivery</a><a class="cta alt" href="https://maps.google.com/?q=267+Dickson+Plaza+Dr+Dickson+TN" target="_blank" rel="noopener">Directions</a></div>
+  <p class="mnote" id="mnote">Tap Add, then send your order straight to the kitchen. Ask your server for today's prices and specials.</p>
+</div></section>
+<button type="button" class="obar" id="obar" hidden></button>
+<div class="odraw" id="odraw" hidden role="dialog" aria-modal="true" aria-labelledby="oh"><div class="obox" id="obox"></div></div>
 <style>
 .tonight{background:var(--gold);color:#ffffff}
 .tonight .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:16px}
@@ -439,6 +506,35 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  if(b.dataset.flip){const i=+b.dataset.flip;st[i].v=st[i].v==='front'?'back':'front';$('cs'+i).innerHTML=gar(i)}
  else if(b.dataset.zoom){openZoom(b.closest('.stage'))}
  else if(b.dataset.c){const i=+b.dataset.i;st[i].cw=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===st[i].cw));$('cs'+i).innerHTML=gar(i);$('cn'+i).textContent=P[i].cw[st[i].cw][0]}});
+
+const MENU={
+ 'Starters':[['Cowboy Corn Bites','A house favorite',1],['Bavarian Pretzel','Big soft pretzel for the table',1],['Spinach Artichoke Dip','Warm and cheesy, made for sharing',1],['Loaded Cheese Fries','Flat fries topped with queso, bacon bits and green onion'],['Buffalo Chicken Fries','Flat fries with buffalo chicken tenders, shredded cheese and ranch drizzle'],['Mozzarella Sticks','Seven sticks served with marinara'],['Fried Pickles','Crispy and golden'],['Crab Cakes','Golden crab cakes'],['Chicken Tenders','Hand-breaded tenders']],
+ 'Wings':[['Chicken Wings','Crispy wings in 5, 10, 15 or 20 pieces, with ranch or blue cheese',1],['Boneless Wings','Lightly breaded, tossed in your choice of sauce, with ranch or blue cheese']],
+ 'Burgers & Sandwiches':[['Final Score Burger','Fresh Angus beef off the open flame grill with American cheese, bacon jam, lettuce and tomato on a brioche bun',1],['Cowboy Burger','8oz beef burger with American cheese, BBQ sauce, crispy onions and bacon on a brioche bun'],['MVP Mushroom Swiss Burger','Angus beef with sauteed mushrooms and Swiss cheese'],['Island Fire Burger','A DC signature burger'],['Nashville Hot Chicken Sliders','Hand-breaded tenders in Nashville Hot sauce with slaw and pickles on potato slider buns'],['Chicken Parm Sandwich','Hand-breaded fried chicken, house marinara and melted Italian cheeses on ciabatta'],['Buffalo Chicken Wrap','Tenders tossed in hot buffalo sauce with lettuce, tomato and cheese, finished on the grill'],['Chicken Club Wrap','Grilled chicken, bacon, lettuce and tomato in a soft flour tortilla'],['Fajita Wrap','Fajita-style wrap'],['Dickson Dog','The hometown dog']],
+ 'Pasta':[['Cajun Chicken Alfredo','Linguine in a creamy Cajun alfredo with seasoned grilled chicken and parmesan, served with garlic bread',1],['Chicken Parm Pasta','Panko-crusted chicken breast with marinara and melted Italian cheeses over linguine, with garlic bread'],['Shrimp Scampi','Sauteed shrimp in a white wine lemon butter sauce over linguine, with garlic bread']],
+ 'Steaks':[['Ribeye','12oz hand-cut, center-cut choice Angus topped with herb butter, served with two sides',1]],
+ 'Kids':[['Kids Cheeseburger','4oz beef patty on a toasted mini brioche bun with one side'],['Kids Cheese Quesadilla','Warm cheese-filled tortilla'],['Kids Mac and Cheese','Creamy pasta with cheese sauce']],
+ 'Drinks':[['Bar drinks','Your full beer, cocktail and drink list goes here.',0,1],['Soft drinks and lemonade','Fountain sodas and lemonade']]
+};let mcat='Starters';
+let omode='phone';const CART={};
+function rMenu(){$('mtabs').innerHTML=Object.keys(MENU).map(k=>`<button type="button" aria-pressed="${k===mcat}" data-mcat="${k}">${k}</button>`).join('');$('mgrid').innerHTML=MENU[mcat].map(([n,d,h,dr])=>{const q=CART[n]||0;const ctl=omode!=='phone'||dr?'':q?`<div class="q"><button type="button" data-dec="${n}" aria-label="Remove one ${n}">−</button><b>${q}</b><button type="button" data-inc="${n}" aria-label="Add one more ${n}">+</button></div>`:`<button type="button" class="add" data-inc="${n}">+ Add</button>`;return `<div class="mi${dr?' drink':''}"><h3>${n}${h?'<span class="hot">Fan favorite</span>':''}</h3><p>${d}</p>${ctl}</div>`}).join('');rBar()}
+function count(){return Object.values(CART).reduce((a,b)=>a+b,0)}
+function rBar(){const n=count();$('obar').hidden=!(omode==='phone'&&n);$('obar').textContent=`View your order (${n})`}
+function setMode(m){omode=m;$('omPhone').setAttribute('aria-pressed',m==='phone');$('omServer').setAttribute('aria-pressed',m!=='phone');$('mnote').textContent=m==='phone'?"Tap Add, then send your order straight to the kitchen. Ask your server for today's prices and specials.":"Browse the menu and tell your server or bartender when you're ready. Ask about today's prices and specials.";rMenu()}
+function rDraw(){const items=Object.entries(CART).filter(([,q])=>q);$('obox').innerHTML=`<h3 id="oh">Your order</h3>${items.length?items.map(([n,q])=>`<div class="orow"><span>${n}</span><span class="q"><button type="button" data-dec="${n}" aria-label="Remove one ${n}">−</button> <b>${q}</b> <button type="button" data-inc="${n}" aria-label="Add one more ${n}">+</button></span></div>`).join(''):'<p class="mini">Nothing here yet.</p>'}
+<label>How are you eating?<select id="oType"><option>At my table</option><option>At the bar</option><option>Pickup to go</option></select></label>
+<label>Table number or your name<input id="oWho" placeholder="Table 12 or Jordan" required></label>
+<label>Notes for the kitchen<textarea id="oNote" rows="2" placeholder="No onions, extra ranch"></textarea></label>
+<div class="ofee"><span>Mobile order fee</span><span>$0.99</span></div><p class="mini" style="margin:0">Your food and drinks go on your tab. Pay your server or the bar.</p>
+<button type="button" class="cta" id="oSend"${items.length?'':' disabled'}>Send to the kitchen</button><button type="button" class="cta" style="background:transparent;color:var(--ink);border:1.5px solid var(--line)" id="oClose">Keep browsing</button>`}
+$('obar').addEventListener('click',()=>{rDraw();$('odraw').hidden=false});
+$('omPhone').addEventListener('click',()=>setMode('phone'));$('omServer').addEventListener('click',()=>setMode('server'));
+document.addEventListener('click',e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');if(!i&&!d)return;const n=(i||d).dataset[i?'inc':'dec'];CART[n]=Math.max(0,(CART[n]||0)+(i?1:-1));rMenu();if(!$('odraw').hidden)rDraw()});
+$('odraw').addEventListener('click',e=>{if(e.target.id==='odraw'||e.target.id==='oClose'){$('odraw').hidden=true;return}if(e.target.id==='oSend'){const w=$('oWho');if(!w.value.trim()){w.focus();w.reportValidity();return}const who=w.value.trim(),ty=$('oType').value;Object.keys(CART).forEach(k=>delete CART[k]);rMenu();$('obox').innerHTML=`<div class="osent"><div class="big2">✅</div><h3>Order sent!</h3><p>The DC kitchen has your order for <b>${who.replace(/[<>&]/g,'')}</b> (${ty.toLowerCase()}). We'll bring it out as soon as it's ready.</p><p class="mini">Preview: in the live version this lands in the DC's order inbox right away.</p><button type="button" class="cta" id="oClose">Done</button></div>`}});
+$('mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-mcat]');if(b){mcat=b.dataset.mcat;rMenu()}});
+rMenu();
+const FEAT=[[0,1],[3,0]];
+$('fgrid').innerHTML=FEAT.map(([i,side])=>{const x=P[i],cw=x.cw[0],bl=POS[x.t],b=B[bl];const v=side?view(bl,1,b.pl[SL[bl].b],cw[1],x.b[0],[cw[2],cw[3]],'print',x.n+' back'):view(bl,0,b.pl[x.f[1]==='c'?SL[bl].c:SL[bl].m],cw[1],x.f[0],[cw[2],cw[3]],x.fin||'print',x.n);return `<article class="ftile"><div class="fs">${v}</div><div class="fi"><h3>${x.n}</h3><p class="desc2 mini">${x.d.replace(/ Style [^.]+\./,'')}</p><div class="fr"><span class="fp">$${x.p}</span><a class="cta" href="#shop">Shop it</a></div></div></article>`}).join('');
 $('heroArt').innerHTML=`<svg viewBox="0 0 300 300">${ART.dcLogo('#f4f4f2','#d61f26')}</svg>`;
 $('gcrown').innerHTML=`<svg viewBox="0 0 300 300" width="96" height="96">${ART.dcLogo('#141414','#d61f26')}</svg>`;
 
