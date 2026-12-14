@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Losers Bar &amp; Grill printable menus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lobster&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:8.5in 11in;margin:0}
+html,body{margin:0}
+body{background:#2a1a12;font-family:Inter,system-ui,sans-serif;color:#eef0f6}
+.bar{position:sticky;top:0;z-index:2;background:#07080c;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 16px}
+.bar a{color:#dfe3ee;font-weight:600}
+.bar button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#f5e400;color:#121318;font-weight:700;font:inherit;font-weight:700;cursor:pointer}
+.pages{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center;padding:24px 12px 40px}
+.pg{overflow:hidden}
+.pg{width:min(816px,100%);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.note{max-width:816px;margin:0 auto;padding:0 16px;color:#b9c0d4;font-size:14px}
+@media print{.bar,.note{display:none}body{background:none}.pages{padding:0;gap:0;display:block}.pg{width:816px!important;height:1056px!important;box-shadow:none;break-after:page}.pg>.sheet{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Losers page</a><span>Letter size · prints in color</span><button type="button" onclick="print()">Print menus</button></div>
+<p class="note">Page 1 is food, page 2 is drinks. Print them single-sided for table menus, or front and back for a two-sided card.</p>
+<div class="pages"><div class="pg" data-sheet-host data-kind="food"></div><div class="pg" data-sheet-host data-kind="drinks"></div></div>
+<script>
+{
+const PROFILE={"schema": "cshq.client_profile.v1", "brand_profile": {"name": "Losers Bar & Grill", "slug": "losers", "default_role": "venue", "headline": "Nashville's dive bar on Division Street. Live music every day, classic bar eats, cold beer on tap, open till 3 AM.", "bio": "Dive bars are an American tradition, and Losers is Nashville's. An intimate, no-frills room in Midtown where the who's who of Nashville's music industry hangs out. You never know who you might run into. Home of Riley Green's Duck Blind.", "business_origin": "Losers Midtown, powered by Riley Green's Duck Blind, at 1911 Division Street.", "logo_url": "img/losers-logo.png", "cover_url": "img/losers-ceiling.jpg", "cover_focus": 62, "location": "1911 Division St, Nashville, TN 37203", "city_label": "Midtown, Nashville", "contact": {"phone": "(615) 327-3115"}, "website": "https://www.losersmidtown.com", "socials": {"instagram": "losersoriginal", "facebook": "losers.nashville"}, "tagline": "This Life Ain't For Everybody!", "highlights": ["Most Wanted Bar & Grill", "Live music daily", "Open till 3 AM", "Riley Green's Duck Blind inside"], "theme": {"primary": "#e31e24", "deep": "#0d0d10", "accent": "#f5e400", "blue": "#2f6fe0", "heading_font": "Bungee", "script_font": "Lobster"}, "published": false}, "storefront": {"name": "The Losers Store", "slug": "losers", "tagline": "Losers gear in stock, plus a made-to-order line that ships anywhere.", "published": false}, "hours": [["Mon–Fri", "10:30 AM–3 AM"], ["Saturday", "10:30 AM–3 AM"], ["Sunday", "11 AM–3 AM"]], "events": [{"when": "Every day", "title": "Live music · lineup on Instagram"}, {"when": "Saturdays", "title": "Game Day Special · $50 bundle"}, {"when": "Any night", "title": "Riley Green's Duck Blind, inside Losers"}, {"when": "Book ahead", "title": "Private events & table reservations"}], "menu": {"food": [{"section": "Appetizers", "note": "", "items": [{"name": "Mozzarella Sticks", "price_cents": 900, "description": "Six breaded mozzarella sticks with warm marinara.", "favorite": false}, {"name": "Chips & Queso", "price_cents": 1000, "description": "Crisp tortilla chips with queso.", "favorite": false}, {"name": "Chips & Salsa", "price_cents": 700, "description": "Crisp tortilla chips with zesty red salsa.", "favorite": false}, {"name": "Pretzel Bites", "price_cents": 1000, "description": "Warm pretzel bites with house beer cheese.", "favorite": false}, {"name": "Smokehouse BBQ Nachos", "price_cents": 1500, "description": "Tortilla chips piled with smoked meat, queso, lettuce, tomato and jalapeños. Pulled pork $15, brisket $20.", "favorite": true}, {"name": "When Pigs Fly", "price_cents": 1200, "description": "Six mini smoked sausages wrapped in golden pastry with Duck Blind dipping sauce.", "favorite": true}, {"name": "Southern Steak Biscuits", "price_cents": 1400, "description": "Three warm mini biscuits stacked with sliced sirloin, served with au jus.", "favorite": false}, {"name": "Backroad Sausage Board", "price_cents": 1700, "description": "Smoked sausage, crackers, cheese and pepperoncini.", "favorite": false}, {"name": "Loaded Potato Skins", "price_cents": 1400, "description": "Four crisp potato skins with cheese, bacon, chives and sour cream.", "favorite": false}, {"name": "Loaded Tots or Fries", "price_cents": 1400, "description": "Chili, cheese, bacon, chives and sour cream.", "favorite": false}, {"name": "Jalapeño Poppers", "price_cents": 1200, "description": "Six cream cheese-filled jalapeños, fried golden, with ranch.", "favorite": false}, {"name": "Southwest Egg Rolls", "price_cents": 1200, "description": "Four egg rolls with chipotle ranch.", "favorite": false}, {"name": "Soup of the Day", "price_cents": 700, "description": "Cup $7, bowl $10. Ask about today's chicken noodle or chili.", "favorite": false}]}, {"section": "Game Day Picks", "note": "", "items": [{"name": "Bone-In Wings", "price_cents": 1400, "description": "Six wings tossed in dry rub, mild, buffalo, BBQ, garlic parmesan, hot honey or sweet & spicy. Served with crispy pickles. Add fries or tots $3.", "favorite": true}, {"name": "The Game Day Chicken Wrap", "price_cents": 1500, "description": "Grilled or crispy chicken, lettuce, tomato and cheese. Buffalo, BBQ, chipotle or hot honey.", "favorite": false}, {"name": "Smokehouse Quesadilla", "price_cents": 1500, "description": "Grilled flour tortilla with cheese, peppers and smoked meat, with salsa and sour cream. Chicken or pork $15, brisket $20.", "favorite": false}, {"name": "Nashville Hot Chicken Bites", "price_cents": 1500, "description": "Crispy chicken bites breaded in Al's Nashville hot sauce, with ranch.", "favorite": false}, {"name": "Country-Fried Chicken Tenders", "price_cents": 1600, "description": "Hand-breaded tenders with your choice of dipping sauce.", "favorite": false}, {"name": "Double-Down Smash Cheeseburger", "price_cents": 1600, "description": "Two smashed beef patties, American cheese, pickles and house sauce on a toasted brioche bun.", "favorite": true}, {"name": "Grilled Cheese & Soup", "price_cents": 1400, "description": "Buttery grilled American cheese with a cup of today's soup.", "favorite": false}, {"name": "Southern Catfish Basket", "price_cents": 1500, "description": "Crispy catfish fillets with tartar sauce. Based on availability.", "favorite": false}, {"name": "Slow-Smoked St. Louis Ribs", "price_cents": 2000, "description": "Half rack, sauced or dry-rubbed. Based on availability.", "favorite": false}]}, {"section": "Baskets", "note": "", "items": [{"name": "Seasoned Fries", "price_cents": 600, "description": "", "favorite": false}, {"name": "Crispy Tots", "price_cents": 600, "description": "", "favorite": false}, {"name": "Fried Pickle Chips", "price_cents": 600, "description": "", "favorite": false}]}, {"section": "Specials", "note": "Ask your server", "items": [{"name": "Game Day Special", "price_cents": 5000, "description": "Saturdays only. Ask your server what's in it.", "favorite": false}, {"name": "Brisket & Pulled Pork Sandwiches", "price_cents": null, "description": "When available. Ask your server.", "favorite": false}]}], "drinks": [{"section": "On Tap", "note": "A variety of beers on tap. Ask what's pouring tonight.", "items": [{"name": "Draft Beer", "price_cents": null, "description": "Rotating taps, cold and fast.", "favorite": false}, {"name": "Bottles & Cans", "price_cents": null, "description": "Domestic and craft. Ask your bartender.", "favorite": false}]}, {"section": "Full Bar", "note": "", "items": [{"name": "Cocktails", "price_cents": null, "description": "Ask your bartender for tonight's pours.", "favorite": false}, {"name": "Shots", "price_cents": null, "description": "The bar's pick, or call your own.", "favorite": false}, {"name": "Whiskey & Spirits", "price_cents": null, "description": "Full bar, Nashville pours.", "favorite": false}]}, {"section": "No Booze", "note": "", "items": [{"name": "Soft Drinks & Tea", "price_cents": null, "description": "Coke products, sweet or unsweet tea.", "favorite": false}, {"name": "Water", "price_cents": null, "description": "On the house.", "favorite": false}]}]}, "ordering": {"modes": ["phone", "staff"], "default_mode": "phone"}, "featured_merch": ["Losers satin jacket", "Neon boot tee", "Boot dad hat"], "in_stock": [{"name": "Losers Grey University", "price_cents": 4000, "sizes": ["S", "M", "L", "XL", "2XL"], "image": "img/losers-u-sweatshirt.jpg", "ships_from": "Losers"}, {"name": "Grey Losers Horse tee", "price_cents": 3000, "sizes": ["S", "2XL"], "image": "img/losers-horse-tee.jpg", "ships_from": "Losers"}], "top_friends": [{"name": "Center Stage HQ", "role": "Store partner", "url": "https://www.centerstagehq.app"}, {"name": "Riley Green's Duck Blind", "role": "Inside Losers", "url": "https://www.losersmidtown.com/rileygreenduckblind"}]};
+/* Shared Losers game-day printed menu: wood frame, green banners, white board. Same sheet is used for the page preview, the order page and the print file. */
+const SHEET_CSS=`
+.sheet{width:816px;height:1056px;position:relative;overflow:hidden;color:#121318;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:30px;
+ background:repeating-linear-gradient(92deg,#8a5426 0 6px,#9a6130 6px 26px,#7c4a20 26px 30px,#a86b36 30px 58px,#82501f 58px 64px)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 40%,rgba(255,200,120,.18),rgba(0,0,0,.35))}
+.sheet .s-frame{position:absolute;inset:18px;border:5px solid #111;border-radius:10px;pointer-events:none;box-shadow:inset 0 0 0 3px #f5e400}
+.sheet .s-in{position:relative;height:100%;display:flex;flex-direction:column;padding:16px 18px 10px}
+.sheet .s-hd{text-align:center;margin-bottom:6px}
+.sheet .s-hd img{height:104px;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.sheet .s-hd .s-logoTxt{font:400 60px Lobster,cursive;color:#f5e400;line-height:1}
+.sheet .s-tag{font:700 12px Oswald,sans-serif;letter-spacing:.32em;color:#fff;margin-top:4px;text-shadow:0 1px 2px #000}
+.sheet .s-ribbon{display:inline-block;margin-top:8px;background:#0e8a4a;color:#fff;font:400 32px/1 Bungee,Impact,sans-serif;padding:10px 46px;letter-spacing:.03em;box-shadow:0 4px 0 #075a2f,inset 0 0 0 3px #0b6e3b;clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
+.sheet .s-board{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:14px;margin-top:12px;padding:14px 16px 10px;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 0 0 2px #e6e6e6}
+.sheet .s-cols{flex:1;column-count:3;column-gap:22px;column-rule:1px solid #d8d8d8}
+.sheet .s-sec{break-inside:avoid;margin-bottom:10px}
+.sheet .s-sec h4{font:400 18px/1.1 Bungee,Impact,sans-serif;color:#fff;background:#0e8a4a;text-align:center;margin:0 0 5px;padding:5px 6px;border-radius:4px}
+.sheet .s-sec .s-nt{font:italic 9.5px/1.3 Inter,sans-serif;text-align:center;margin:0 0 4px;color:#444}
+.sheet .s-it{margin:0 0 5px}
+.sheet .s-it .s-ln{display:flex;align-items:baseline;gap:4px;font:700 11.5px/1.15 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.sheet .s-it .s-ln .s-nm{flex:none;max-width:78%;color:#0e8a4a}
+.sheet .s-it .s-ln .s-dots{flex:1;border-bottom:1.5px dotted #121318;transform:translateY(-3px)}
+.sheet .s-it .s-ln .s-p{flex:none;color:#121318}
+.sheet .s-it .s-ln .s-fav{color:#e31e24}
+.sheet .s-it .s-d{font:9px/1.25 Inter,sans-serif;color:#333;margin-top:1px}
+.sheet .s-ft{border-top:3px double #121318;padding-top:7px;margin-top:4px;text-align:center}
+.sheet .s-ft b{font:400 14px Bungee,Impact,sans-serif;color:#e31e24;display:block}
+.sheet .s-ft small{display:block;font:8.5px/1.35 Inter,sans-serif;color:#333;margin-top:3px}
+.sheet .s-star{color:#f5e400}
+`;
+function sheetHTML(P,kind){const bp=P.brand_profile;const secs=P.menu[kind];const money=c=>c==null?'':'$'+(c/100).toFixed(c%100?2:0);
+ const hours=P.hours.map(h=>h[0]+' '+h[1]).join(' · ');
+ return `<div class="sheet"><div class="s-frame"></div><div class="s-in">
+ <div class="s-hd">${bp.logo_url?`<img src="${bp.logo_url}" alt="${bp.name}" onerror="this.outerHTML='<div class=s-logoTxt>Losers</div>'">`:`<div class="s-logoTxt">Losers</div>`}
+ <div class="s-tag"><span class="s-star">★</span> MIDTOWN NASHVILLE · 1911 DIVISION ST <span class="s-star">★</span></div>
+ <div class="s-ribbon">${kind==='food'?'Game Day Menu':'Cold Ones'}</div></div>
+ <div class="s-board"><div class="s-cols">${secs.map(s=>`<div class="s-sec"><h4>${s.section}</h4>${s.note?`<p class="s-nt">${s.note}</p>`:''}${s.items.map(it=>`<div class="s-it"><div class="s-ln"><span class="s-nm">${it.favorite?'<span class="s-fav">★ </span>':''}${it.name}</span>${it.price_cents?`<span class="s-dots"></span><span class="s-p">${money(it.price_cents)}</span>`:''}</div>${it.description?`<div class="s-d">${it.description}</div>`:''}</div>`).join('')}</div>`).join('')}</div>
+ <div class="s-ft"><b>${kind==='food'?'Order from your table · skip the line':'Ask your bartender what\'s pouring'}</b>
+ <small>Order from your phone on the Losers page, or with any bartender or server. ${bp.location} · ${bp.contact&&bp.contact.phone||''}<br>${hours}${kind==='food'?'<br>Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.':' · Please drink responsibly. 21+ with valid ID.'}</small></div></div>
+ </div></div>`}
+function fitSheets(root){(root||document).querySelectorAll('[data-sheet-host]').forEach(h=>{const s=h.firstElementChild;if(!s)return;const k=h.clientWidth/816;s.style.transform=`scale(${k})`;s.style.transformOrigin='0 0';h.style.height=(1056*k)+'px'})}
+
+document.head.insertAdjacentHTML('beforeend',`<style>${SHEET_CSS}</style>`);
+document.querySelectorAll('[data-sheet-host]').forEach(h=>h.innerHTML=sheetHTML(PROFILE,h.dataset.kind));
+fitSheets();addEventListener('resize',()=>fitSheets());
+addEventListener('beforeprint',()=>document.querySelectorAll('[data-sheet-host]').forEach(h=>h.style.height=''));
+addEventListener('afterprint',()=>fitSheets());
+}
+</script>
+</body>
+</html>
