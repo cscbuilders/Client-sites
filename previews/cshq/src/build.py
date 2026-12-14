@@ -5,20 +5,20 @@ from PIL import Image as _I
 def art(p):
     im=_I.open(p); return (u(p),im.width/im.height)
 A={'badge':(art('a_badge.png'),art('a_badge_d.png')),
-   'wide':(art('a_wide.png'),art('a_wide_d.png')),
+   'wide':(art('a_stack.png'),art('a_stack_d.png')),
    'word':(art('a_word.png'),art('a_word_d.png'))}
 BACK=(art('a_back.png'),art('a_back_d.png'))
 LOGO=u('/mnt/user-data/uploads/5a3f3fe2-image.png')
 C={'black':('Black','#1a1718'),'white':('White','#f4f4f2'),'heather':('Grey heather','#9a9a9a'),'army':('Army','#5b5a3c'),'char':('Charcoal','#4b4b4f'),'navy':('Navy','#1b2440')}
 # boxes: (cx, top, maxW, maxH) as fractions of the 480px frame
-B={'tee':(['tee-front','tee-back'],(.502,.27,.30,.34),(.503,.235,.34,.44)),
-   'long':(['longsleeve-front','longsleeve-back'],(.501,.25,.30,.34),(.496,.235,.34,.44)),
-   'hood':(['hoodie-front','hoodie-back'],(.504,.335,.26,.22),(.496,.33,.38,.44)),
-   'jkt':(['jacket-front','jacket-back'],(.665,.29,.11,.10),(.505,.235,.38,.44))}
+B={'tee':(['tee-front','tee-back'],(.502,.31,.28,.30),(.503,.29,.32,.42)),
+   'long':(['longsleeve-front','longsleeve-back'],(.501,.30,.28,.30),(.496,.29,.32,.42)),
+   'hood':(['hoodie-front','hoodie-back'],(.504,.375,.25,.22),(.496,.37,.34,.40)),
+   'jkt':(['jacket-front','jacket-back'],(.665,.31,.11,.11),(.505,.28,.36,.42))}
 GAR=[('tee','Heavyweight Tee',['black','white']),('long','Long Sleeve Tee',['black','heather']),('hood','Pullover Hoodie',['black','heather']),('jkt','Lightweight Bomber',['black','army'])]
 LOGOS=[('badge','The CSHQ Badge','The square stage-plate badge with the sound-wave C and lightning Q.'),
        ('word','The Rock-On Wordmark','CENTER STAGE HQ with the rock-on hand in the A, straight off the road case.'),
-       ('wide','The Home Base Logo','The badge with CENTER STAGE HQ and "Your home base."')]
+       ('wide','The Home Base Logo','The badge stacked over CENTER STAGE HQ and Your home base.')]
 def lum(h):
     n=int(h[1:],16);return (.3*(n>>16)+.59*((n>>8)&255)+.11*(n&255))/255
 def filt(h):
@@ -27,7 +27,6 @@ def filt(h):
 def view(g,side,col,logo):
     imgs,fbox,bbox=B[g]; h=C[col][1]; light=lum(h)>.6; W=480
     box=fbox if side==0 else bbox
-    if side==0 and logo=='wide': box={'tee':(.502,.29,.36,.3),'long':(.501,.27,.36,.3),'hood':(.504,.345,.30,.2),'jkt':(.645,.30,.19,.10)}[g]
     (src,ar)=(A[logo][1] if light else A[logo][0]) if side==0 else (BACK[1] if light else BACK[0])
     cx,top,mw,mh=box
     w=mw; hh=w/ar
