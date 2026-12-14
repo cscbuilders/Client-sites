@@ -150,7 +150,7 @@ const f=document.getElementById('fol');f.onclick=()=>{{const on=f.textContent===
 </script></body></html>"""
 
 root = sys.argv[1]
-for b in BRANDS:
+for b in [x for x in BRANDS if x['slug'] not in ('nuthin-fancy','crocs','heydude')]:  # all three use the full store system now
     d = os.path.join(root, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(brand(b))
     print('built', d)
