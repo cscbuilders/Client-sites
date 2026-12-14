@@ -104,7 +104,7 @@ nav.scroll a:hover{color:var(--gold)}
 .adj input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--gold)}
 .adjb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .adjb button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600}
-.big.editing .main{touch-action:none}
+.big.editing,.big.editing .main,.big.editing svg{touch-action:none;user-select:none;-webkit-user-select:none}
 .lstrip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px}
 .lstrip button{flex:none;width:64px;height:64px;border-radius:12px;border:2px solid var(--line);background:var(--deep);padding:4px;scroll-snap-align:start}
 .lstrip button:nth-child(3n+2){background:#efe3cc}
@@ -425,9 +425,12 @@ const clampA=a=>{const chest=(S.pl==='chest'||S.pl==='both')&&a===S.adj.f;const 
 $('adjReset').addEventListener('click',()=>{S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncAdj();drawBig()});
 $('adjEdit').addEventListener('click',()=>{S.edit=!S.edit;drawBig();syncAdj()});
 let drag=null;
-$('big').addEventListener('pointerdown',e=>{if(!S.edit)return;const m=e.target.closest('.main');if(!m)return;const r=m.getBoundingClientRect();const {a}=curAdj();drag={x:e.clientX,y:e.clientY,w:r.width,dx:a.dx,dy:a.dy,moved:false,id:e.pointerId};m.setPointerCapture(e.pointerId)});
-$('big').addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)/drag.w,ddy=(e.clientY-drag.y)/drag.w;if(Math.abs(ddx)+Math.abs(ddy)>.01)drag.moved=true;if(!drag.moved)return;const {a}=curAdj();a.dx=drag.dx+ddx;a.dy=drag.dy+ddy;clampA(a);const o=$('big').querySelector('.main');drawBig();syncAdj()});
-$('big').addEventListener('pointerup',e=>{if(drag&&drag.moved){drag=null;e.stopPropagation();suppress=true;setTimeout(()=>suppress=false,0);return}drag=null});
+$('big').addEventListener('pointerdown',e=>{if(!S.edit||e.target.closest('button'))return;const m=e.target.closest('.main');if(!m)return;e.preventDefault();const r=m.getBoundingClientRect();const {a}=curAdj();const ov=[...m.querySelectorAll('svg svg')].map(s=>({s,x:+s.getAttribute('x'),y:+s.getAttribute('y')}));const root=m.querySelector('svg');const vb=root&&root.viewBox&&root.viewBox.baseVal&&root.viewBox.baseVal.width?root.viewBox.baseVal.width:480;drag={x:e.clientX,y:e.clientY,w:r.width,dx:a.dx,dy:a.dy,moved:false,id:e.pointerId,m,ov,k:vb/r.width};try{m.setPointerCapture(e.pointerId)}catch(_){}});
+function dragMove(e){if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const ddx=(e.clientX-drag.x)/drag.w,ddy=(e.clientY-drag.y)/drag.w;if(Math.abs(ddx)+Math.abs(ddy)>.01)drag.moved=true;if(!drag.moved)return;const {a}=curAdj();a.dx=drag.dx+ddx;a.dy=drag.dy+ddy;clampA(a);const sx=(a.dx-drag.dx)*drag.w*drag.k,sy=(a.dy-drag.dy)*drag.w*drag.k;drag.ov.forEach(o=>{o.s.setAttribute('x',o.x+sx);o.s.setAttribute('y',o.y+sy)});$('rX').value=Math.round(a.dx*100);$('rY').value=Math.round(a.dy*100)}
+function dragEnd(e){if(!drag)return;const moved=drag.moved;drag=null;if(moved){if(e)e.stopPropagation();suppress=true;setTimeout(()=>suppress=false,0)}drawBig();syncAdj()}
+$('big').addEventListener('pointermove',dragMove,{passive:false});
+$('big').addEventListener('pointerup',dragEnd);
+$('big').addEventListener('pointercancel',dragEnd);
 let suppress=false;window.__adj=1;syncAdj();
 const gate=$('gate');gate.hidden=true;$('gform').addEventListener('submit',e=>{e.preventDefault();gate.hidden=true});$('gskip').addEventListener('click',()=>{gate.hidden=true});
 }
