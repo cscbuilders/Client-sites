@@ -8,3 +8,11 @@ Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.j
 Dec 13: hero uses the Palace's vintage storefront photo (`img/`), plus a weekly events strip,
 a shirt + hat showcase, and the full food and drink menu with two ways to order
 (from your phone, or a code for bar staff). Ordering is preview only: nothing is sent.
+
+Dec 13 (later): page rebuilt as a CSHQ profile. All client content lives in `profile.json`,
+shaped like the app's `brand_profiles` + `storefronts` rows (name, slug, headline, bio,
+logo_url, cover_url, cover_focus, location, contact, highlights, theme) plus events, hours,
+menu (price_cents), ordering modes, featured merch and top friends, so it can be imported
+into the app as-is. build.py inlines it into index.html, menu.html (order page) and
+menu-print.html (letter-size honky-tonk menus, food + drinks). The same sheet renders the
+menu previews on the profile page (src/menu_sheet.js).

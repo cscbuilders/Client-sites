@@ -32,31 +32,53 @@ nav.scroll a{flex:none;color:#f7ecdc;text-decoration:none;font-weight:600;font-s
 nav.scroll a:hover{color:var(--gold)}
 </style>
 <div class="top"><div class="wrap"><span>Concept preview by Center Stage HQ for Nashville Palace — not for sale</span><span>Store by <b>Center Stage HQ</b></span></div></div>
-<nav class="scroll" aria-label="Sections"><a href="#menu">Food &amp; drinks</a><a href="#feat">Shop merch</a><a href="#instock">In stock now</a><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#shop">The collection</a><a href="#story">Our story</a></nav>
+
 
 <style>
-.hero{position:relative;color:#fff4e0;overflow:hidden;background:#2a0d12}
-.hero .bg{position:absolute;inset:0;background:url(img/palace-1977.jpg) center 38%/cover no-repeat;transform:scale(1.03)}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,8,14,.92) 0%,rgba(61,8,18,.72) 45%,rgba(61,8,18,.15) 100%),linear-gradient(0deg,rgba(42,8,14,.85) 0%,rgba(42,8,14,0) 40%)}
-.hero .wrap{position:relative;min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(28px,6vw,64px)}
-.hero .in{max-width:560px}
-.hero .plogo{width:min(200px,50vw);height:auto;display:block;margin-bottom:16px;background:#fff4e0;padding:8px 14px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.hero .since{display:inline-block;font:700 12px/1 Oswald,Inter,sans-serif;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:7px 12px;margin-bottom:12px}
-.hero h1{font-size:clamp(34px,6vw,58px);color:#fff4e0;text-shadow:0 3px 12px rgba(0,0,0,.5)}
-.hero p{color:#f3dfcc;max-width:32em;margin:14px 0 22px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.hero .btns{display:flex;flex-wrap:wrap;gap:10px}
-.ghost{background:rgba(0,0,0,.25);color:#f7ecdc;border:2px solid #f0d9c4}
-.addr{font-size:14px;color:#ecd2bd;margin-top:18px}
-@media(max-width:760px){.hero .bg{background-position:62% 40%}.hero .bg::after{background:linear-gradient(0deg,rgba(42,8,14,.96) 0%,rgba(42,8,14,.7) 50%,rgba(42,8,14,.2) 100%)}.hero .wrap{min-height:88vh}}
-.week{background:var(--gold);color:#2a0d12}
-.week .wrap{padding-block:14px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.week .wk{flex:none;scroll-snap-align:start;background:rgba(255,255,255,.35);border-radius:12px;padding:8px 14px;min-width:170px}
-.week .wk b{display:block;font:700 12px Oswald,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.week .wk span{font-weight:600;font-size:15px}
-.week .lbl{flex:none;align-self:center;font-family:Rye,Georgia,serif;font-size:20px;padding-right:6px}
-.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b3121f;margin-right:6px;animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.feat .wrap>h2,.menu .wrap>h2{font-size:clamp(28px,4vw,40px)}
+.prof{background:var(--deep);color:#f7ecdc}
+.cover{height:clamp(170px,30vw,360px);background:#2a0d12 center/cover no-repeat;position:relative}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(61,8,18,.75) 0%,rgba(61,8,18,0) 45%)}
+.pbody{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;position:relative;padding-bottom:22px}
+.avatar{width:clamp(108px,15vw,150px);aspect-ratio:1;border-radius:24px;background:#fff4e0;border:5px solid var(--deep);box-shadow:0 10px 24px rgba(0,0,0,.4);margin-top:calc(clamp(108px,15vw,150px) / -2);display:grid;place-items:center;overflow:hidden;grid-row:span 2}
+.avatar img{width:86%;height:auto}
+.pmain{padding-top:14px}
+.pmain h1{font-size:clamp(30px,4.6vw,48px);color:#fff4e0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.role{font:700 12px/1 Oswald,Inter,sans-serif;letter-spacing:.16em;background:var(--gold);color:#2a0d12;border-radius:999px;padding:6px 10px}
+.handle{color:#e3c8b4;font-size:14px;margin-top:4px}
+.headline{margin:10px 0 12px;color:#f3dfcc;max-width:40em}
+.hl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hl span{font-size:13px;font-weight:600;border:1px solid #7a3a44;border-radius:999px;padding:6px 12px;color:#f0d9c4}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px}
+.fol{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #f0d9c4;background:transparent;color:#f7ecdc;font-weight:700}
+.fol[aria-pressed=true]{background:#f7ecdc;color:#2a0d12}
+.friends{grid-column:1/-1;margin-top:10px}
+.friends h3{font:700 13px Oswald,Inter,sans-serif;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+.frow{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px}
+.fr{flex:none;width:76px;text-align:center;font-size:12px;color:#f0d9c4;text-decoration:none}
+.fr i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:var(--gold);color:#2a0d12;font:700 18px Oswald,Inter,sans-serif;font-style:normal;border:3px solid #f7ecdc}
+.fr.open i{background:transparent;border:2px dashed #8a4a54;color:#c9a08f;font-size:26px}
+@media(max-width:640px){.pbody{grid-template-columns:1fr}.avatar{grid-row:auto}.pmain{padding-top:4px}}
+.ptabs{position:sticky;top:0;z-index:5;background:var(--red);display:flex;gap:2px;overflow-x:auto;padding:0 max(16px,4vw);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ptabs a{flex:none;color:#f7ecdc;text-decoration:none;font-weight:600;font-size:14px;padding:13px 12px;min-height:46px}
+.ptabs a:hover{color:var(--gold)}
+/* Hollywood marquee */
+.marq2{background:radial-gradient(80% 120% at 50% 0%,#3a0812 0%,#140306 70%);color:#fff4e0;padding-block:clamp(26px,4vw,44px)}
+.mq,.msign{position:relative;background:linear-gradient(180deg,#8f1427,#5e0b18);border-radius:16px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 0 0 2px #c9963a}
+.mq::before,.mq::after,.msign::before,.msign::after{content:"";position:absolute;inset:0;border-radius:16px;padding:16px;pointer-events:none;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mq::before,.msign::before{background:radial-gradient(circle at 8px 8px,#fffbe8 0 2.4px,#ffd35c 3.4px,rgba(255,196,64,.55) 5px,transparent 7px) 0 0/32px 32px round,radial-gradient(circle at 24px 24px,#fffbe8 0 2.4px,#ffd35c 3.4px,rgba(255,196,64,.55) 5px,transparent 7px) 0 0/32px 32px round;animation:bulbA 1.1s steps(1) infinite}
+.mq::after,.msign::after{background:radial-gradient(circle at 24px 8px,#fffbe8 0 2.4px,#ffd35c 3.4px,rgba(255,196,64,.55) 5px,transparent 7px) 0 0/32px 32px round,radial-gradient(circle at 8px 24px,#fffbe8 0 2.4px,#ffd35c 3.4px,rgba(255,196,64,.55) 5px,transparent 7px) 0 0/32px 32px round;animation:bulbA 1.1s steps(1) infinite reverse}
+@keyframes bulbA{0%{opacity:1}50%{opacity:.28}}
+.msign{max-width:640px;margin:0 auto 22px;text-align:center}
+.msign .board,.mq .board{position:relative;z-index:1;background:linear-gradient(180deg,#fff8e6,#f6e6c2);color:#2a0d12;border-radius:6px;box-shadow:inset 0 0 0 2px #2a0d12}
+.msign .board{padding:12px 16px}
+.msign small{display:block;font:700 12px Oswald,Inter,sans-serif;letter-spacing:.36em;color:#9b1b25}
+.msign h2{font-size:clamp(26px,4.4vw,42px);color:#2a0d12;letter-spacing:.04em}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+.mq .board{padding:12px 12px;text-align:center;min-height:86px;display:grid;align-content:center;gap:4px}
+.mq b{font:700 12px Oswald,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9b1b25}
+.mq span{font:400 19px/1.15 Rye,Georgia,serif}
+.feat .wrap>h2{font-size:clamp(28px,4vw,40px)}
 .lead{color:var(--mute);max-width:44em}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:18px}
 .fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -68,25 +90,21 @@ nav.scroll a:hover{color:var(--gold)}
 .fcard .price{font:700 22px Oswald,Inter,sans-serif}
 .fcard a.cta{min-height:44px;padding:0 18px;font-size:15px}
 </style>
-<section class="hero"><div class="bg" role="img" aria-label="The Nashville Palace sign and front entrance with a white vintage Cadillac parked out front"></div><div class="wrap"><div class="in">
-  <img class="plogo" src="https://static.wixstatic.com/media/6bf46b_a1b4bf19cae34485bb0d9a1e7d29cac8~mv2.png" alt="Nashville Palace" width="220" height="110">
-  <span class="since">MUSIC VALLEY · SINCE 1977</span>
-  <h1>Eat, drink and wear the Palace</h1>
-  <p>Order food and drinks right from your table, then take the Palace home: the jackets sold at the venue plus a made-to-order line that ships anywhere.</p>
-  <div class="btns"><a class="cta" href="#menu">Order food &amp; drinks</a><a class="cta ghost" href="#feat">Shop merch</a></div>
-  <div class="addr">2611 McGavock Pike · Music Valley, Nashville · (615) 889-1541</div>
-</div></div></section>
-
-<section class="week" aria-label="This week at the Palace"><div class="wrap">
-  <span class="lbl"><span class="live"></span>This week</span>
-  <div class="wk"><b>Monday · 7–9 PM</b><span>Salsa &amp; bachata night</span></div>
-  <div class="wk"><b>Monday · 9 PM–12</b><span>Bingo night, cash prizes</span></div>
-  <div class="wk"><b>Tuesday · 6 PM</b><span>Chasin' Melodies writers' round</span></div>
-  <div class="wk"><b>Tue &amp; Wed · 7 PM</b><span>Line dance classes</span></div>
-  <div class="wk"><b>Thursday · 7:30 PM</b><span>Ladies' night lessons</span></div>
-  <div class="wk"><b>Fri &amp; Sat · 8:30 PM</b><span>Country dance lessons</span></div>
-  <div class="wk"><b>Sat &amp; Sun · 10 AM–2 PM</b><span>Brunch in the front room</span></div>
-</div></section>
+<header class="prof">
+  <div class="cover" id="pCover" role="img" aria-label="The Nashville Palace storefront with a white vintage Cadillac out front"></div>
+  <div class="wrap pbody">
+    <div class="avatar"><img id="pLogo" alt=""></div>
+    <div class="pmain">
+      <h1><span id="pName"></span><span class="role" id="pRole"></span></h1>
+      <div class="handle" id="pHandle"></div>
+      <p class="headline" id="pHead"></p>
+      <div class="hl" id="pHl"></div>
+      <div class="pbtns"><button type="button" class="fol" id="pFollow" aria-pressed="false">+ Follow</button><a class="cta" href="menu.html">Order food &amp; drinks</a><a class="cta ghost" href="#feat" style="background:transparent;color:#f7ecdc;border:2px solid #f0d9c4">Shop merch</a></div>
+    </div>
+    <div class="friends"><h3>TOP FRIENDS &amp; PARTNERS</h3><div class="frow" id="pFriends"></div></div>
+  </div>
+</header>
+<nav class="ptabs" aria-label="Page sections"><a href="#feat">Merch</a><a href="#menu">Menu</a><a href="#events">This week</a><a href="#instock">In stock</a><a href="#studio">Merch studio</a><a href="#shop">Collection</a><a href="#story">Our story</a></nav>
 
 <section class="feat band" id="feat"><div class="wrap">
   <h2>Wear the Palace</h2>
@@ -95,66 +113,37 @@ nav.scroll a:hover{color:var(--gold)}
 </div></section>
 
 <style>
-.menu{background:var(--deep);color:#f7ecdc}
-.menu .lead{color:#e3c8b4}
-.menu h2{color:#fff4e0}
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:18px 0 22px}
-.way{border-radius:16px;padding:16px;border:2px solid #6a2a34;background:#4a0c18;text-align:left;color:#f7ecdc;display:grid;gap:4px}
-.way[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
-.way b{font:700 19px Oswald,Inter,sans-serif}
-.way small{color:#e3c8b4;font-size:14px}
-.way .pill{justify-self:start;font-size:12px;font-weight:700;background:var(--gold);color:#2a0d12;border-radius:999px;padding:3px 10px}
-.mtabs{display:flex;gap:8px;margin-bottom:8px}
-.mtabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #6a2a34;background:transparent;color:#f7ecdc;font-weight:700}
-.mtabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0d12}
-.mjump{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;position:sticky;top:0;background:var(--deep);z-index:3}
-.mjump a{flex:none;color:#f0d9c4;text-decoration:none;font-size:14px;font-weight:600;border:1px solid #6a2a34;border-radius:999px;padding:8px 12px}
-.msec{margin-top:22px;scroll-margin-top:60px}
-.msec h3{font-family:Rye,Georgia,serif;font-size:26px;color:var(--gold);margin-bottom:4px}
-.msec .note{color:#d9bca7;font-size:14px;margin:0 0 10px}
-.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
-.mi{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:#4a0c18;border:1px solid #6a2a34;border-radius:14px;padding:12px 14px}
-.mi h4{margin:0;font:700 16px Oswald,Inter,sans-serif;letter-spacing:.02em}
-.mi h4 .fav{display:inline-block;white-space:nowrap;font:700 11px Inter,sans-serif;background:#b3121f;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
-.mi p{margin:3px 0 0;color:#e3c8b4;font-size:14px;line-height:1.4}
-.mi .r{display:grid;justify-items:end;gap:6px;flex:none}
-.mi .pr{font:700 17px Oswald,Inter,sans-serif;color:var(--gold)}
-.add{min-height:40px;min-width:64px;border-radius:999px;border:0;background:var(--gold);color:#2a0d12;font-weight:700;font-size:14px}
-.add.in{background:#f7ecdc}
-.mfoot{color:#d9bca7;font-size:13px;margin-top:18px}
-.hours{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:14px;color:#f0d9c4;margin-top:6px}
-.obar{position:fixed;left:12px;right:12px;bottom:12px;z-index:8;max-width:560px;margin:0 auto;background:#1a0408;color:#fff4e0;border:2px solid var(--gold);border-radius:18px;padding:10px 12px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.obar[hidden]{display:none}
-.obar b{font-family:Oswald,Inter,sans-serif;font-size:18px}
-.osheet{position:fixed;inset:0;z-index:11;background:rgba(20,4,8,.8);display:grid;align-items:end;justify-items:center}
-.osheet[hidden]{display:none}
-.obox{background:var(--paper);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;border-top:6px solid var(--gold)}
-.obox h3{font-size:26px;margin-bottom:8px}
-.oline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.oline .q{display:flex;gap:6px;align-items:center}
-.oline .q button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
-.obox label{display:block;font-weight:600;margin:12px 0 4px}
-.obox input{width:100%;min-height:48px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
-.obox .cta{width:100%;margin-top:14px}
-.otot{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
-.odone{text-align:center}
-.odone .code{font:700 44px Oswald,Inter,sans-serif;letter-spacing:.12em;color:var(--red);margin:6px 0}
+.menus{background:repeating-linear-gradient(90deg,#3b2414 0 3px,#4a2d19 3px 70px,#43291a 70px 74px,#523220 74px 140px);color:#f7ecdc;position:relative}
+.menus::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(255,200,120,.16),rgba(0,0,0,.45))}
+.menus .wrap{position:relative}
+.menus h2{font-size:clamp(28px,4vw,40px);color:#fff4e0}
+.menus .lead{color:#ecd2bd}
+.mboards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,4vw,48px);margin:22px auto 8px;max-width:900px}
+.mcard{display:block;text-decoration:none;color:inherit;transition:transform .25s}
+.mcard:nth-child(1){transform:rotate(-2.2deg)}.mcard:nth-child(2){transform:rotate(1.8deg)}
+.mcard:hover,.mcard:focus-visible{transform:rotate(0) translateY(-6px)}
+.mcard .ph{overflow:hidden;border-radius:4px;box-shadow:0 18px 30px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.3)}
+.mcard .tap{display:flex;justify-content:center;margin-top:14px}
+.mcard .tap span{background:var(--gold);color:#2a0d12;font-weight:700;border-radius:999px;padding:10px 18px}
+.mlinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.mlinks .ghost{background:rgba(0,0,0,.3);color:#f7ecdc;border:2px solid #f0d9c4}
+.two{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;font-size:14px;color:#ecd2bd}
+.two span{border:1px solid rgba(240,217,196,.4);border-radius:999px;padding:6px 12px}
 </style>
-<section class="menu band" id="menu"><div class="wrap">
-  <h2>Food &amp; drinks</h2>
-  <p class="lead">Scan, pick, order. The full Palace menu, with two ways to get it to your table.</p>
-  <div class="ways" role="group" aria-label="How do you want to order?">
-    <button type="button" class="way" data-way="phone" aria-pressed="true"><span class="pill">Skip the line</span><b>Order from your phone</b><small>Pay here and we bring it to your table. No waving down the bar.</small></button>
-    <button type="button" class="way" data-way="staff" aria-pressed="false"><b>Order with bar staff</b><small>Build your order here, then show the code to any bartender or server.</small></button>
-  </div>
-  <div class="mtabs" role="group" aria-label="Menu"><button type="button" data-tab="food" aria-pressed="true">Food</button><button type="button" data-tab="drinks" aria-pressed="false">Drinks</button></div>
-  <div class="mjump" id="mjump"></div>
-  <div id="mbody"></div>
-  <p class="mfoot">Menu and prices from the Palace's current menu; drink prices are set at the bar. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
-  <div class="hours"><span>Mon–Wed</span><span>4 PM–12 AM</span><span>Thursday</span><span>12 PM–12 AM</span><span>Friday</span><span>12 PM–2 AM</span><span>Saturday</span><span>10 AM–2 AM</span><span>Sunday</span><span>10 AM–12 AM</span></div>
+<section class="marq2" id="events"><div class="wrap">
+  <div class="msign"><div class="board"><small>★ NOW SHOWING ★</small><h2>This week at the Palace</h2></div></div>
+  <div class="mgrid" id="mqgrid"></div>
 </div></section>
-<div class="obar" id="obar" hidden><div><b id="ocount"></b><div id="osub" style="font-size:13px;color:#e3c8b4"></div></div><button type="button" class="cta" id="oopen">View order</button></div>
-<div class="osheet" id="osheet" hidden role="dialog" aria-modal="true" aria-labelledby="oh"><div class="obox" id="obox"></div></div>
+<section class="menus band" id="menu"><div class="wrap">
+  <h2>Food &amp; drinks</h2>
+  <p class="lead">Grab a menu. Tap one to open it and order from your table.</p>
+  <div class="mboards">
+    <a class="mcard" href="menu.html#food" aria-label="Open the food menu"><div class="ph" data-sheet-host data-kind="food"></div><div class="tap"><span>Open the food menu</span></div></a>
+    <a class="mcard" href="menu.html#drinks" aria-label="Open the drink menu"><div class="ph" data-sheet-host data-kind="drinks"></div><div class="tap"><span>Open the drink menu</span></div></a>
+  </div>
+  <div class="two"><span>📱 Order from your phone · skip the line</span><span>🍺 Or order with bar staff</span></div>
+  <div class="mlinks"><a class="cta" href="menu.html">Order food &amp; drinks</a><a class="cta ghost" href="menu-print.html">Print the menus</a></div>
+</div></section>
 
 <style>.isk img{width:100%;height:100%;object-fit:cover;display:block}</style>
 <section class="shop band sec" id="instock"><div class="wrap">
@@ -565,103 +554,63 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
   const slot=showBack?b.pl[SL[bl].b]:b.pl[x.f[1]==='c'?SL[bl].c:SL[bl].m];const key=showBack?x.b[0]:x.f[0];
   return `<article class="fcard"><div class="stage">${view(bl,showBack?1:0,slot,cw[1],key,[cw[2],cw[3]],showBack?'print':(x.fin||'print'),x.n)}</div><div class="info"><h3>${x.n}</h3><p class="desc" style="margin:0;color:var(--mute)">${x.d.replace(/ Style [^.]+\./,'')} Three colorways.</p><div class="row"><span class="price">$${x.p}</span><a class="cta" href="#shop">See colors</a></div></div></article>`}).join('')})();
 
-/* food & drink menu + ordering (preview: nothing is sent) */
-const MENU={food:[
- ['Openers','',[
-  ['Palace Pickles',11,'Jumbo fried dill spears with ranch. Load them with hot chicken bites and beer cheese +$5.'],
-  ['Dipper Trio',11,'House tortilla chips with award-winning chili, queso and salsa. Guac +$2.'],
-  ['Loaded Tots or French Fries',14,'Chili, cheese, jalapeños, sour cream and bacon, with ranch or blue cheese.'],
-  ['Smoked Pig Platter',15,'House smoked bologna and sausage, fried pickles, pimento cheese, honey mustard, cheeses and crackers.'],
-  ['Fried Green Tomatoes',11,'Hand breaded and topped with jalapeño pimento cheese.'],
-  ['Nashville Hot Buffalo Chicken Dip',11,'A staff favorite with pickles and fresh tortilla chips.'],
-  ['Hickory Smoked Wings',14,'1 lb, with House BBQ, Hot Honey BBQ, Spicy Buffalo, Cajun Dry Rub or Garlic Parmesan.'],
-  ['Pretzels',11,'Soft baked pretzel sticks with craft beer cheese and hot mustard.']]],
- ['Stage Hands','Sandwiches come with seasoned waffle fries or tots. Upgrade your side +$2.99. Lettuce wrap any sandwich +$1.99.',[
-  ['Fried Catfish Sandwich',15,'Cornmeal catfish fillet on a toasted bun with tartar sauce. Make it spicy buffalo.'],
-  ['Chicken Bacon Ranch',15,'Grilled chicken, cheddar, applewood bacon and homemade ranch on brioche.'],
-  ['Our Famous Smoked Bologna Sandwich',15,'A 6 oz cut of house smoked bologna with lettuce, tomato, onion and pickle.',1],
-  ['Smoked Turkey Club',15,'House smoked turkey, bacon, ham and cheddar.'],
-  ['Palace Cheeseburger',13,'Half-pound all-beef patty with your choice of cheese.'],
-  ['BBQ Bourbon Burger',15,'Bacon jam, cheddar and SHOtime sauce. Add a fried egg +$2.'],
-  ['Bar Fight Burger',15,'Cajun spiced burger with pimento cheese, bacon and onions.']]],
- ['Headliners','',[
-  ['Cowboy Ribeye',27,'12 oz hand-cut ribeye with garlic rosemary potatoes and honey brussels sprouts.'],
-  ['Pony Ribeye (8 oz)',20,'The same plate, a little smaller.'],
-  ['Louisiana House Smoked Ribs · Full',25,'Dry rub or house BBQ, with two sides.'],
-  ['Louisiana House Smoked Ribs · Half',18,'Dry rub or house BBQ, with two sides.'],
-  ["That's Cluckin' Hot",14,'Nashville hot boneless wings tossed in brown sugar, with ranch or blue cheese.'],
-  ['Southern Catfish',18,'Cornmeal fried fillets with fries, hushpuppies, coleslaw and tartar sauce.'],
-  ['Hot Honey Chicken Tenders',14,'Drizzled with Hot Honey BBQ, with fries or tots.'],
-  ['Country Fried Chicken',18,'Covered in sausage gravy, with two sides.'],
-  ['House Made Meatloaf',18,'A staff favorite with rosemary red potatoes and honey brussels sprouts.']]],
- ['Green Room','Add grilled or fried chicken, bologna, fried green tomatoes or smoked turkey +$4.',[
-  ['House Salad',10,'Mixed greens, banana peppers, croutons, boiled egg and mixed cheese.'],
-  ['Caesars Tradition',10,'Romaine, parmesan, tomatoes, bacon and croutons with a lemon wedge.'],
-  ['Chopped Turkey Salad',14,'House smoked turkey, romaine, greens, parmesan and provolone.']]],
- ['The Fixins\'','Add to any burger or sandwich.',[
-  ['Fried Green Tomatoes',2,''],['Fried Egg',2,''],['Jalapeño Pimento Cheese',2,''],['Applewood Bacon',4,''],['Buffalo Chicken Dip',4,''],['Bologna',4,''],['Extra Patty',4,'']]],
- ['Side Acts','',[
-  ['Seasoned French Fries · Basket',9,'Add truffle sauce +$2.'],['Seasoned Tots · Basket',9,''],['Award Winning Chili · Bowl',9,''],['Garlic Rosemary Red Potato · Bowl',9,''],['Side Salad',5,'']]],
- ['Encore','',[
-  ['Palace Pretzel',11,'Fair-food soft pretzel in brown sugar with a sugar glaze.'],
-  ['Seasonal Deep Fried Delights',11,'Baked goods deep fried and dusted with powdered sugar.']]]
-],drinks:[
- ['Signature Stars','',[
-  ['Hobbs Hoedown Punch',0,'Ole Smoky Hunch Punch and White Lightning moonshine with orange, cranberry and pineapple.'],
-  ['Blue Jean Baby',0,'Sugarland blue raspberry moonshine, sweet and sour, soda.'],
-  ['Watermelon Crawl',0,'Ole Smoky watermelon moonshine, cranberry, lemon-lime.'],
-  ['Dolly Drop Shot',0,"Deep Eddy's lemon vodka, triple sec, lemonade, sugar rim."],
-  ['Palace Peach Mule',0,"Ole Smoky peach whiskey, ginger beer, lime."]]],
- ["Boot Scootin' Cocktails",'',[
-  ['Tennessee Sunset',0,'Coconut rum, pineapple, grenadine.'],
-  ['Dickled Down in Dallas',0,'George Dickel bourbon old fashioned with a cherry.'],
-  ['Honky Tonk Mule',0,'Maple bacon moonshine, ginger beer, lime.'],
-  ['Georgia Peach',0,"Deep Eddy's peach vodka, cranberry, lemon-lime."],
-  ['The Rodeo Rita',0,'Altos tequila margarita with a salted rim.']]],
- ['Honky Tonk Shooters','',[
-  ['Root Beer Float',0,'Root beer moonshine and Irish cream.'],
-  ['Peace Out Girl Scout',0,'Snickerdoodle moonshine and amaretto.'],
-  ['Something in the Orange',0,"Tito's, peach schnapps, orange, Red Bull."],
-  ['Blue Suede Boots',0,'Lime vodka, triple sec, blue curaçao, lemon-lime.'],
-  ['Cowboy Cereal',0,'Fireball, RumChata, coconut cream.']]],
- ['Slow Summer Sippers','',[
-  ['Nitro 9 to 5',0,'Espresso martini with vanilla vodka and coffee liqueur.'],
-  ['Watermelon Wrangler',0,'Sour watermelon martini with gin, sugar rim.'],
-  ['Steel Sipper',0,'Classic Grey Goose martini with olives.']]],
- ['Beer & Seltzers','Ask about the rotating drafts.',[
-  ['Domestic bottles',0,'Bud Light, Budweiser, Busch Light, Coors Banquet, Coors Light, Miller High Life, Miller Lite, PBR, Michelob Ultra, Stella.'],
-  ['Craft & imports',0,'Yuengling, Blue Moon, Corona, Guinness, Shiner Bock, Dos Equis, Lagunitas IPA, Fat Tire, Heineken, Angry Orchard.'],
-  ['Non-alcoholic',0,'Athletic IPA, Athletic Golden Ale, Ultra Zero.'],
-  ['Seltzers',0,'High Noon, Long Drink, Ranch Water, Sunny D, Sun Cruiser.']]]
-]};
-const O={way:'phone',tab:'food',cart:{}};const ITEMS={};
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-function drawMenu(){const secs=MENU[O.tab];
- $('mjump').innerHTML=secs.map(s=>`<a href="#m-${slug(s[0])}">${s[0]}</a>`).join('');
- $('mbody').innerHTML=secs.map(s=>`<div class="msec" id="m-${slug(s[0])}"><h3>${s[0]}</h3>${s[1]?`<p class="note">${s[1]}</p>`:''}<div class="mlist">${s[2].map(it=>{const id=slug(O.tab+'-'+s[0]+'-'+it[0]);ITEMS[id]={n:it[0],p:it[1]};const q=O.cart[id]||0;
-  return `<div class="mi"><div><h4>${it[0]}${it[3]?'<span class="fav">Palace favorite</span>':''}</h4>${it[2]?`<p>${it[2]}</p>`:''}</div><div class="r"><span class="pr">${it[1]?'$'+it[1]:'Bar price'}</span><button type="button" class="add${q?' in':''}" data-add="${id}" aria-label="Add ${it[0]}">${q?'Added · '+q:'Add'}</button></div></div>`}).join('')}</div></div>`).join('')}
-function tally(){let n=0,sum=0,bar=0;for(const id in O.cart){const q=O.cart[id];n+=q;if(ITEMS[id].p)sum+=ITEMS[id].p*q;else bar+=q}return {n,sum,bar}}
-function drawBar(){const t=tally();$('obar').hidden=!t.n;$('ocount').textContent=`${t.n} item${t.n>1?'s':''}`+(t.sum?` · $${t.sum.toFixed(2)}`:'');$('osub').textContent=(t.bar?`${t.bar} drink${t.bar>1?'s':''} at bar price · `:'')+(O.way==='phone'?'Order from your phone':'Show code to bar staff')}
-function sheet(){const t=tally();const lines=Object.keys(O.cart).map(id=>`<div class="oline"><span>${ITEMS[id].n}<br><small style="color:var(--mute)">${ITEMS[id].p?'$'+ITEMS[id].p:'Bar price'}</small></span><span class="q"><button type="button" data-q="${id}" data-d="-1" aria-label="One less">−</button><b>${O.cart[id]}</b><button type="button" data-q="${id}" data-d="1" aria-label="One more">+</button></span></div>`).join('');
- const phone=O.way==='phone';
- $('obox').innerHTML=`<h3 id="oh">Your order</h3>${lines}<div class="otot"><span>Food total</span><span>$${t.sum.toFixed(2)}</span></div>${t.bar?`<p style="color:var(--mute);font-size:14px;margin:4px 0 0">${t.bar} drink${t.bar>1?'s':''} priced at the bar.</p>`:''}
- <div class="ways" role="group" aria-label="How do you want to order?" style="margin:14px 0 0"><button type="button" class="way" data-way="phone" aria-pressed="${phone}" style="background:var(--card);color:var(--ink);border-color:var(--line)"><b>From my phone</b><small style="color:var(--mute)">Pay here, delivered to your table</small></button><button type="button" class="way" data-way="staff" aria-pressed="${!phone}" style="background:var(--card);color:var(--ink);border-color:var(--line)"><b>With bar staff</b><small style="color:var(--mute)">Get a code, pay at the bar</small></button></div>
- <label for="otable">Table or spot</label><input id="otable" placeholder="Table 12, by the stage, front room…">
- <button type="button" class="cta" id="osend">${phone?'Place order and pay':'Get my order code'}</button>
- <button type="button" class="skip" id="oclose" style="width:100%">Keep browsing</button>
- <small style="display:block;text-align:center;color:var(--mute);margin-top:6px">Concept preview: no order is sent and no card is charged.</small>`}
-function done(){const code='P'+String(Math.floor(1000+Math.random()*9000));const phone=O.way==='phone';
- $('obox').innerHTML=`<div class="odone"><h3>${phone?'Order placed':'Show this to the bar'}</h3><div class="code">${code}</div><p style="color:var(--mute)">${phone?'Your order is headed to the kitchen and bar. We will bring it to your table.':'Hand this code to any bartender or server. They will ring it up and bring it out.'}</p><p style="color:var(--mute);font-size:13px">Concept preview: nothing was sent.</p><button type="button" class="cta" id="oclose">Back to the Palace</button></div>`;O.cart={};drawMenu();drawBar()}
-function setWay(w){O.way=w;document.querySelectorAll('#menu .way').forEach(b=>b.setAttribute('aria-pressed',b.dataset.way===w));drawBar()}
-$('menu').addEventListener('click',e=>{const w=e.target.closest('[data-way]');if(w){setWay(w.dataset.way);return}
- const tb=e.target.closest('[data-tab]');if(tb){O.tab=tb.dataset.tab;document.querySelectorAll('.mtabs button').forEach(b=>b.setAttribute('aria-pressed',b===tb));drawMenu();return}
- const a=e.target.closest('[data-add]');if(a){const id=a.dataset.add;O.cart[id]=(O.cart[id]||0)+1;a.classList.add('in');a.textContent='Added · '+O.cart[id];drawBar()}});
-$('oopen').addEventListener('click',()=>{sheet();$('osheet').hidden=false});
-$('osheet').addEventListener('click',e=>{if(e.target===$('osheet')||e.target.closest('#oclose')){$('osheet').hidden=true;return}
- const w=e.target.closest('[data-way]');if(w){setWay(w.dataset.way);sheet();return}
- const q=e.target.closest('[data-q]');if(q){const id=q.dataset.q;O.cart[id]=(O.cart[id]||0)+(+q.dataset.d);if(O.cart[id]<=0)delete O.cart[id];drawMenu();drawBar();if(!tally().n){$('osheet').hidden=true;return}sheet();return}
- if(e.target.closest('#osend'))done()});
-drawMenu();
+/* profile header from CSHQ profile data */
+const PROFILE={"schema": "cshq.client_profile.v1", "brand_profile": {"name": "Nashville Palace", "slug": "nashville-palace", "default_role": "venue", "headline": "Live country music, dancing and Southern comfort food in Music Valley since 1977.", "bio": "The honky-tonk across McGavock Pike from the Grand Ole Opry. Live country music every day, a dance floor built for line dancing, and a kitchen famous for its house smoked bologna.", "business_origin": "Opened in 1977 as the place country stars went after their Opry sets.", "logo_url": "https://static.wixstatic.com/media/6bf46b_a1b4bf19cae34485bb0d9a1e7d29cac8~mv2.png", "cover_url": "img/palace-1977.jpg", "cover_focus": 42, "location": "2611 McGavock Pike, Nashville, TN 37214", "contact": {"phone": "(615) 889-1541"}, "website": "https://www.thefamousnashvillepalace.com", "socials": {"instagram": "thenashvillepalace", "facebook": "TheNashvillePalace", "tiktok": "the_nashville_palace"}, "highlights": ["Since 1977", "Live music daily", "Esquire Best Bars in America 2026"], "theme": {"primary": "#6b0f1f", "deep": "#3d0812", "accent": "#e0ad45", "heading_font": "Rye"}, "published": false}, "storefront": {"name": "The Palace Store", "slug": "nashville-palace", "tagline": "Palace jackets in stock, plus a made-to-order line that ships anywhere.", "published": false}, "hours": [["Mon–Wed", "4 PM–12 AM"], ["Thursday", "12 PM–12 AM"], ["Friday", "12 PM–2 AM"], ["Saturday", "10 AM–2 AM"], ["Sunday", "10 AM–12 AM"]], "events": [{"when": "Monday · 7–9 PM", "title": "Salsa & bachata night"}, {"when": "Monday · 9 PM–12", "title": "Bingo night, cash prizes"}, {"when": "Tuesday · 6 PM", "title": "Chasin' Melodies writers' round"}, {"when": "Tue & Wed · 7 PM", "title": "Line dance classes"}, {"when": "Thursday · 7:30 PM", "title": "Ladies' night lessons"}, {"when": "Fri & Sat · 8:30 PM", "title": "Country dance lessons"}, {"when": "Sat & Sun · 10 AM–2 PM", "title": "Brunch in the front room"}], "menu": {"food": [{"section": "Openers", "note": "", "items": [{"name": "Palace Pickles", "price_cents": 1100, "description": "Jumbo fried dill spears with ranch. Load them with hot chicken bites and beer cheese +$5.", "favorite": false}, {"name": "Dipper Trio", "price_cents": 1100, "description": "House tortilla chips with award-winning chili, queso and salsa. Guac +$2.", "favorite": false}, {"name": "Loaded Tots or French Fries", "price_cents": 1400, "description": "Chili, cheese, jalapeños, sour cream and bacon, with ranch or blue cheese.", "favorite": false}, {"name": "Smoked Pig Platter", "price_cents": 1500, "description": "House smoked bologna and sausage, fried pickles, pimento cheese, honey mustard, cheeses and crackers.", "favorite": false}, {"name": "Fried Green Tomatoes", "price_cents": 1100, "description": "Hand breaded and topped with jalapeño pimento cheese.", "favorite": false}, {"name": "Nashville Hot Buffalo Chicken Dip", "price_cents": 1100, "description": "A staff favorite with pickles and fresh tortilla chips.", "favorite": false}, {"name": "Hickory Smoked Wings", "price_cents": 1400, "description": "1 lb, with House BBQ, Hot Honey BBQ, Spicy Buffalo, Cajun Dry Rub or Garlic Parmesan.", "favorite": false}, {"name": "Pretzels", "price_cents": 1100, "description": "Soft baked pretzel sticks with craft beer cheese and hot mustard.", "favorite": false}]}, {"section": "Stage Hands", "note": "Sandwiches come with seasoned waffle fries or tots. Upgrade your side +$2.99. Lettuce wrap any sandwich +$1.99.", "items": [{"name": "Fried Catfish Sandwich", "price_cents": 1500, "description": "Cornmeal catfish fillet on a toasted bun with tartar sauce. Make it spicy buffalo.", "favorite": false}, {"name": "Chicken Bacon Ranch", "price_cents": 1500, "description": "Grilled chicken, cheddar, applewood bacon and homemade ranch on brioche.", "favorite": false}, {"name": "Our Famous Smoked Bologna Sandwich", "price_cents": 1500, "description": "A 6 oz cut of house smoked bologna with lettuce, tomato, onion and pickle.", "favorite": true}, {"name": "Smoked Turkey Club", "price_cents": 1500, "description": "House smoked turkey, bacon, ham and cheddar.", "favorite": false}, {"name": "Palace Cheeseburger", "price_cents": 1300, "description": "Half-pound all-beef patty with your choice of cheese.", "favorite": false}, {"name": "BBQ Bourbon Burger", "price_cents": 1500, "description": "Bacon jam, cheddar and SHOtime sauce. Add a fried egg +$2.", "favorite": false}, {"name": "Bar Fight Burger", "price_cents": 1500, "description": "Cajun spiced burger with pimento cheese, bacon and onions.", "favorite": false}]}, {"section": "Headliners", "note": "", "items": [{"name": "Cowboy Ribeye", "price_cents": 2700, "description": "12 oz hand-cut ribeye with garlic rosemary potatoes and honey brussels sprouts.", "favorite": false}, {"name": "Pony Ribeye (8 oz)", "price_cents": 2000, "description": "The same plate, a little smaller.", "favorite": false}, {"name": "Louisiana House Smoked Ribs · Full", "price_cents": 2500, "description": "Dry rub or house BBQ, with two sides.", "favorite": false}, {"name": "Louisiana House Smoked Ribs · Half", "price_cents": 1800, "description": "Dry rub or house BBQ, with two sides.", "favorite": false}, {"name": "That's Cluckin' Hot", "price_cents": 1400, "description": "Nashville hot boneless wings tossed in brown sugar, with ranch or blue cheese.", "favorite": false}, {"name": "Southern Catfish", "price_cents": 1800, "description": "Cornmeal fried fillets with fries, hushpuppies, coleslaw and tartar sauce.", "favorite": false}, {"name": "Hot Honey Chicken Tenders", "price_cents": 1400, "description": "Drizzled with Hot Honey BBQ, with fries or tots.", "favorite": false}, {"name": "Country Fried Chicken", "price_cents": 1800, "description": "Covered in sausage gravy, with two sides.", "favorite": false}, {"name": "House Made Meatloaf", "price_cents": 1800, "description": "A staff favorite with rosemary red potatoes and honey brussels sprouts.", "favorite": false}]}, {"section": "Green Room", "note": "Add grilled or fried chicken, bologna, fried green tomatoes or smoked turkey +$4.", "items": [{"name": "House Salad", "price_cents": 1000, "description": "Mixed greens, banana peppers, croutons, boiled egg and mixed cheese.", "favorite": false}, {"name": "Caesars Tradition", "price_cents": 1000, "description": "Romaine, parmesan, tomatoes, bacon and croutons with a lemon wedge.", "favorite": false}, {"name": "Chopped Turkey Salad", "price_cents": 1400, "description": "House smoked turkey, romaine, greens, parmesan and provolone.", "favorite": false}]}, {"section": "The Fixins'", "note": "Add to any burger or sandwich.", "items": [{"name": "Fried Green Tomatoes", "price_cents": 200, "description": "", "favorite": false}, {"name": "Fried Egg", "price_cents": 200, "description": "", "favorite": false}, {"name": "Jalapeño Pimento Cheese", "price_cents": 200, "description": "", "favorite": false}, {"name": "Applewood Bacon", "price_cents": 400, "description": "", "favorite": false}, {"name": "Buffalo Chicken Dip", "price_cents": 400, "description": "", "favorite": false}, {"name": "Bologna", "price_cents": 400, "description": "", "favorite": false}, {"name": "Extra Patty", "price_cents": 400, "description": "", "favorite": false}]}, {"section": "Side Acts", "note": "", "items": [{"name": "Seasoned French Fries · Basket", "price_cents": 900, "description": "Add truffle sauce +$2.", "favorite": false}, {"name": "Seasoned Tots · Basket", "price_cents": 900, "description": "", "favorite": false}, {"name": "Award Winning Chili · Bowl", "price_cents": 900, "description": "", "favorite": false}, {"name": "Garlic Rosemary Red Potato · Bowl", "price_cents": 900, "description": "", "favorite": false}, {"name": "Side Salad", "price_cents": 500, "description": "", "favorite": false}]}, {"section": "Encore", "note": "", "items": [{"name": "Palace Pretzel", "price_cents": 1100, "description": "Fair-food soft pretzel in brown sugar with a sugar glaze.", "favorite": false}, {"name": "Seasonal Deep Fried Delights", "price_cents": 1100, "description": "Baked goods deep fried and dusted with powdered sugar.", "favorite": false}]}], "drinks": [{"section": "Signature Stars", "note": "", "items": [{"name": "Hobbs Hoedown Punch", "price_cents": null, "description": "Ole Smoky Hunch Punch and White Lightning moonshine with orange, cranberry and pineapple.", "favorite": false}, {"name": "Blue Jean Baby", "price_cents": null, "description": "Sugarland blue raspberry moonshine, sweet and sour, soda.", "favorite": false}, {"name": "Watermelon Crawl", "price_cents": null, "description": "Ole Smoky watermelon moonshine, cranberry, lemon-lime.", "favorite": false}, {"name": "Dolly Drop Shot", "price_cents": null, "description": "Deep Eddy's lemon vodka, triple sec, lemonade, sugar rim.", "favorite": false}, {"name": "Palace Peach Mule", "price_cents": null, "description": "Ole Smoky peach whiskey, ginger beer, lime.", "favorite": false}]}, {"section": "Boot Scootin' Cocktails", "note": "", "items": [{"name": "Tennessee Sunset", "price_cents": null, "description": "Coconut rum, pineapple, grenadine.", "favorite": false}, {"name": "Dickled Down in Dallas", "price_cents": null, "description": "George Dickel bourbon old fashioned with a cherry.", "favorite": false}, {"name": "Honky Tonk Mule", "price_cents": null, "description": "Maple bacon moonshine, ginger beer, lime.", "favorite": false}, {"name": "Georgia Peach", "price_cents": null, "description": "Deep Eddy's peach vodka, cranberry, lemon-lime.", "favorite": false}, {"name": "The Rodeo Rita", "price_cents": null, "description": "Altos tequila margarita with a salted rim.", "favorite": false}]}, {"section": "Honky Tonk Shooters", "note": "", "items": [{"name": "Root Beer Float", "price_cents": null, "description": "Root beer moonshine and Irish cream.", "favorite": false}, {"name": "Peace Out Girl Scout", "price_cents": null, "description": "Snickerdoodle moonshine and amaretto.", "favorite": false}, {"name": "Something in the Orange", "price_cents": null, "description": "Tito's, peach schnapps, orange, Red Bull.", "favorite": false}, {"name": "Blue Suede Boots", "price_cents": null, "description": "Lime vodka, triple sec, blue curaçao, lemon-lime.", "favorite": false}, {"name": "Cowboy Cereal", "price_cents": null, "description": "Fireball, RumChata, coconut cream.", "favorite": false}]}, {"section": "Slow Summer Sippers", "note": "", "items": [{"name": "Nitro 9 to 5", "price_cents": null, "description": "Espresso martini with vanilla vodka and coffee liqueur.", "favorite": false}, {"name": "Watermelon Wrangler", "price_cents": null, "description": "Sour watermelon martini with gin, sugar rim.", "favorite": false}, {"name": "Steel Sipper", "price_cents": null, "description": "Classic Grey Goose martini with olives.", "favorite": false}]}, {"section": "Beer & Seltzers", "note": "Ask about the rotating drafts.", "items": [{"name": "Domestic bottles", "price_cents": null, "description": "Bud Light, Budweiser, Busch Light, Coors Banquet, Coors Light, Miller High Life, Miller Lite, PBR, Michelob Ultra, Stella.", "favorite": false}, {"name": "Craft & imports", "price_cents": null, "description": "Yuengling, Blue Moon, Corona, Guinness, Shiner Bock, Dos Equis, Lagunitas IPA, Fat Tire, Heineken, Angry Orchard.", "favorite": false}, {"name": "Non-alcoholic", "price_cents": null, "description": "Athletic IPA, Athletic Golden Ale, Ultra Zero.", "favorite": false}, {"name": "Seltzers", "price_cents": null, "description": "High Noon, Long Drink, Ranch Water, Sunny D, Sun Cruiser.", "favorite": false}]}]}, "ordering": {"modes": ["phone", "staff"], "default_mode": "phone"}, "featured_merch": ["Marquee tee", "Crown dad hat"], "top_friends": [{"name": "Center Stage HQ", "role": "Store partner", "url": "https://www.centerstagehq.app"}]};
+/* Shared honky-tonk printed menu. Same sheet is used for the page preview, the order page and the print file. */
+const SHEET_CSS=`
+.sheet{width:816px;height:1056px;position:relative;overflow:hidden;color:#2a0d12;font-family:Inter,system-ui,sans-serif;
+ background:radial-gradient(120% 80% at 30% 20%,#f8edd2 0%,#f1e1bd 55%,#e2c993 100%);box-sizing:border-box;padding:34px}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background:radial-gradient(circle at 12% 88%,rgba(120,70,20,.35) 0 60px,transparent 160px),radial-gradient(circle at 92% 8%,rgba(120,70,20,.3) 0 40px,transparent 140px),repeating-linear-gradient(93deg,rgba(90,50,10,.05) 0 2px,transparent 2px 7px)}
+.sheet .s-frame{position:absolute;inset:16px;border:4px solid #2a0d12;border-radius:6px;pointer-events:none}
+.sheet .s-frame::after{content:"";position:absolute;inset:6px;border:2px dashed #9b1b25;border-radius:3px}
+.sheet .s-in{position:relative;height:100%;display:flex;flex-direction:column;padding:14px 18px 8px}
+.sheet .s-hd{text-align:center;margin-bottom:6px}
+.sheet .s-hd img{height:92px;width:auto;display:block;margin:0 auto}
+.sheet .s-hd .s-logoTxt{font:400 54px Yellowtail,cursive;color:#c8102e;line-height:1}
+.sheet .s-tag{font:700 12px Oswald,sans-serif;letter-spacing:.32em;color:#2a0d12;margin-top:4px}
+.sheet .s-ribbon{display:inline-block;margin-top:8px;background:#9b1b25;color:#f8edd2;font:400 30px/1 Rye,serif;padding:8px 40px;letter-spacing:.06em;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:inset 0 0 0 3px #6b0f1f}
+.sheet .s-cols{flex:1;column-count:3;column-gap:24px;column-rule:1px solid rgba(42,13,18,.25);margin-top:10px}
+.sheet .s-sec{break-inside:avoid;margin-bottom:9px}
+.sheet .s-sec h4{font:400 19px/1.1 Rye,serif;color:#9b1b25;text-align:center;margin:0 0 3px;display:flex;align-items:center;gap:6px}
+.sheet .s-sec h4::before,.sheet .s-sec h4::after{content:"";flex:1;border-top:2px solid #2a0d12}
+.sheet .s-sec .s-nt{font:italic 9.5px/1.3 Inter,sans-serif;text-align:center;margin:0 0 4px;color:#4a2a1c}
+.sheet .s-it{margin:0 0 4px}
+.sheet .s-it .s-ln{display:flex;align-items:baseline;gap:4px;font:700 11.5px/1.15 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.sheet .s-it .s-ln .s-nm{flex:none;max-width:78%}
+.sheet .s-it .s-ln .s-dots{flex:1;border-bottom:1.5px dotted #2a0d12;transform:translateY(-3px)}
+.sheet .s-it .s-ln .s-p{flex:none;color:#9b1b25}
+.sheet .s-it .s-ln .s-fav{color:#c8102e}
+.sheet .s-it .s-d{font:9px/1.25 Inter,sans-serif;color:#3b2218;margin-top:1px}
+.sheet .s-ft{border-top:3px double #2a0d12;padding-top:7px;margin-top:4px;text-align:center}
+.sheet .s-ft b{font:400 15px Rye,serif;color:#9b1b25;display:block}
+.sheet .s-ft small{display:block;font:8.5px/1.35 Inter,sans-serif;color:#4a2a1c;margin-top:3px}
+.sheet .s-star{color:#c8102e}
+`;
+function sheetHTML(P,kind){const bp=P.brand_profile;const secs=P.menu[kind];const money=c=>c==null?'':'$'+(c/100).toFixed(c%100?2:0);
+ const hours=P.hours.map(h=>h[0]+' '+h[1]).join(' · ');
+ return `<div class="sheet"><div class="s-frame"></div><div class="s-in">
+ <div class="s-hd">${bp.logo_url?`<img src="${bp.logo_url}" alt="${bp.name}" crossorigin="anonymous" onerror="this.outerHTML='<div class=s-logoTxt>${bp.name}</div>'">`:`<div class="s-logoTxt">${bp.name}</div>`}
+ <div class="s-tag"><span class="s-star">★</span> MUSIC VALLEY · EST. 1977 <span class="s-star">★</span></div>
+ <div class="s-ribbon">${kind==='food'?'Grub &amp; Grits':'Saloon Pours'}</div></div>
+ <div class="s-cols">${secs.map(s=>`<div class="s-sec"><h4>${s.section}</h4>${s.note?`<p class="s-nt">${s.note}</p>`:''}${s.items.map(it=>`<div class="s-it"><div class="s-ln"><span class="s-nm">${it.favorite?'<span class="s-fav">★ </span>':''}${it.name}</span>${it.price_cents?`<span class="s-dots"></span><span class="s-p">${money(it.price_cents)}</span>`:''}</div>${it.description?`<div class="s-d">${it.description}</div>`:''}</div>`).join('')}</div>`).join('')}</div>
+ <div class="s-ft"><b>${kind==='food'?'Order from your table · skip the line':'Ask your bartender for today\'s prices'}</b>
+ <small>Order from your phone at the Palace page, or with any bartender or server. ${bp.location} · ${bp.contact&&bp.contact.phone||''}<br>${hours}${kind==='food'?'<br>Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.':' · Please drink responsibly. 21+ with valid ID.'}</small></div>
+ </div></div>`}
+function fitSheets(root){(root||document).querySelectorAll('[data-sheet-host]').forEach(h=>{const s=h.firstElementChild;if(!s)return;const k=h.clientWidth/816;s.style.transform=`scale(${k})`;s.style.transformOrigin='0 0';h.style.height=(1056*k)+'px'})}
+
+(function(){const bp=PROFILE.brand_profile;
+ $('pCover').style.backgroundImage=`url(${bp.cover_url})`;$('pCover').style.backgroundPosition=`center ${bp.cover_focus}%`;
+ $('pLogo').src=bp.logo_url;$('pLogo').alt=bp.name;$('pName').textContent=bp.name;$('pRole').textContent=bp.default_role.toUpperCase();
+ $('pHandle').textContent=`@${bp.slug} · Music Valley, Nashville · ${bp.contact.phone}`;$('pHead').textContent=bp.headline;
+ $('pHl').innerHTML=bp.highlights.map(h=>`<span>${h}</span>`).join('');
+ $('pFriends').innerHTML=PROFILE.top_friends.map(f=>`<a class="fr" href="${f.url}"><i>CS</i>${f.name}</a>`).join('')+['Add a band','Add a band','Add a partner','Add a partner'].map(x=>`<span class="fr open"><i>+</i>${x}</span>`).join('');
+ $('pFollow').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'✓ Following':'+ Follow'});
+ $('mqgrid').innerHTML=PROFILE.events.map(ev=>`<div class="mq"><div class="board"><b>${ev.when}</b><span>${ev.title}</span></div></div>`).join('');
+ document.head.insertAdjacentHTML('beforeend',`<style>${SHEET_CSS}</style>`);
+ document.querySelectorAll('[data-sheet-host]').forEach(h=>h.innerHTML=sheetHTML(PROFILE,h.dataset.kind));
+ fitSheets();addEventListener('resize',()=>fitSheets());
+})();
 $('gcrown').innerHTML=`<svg viewBox="0 0 300 300" width="96" height="96">${ART.crown('#6b0f1f','#e0ad45')}</svg>`;
 
 const Z={el:null,svgs:[],i:0,z:1};
