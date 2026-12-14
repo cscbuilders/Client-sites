@@ -162,7 +162,7 @@ nav.scroll a:hover{color:var(--gold)}
   <div class="fdeal">
     <div>
       <div class="fgear" id="fgear"></div>
-      <div class="fcols" role="group" aria-label="Jacket look"><span>Look:</span><button type="button" data-lk="1" aria-pressed="true">B · Palace tour</button><button type="button" data-lk="0" aria-pressed="false">A · Headliner</button><button type="button" data-lk="2" aria-pressed="false">C · Road case</button></div>
+      <div class="fcols" role="group" aria-label="Jacket look"><span>Look:</span><button type="button" data-lk="0" aria-pressed="true">A · King of the Palace</button><button type="button" data-lk="1" aria-pressed="false">B · Road case</button><button type="button" data-lk="2" aria-pressed="false">C · All access</button></div>
       <div class="fcols" role="group" aria-label="Jacket color"><span>Jacket:</span><button type="button" data-fc="0" aria-pressed="true">Black, gold ink</button><button type="button" data-fc="1" aria-pressed="false">Red, cream ink</button><button type="button" data-fc="2" aria-pressed="false">Black, cream ink</button></div>
       <p class="fspec">Founder jacket: nylon satin baseball jacket, Palace crown on the left chest, Center Stage HQ badge on the right chest, Palace script and a scan-for-the-store code on the back. Founder hat: Palace crown embroidered on the front, Center Stage HQ badge on the back.</p>
     </div>
@@ -552,16 +552,32 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  const pic=(x,y,w,key)=>`<image href="${IMG[key]}" x="${x*480-w*240}" y="${y*480-w*240}" width="${w*480}" height="${w*480}"/>`;
  const pa=(x,y,w,key,ar,rot=0)=>{const W=w*480,H=W/ar;return `<image href="${IMG[key]}" x="${x*480-W/2}" y="${y*480-H/2}" width="${W}" height="${H}"${rot?` transform="rotate(${rot} ${x*480} ${y*480})"`:''}/>`};
  const ovr=(x,y,w,rot,inner)=>`<g transform="rotate(${rot} ${x*480} ${y*480})">${ov(x,y,w,inner)}</g>`;
+ const FRONT=c=>ov(.635,.33,.11,art('crownMark',c[1],c[2],'print',c[0]))+pa(.365,.335,.125,'cshq-wordmark',3.61);
+ const QR=(cx,cy,s,frame)=>`<rect x="${cx-s/2-5}" y="${cy-s/2-5}" width="${s+10}" height="${s+10}" rx="5" fill="${frame}"/>`+`<image href="${IMG['cshq-qr']}" x="${cx-s/2}" y="${cy-s/2}" width="${s}" height="${s}"/>`;
+ const rivets=(x,y,w,h,col)=>{let r='';for(let i=0;i<=6;i++){const px=x+8+i*(w-16)/6;r+=`<circle cx="${px}" cy="${y+3}" r="1.1" fill="${col}"/><circle cx="${px}" cy="${y+h-3}" r="1.1" fill="${col}"/>`}for(let i=1;i<6;i++){const py=y+8+i*(h-16)/6;r+=`<circle cx="${x+3}" cy="${py}" r="1.1" fill="${col}"/><circle cx="${x+w-3}" cy="${py}" r="1.1" fill="${col}"/>`}return r};
+ const corner=(x,y,sx,sy)=>`<path d="M${x} ${y+sy*11} V${y} H${x+sx*11}" fill="none" stroke="#e6e8ea" stroke-width="3.2" stroke-linejoin="round"/><circle cx="${x+sx*4}" cy="${y+sy*4}" r="1.6" fill="#8d9196"/>`;
  const LOOKS=[
-  {n:'A · Headliner',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: a "TAKE CENTER STAGE" gaffer-tape strip across the shoulders over the big CENTER STAGE HQ stencil, with a small scan code at the hem.',
-   f:c=>ov(.635,.33,.11,art('crownMark',c[1],c[2],'print',c[0]))+pa(.365,.335,.125,'cshq-wordmark',3.61),
-   b:c=>pa(.5,.222,.21,'cshq-tape',8.62,-4)+pa(.5,.322,.16,'cshq-stacked',1.226)+pic(.5,.435,.06,'cshq-qr')},
-  {n:'B · Palace tour',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: the Palace crown script with the TAKE CENTER STAGE tape strip under it and our scan code.',
-   f:c=>ov(.635,.33,.11,art('crownMark',c[1],c[2],'print',c[0]))+pa(.365,.335,.125,'cshq-wordmark',3.61),
-   b:c=>ov(.5,.30,.22,art('script',c[1],c[2],'print',c[0]))+pa(.5,.396,.2,'cshq-tape',8.62,4)+pic(.5,.44,.06,'cshq-qr')},
-  {n:'C · Road case',d:'Front: "Palace" script on the left chest, scan code patch on the right chest. Back: the full Center Stage HQ road case, printed in full color.',
-   f:c=>ov(.635,.33,.15,art('scriptWord',c[1],c[2],'print',c[0]))+pic(.365,.335,.075,'cshq-qr'),
-   b:c=>pa(.5,.32,.23,'cshq-roadcase',1)}];let lk=1;
+  {n:'A · King of the Palace',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: the whole back is a playing card, a cream King card with the Palace crown, "K" in the corners and our scan code big in the middle, framed in Palace red.',
+   f:FRONT,
+   b:c=>{const R='#9b1b25',G='#c9963a';return `<g><rect x="196" y="97.5" width="88" height="122" rx="7" fill="#f7eedb" stroke="${G}" stroke-width="1.6"/><rect x="200.5" y="102" width="79" height="113" rx="4" fill="none" stroke="${R}" stroke-width="1"/>
+   <text x="204.5" y="114" font-family="Rye,Georgia,serif" font-size="11.5" fill="${R}" text-anchor="middle">K</text>${ov(204.5/480,121/480,.03,art('crownMark',R,G,'print','#f7eedb'))}
+   <g transform="rotate(180 240 158.75)"><text x="204.5" y="114" font-family="Rye,Georgia,serif" font-size="11.5" fill="${R}" text-anchor="middle">K</text>${ov(204.5/480,121/480,.03,art('crownMark',R,G,'print','#f7eedb'))}</g>
+   ${ov(.5,.247,.05,art('crownMark',R,G,'print','#f7eedb'))}<text x="240" y="138" font-family="Yellowtail,cursive" font-size="19" fill="${R}" text-anchor="middle">Palace</text>
+   ${QR(240,170,46,R)}
+   <text x="240" y="203" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="5.6" letter-spacing="1.4" fill="${R}" text-anchor="middle">SCAN ME</text></g>`}},
+  {n:'B · Road case',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: the Palace crown script sitting on top of a road case, the TAKE CENTER STAGE tape across the lid, and our scan code big inside the case.',
+   f:FRONT,
+   b:c=>`${ov(.5,.218,.045,art('crownMark',c[1],c[2],'print',c[0]))}${ov(.5,.252,.10,art('scriptWord',c[1],c[2],'print',c[0]))}<g><rect x="197" y="133" width="86" height="86" rx="4" fill="#1d1d20" stroke="#b9bcc0" stroke-width="3.4"/><rect x="202" y="138" width="76" height="76" rx="2" fill="#141416" stroke="#5b5e63" stroke-width="1"/>${rivets(197,133,86,86,'#d0d3d6')}${corner(196,132,1,1)}${corner(284,132,-1,1)}${corner(196,220,1,-1)}${corner(284,220,-1,-1)}
+   ${pa(.5,145/480,.165,'cshq-tape',8.62,-3)}${QR(240,182,44,'#e0ad45')}</g>`},
+  {n:'C · All access',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: a backstage pass with a Palace red header, the Palace script, and our scan code big in the middle.',
+   f:FRONT,
+   b:c=>{const R='#9b1b25';return `<g><path d="M232 96 h16 v8 h-16z" fill="#b9bcc0"/><rect x="236" y="99" width="8" height="3" rx="1.5" fill="#1d1d20"/>
+   <rect x="198" y="104" width="84" height="115" rx="8" fill="#f7eedb" stroke="#e0ad45" stroke-width="1.6"/>
+   <path d="M198 112 a8 8 0 0 1 8 -8 h68 a8 8 0 0 1 8 8 v13 h-84z" fill="${R}"/><text x="240" y="120" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.6" fill="#f7eedb" text-anchor="middle">ALL ACCESS</text>
+   <text x="240" y="141" font-family="Yellowtail,cursive" font-size="17" fill="${R}" text-anchor="middle">Palace</text>
+   ${QR(240,174,44,'#1d1d20')}
+   <text x="240" y="208" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="5.2" letter-spacing="1" fill="#1d1d20" text-anchor="middle">CENTER STAGE HQ · FOUNDER</text>
+   <text x="240" y="215" font-family="Oswald,Inter,sans-serif" font-size="4.2" letter-spacing=".8" fill="${R}" text-anchor="middle">SCAN TO TAKE CENTER STAGE</text></g>`}}];let lk=0;
  function jacket(side){const c=FC[fc],img=B.satin.photo[c[0]][side],L=LOOKS[lk];
   const G=window.__guide?(side?'<rect x="184.8" y="96" width="110.4" height="124.8" fill="none" stroke="#0f0" stroke-width="1"/>':'<rect x="241" y="120" width="110.4" height="124.8" fill="none" stroke="#0f0"/><rect x="128.6" y="120" width="110.4" height="124.8" fill="none" stroke="#0ff"/>'):'';return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}, look ${L.n}"><image href="${IMG[img]}" width="480" height="480"/>${side?L.b(c):L.f(c)}${G}</svg>`}
  function hat(side){const g='#1a1718';const base=`<image href="${IMG[B.cap.img[side]]}" width="480" height="480" filter="url(#${fid(g)})"/>`;const s=B.cap.pl[side?'back':'front'];

@@ -578,11 +578,16 @@
     "style": "3610",
     "qty": 3,
     "looks": {
-     "A": "Headliner: Palace crown left chest, CS>HQ wordmark right chest; back: TAKE CENTER STAGE tape strip over the big CENTER STAGE HQ stencil, small scan code at hem",
-     "B": "Varsity: big slanted Palace script on the left front, CS>HQ wordmark right chest; back: Palace crown script with the tape strip underneath, small scan code at hem",
-     "C": "Road case: Palace script left chest, scan code patch right chest; back: full-color Center Stage HQ road case"
+     "A": "King of the Palace: back is a cream King playing card with the Palace crown, K corner indices and our scan code about 6 in, framed in Palace red",
+     "B": "Road case: Palace crown and script on top of a road case, TAKE CENTER STAGE tape across the lid, our scan code about 6 in inside the case",
+     "C": "All access: backstage pass with a Palace red ALL ACCESS header, Palace script and our scan code about 6 in"
     },
-    "default_look": "A"
+    "default_look": "A",
+    "front": "Palace crown left chest (about 6 in), CS>HQ wordmark right chest (about 6 in)",
+    "back_print_max_in": [
+     13.5,
+     15
+    ]
    },
    {
     "item": "Founder dad hat",
