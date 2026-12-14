@@ -557,14 +557,14 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  const rivets=(x,y,w,h,col)=>{let r='';for(let i=0;i<=6;i++){const px=x+8+i*(w-16)/6;r+=`<circle cx="${px}" cy="${y+3}" r="1.1" fill="${col}"/><circle cx="${px}" cy="${y+h-3}" r="1.1" fill="${col}"/>`}for(let i=1;i<6;i++){const py=y+8+i*(h-16)/6;r+=`<circle cx="${x+3}" cy="${py}" r="1.1" fill="${col}"/><circle cx="${x+w-3}" cy="${py}" r="1.1" fill="${col}"/>`}return r};
  const corner=(x,y,sx,sy)=>`<path d="M${x} ${y+sy*11} V${y} H${x+sx*11}" fill="none" stroke="#e6e8ea" stroke-width="3.2" stroke-linejoin="round"/><circle cx="${x+sx*4}" cy="${y+sy*4}" r="1.6" fill="#8d9196"/>`;
  const LOOKS=[
-  {n:'A · King of the Palace',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: the whole back is a playing card, a cream King card with the Palace crown, "K" in the corners and our scan code big in the middle, framed in Palace red.',
+  {n:'A · King of the Palace',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: a jumbo cream King playing card filling the full 13.5 x 15 in back print, with the Palace crown, "K" in the corners and our scan code about 6.5 in, framed in Palace red.',
    f:FRONT,
-   b:c=>{const R='#9b1b25',G='#c9963a';return `<g><rect x="196" y="97.5" width="88" height="122" rx="7" fill="#f7eedb" stroke="${G}" stroke-width="1.6"/><rect x="200.5" y="102" width="79" height="113" rx="4" fill="none" stroke="${R}" stroke-width="1"/>
-   <text x="204.5" y="114" font-family="Rye,Georgia,serif" font-size="11.5" fill="${R}" text-anchor="middle">K</text>${ov(204.5/480,121/480,.03,art('crownMark',R,G,'print','#f7eedb'))}
-   <g transform="rotate(180 240 158.75)"><text x="204.5" y="114" font-family="Rye,Georgia,serif" font-size="11.5" fill="${R}" text-anchor="middle">K</text>${ov(204.5/480,121/480,.03,art('crownMark',R,G,'print','#f7eedb'))}</g>
-   ${ov(.5,.247,.05,art('crownMark',R,G,'print','#f7eedb'))}<text x="240" y="138" font-family="Yellowtail,cursive" font-size="19" fill="${R}" text-anchor="middle">Palace</text>
-   ${QR(240,170,46,R)}
-   <text x="240" y="203" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="5.6" letter-spacing="1.4" fill="${R}" text-anchor="middle">SCAN ME</text></g>`}},
+   b:c=>{const R='#9b1b25',G='#c9963a',P='#f7eedb',x=185.5,y=96.5,w=109,h=123.5,cx=240,K=(px,py)=>`<text x="${px}" y="${py}" font-family="Rye,Georgia,serif" font-size="13" fill="${R}" text-anchor="middle">K</text>${ov(px/480,(py+9)/480,.032,art('crownMark',R,G,'print',P))}`;
+   return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${P}" stroke="${G}" stroke-width="1.8"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="5" fill="none" stroke="${R}" stroke-width="1.1"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="4" fill="none" stroke="${G}" stroke-width=".5"/>
+   ${K(x+14,y+19)}<g transform="rotate(180 ${cx} ${y+h/2})">${K(x+14,y+19)}</g>
+   ${ov(.5,(y+17)/480,.055,art('crownMark',R,G,'print',P))}<text x="${cx}" y="${y+40}" font-family="Yellowtail,cursive" font-size="21" fill="${R}" text-anchor="middle">Palace</text>
+   ${QR(cx,y+76,54,R)}
+   <text x="${cx}" y="${y+h-11}" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="6" letter-spacing="1.6" fill="${R}" text-anchor="middle">SCAN ME</text></g>`}},
   {n:'B · Road case',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: the Palace crown script sitting on top of a road case, the TAKE CENTER STAGE tape across the lid, and our scan code big inside the case.',
    f:FRONT,
    b:c=>`${ov(.5,.218,.045,art('crownMark',c[1],c[2],'print',c[0]))}${ov(.5,.252,.10,art('scriptWord',c[1],c[2],'print',c[0]))}<g><rect x="197" y="133" width="86" height="86" rx="4" fill="#1d1d20" stroke="#b9bcc0" stroke-width="3.4"/><rect x="202" y="138" width="76" height="76" rx="2" fill="#141416" stroke="#5b5e63" stroke-width="1"/>${rivets(197,133,86,86,'#d0d3d6')}${corner(196,132,1,1)}${corner(284,132,-1,1)}${corner(196,220,1,-1)}${corner(284,220,-1,-1)}
