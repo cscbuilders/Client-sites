@@ -29,5 +29,6 @@ scan-for-the-store code on back; 3610 has no sleeve print spot) and three dad ha
 badge back) at cost. Offer terms live in profile.json `founding_offer`. The QR is the CSHQ
 "scan for the store" code, which goes to previews.centerstagehq.app/go.
 Print-size rule for the 3610 jacket: each spot (left chest, right chest, back) is max 13.5" x 15".
-In the 480px mockup a size L torso is ~200px wide, so 13.5" = 0.23 and 15" = 0.26 of the frame.
+Scale (rechecked Dec 13): ~11.6 px/in in the 480px mockup (size L, conservative: visible width vs ~25" chest;
+collar-to-hem length gives ~14 px/in). So 13.5" = 157px and 15" = 174px; back box x 161.5-318.5, y 81-255.
 Set window.__guide=1 and call __drawFounders() to show the print boxes.

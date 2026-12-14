@@ -557,14 +557,13 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  const rivets=(x,y,w,h,col)=>{let r='';for(let i=0;i<=6;i++){const px=x+8+i*(w-16)/6;r+=`<circle cx="${px}" cy="${y+3}" r="1.1" fill="${col}"/><circle cx="${px}" cy="${y+h-3}" r="1.1" fill="${col}"/>`}for(let i=1;i<6;i++){const py=y+8+i*(h-16)/6;r+=`<circle cx="${x+3}" cy="${py}" r="1.1" fill="${col}"/><circle cx="${x+w-3}" cy="${py}" r="1.1" fill="${col}"/>`}return r};
  const corner=(x,y,sx,sy)=>`<path d="M${x} ${y+sy*11} V${y} H${x+sx*11}" fill="none" stroke="#e6e8ea" stroke-width="3.2" stroke-linejoin="round"/><circle cx="${x+sx*4}" cy="${y+sy*4}" r="1.6" fill="#8d9196"/>`;
  const LOOKS=[
-  {n:'A · King of the Palace',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: a jumbo cream King playing card filling the full 13.5 x 15 in back print, with the Palace crown, "K" in the corners and our scan code about 6.5 in, framed in Palace red.',
+  {n:'A · King of the Palace',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: a jumbo cream King playing card filling the full 13.5 x 15 in back print, with the Palace crown, "K" in the corners and our scan code about 7 in, framed in Palace red.',
    f:FRONT,
-   b:c=>{const R='#9b1b25',G='#c9963a',P='#f7eedb',x=185.5,y=96.5,w=109,h=123.5,cx=240,K=(px,py)=>`<text x="${px}" y="${py}" font-family="Rye,Georgia,serif" font-size="13" fill="${R}" text-anchor="middle">K</text>${ov(px/480,(py+9)/480,.032,art('crownMark',R,G,'print',P))}`;
-   return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${P}" stroke="${G}" stroke-width="1.8"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="5" fill="none" stroke="${R}" stroke-width="1.1"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="4" fill="none" stroke="${G}" stroke-width=".5"/>
-   ${K(x+14,y+19)}<g transform="rotate(180 ${cx} ${y+h/2})">${K(x+14,y+19)}</g>
-   ${ov(.5,(y+17)/480,.055,art('crownMark',R,G,'print',P))}<text x="${cx}" y="${y+40}" font-family="Yellowtail,cursive" font-size="21" fill="${R}" text-anchor="middle">Palace</text>
-   ${QR(cx,y+76,54,R)}
-   <text x="${cx}" y="${y+h-11}" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="6" letter-spacing="1.6" fill="${R}" text-anchor="middle">SCAN ME</text></g>`}},
+   b:c=>{const R='#9b1b25',G='#c9963a',P='#f7eedb',x=162,y=82,w=156,h=173,cx=240,K=(px,py)=>`<text x="${px}" y="${py}" font-family="Rye,Georgia,serif" font-size="18" fill="${R}" text-anchor="middle">K</text>${ov(px/480,(py+12)/480,.045,art('crownMark',R,G,'print',P))}`;
+   return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="${P}" stroke="${G}" stroke-width="2.4"/><rect x="${x+7}" y="${y+7}" width="${w-14}" height="${h-14}" rx="7" fill="none" stroke="${R}" stroke-width="1.5"/><rect x="${x+11}" y="${y+11}" width="${w-22}" height="${h-22}" rx="5" fill="none" stroke="${G}" stroke-width=".7"/>
+   ${K(x+20,y+27)}<g transform="rotate(180 ${cx} ${y+h/2})">${K(x+20,y+27)}</g>
+   ${ov(.5,(y+25)/480,.08,art('crownMark',R,G,'print',P))}<text x="${cx}" y="${y+60}" font-family="Yellowtail,cursive" font-size="31" fill="${R}" text-anchor="middle">Palace</text>
+   ${QR(cx,y+112,78,R)}</g>`}},
   {n:'B · Road case',d:'Front: Palace crown on the left chest, CS▸HQ wordmark on the right chest. Back: the Palace crown script sitting on top of a road case, the TAKE CENTER STAGE tape across the lid, and our scan code big inside the case.',
    f:FRONT,
    b:c=>`${ov(.5,.218,.045,art('crownMark',c[1],c[2],'print',c[0]))}${ov(.5,.252,.10,art('scriptWord',c[1],c[2],'print',c[0]))}<g><rect x="197" y="133" width="86" height="86" rx="4" fill="#1d1d20" stroke="#b9bcc0" stroke-width="3.4"/><rect x="202" y="138" width="76" height="76" rx="2" fill="#141416" stroke="#5b5e63" stroke-width="1"/>${rivets(197,133,86,86,'#d0d3d6')}${corner(196,132,1,1)}${corner(284,132,-1,1)}${corner(196,220,1,-1)}${corner(284,220,-1,-1)}
@@ -579,7 +578,7 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
    <text x="240" y="208" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="5.2" letter-spacing="1" fill="#1d1d20" text-anchor="middle">CENTER STAGE HQ · FOUNDER</text>
    <text x="240" y="215" font-family="Oswald,Inter,sans-serif" font-size="4.2" letter-spacing=".8" fill="${R}" text-anchor="middle">SCAN TO TAKE CENTER STAGE</text></g>`}}];let lk=0;
  function jacket(side){const c=FC[fc],img=B.satin.photo[c[0]][side],L=LOOKS[lk];
-  const G=window.__guide?(side?'<rect x="184.8" y="96" width="110.4" height="124.8" fill="none" stroke="#0f0" stroke-width="1"/>':'<rect x="241" y="120" width="110.4" height="124.8" fill="none" stroke="#0f0"/><rect x="128.6" y="120" width="110.4" height="124.8" fill="none" stroke="#0ff"/>'):'';return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}, look ${L.n}"><image href="${IMG[img]}" width="480" height="480"/>${side?L.b(c):L.f(c)}${G}</svg>`}
+  const G=window.__guide?(side?'<rect x="161.5" y="81" width="157" height="174" fill="none" stroke="#0f0" stroke-width="1"/>':'<rect x="241" y="120" width="110.4" height="124.8" fill="none" stroke="#0f0"/><rect x="128.6" y="120" width="110.4" height="124.8" fill="none" stroke="#0ff"/>'):'';return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}, look ${L.n}"><image href="${IMG[img]}" width="480" height="480"/>${side?L.b(c):L.f(c)}${G}</svg>`}
  function hat(side){const g='#1a1718';const base=`<image href="${IMG[B.cap.img[side]]}" width="480" height="480" filter="url(#${fid(g)})"/>`;const s=B.cap.pl[side?'back':'front'];
   const o=side?pic(s[1],s[2],s[3]*.9,'cshq-badge'):ov(s[1],s[2],s[3],art('crown','#e0ad45','#f4e6cf','emb',g));
   return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder hat ${side?'back':'front'}">${base}${o}</svg>`}
