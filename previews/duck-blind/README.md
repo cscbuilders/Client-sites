@@ -14,3 +14,5 @@ Built Dec 13, 2026 with the client-merch-store system, replacing the Dec 12 Lova
 - Placement uses the calibrated `B` table untouched. Every card was screenshot-checked front and back, desktop and phone, zero console errors.
 
 Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json src/brand.json index.html`
+
+- Dec 13 audit: every design passes shared/merch-audit/audit_art.py (FAILS: 0). No tilts, all centered, no cut-off text. Old first-pass designs deleted.

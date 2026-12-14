@@ -100,8 +100,8 @@ nav.scroll a:hover{color:var(--gold)}
 .menuband{background:linear-gradient(180deg,var(--paper),var(--alt))}
 .mwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
 @media(max-width:860px){.mwrap{grid-template-columns:1fr}}
-.lodge{position:relative;display:block;width:100%;text-align:left;cursor:pointer;border:0;padding:0;background:none;color:inherit;transform:rotate(-1.2deg);transition:transform .25s}
-.lodge:hover{transform:rotate(0) scale(1.01)}
+.lodge{position:relative;display:block;width:100%;text-align:left;cursor:pointer;border:0;padding:0;background:none;color:inherit;transition:transform .25s}
+.lodge:hover{transform:scale(1.01)}
 .sheet{background:#1b2416;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(120% 80% at 50% 0%,#2a3a21,#141b10);color:#f3e7a6;border-radius:10px;padding:26px 26px 22px;border:3px solid #569c44;box-shadow:0 0 0 6px #0b0e09,0 0 0 8px #569c44,0 24px 40px rgba(0,0,0,.45);font-family:Oswald,Inter,sans-serif}
 .sheet .mh{text-align:center;border-bottom:2px dashed #569c44;padding-bottom:12px;margin-bottom:12px}
 .sheet .mh i{font-family:Sacramento,cursive;font-style:normal;font-size:40px;line-height:1;display:block}
@@ -378,7 +378,7 @@ footer b{color:#f3e7a6}
 const RAW=__IMGS__;
 const IMG={};for(const k in RAW){const b=atob(RAW[k].split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:'image/png'}))}
 __ART__
-const BRAND=__BRAND__;
+const BRAND=__BRAND__;window.__ART=ART;
 const DES=[
  ['Logos','logo','Duck Blind sign (the bar\'s own logo)'],['Logos','logoPlate','Duck Blind sign on a black plate'],['Logos','drakeBadge','Drake badge'],
  ['Graphics','duckedUp','Get Ducked Up'],['Graphics','tailgate','Tailgate King'],['Graphics','camoBlock','Camo block letters'],['Graphics','westEnd','West End Edition'],['Graphics','houseDivided','House Divided'],
