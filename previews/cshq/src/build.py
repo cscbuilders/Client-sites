@@ -1,16 +1,20 @@
 import json, base64
 G=json.load(open('/home/claude/palace/assets/garments.json'))
 u=lambda p:'data:image/png;base64,'+base64.b64encode(open(p,'rb').read()).decode()
-A={'badge':(u('/home/claude/catalog/badge.png'),u('/home/claude/catalog/badge_dark.png')),
-   'wide':(u('wide.png'),None),
-   'word':(u('wordmark.png'),u('wordmark_dark.png'))}
-BACK=(u('back_light.png'),u('back_dark.png'))
+from PIL import Image as _I
+def art(p):
+    im=_I.open(p); return (u(p),im.width/im.height)
+A={'badge':(art('a_badge.png'),art('a_badge_d.png')),
+   'wide':(art('a_wide.png'),art('a_wide_d.png')),
+   'word':(art('a_word.png'),art('a_word_d.png'))}
+BACK=(art('a_back.png'),art('a_back_d.png'))
 LOGO=u('/mnt/user-data/uploads/5a3f3fe2-image.png')
 C={'black':('Black','#1a1718'),'white':('White','#f4f4f2'),'heather':('Grey heather','#9a9a9a'),'army':('Army','#5b5a3c'),'char':('Charcoal','#4b4b4f'),'navy':('Navy','#1b2440')}
-B={'tee':(['tee-front','tee-back'],[.5,.42,.40],[.5,.40,.42]),
-   'long':(['longsleeve-front','longsleeve-back'],[.5,.42,.40],[.5,.40,.40]),
-   'hood':(['hoodie-front','hoodie-back'],[.5,.46,.36],[.5,.45,.48]),
-   'jkt':(['jacket-front','jacket-back'],[.655,.34,.13],[.5,.44,.42])}
+# boxes: (cx, top, maxW, maxH) as fractions of the 480px frame
+B={'tee':(['tee-front','tee-back'],(.502,.27,.30,.34),(.503,.235,.34,.44)),
+   'long':(['longsleeve-front','longsleeve-back'],(.501,.25,.30,.34),(.496,.235,.34,.44)),
+   'hood':(['hoodie-front','hoodie-back'],(.504,.335,.26,.22),(.496,.33,.38,.44)),
+   'jkt':(['jacket-front','jacket-back'],(.665,.29,.11,.10),(.505,.235,.38,.44))}
 GAR=[('tee','Heavyweight Tee',['black','white']),('long','Long Sleeve Tee',['black','heather']),('hood','Pullover Hoodie',['black','heather']),('jkt','Lightweight Bomber',['black','army'])]
 LOGOS=[('badge','The CSHQ Badge','The square stage-plate badge with the sound-wave C and lightning Q.'),
        ('word','The Rock-On Wordmark','CENTER STAGE HQ with the rock-on hand in the A, straight off the road case.'),
@@ -21,18 +25,15 @@ def filt(h):
     n=int(h[1:],16)
     return (f'<filter id="g{h[1:]}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb({n>>16},{(n>>8)&255},{n&255})" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>')
 def view(g,side,col,logo):
-    imgs,fs,bs=B[g]; h=C[col][1]; light=lum(h)>.6; W=480
-    if side==0:
-        cx,cy,w=fs
-        if logo=='badge' and g=='jkt': pass
-        src=A[logo][1] if (light and A[logo][1]) else A[logo][0]
-        if logo=='wide' and light: bg=True
-        else: bg=False
-    else:
-        cx,cy,w=bs; src=BACK[1] if light else BACK[0]; bg=False
-    ww=w*W; x=cx*W-ww/2; y=cy*W-ww/2
-    under=f'<rect x="{x-6:.0f}" y="{y+ww*.22:.0f}" width="{ww+12:.0f}" height="{ww*.56:.0f}" rx="10" fill="#0b0b0c"/>' if bg else ''
-    return f'<svg viewBox="0 0 480 480" role="img" aria-label="{C[col][0]} {g} {"front" if side==0 else "back"}"><use href="#{imgs[side]}" filter="url(#g{h[1:]})"/>{under}<image href="{src}" x="{x:.1f}" y="{y:.1f}" width="{ww:.1f}" height="{ww:.1f}"/></svg>'
+    imgs,fbox,bbox=B[g]; h=C[col][1]; light=lum(h)>.6; W=480
+    box=fbox if side==0 else bbox
+    if side==0 and logo=='wide': box={'tee':(.502,.29,.36,.3),'long':(.501,.27,.36,.3),'hood':(.504,.345,.30,.2),'jkt':(.645,.30,.19,.10)}[g]
+    (src,ar)=(A[logo][1] if light else A[logo][0]) if side==0 else (BACK[1] if light else BACK[0])
+    cx,top,mw,mh=box
+    w=mw; hh=w/ar
+    if hh>mh: hh=mh; w=hh*ar
+    x=(cx-w/2)*W; y=top*W
+    return f'<svg viewBox="0 0 480 480" role="img" aria-label="{C[col][0]} {g} {"front" if side==0 else "back"}"><use href="#{imgs[side]}" filter="url(#g{h[1:]})"/><image href="{src}" x="{x:.1f}" y="{y:.1f}" width="{w*W:.1f}" height="{hh*W:.1f}" preserveAspectRatio="none"/></svg>'
 cards=[]
 for lk,lt,ld in LOGOS:
     items=''
