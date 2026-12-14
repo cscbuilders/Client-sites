@@ -93,7 +93,7 @@ document.querySelectorAll('.item').forEach(it=>{
       A(it,{y:-18,scale:1.045,transformPerspective:1100},heavy);if(!it._recent())setTimeout(()=>it.classList.contains('hot')&&it._spin(),180);A(glow,{opacity:1},{duration:.9,ease});A(bleed,{opacity:1,scaleX:1.35,scaleY:1.2,y:14},{duration:1.1,ease});sweep(it)});
     it.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||tr)return;tr=requestAnimationFrame(()=>{tr=0;
       const r=it.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
-      A(it,{rotateX:-dy*8,rotateY:dx*10},soft);A(bleed,{x:dx*-30},soft)})});
+      A(it,{rotateX:-dy*8,rotateY:dx*10},soft);const vr=views.getBoundingClientRect();views.style.setProperty('--mx',(e.clientX-vr.left)+'px');views.style.setProperty('--my',(e.clientY-vr.top)+'px');A(bleed,{x:dx*-30},soft)})});
     it.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;it.classList.remove('hot');
       A(it,{y:0,scale:1,rotateX:0,rotateY:0},heavy);A(glow,{opacity:0},{duration:1.1,ease});A(bleed,{opacity:.75,scaleX:1,scaleY:1,y:0,x:0},{duration:1.2,ease})});
   }

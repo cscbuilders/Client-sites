@@ -19,15 +19,19 @@ js=open(os.path.join(here,'cinematic.js')).read()
 
 h=re.sub(r'<style>.*?</style>',lambda m:'<style>'+css+'</style><script>document.documentElement.classList.add("js")</script><script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>',h,count=1,flags=re.S)
 
-pat=re.compile(r'<image href="(data:image/png;base64,[A-Za-z0-9+/=]+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" preserveAspectRatio="none"/>')
+pat=re.compile(r'<image href="(data:image/(?:png|jpeg);base64,[A-Za-z0-9+/=]+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" preserveAspectRatio="none"/>')
 ids={}; n=[0]
+def glint(x,y,w,h):
+    r=max(5,min(w,h)*.13); gx=x+w*.9; gy=y+h*.1
+    return (f'<path class="glint" d="M{gx:.1f},{gy-r:.1f} Q{gx:.1f},{gy:.1f} {gx+r:.1f},{gy:.1f} Q{gx:.1f},{gy:.1f} {gx:.1f},{gy+r:.1f} '
+            f'Q{gx:.1f},{gy:.1f} {gx-r:.1f},{gy:.1f} Q{gx:.1f},{gy:.1f} {gx:.1f},{gy-r:.1f}Z"/>')
 def rep(m):
     d,x,y,w,hh=m.groups()
     if d not in ids: ids[d]=f'lg{len(ids)}'
     k=ids[d]; n[0]+=1; mid=f'm{n[0]}'; W=float(w)
     return (f'<use href="#{k}" x="{x}" y="{y}" width="{w}" height="{hh}" filter="url(#raise)"/>'
             f'<mask id="{mid}" maskUnits="userSpaceOnUse" style="mask-type:alpha"><use href="#{k}" x="{x}" y="{y}" width="{w}" height="{hh}"/></mask>'
-            f'<g mask="url(#{mid})" style="mix-blend-mode:screen"><rect class="sheen" x="{float(x)-2*W:.1f}" y="{y}" width="{3*W:.1f}" height="{hh}" fill="url(#sheenG)"/></g>')
+            f'<g mask="url(#{mid})" style="mix-blend-mode:screen"><rect class="sheen{' photo' if d.startswith('data:image/jpeg') else ''}" x="{float(x)-2*W:.1f}" y="{y}" width="{3*W:.1f}" height="{hh}" fill="url(#sheenG)"/></g>'+glint(float(x),float(y),W,float(hh)))
 h=pat.sub(rep,h)
 
 defs=''.join(f'<symbol id="{k}" viewBox="0 0 100 100" preserveAspectRatio="none"><image href="{d}" width="100" height="100" preserveAspectRatio="none"/></symbol>' for d,k in ids.items())

@@ -134,9 +134,24 @@ animation:halo 4.8s ease-in-out var(--d,0s) infinite}
 .sheen{animation:sheen 7.5s cubic-bezier(.45,0,.2,1) var(--d,0s) infinite}
 @keyframes sheen{0%{transform:translateX(0)}38%,100%{transform:translateX(66.667%)}}
 
+/* softer sweep on full-color photo art */
+.sheen.photo{opacity:.38}
+/* star glint at the end of each logo sweep */
+.glint{fill:#fffaf0;transform-box:fill-box;transform-origin:center;opacity:0;filter:drop-shadow(0 0 3px #ffd75a) drop-shadow(0 0 8px rgba(245,197,24,.8));
+animation:glint 7.5s ease-out var(--d,0s) infinite}
+@keyframes glint{0%,30%{opacity:0;transform:scale(0) rotate(0)}35%{opacity:1;transform:scale(1.15) rotate(45deg)}42%,100%{opacity:0;transform:scale(0) rotate(90deg)}}
+/* light that follows the mouse across the garment */
+.views::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .7s var(--ease);mix-blend-mode:screen;
+background:radial-gradient(200px circle at var(--mx,50%) var(--my,40%),rgba(255,232,170,.20),rgba(245,197,24,.06) 45%,transparent 70%)}
+.item.hot .views::after{opacity:1}
+/* gold light sweep across section titles */
+.lh h2{background:linear-gradient(100deg,#f3f3ee 0%,#f3f3ee 40%,#fff3c4 46%,#f5c518 50%,#fff3c4 54%,#f3f3ee 60%,#f3f3ee 100%);background-size:320% 100%;background-position:115% 0;
+-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:h2sweep 12s var(--slow) 1.2s infinite}
+@keyframes h2sweep{0%{background-position:115% 0}22%,100%{background-position:-15% 0}}
+
 /* reveal fallback if the motion library can't load */
 .js .lh,.js .item{opacity:0;animation:fbIn 1s var(--ease) 2.2s forwards}
 
 @media (max-width:640px){.grid{grid-template-columns:1fr;gap:26px}.hero{padding:56px 6vw 44px;min-height:auto}.beam{width:90vw}.item{padding:9px 9px 12px}}
-@media (prefers-reduced-motion:reduce){.leak{opacity:.9}*,*::before,*::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.lh h2{color:var(--cr);-webkit-text-fill-color:var(--cr);background:none}.glint{display:none}.leak{opacity:.9}*,*::before,*::after{animation:none!important;transition:none!important}
 .js .item,.js .lh,.js .hero h1,.js .hero .kick,.js .hero p{opacity:1}.beam{transform:none}}
