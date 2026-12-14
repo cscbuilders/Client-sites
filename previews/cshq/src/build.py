@@ -1,0 +1,54 @@
+import json, base64
+G=json.load(open('/home/claude/palace/assets/garments.json'))
+u=lambda p:'data:image/png;base64,'+base64.b64encode(open(p,'rb').read()).decode()
+A={'badge':(u('/home/claude/catalog/badge.png'),u('/home/claude/catalog/badge_dark.png')),
+   'wide':(u('wide.png'),None),
+   'word':(u('wordmark.png'),u('wordmark_dark.png'))}
+BACK=(u('back_light.png'),u('back_dark.png'))
+LOGO=u('/mnt/user-data/uploads/5a3f3fe2-image.png')
+C={'black':('Black','#1a1718'),'white':('White','#f4f4f2'),'heather':('Grey heather','#9a9a9a'),'army':('Army','#5b5a3c'),'char':('Charcoal','#4b4b4f'),'navy':('Navy','#1b2440')}
+B={'tee':(['tee-front','tee-back'],[.5,.42,.40],[.5,.40,.42]),
+   'long':(['longsleeve-front','longsleeve-back'],[.5,.42,.40],[.5,.40,.40]),
+   'hood':(['hoodie-front','hoodie-back'],[.5,.46,.36],[.5,.45,.48]),
+   'jkt':(['jacket-front','jacket-back'],[.655,.34,.13],[.5,.44,.42])}
+GAR=[('tee','Heavyweight Tee',['black','white']),('long','Long Sleeve Tee',['black','heather']),('hood','Pullover Hoodie',['black','heather']),('jkt','Lightweight Bomber',['black','army'])]
+LOGOS=[('badge','The CSHQ Badge','The square stage-plate badge with the sound-wave C and lightning Q.'),
+       ('word','The Rock-On Wordmark','CENTER STAGE HQ with the rock-on hand in the A, straight off the road case.'),
+       ('wide','The Home Base Logo','The badge with CENTER STAGE HQ and "Your home base."')]
+def lum(h):
+    n=int(h[1:],16);return (.3*(n>>16)+.59*((n>>8)&255)+.11*(n&255))/255
+def filt(h):
+    n=int(h[1:],16)
+    return (f'<filter id="g{h[1:]}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="s"><feFuncR type="linear" slope="1.41"/><feFuncG type="linear" slope="1.41"/><feFuncB type="linear" slope="1.41"/></feComponentTransfer><feFlood flood-color="rgb({n>>16},{(n>>8)&255},{n&255})" result="f"/><feComposite in="f" in2="s" operator="arithmetic" k1="0.92" k2="0" k3="0.22" k4="-0.18" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>')
+def view(g,side,col,logo):
+    imgs,fs,bs=B[g]; h=C[col][1]; light=lum(h)>.6; W=480
+    if side==0:
+        cx,cy,w=fs
+        if logo=='badge' and g=='jkt': pass
+        src=A[logo][1] if (light and A[logo][1]) else A[logo][0]
+        if logo=='wide' and light: bg=True
+        else: bg=False
+    else:
+        cx,cy,w=bs; src=BACK[1] if light else BACK[0]; bg=False
+    ww=w*W; x=cx*W-ww/2; y=cy*W-ww/2
+    under=f'<rect x="{x-6:.0f}" y="{y+ww*.22:.0f}" width="{ww+12:.0f}" height="{ww*.56:.0f}" rx="10" fill="#0b0b0c"/>' if bg else ''
+    return f'<svg viewBox="0 0 480 480" role="img" aria-label="{C[col][0]} {g} {"front" if side==0 else "back"}"><use href="#{imgs[side]}" filter="url(#g{h[1:]})"/>{under}<image href="{src}" x="{x:.1f}" y="{y:.1f}" width="{ww:.1f}" height="{ww:.1f}"/></svg>'
+cards=[]
+for lk,lt,ld in LOGOS:
+    items=''
+    for g,gn,cols in GAR:
+        vs=''.join(f'<div class="cw" data-c="{i}"{" hidden" if i else ""}><div class="fb"><div>{view(g,0,c,lk)}<span>Front</span></div><div>{view(g,1,c,lk)}<span>Back</span></div></div></div>' for i,c in enumerate(cols))
+        sw=''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}" data-c="{i}" aria-label="{C[c][0]}"><i style="background:{C[c][1]}"></i></button>' for i,c in enumerate(cols))
+        items+=f'<article class="item"><div class="views">{vs}</div><div class="meta"><h4>{gn}</h4><div class="sw">{sw}</div></div><button class="soon" type="button">Coming soon</button></article>'
+    cards.append(f'<section class="logo"><div class="lh"><h2>{lt}</h2><p>{ld}</p></div><div class="grid">{items}</div></section>')
+used=sorted({C[c][1] for _,_,cols in GAR for c in cols})
+defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+''.join(f'<image id="{k}" href="{G[k]}" width="480" height="480"/>' for k in ['tee-front','tee-back','longsleeve-front','longsleeve-back','hoodie-front','hoodie-back','jacket-front','jacket-back'])+''.join(filt(h) for h in used)+'</defs></svg>'
+css=open('style.css').read()
+html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Center Stage HQ Merch</title><meta name="description" content="Official Center Stage HQ merch: tees, long sleeves, hoodies and bombers."><style>{css}</style></head><body>{defs}
+<header class="top"><img src="{LOGO}" alt="Center Stage HQ"></header>
+<section class="hero"><p class="kick">Official merch</p><h1>Take Center Stage</h1><p>Three logos, four garments. Every back carries the code that brought you here, so every shirt sends the next fan home base.</p></section>
+{''.join(cards)}
+<footer class="ft"><p>Center Stage HQ · Nashville, Tennessee · centerstagehq.app</p></footer>
+<script>document.querySelectorAll('.item').forEach(it=>it.querySelector('.sw').addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;it.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));it.querySelectorAll('.cw').forEach(v=>v.hidden=v.dataset.c!==b.dataset.c)}}))</script>
+</body></html>'''
+open('index.html','w').write(html); print(len(html))
