@@ -104,7 +104,7 @@ nav.scroll a:hover{color:var(--gold)}
     <div class="friends"><h3>TOP FRIENDS &amp; PARTNERS</h3><div class="frow" id="pFriends"></div></div>
   </div>
 </header>
-<nav class="ptabs" aria-label="Page sections"><a href="#feat">Merch</a><a href="#menu">Menu</a><a href="#events">This week</a><a href="#instock">In stock</a><a href="#studio">Merch studio</a><a href="#shop">Collection</a><a href="#story">Our story</a></nav>
+<nav class="ptabs" aria-label="Page sections"><a href="#feat">Merch</a><a href="#founders">Founding deal</a><a href="#menu">Menu</a><a href="#events">This week</a><a href="#instock">In stock</a><a href="#studio">Merch studio</a><a href="#shop">Collection</a><a href="#story">Our story</a></nav>
 
 <section class="feat band" id="feat"><div class="wrap">
   <h2>Wear the Palace</h2>
@@ -130,6 +130,58 @@ nav.scroll a:hover{color:var(--gold)}
 .two{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;font-size:14px;color:#ecd2bd}
 .two span{border:1px solid rgba(240,217,196,.4);border-radius:999px;padding:6px 12px}
 </style>
+<style>
+.found{background:linear-gradient(180deg,#1a0408,#3d0812);color:#f7ecdc}
+.found h2{font-size:clamp(28px,4vw,42px);color:#fff4e0}
+.found .kick{display:inline-block;font:700 12px Oswald,Inter,sans-serif;letter-spacing:.24em;color:#2a0d12;background:var(--gold);border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.found .lead{color:#e3c8b4;max-width:46em}
+.fdeal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+@media(max-width:860px){.fdeal{grid-template-columns:1fr}}
+.fgear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgear .gs{background:#f3ece2;border-radius:16px;overflow:hidden;aspect-ratio:1;position:relative}
+.fgear .gs svg{width:100%;height:100%;display:block}
+.fgear .gs span{position:absolute;left:10px;top:10px;font:700 12px Inter,sans-serif;background:rgba(42,13,18,.85);color:#fff4e0;border-radius:999px;padding:4px 10px}
+.fcols{display:flex;gap:8px;align-items:center;margin:12px 0 4px;flex-wrap:wrap;color:#e3c8b4;font-size:14px}
+.fcols button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #7a3a44;background:transparent;color:#f7ecdc;font-weight:600}
+.fcols button[aria-pressed=true]{background:var(--gold);color:#2a0d12;border-color:var(--gold)}
+.fbox{background:#fff8ea;color:#2a0d12;border-radius:18px;padding:22px;border-top:6px solid var(--gold)}
+.fbox h3{font-size:24px;margin-bottom:6px}
+.fbox .price{font:700 40px Oswald,Inter,sans-serif;color:#9b1b25;line-height:1}
+.fbox .was{color:#6e5257;font-size:14px;margin:4px 0 14px}
+.fbox ul{margin:0 0 14px;padding-left:20px}
+.fbox li{margin:4px 0}
+.fbox .ask{background:#f3e6c8;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:15px}
+.fbox .cta{width:100%}
+.fbox small{display:block;color:#6e5257;margin-top:8px;font-size:13px;text-align:center}
+.fspec{font-size:13px;color:#e3c8b4;margin-top:10px}
+</style>
+<section class="found band" id="founders"><div class="wrap">
+  <span class="kick">FOUNDING PARTNER</span>
+  <h2>The Palace x Center Stage HQ</h2>
+  <p class="lead">The Palace is our first founding venue partner. We build and host the whole Palace store, menus and ordering, and we waive our setup fee. All we ask in return is gear: three founder jackets and three hats for the Center Stage HQ founders, at cost.</p>
+  <div class="fdeal">
+    <div>
+      <div class="fgear" id="fgear"></div>
+      <div class="fcols" role="group" aria-label="Jacket color"><span>Jacket:</span><button type="button" data-fc="0" aria-pressed="true">Black, gold ink</button><button type="button" data-fc="1" aria-pressed="false">Red, cream ink</button><button type="button" data-fc="2" aria-pressed="false">Black, cream ink</button></div>
+      <p class="fspec">Founder jacket: nylon satin baseball jacket, Palace crown on the left chest, Center Stage HQ badge on the right chest, Palace script and a scan-for-the-store code on the back. Founder hat: Palace crown embroidered on the front, Center Stage HQ badge on the back.</p>
+    </div>
+    <div class="fbox">
+      <h3>Founding partner deal</h3>
+      <div class="price" id="fprice"></div>
+      <div class="was">Store setup fee waived</div>
+      <div class="ask"><b>Our only ask:</b> the Palace covers three founder jackets and three founder hats, at cost.</div>
+      <ul>
+        <li>The Palace store built and hosted, free</li>
+        <li>Printed honky-tonk menus and phone ordering</li>
+        <li>Free marketing from Center Stage HQ</li>
+        <li>Your satin jackets sold online, right beside a new made-to-order line</li>
+      </ul>
+      <button type="button" class="cta" id="faccept">Accept the founding deal</button>
+      <small id="fnote">Concept preview: nothing is sent.</small>
+    </div>
+  </div>
+</div></section>
+
 <section class="marq2" id="events"><div class="wrap">
   <div class="msign"><div class="board"><small>★ NOW SHOWING ★</small><h2>This week at the Palace</h2></div></div>
   <div class="mgrid" id="mqgrid"></div>
@@ -493,6 +545,22 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
   const slot=showBack?b.pl[SL[bl].b]:b.pl[x.f[1]==='c'?SL[bl].c:SL[bl].m];const key=showBack?x.b[0]:x.f[0];
   return `<article class="fcard"><div class="stage">${view(bl,showBack?1:0,slot,cw[1],key,[cw[2],cw[3]],showBack?'print':(x.fin||'print'),x.n)}</div><div class="info"><h3>${x.n}</h3><p class="desc" style="margin:0;color:var(--mute)">${x.d.replace(/ Style [^.]+\./,'')} Three colorways.</p><div class="row"><span class="price">$${x.p}</span><a class="cta" href="#shop">See colors</a></div></div></article>`}).join('')})();
 
+/* founding partner gear: co-branded satin jacket + dad hat */
+(function(){const FC=[['#18181b','#e0ad45','#f4e6cf'],['#b01220','#f4e6cf','#e0ad45'],['#18181b','#f4e6cf','#e0ad45']];let fc=0;
+ const ov=(x,y,w,inner)=>`<svg x="${x*480-w*240}" y="${y*480-w*240}" width="${w*480}" height="${w*480}" viewBox="0 0 300 300">${inner}</svg>`;
+ const pic=(x,y,w,key)=>`<image href="${IMG[key]}" x="${x*480-w*240}" y="${y*480-w*240}" width="${w*480}" height="${w*480}"/>`;
+ function jacket(side){const c=FC[fc],img=B.satin.photo[c[0]][side];let o='';
+  if(side===0){o=ov(.635,.33,.11,art('crown',c[1],c[2],'print',c[0]))+pic(.365,.33,.10,'cshq-badge')}
+  else{o=ov(.5,.33,.30,art('script',c[1],c[2],'print',c[0]))+`<text x="240" y="234" text-anchor="middle" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="8.6" letter-spacing="1.4" fill="${c[1]}">FOUNDING PARTNERS · CENTER STAGE HQ</text>`+pic(.5,.60,.17,'cshq-qr')+`<text x="240" y="336" text-anchor="middle" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="9" letter-spacing="2" fill="${c[2]}">SCAN FOR THE STORE</text>`}
+  return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder jacket ${side?'back':'front'}"><image href="${IMG[img]}" width="480" height="480"/>${o}</svg>`}
+ function hat(side){const g='#1a1718';const base=`<image href="${IMG[B.cap.img[side]]}" width="480" height="480" filter="url(#${fid(g)})"/>`;const s=B.cap.pl[side?'back':'front'];
+  const o=side?pic(s[1],s[2],s[3]*.9,'cshq-badge'):ov(s[1],s[2],s[3],art('crown','#e0ad45','#f4e6cf','emb',g));
+  return `<svg viewBox="0 0 480 480" role="img" aria-label="Founder hat ${side?'back':'front'}">${base}${o}</svg>`}
+ function draw(){$('fgear').innerHTML=`<div class="gs">${jacket(0)}<span>Jacket front</span></div><div class="gs">${jacket(1)}<span>Jacket back</span></div><div class="gs">${hat(0)}<span>Hat front</span></div><div class="gs">${hat(1)}<span>Hat back</span></div>`;
+  document.querySelectorAll('[data-fc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fc===fc))}
+ document.querySelector('.fcols').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;fc=+b.dataset.fc;draw()});
+ $('faccept').addEventListener('click',()=>{$('faccept').textContent='✓ Founding deal accepted';$('fnote').textContent='Concept preview: nothing was sent. We will follow up to confirm sizes.'});
+ window.__drawFounders=draw;draw()})();
 /* profile header from CSHQ profile data */
 const PROFILE=__PROFILE__;
 __SHEETJS__
@@ -500,7 +568,7 @@ __SHEETJS__
  $('pCover').style.backgroundImage=`url(${bp.cover_url})`;$('pCover').style.backgroundPosition=`center ${bp.cover_focus}%`;
  $('pLogo').src=bp.logo_url;$('pLogo').alt=bp.name;$('pName').textContent=bp.name;$('pRole').textContent=bp.default_role.toUpperCase();
  $('pHandle').textContent=`@${bp.slug} · Music Valley, Nashville · ${bp.contact.phone}`;$('pHead').textContent=bp.headline;
- $('pHl').innerHTML=bp.highlights.map(h=>`<span>${h}</span>`).join('');
+ $('fprice').textContent=PROFILE.founding_offer?PROFILE.founding_offer.price_label:'';$('pHl').innerHTML=bp.highlights.map(h=>`<span>${h}</span>`).join('');
  $('pFriends').innerHTML=PROFILE.top_friends.map(f=>`<a class="fr" href="${f.url}"><i>CS</i>${f.name}</a>`).join('')+['Add a band','Add a band','Add a partner','Add a partner'].map(x=>`<span class="fr open"><i>+</i>${x}</span>`).join('');
  $('pFollow').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'✓ Following':'+ Follow'});
  $('mqgrid').innerHTML=PROFILE.events.map(ev=>`<div class="mq"><div class="board"><b>${ev.when}</b><span>${ev.title}</span></div></div>`).join('');

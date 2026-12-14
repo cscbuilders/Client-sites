@@ -22,3 +22,9 @@ own jackets) as the first made-to-order piece. Blank photos are the real 3610 pr
 cut out and shown in its two catalog colors (Black/White, Red/White) as untinted photos
 (`B.satin.photo` maps garment color to its own image; maker's neck label blanked for private label).
 Transfer print and patches only, no embroidery.
+
+Dec 13 (later): Founding partner section (#founders). Setup fee waived; the Palace covers three
+co-branded founder jackets (3610 satin: Palace crown left chest, CSHQ badge right chest, Palace script +
+scan-for-the-store code on back; 3610 has no sleeve print spot) and three dad hats (crown front, CSHQ
+badge back) at cost. Offer terms live in profile.json `founding_offer`. The QR is the CSHQ
+"scan for the store" code, which goes to previews.centerstagehq.app/go.

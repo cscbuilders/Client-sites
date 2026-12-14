@@ -565,5 +565,45 @@
    "role": "Store partner",
    "url": "https://www.centerstagehq.app"
   }
- ]
+ ],
+ "founding_offer": {
+  "status": "proposed",
+  "setup_fee_waived": true,
+  "price_cents": 25000,
+  "price_label": "$250",
+  "ask": "Three founder jackets and three founder hats for the Center Stage HQ founders, at cost",
+  "gear": [
+   {
+    "item": "Founder satin jacket",
+    "style": "3610",
+    "qty": 3,
+    "front": [
+     "Palace crown, left chest",
+     "Center Stage HQ badge, right chest"
+    ],
+    "back": [
+     "Palace script",
+     "FOUNDING PARTNERS · CENTER STAGE HQ",
+     "Scan-for-the-store code"
+    ]
+   },
+   {
+    "item": "Founder dad hat",
+    "style": "VC300A",
+    "qty": 3,
+    "front": [
+     "Palace crown, embroidered"
+    ],
+    "back": [
+     "Center Stage HQ badge"
+    ]
+   }
+  ],
+  "palace_gets": [
+   "Store built and hosted free",
+   "Printed menus and phone ordering",
+   "Free marketing from Center Stage HQ",
+   "In-stock jackets sold online beside a made-to-order line"
+  ]
+ }
 }
