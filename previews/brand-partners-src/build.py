@@ -6,17 +6,17 @@ BADGE = open('/home/claude/bp/badge.txt').read().strip()
 
 BRANDS = [
  dict(slug='nuthin-fancy', name='Nuthin Fancy', short='NF', kind='Outdoor apparel · hunting, fishing & golf',
-      font="'Rye',serif", send='3 snapback hats',kids='10 hats', each='a Nuthin Fancy snapback',
+      font="'Rye',serif", send='3 snapback hats',kids='10 hats',shop='',gear=[('cap','Snapback hats','Trucker and rope caps'),('beanie','Beanies','Stocking caps for cold mornings'),('tee','Tees & long sleeves','Everyday outdoor shirts'),('hood','Hoodies','Layers for the stand or the course'),('polo','NF Golf','Polos and quarter zips')],about='Outdoor apparel for hunting, fishing and golf. Hats first, and a crowd that likes it real.', each='a Nuthin Fancy snapback',
       line='Hats for people who live outside. Now riding on Broadway.',
       facts=['Hats, beanies, tees and hoodies built for hunting, fishing and golf.','Already on the shelf at big outdoor retailers.','A name that fits a Nashville crowd that likes it real.'],
       themes=[('Field','#2f3a24','#c9a24a','#f3ead7'),('Blaze','#1d1d1b','#ff6a13','#f5efe4'),('River','#16313b','#8fc1b5','#eef4f1')]),
  dict(slug='crocs', name='Crocs', short='C', kind='Footwear · Classic Clogs, Jibbitz charms',
-      font="'Oswald',sans-serif", send='3 pairs of Crocs',kids='10 pairs', each='Crocs, decked out with Jibbitz',
+      font="'Oswald',sans-serif", send='3 pairs of Crocs',kids='10 pairs',shop='https://www.crocs.com',gear=[('clog','Classic Clogs','The original, in every color'),('charm','Jibbitz charms','Make every pair your own'),('sandal','Sandals & slides','Easy summer pairs'),('boot','Boots & lined','Cold-weather comfort')],about='Comfort footwear made to be customized, and the parent company of HEYDUDE.', each='Crocs, decked out with Jibbitz',
       line='The loudest shoe in the room, on the loudest street in Music City.',
       facts=['Owns HEYDUDE too, so one partner covers two brands.','Built for comfort, made to be customized with charms.','Fans love showing them off. We put them on stage.'],
       themes=[('Lime','#132a13','#8cc63f','#f1f7e8'),('Night','#121212','#ffd23f','#f6f2e6'),('Pool','#0f2a44','#5ec8f2','#ecf6fb')]),
  dict(slug='heydude', name='HEYDUDE', short='HD', kind='Footwear · casual slip-ons',
-      font="'Oswald',sans-serif", send='3 pairs of HEYDUDE',kids='10 pairs', each='HEYDUDE slip-ons',
+      font="'Oswald',sans-serif", send='3 pairs of HEYDUDE',kids='10 pairs',shop='https://www.heydude.com',gear=[('slip','Wally (men)','The classic slip-on'),('slip','Wendy (women)','Light and easy'),('sneaker','Sneakers','Lace-ups for long days'),('boot','Boots','Slip-on boots for colder nights')],about='Light, casual slip-ons founded in Italy in 2008, now part of Crocs, Inc.', each='HEYDUDE slip-ons',
       line='Easy shoes for long nights: load-in to last call.',
       facts=['Started in Italy in 2008, now part of the Crocs family.','Light, slip-on and made for being on your feet all night.','A natural fit for musicians and the crowds that follow them.'],
       themes=[('Denim','#1c2b45','#d9b382','#f3efe7'),('Sand','#2b2620','#e7c59a','#f7f1e8'),('Smoke','#202326','#9fb4c7','#eef1f4')]),
@@ -53,7 +53,7 @@ footer{color:#6d6a66;font-size:12px;text-align:center;margin-top:40px}
 @media(max-width:520px){.who h1{font-size:28px}.deal .h{font-size:32px}.grid{grid-template-columns:1fr}.fd{gap:8px}.f{padding:10px}}
 """
 
-def page(b):
+def deal(b):
     e = html.escape
     themes = json.dumps(b['themes'])
     fr = ''.join(f'<div class="fr"><div class="c">{i}</div>{e(n.split()[0] if n!="Big Vinny" else "Vinny")}</div>' for i,n,_ in FOUNDERS)
@@ -65,10 +65,10 @@ def page(b):
             ('Content every month','Photos and short videos of your gear in the wild, ready for your socials.')]
     g = ''.join(f'<div class="g"><b>{e(a)}</b><span>{e(c)}</span></div>' for a,c in gets)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>{e(b['name'])} × Center Stage HQ</title>
+<title>{e(b['name'])} × Center Stage HQ · Partner deal</title>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body style="--bf:{b['font']}">
-<div class="top">Concept preview by Center Stage HQ for {e(b['name'])} · not public</div>
+<div class="top">Partner deal for {e(b['name'])} · concept preview by Center Stage HQ</div>
 <div class="wrap">
 <div class="cover"><div class="big">{e(b['short'])}</div></div>
 <div class="head"><div class="av">{e(b['short'])}</div><div class="who"><span class="pill">BRAND PARTNER</span><h1>{e(b['name'])}</h1><div class="kind">{e(b['kind'])}</div></div></div>
@@ -94,7 +94,7 @@ def page(b):
 <h2>Why {e(b['name'])}</h2><div class="facts">{facts}</div>
 <h2>Partnership QR</h2>
 <div class="qr"><img src="{QR}" alt="Center Stage HQ QR code"><div><b>Scan to follow {e(b['name'])} on CSHQ</b><span>This code goes on our posts and promo cards, and it points people to your page.</span></div></div>
-<div class="accept"><button class="btn b1" id="acc">Accept the partner deal</button></div>
+<div class="accept"><button class="btn b1" id="acc">Accept the partner deal</button><a class="btn b2" href="./" style="display:block;text-align:center;text-decoration:none;margin-top:10px">See your page</a></div>
 <footer>Center Stage HQ · Nashville, TN · This is a concept preview. {e(b['name'])} is not affiliated with Center Stage HQ until the deal is accepted.</footer>
 </div><div class="toast" id="t">Preview only. We'll reach out to set it up.</div>
 <script>
@@ -108,8 +108,58 @@ document.getElementById('acc').onclick=()=>toast('Preview only. We\\'ll reach ou
 const f=document.getElementById('fol');f.onclick=()=>{{const on=f.textContent==='Follow';f.textContent=on?'Following':'Follow';document.getElementById('fc').textContent=on?1:0}};
 </script></body></html>"""
 
+ICON={'cap':'🧢','beanie':'❄️','tee':'👕','hood':'🧥','polo':'⛳','clog':'🌈','charm':'✨','sandal':'🩴','boot':'🥾','slip':'👟','sneaker':'👟'}
+PCSS = r"""
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:18px 6px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}.tabs a{white-space:nowrap;color:var(--soft);text-decoration:none;font:600 13px Inter;padding:7px 12px;border-radius:99px;border:1px solid var(--line)}.tabs a:first-child{background:var(--b2);color:var(--b1);border-color:var(--b2)}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 6px}.ge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);display:block}.ge .ic{width:46px;height:46px;border-radius:12px;background:var(--b1);display:grid;place-items:center;font-size:24px;border:1px solid var(--b2);margin-bottom:10px}.ge b{display:block}.ge span{color:var(--soft);font-size:13px}.ge i{display:block;margin-top:8px;font-style:normal;color:var(--b2);font-size:12px;font-weight:700}
+.spon{display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#1a1440,#0d0d0f 130%);border:1px solid #8b7bff66;border-radius:18px;padding:16px;margin:0 6px}.spon .bd{min-width:64px;height:64px;border-radius:50%;background:#ffd23f;color:#1a1440;display:grid;place-items:center;font:28px Rye}.spon b{display:block}.spon span{color:#c9c3ee;font-size:14px}
+.about{margin:0 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--soft);line-height:1.55}
+.fab{position:fixed;right:16px;bottom:18px;background:var(--b2);color:var(--b1);font:700 14px Inter;padding:13px 18px;border-radius:99px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+"""
+def brand(b):
+    e=html.escape
+    themes=json.dumps(b['themes'])
+    shop=f'<a class="btn b2" href="{e(b["shop"])}" style="text-align:center;text-decoration:none">Shop</a>' if b['shop'] else '<button class="btn b2">Shop</button>'
+    gear=''.join(f'<a class="ge"{(" href="+chr(34)+e(b["shop"])+chr(34)) if b["shop"] else ""}><div class="ic">{ICON[k]}</div><b>{e(n)}</b><span>{e(d)}</span><i>Shop {e(b["name"])} &rsaquo;</i></a>' for k,n,d in b['gear'])
+    fr=''.join(f'<div class="fr"><div class="c">{i}</div>{e(n.split()[0] if n!="Big Vinny" else "Vinny")}</div>' for i,n,_ in FOUNDERS)
+    fd=''.join(f'<div class="f"><div class="c">{i}</div><b>{e(n)}</b><span>{e(r)}</span><i>Wears {e(b["each"])}</i></div>' for i,n,r in FOUNDERS)
+    facts=''.join(f'<div>{e(x)}</div>' for x in b['facts'])
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{e(b['name'])} on Center Stage HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>{CSS}{PCSS}</style></head><body style="--bf:{b['font']}">
+<div class="top">Concept preview by Center Stage HQ for {e(b['name'])} · not public</div>
+<div class="wrap">
+<div class="cover"><div class="big">{e(b['short'])}</div></div>
+<div class="head"><div class="av">{e(b['short'])}</div><div class="who"><span class="pill">BRAND</span><h1>{e(b['name'])}</h1><div class="kind">{e(b['kind'])}</div></div></div>
+<div class="acts"><button class="btn b1" id="fol">Follow</button>{shop}<button class="btn b2">Message</button></div>
+<div class="stats"><span><b id="fc">0</b> followers</span><span><b>4</b> partners</span><span><b>3</b> founders wearing</span></div>
+<div class="themes">Look <span id="tb"></span></div>
+<div class="tabs"><a href="#gear">Gear</a><a href="#worn">Worn by</a><a href="#academy">Academy</a><a href="#about">About</a></div>
+<h2>Top friends &amp; partners</h2>
+<div class="friends"><div class="fr"><div class="c"><img src="{BADGE}" alt="Center Stage HQ"></div>CSHQ</div>{fr}<div class="fr"><div class="c" style="background:#ffd23f;color:#1a1440">CSBA</div>Academy</div><div class="fr open"><div class="c">+</div>Open</div></div>
+<h2 id="gear">The gear</h2><div class="gear">{gear}</div>
+<h2 id="worn">Worn by Center Stage HQ</h2><div class="fd">{fd}</div>
+<h2 id="academy">Building the next class</h2>
+<div class="spon"><div class="bd">&#9733;</div><div><b>Founding sponsor · Center Stage Build Academy</b><span>Gear for the first graduating class of young app builders, summer 2027. Center Stage Build Academy Inc. is our nonprofit.</span></div></div>
+<h2 id="about">About</h2><div class="about">{e(b['about'])}</div>
+<h2>Why it fits Center Stage</h2><div class="facts">{facts}</div>
+<h2>Follow on CSHQ</h2>
+<div class="qr"><img src="{QR}" alt="Center Stage HQ QR code"><div><b>Scan to follow {e(b['name'])}</b><span>Get drops, see where the founders wear it next, and shop the gear.</span></div></div>
+<footer>Center Stage HQ · Nashville, TN · Concept preview. {e(b['name'])} is not affiliated with Center Stage HQ until a partnership is agreed.</footer>
+</div><a class="fab" href="deal.html">See the partner deal &rsaquo;</a>
+<script>
+const T={themes};const tb=document.getElementById('tb');
+function set(i){{const [n,b1,b2,b3]=T[i];const r=document.documentElement.style;r.setProperty('--b1',b1);r.setProperty('--b2',b2);r.setProperty('--b3',b3);
+ tb.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));try{{localStorage.setItem('bp-{b['slug']}',i)}}catch(e){{}}}}
+T.forEach((t,i)=>{{const x=document.createElement('button');x.textContent=String.fromCharCode(65+i)+' · '+t[0];x.onclick=()=>set(i);tb.appendChild(x)}});
+let s=0;try{{s=+localStorage.getItem('bp-{b['slug']}')||0}}catch(e){{}}set(s);
+const f=document.getElementById('fol');f.onclick=()=>{{const on=f.textContent==='Follow';f.textContent=on?'Following':'Follow';document.getElementById('fc').textContent=on?1:0}};
+</script></body></html>"""
+
 root = sys.argv[1]
 for b in BRANDS:
     d = os.path.join(root, b['slug']); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w').write(page(b))
+    open(os.path.join(d, 'index.html'), 'w').write(brand(b))
+    open(os.path.join(d, 'deal.html'), 'w').write(deal(b))
     print('built', d)
