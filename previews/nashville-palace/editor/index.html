@@ -66,7 +66,7 @@ textarea{width:100%;min-height:110px;background:#12030a;color:#f7ecdc;border:1px
 </div>
 <script>
 const PPI=11.6; // mockup pixels per inch (480px frame, size L)
-const BOX={back:[[161.5,114,157,174,'Back print · 13.5" × 15"']],front:[[241,128,157,174,'Left chest · 13.5" × 15"'],[82,128,157,174,'Right chest · 13.5" × 15"']]};
+const BOX={back:[[178.5,114,123,174,'Card · about 10.5" × 15"']],front:[[241,128,157,174,'Left chest · 13.5" × 15"'],[82,128,157,174,'Right chest · 13.5" × 15"']]};
 const R='#9b1b25',G='#c9963a',P='#f7eedb';
 const crown=(f,s)=>`<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet"><path d="M10 58 L6 18 L30 38 L50 8 L70 38 L94 18 L90 58 Z" fill="${f}" stroke="${s}" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="56" width="80" height="10" rx="2" fill="${s}"/><circle cx="6" cy="16" r="5" fill="${s}"/><circle cx="50" cy="7" r="5" fill="${s}"/><circle cx="94" cy="16" r="5" fill="${s}"/></svg>`;
 const LIB={
@@ -83,12 +83,12 @@ const LIB={
  roadcase:{label:'Road case',ar:1,img:'roadcase.png'},
  text:{label:'Text',ar:5,svg:o=>`<svg viewBox="0 0 200 40" preserveAspectRatio="xMidYMid meet"><text x="100" y="28" font-family="Oswald,Inter,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="${o.color||'#e0ad45'}" text-anchor="middle">${(o.text||'MUSIC VALLEY').replace(/[<&]/g,'')}</text></svg>`}
 };
-const START={back:[{t:'card',x:162,y:115,w:155,h:171},{t:'k',x:172,y:127,w:20,h:32},{t:'k',x:287,y:242,w:20,h:32,rot:180},{t:'crown',x:221,y:127,w:38,h:27},{t:'palaceGold',x:190,y:150,w:100,h:31},{t:'qr',x:202,y:188,w:76,h:76}],
+const START={back:[{t:'card',x:179,y:115,w:122,h:171},{t:'k',x:189,y:126,w:16,h:26},{t:'k',x:275,y:249,w:16,h:26,rot:180},{t:'crown',x:224,y:129,w:32,h:22},{t:'palaceGold',x:198,y:151,w:84,h:26},{t:'roadcase',x:204,y:179,w:72,h:72},{t:'qr',x:214,y:189,w:52,h:52}],
  front:[{t:'crown',x:283,y:146,w:44,h:31},{t:'wordmark',x:145,y:152,w:60,h:17}]};
 let S={side:'back',col:'bw',lock:true,items:{back:[],front:[]}},sel=null,uid=0;
 const st=document.getElementById('stage'),$=id=>document.getElementById(id);
-function load(){try{const j=JSON.parse(localStorage.getItem('fjEditor2')||'null');if(j&&j.items){S=j;S.items.back.forEach(i=>i.id=++uid);S.items.front.forEach(i=>i.id=++uid);return}}catch(e){}reset(false)}
-function save(){try{localStorage.setItem('fjEditor2',JSON.stringify(S))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem('fjEditor3')||'null');if(j&&j.items){S=j;S.items.back.forEach(i=>i.id=++uid);S.items.front.forEach(i=>i.id=++uid);return}}catch(e){}reset(false)}
+function save(){try{localStorage.setItem('fjEditor3',JSON.stringify(S))}catch(e){}}
 function reset(r=true){S.items={back:START.back.map(i=>({...i,id:++uid})),front:START.front.map(i=>({...i,id:++uid}))};sel=null;if(r)draw()}
 function content(it){const L=LIB[it.t];if(L.img)return L.frame?`<div style="width:100%;height:100%;background:#e0ad45;border-radius:7%;padding:6%"><img src="${L.img}" style="width:100%;height:100%" alt=""></div>`:`<img src="${L.img}" alt="">`;return L.svg(it)}
 function inBox(it){return BOX[S.side].some(b=>it.x>=b[0]-.5&&it.y>=b[1]-.5&&it.x+it.w<=b[0]+b[2]+.5&&it.y+it.h<=b[1]+b[3]+.5)}
