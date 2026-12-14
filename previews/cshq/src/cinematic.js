@@ -97,6 +97,6 @@ if(on&&M.inView){
   document.querySelectorAll('.lh,.item').forEach(el=>{el.style.animation='none';el.style.opacity=0});
   document.querySelectorAll('.lh').forEach(el=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[40,0],filter:['blur(8px)','blur(0px)']},{duration:1.4,ease})},{margin:'0px 0px -10% 0px'}));
   document.querySelectorAll('.grid').forEach(g=>{const its=[...g.children];
-    its.forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[90,0],scale:[.9,1],rotateX:[14,0]},{duration:1.8,delay:(i%4)*.13,ease}).then(()=>{if(!HOVER)sweep(el)})},{margin:'0px 0px -8% 0px'}))});
+    its.forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[90,0],scale:[.9,1],rotateX:[14,0]},{duration:1.8,delay:(i%4)*.13,ease}).then(()=>{if(!HOVER)sweep(el);else if(el.classList.contains('hot'))el.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}))})},{margin:'0px 0px -8% 0px'}))});
 }
 });
