@@ -2,32 +2,42 @@ document.addEventListener('DOMContentLoaded',()=>{
 const M=window.Motion, RM=matchMedia('(prefers-reduced-motion:reduce)').matches, HOVER=matchMedia('(hover:hover)').matches;
 const on=!!(M&&M.animate&&!RM); if(on)document.documentElement.classList.add('mo');
 const A=(el,kf,o)=>on?M.animate(el,kf,o):null;
-const heavy={type:'spring',stiffness:120,damping:15,mass:1.6};      // card lift
-const flipS={type:'spring',stiffness:55,damping:12,mass:1.8};       // garment turn
+const heavy={type:'spring',stiffness:110,damping:13,mass:1.7};      // card lift
+const flipS={type:'spring',stiffness:48,damping:11,mass:2.1};       // garment turn
 const soft={type:'spring',stiffness:180,damping:22,mass:1};
 const ease=[.16,1,.3,1];
 
 /* ---------- hero: stage lights, dust, entrance ---------- */
 const hero=document.querySelector('.hero');
 const stage=document.createElement('div');stage.className='stage';stage.setAttribute('aria-hidden','true');
-stage.innerHTML='<div class="haze"></div><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div><canvas class="dust"></canvas>';
+stage.innerHTML='<div class="haze"></div><div class="leak l1"></div><div class="leak l2"></div><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div><canvas class="dust"></canvas>';
 hero.prepend(stage);
 const h1=hero.querySelector('h1'), kick=hero.querySelector('.kick'), ps=[...hero.querySelectorAll('p:not(.kick)')];
 if(on){
   [h1,kick,...ps].forEach(e=>e.style.animation='none');
-  stage.querySelectorAll('.beam').forEach((b,i)=>A(b,{opacity:[0,i==1?.6:.85]},{duration:2.4,delay:.2+i*.25,ease}));
+  stage.querySelectorAll('.beam').forEach((b,i)=>A(b,{opacity:[0,i==1?.32:.5]},{duration:2.4,delay:.2+i*.25,ease}));
+  const l1=stage.querySelector('.l1'),l2=stage.querySelector('.l2');
+  A([l1,l2],{opacity:[0,1]},{duration:3,delay:.6,ease});
+  A(l1,{rotate:[-6,7]},{duration:14,repeat:Infinity,repeatType:'mirror',ease:'easeInOut'});
+  A(l2,{rotate:[6,-8]},{duration:17,repeat:Infinity,repeatType:'mirror',ease:'easeInOut'});
   [['.b1',[-16,14],12],['.b2',[6,-12],15],['.b3',[18,-14],13]].forEach(([s,r,d])=>A(stage.querySelector(s),{rotate:r},{duration:d,repeat:Infinity,repeatType:'mirror',ease:'easeInOut'}));
   A(kick,{opacity:[0,1],y:[14,0],letterSpacing:['.7em','.38em']},{duration:1.6,ease});
-  A(h1,{opacity:[0,1,1],scale:[.72,1.07,1],filter:['drop-shadow(0 0 0px rgba(245,197,24,0)) blur(10px)','drop-shadow(0 0 70px rgba(255,214,90,.95)) blur(0px)','drop-shadow(0 0 26px rgba(245,197,24,.35)) blur(0px)']},
-    {duration:2.4,times:[0,.5,1],ease:[ease,[.45,0,.2,1]],delay:.25}).then(()=>{h1.style.filter='';h1.classList.add('lit')});
+  const F=(g,b)=>`drop-shadow(0 1px 0 #9c7608) drop-shadow(0 2px 0 #7a5b05) drop-shadow(0 3px 0 #563f03) drop-shadow(0 10px 14px rgba(0,0,0,.55)) drop-shadow(0 0 ${g}px rgba(255,210,80,${g>40?.95:.4})) blur(${b}px)`;
+  A(h1,{opacity:[0,1,1,1],scale:[.5,1.09,.985,1],filter:[F(0,14),F(90,0),F(40,0),F(30,0)]},
+    {duration:2.8,times:[0,.45,.75,1],ease:[ease,[.45,0,.2,1],'easeInOut'],delay:.35}).then(()=>{h1.style.filter='';h1.classList.add('lit')});
   A(ps,{opacity:[0,1],y:[18,0]},{duration:1.5,delay:.9,ease});
 }else{h1.classList.add('lit')}
 // floating gold dust (light, paused when hero is off screen)
 (()=>{const c=stage.querySelector('.dust');if(RM)return;const x=c.getContext('2d');let W,H,run=true,raf;
   const dpr=Math.min(devicePixelRatio||1,1.5),N=innerWidth<700?22:42;
+  const B=Array.from({length:innerWidth<700?5:9},()=>({x:Math.random(),y:Math.random(),r:18+Math.random()*46,v:.00004+Math.random()*.00008,a:.025+Math.random()*.045,d:Math.random()*6.28}));
   const P=Array.from({length:N},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.00012+Math.random()*.00035,d:Math.random()*6.28,a:.2+Math.random()*.55}));
   const size=()=>{W=c.width=hero.clientWidth*dpr;H=c.height=hero.clientHeight*dpr};size();addEventListener('resize',size);
-  const tick=t=>{x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.d+=.006;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+  const tick=t=>{x.clearRect(0,0,W,H);
+    for(const b of B){b.y-=b.v;b.d+=.002;if(b.y<-.1){b.y=1.1;b.x=Math.random()}const px=(b.x+Math.sin(b.d)*.03)*W,py=b.y*H,r=b.r*dpr;
+      const g=x.createRadialGradient(px,py,r*.55,px,py,r);g.addColorStop(0,`rgba(255,214,110,${b.a})`);g.addColorStop(.8,`rgba(255,200,80,${b.a*.8})`);g.addColorStop(1,'rgba(245,197,24,0)');
+      x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill()}
+for(const p of P){p.y-=p.v;p.d+=.006;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
     const px=(p.x+Math.sin(p.d)*.012)*W,py=p.y*H,tw=p.a*(.6+.4*Math.sin(t*.0015+p.d*3));
     const g=x.createRadialGradient(px,py,0,px,py,p.r*4*dpr);g.addColorStop(0,`rgba(255,226,138,${tw})`);g.addColorStop(1,'rgba(245,197,24,0)');
     x.fillStyle=g;x.beginPath();x.arc(px,py,p.r*4*dpr,0,6.283);x.fill()}
@@ -38,7 +48,7 @@ if(on){
 /* ---------- cards ---------- */
 const sweep=it=>{const s=it.classList.contains('is-back')?2:1;
   it.querySelectorAll(`.cw:not([hidden]) .fb>div:nth-child(${s}) .sheen`).forEach(r=>{if(!r.animate)return;
-    r.animate([{transform:'translateX(0%)'},{transform:'translateX(66.667%)'}],{duration:2100,easing:'cubic-bezier(.45,0,.2,1)'})})};
+    r.animate([{transform:'translateX(0%)'},{transform:'translateX(66.667%)'}],{duration:2600,easing:'cubic-bezier(.45,0,.2,1)'})})};
 
 document.querySelectorAll('.item').forEach(it=>{
   const glow=document.createElement('span');glow.className='glow';const bleed=document.createElement('span');bleed.className='bleed';
@@ -67,13 +77,13 @@ document.querySelectorAll('.item').forEach(it=>{
   // heavy hover: lift, glow, light bleed, logo sweep, slight tilt
   if(HOVER&&on){
     let tr=0;
-    it.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;
-      A(it,{y:-15,scale:1.015},heavy);A(glow,{opacity:1},{duration:.8,ease});A(bleed,{opacity:1,scaleX:1.2,y:8},{duration:1,ease});sweep(it)});
+    it.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;it.classList.add('hot');
+      A(it,{y:-18,scale:1.045,transformPerspective:1100},heavy);A(glow,{opacity:1},{duration:.9,ease});A(bleed,{opacity:1,scaleX:1.35,scaleY:1.2,y:14},{duration:1.1,ease});sweep(it)});
     it.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||tr)return;tr=requestAnimationFrame(()=>{tr=0;
       const r=it.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
-      A(views,{rotateX:-dy*7,rotateY:dx*9},soft)})});
-    it.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;
-      A(it,{y:0,scale:1},heavy);A(glow,{opacity:0},{duration:1,ease});A(bleed,{opacity:.6,scaleX:1,y:0},{duration:1.1,ease});A(views,{rotateX:0,rotateY:0},heavy)});
+      A(it,{rotateX:-dy*8,rotateY:dx*10},soft);A(bleed,{x:dx*-30},soft)})});
+    it.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;it.classList.remove('hot');
+      A(it,{y:0,scale:1,rotateX:0,rotateY:0},heavy);A(glow,{opacity:0},{duration:1.1,ease});A(bleed,{opacity:.75,scaleX:1,scaleY:1,y:0,x:0},{duration:1.2,ease})});
   }
   // gold underline
   const soon=it.querySelector('.soon'),ul=document.createElement('span');ul.className='ul';ul.setAttribute('aria-hidden','true');soon.append(ul);
@@ -86,6 +96,6 @@ if(on&&M.inView){
   document.querySelectorAll('.lh,.item').forEach(el=>{el.style.animation='none';el.style.opacity=0});
   document.querySelectorAll('.lh').forEach(el=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[40,0],filter:['blur(8px)','blur(0px)']},{duration:1.4,ease})},{margin:'0px 0px -10% 0px'}));
   document.querySelectorAll('.grid').forEach(g=>{const its=[...g.children];
-    its.forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[70,0],rotateX:[8,0]},{duration:1.6,delay:(i%4)*.13,ease}).then(()=>{if(!HOVER)sweep(el)})},{margin:'0px 0px -8% 0px'}))});
+    its.forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[90,0],scale:[.9,1],rotateX:[14,0]},{duration:1.8,delay:(i%4)*.13,ease}).then(()=>{if(!HOVER)sweep(el)})},{margin:'0px 0px -8% 0px'}))});
 }
 });
