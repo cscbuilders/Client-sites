@@ -12,9 +12,9 @@ const hero=document.querySelector('.hero');
 const stage=document.createElement('div');stage.className='stage';stage.setAttribute('aria-hidden','true');
 stage.innerHTML='<div class="haze"></div><div class="leak l1"></div><div class="leak l2"></div><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div><canvas class="dust"></canvas>';
 hero.prepend(stage);
-const h1=hero.querySelector('h1'), kick=hero.querySelector('.kick'), ps=[...hero.querySelectorAll('p:not(.kick)')];
-if(on){
-  [h1,kick,...ps].forEach(e=>e.style.animation='none');
+const h1=hero.querySelector('h1'), kick=hero.querySelector('.kick'), ps=[...hero.querySelectorAll('p:not(.kick),.ctas')];
+if(on)[h1,kick,...ps].forEach(e=>e&&(e.style.animation='none'));
+const heroIn=()=>{if(on){
   stage.querySelectorAll('.beam').forEach((b,i)=>A(b,{opacity:[0,i==1?.32:.5]},{duration:2.4,delay:.2+i*.25,ease}));
   const l1=stage.querySelector('.l1'),l2=stage.querySelector('.l2');
   A([l1,l2],{opacity:[0,1]},{duration:3,delay:.6,ease});
@@ -26,7 +26,8 @@ if(on){
   A(h1,{opacity:[0,1,1,1],scale:[.5,1.09,.985,1],filter:[F(0,14),F(90,0),F(40,0),F(30,0)]},
     {duration:2.8,times:[0,.45,.75,1],ease:[ease,[.45,0,.2,1],'easeInOut'],delay:.35}).then(()=>{h1.style.filter='';h1.classList.add('lit')});
   A(ps,{opacity:[0,1],y:[18,0]},{duration:1.5,delay:.9,ease});
-}else{h1.classList.add('lit')}
+}else{h1.classList.add('lit')}};
+{const g=document.getElementById('gate');if(g&&!g.hidden)new MutationObserver((m,o)=>{if(g.hidden){o.disconnect();heroIn()}}).observe(g,{attributes:true});else heroIn()}
 // floating gold dust (light, paused when hero is off screen)
 (()=>{const c=stage.querySelector('.dust');if(RM)return;const x=c.getContext('2d');let W,H,run=true,raf;
   const dpr=Math.min(devicePixelRatio||1,1.5),N=innerWidth<700?22:42;
@@ -107,7 +108,8 @@ document.querySelectorAll('.item').forEach(it=>{
 
 /* ---------- scroll: sections fade + drift up ---------- */
 if(on&&M.inView){
-  document.querySelectorAll('.lh,.item').forEach(el=>{el.style.animation='none';el.style.opacity=0});
+  document.querySelectorAll('.lh,.item,.rv').forEach(el=>{el.style.animation='none';el.style.opacity=0});
+  document.querySelectorAll('.rv').forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[50,0]},{duration:1.4,delay:(+el.dataset.d||0)*.12,ease})},{margin:'0px 0px -8% 0px'}));
   document.querySelectorAll('.lh').forEach(el=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[40,0],filter:['blur(8px)','blur(0px)']},{duration:1.4,ease})},{margin:'0px 0px -10% 0px'}));
   document.querySelectorAll('.grid').forEach(g=>{const its=[...g.children];
     its.forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[90,0],scale:[.9,1],rotateX:[14,0]},{duration:1.8,delay:(i%4)*.13,ease}).then(()=>{el._spin&&el._spin();if(!HOVER)sweep(el);else if(el.classList.contains('hot'))el.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}))})},{margin:'0px 0px -8% 0px'}))});

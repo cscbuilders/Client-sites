@@ -150,8 +150,8 @@ background:radial-gradient(200px circle at var(--mx,50%) var(--my,40%),rgba(255,
 @keyframes h2sweep{0%{background-position:115% 0}22%,100%{background-position:-15% 0}}
 
 /* reveal fallback if the motion library can't load */
-.js .lh,.js .item{opacity:0;animation:fbIn 1s var(--ease) 2.2s forwards}
+.js .lh,.js .item,.js .rv{opacity:0;animation:fbIn 1s var(--ease) 2.2s forwards}
 
 @media (max-width:640px){.grid{grid-template-columns:1fr;gap:26px}.hero{padding:56px 6vw 44px;min-height:auto}.beam{width:90vw}.item{padding:9px 9px 12px}}
 @media (prefers-reduced-motion:reduce){.lh h2{color:var(--cr);-webkit-text-fill-color:var(--cr);background:none}.glint{display:none}.leak{opacity:.9}*,*::before,*::after{animation:none!important;transition:none!important}
-.js .item,.js .lh,.js .hero h1,.js .hero .kick,.js .hero p{opacity:1}.beam{transform:none}}
+.js .item,.js .lh,.js .rv,.js .hero h1,.js .hero .kick,.js .hero p{opacity:1}.beam{transform:none}}
