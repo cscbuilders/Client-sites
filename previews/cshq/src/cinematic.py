@@ -7,11 +7,17 @@ import re, sys, os
 here=os.path.dirname(os.path.abspath(__file__))
 path=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'..','index.html')
 h=open(path).read()
-if 'id="raise"' in h: sys.exit('already cinematic')
+if 'id="raise"' in h:  # page already has the cinematic layer: refresh style, motion lib and script only
+    css=open(os.path.join(here,'cinematic.css')).read(); js=open(os.path.join(here,'cinematic.js')).read()
+    head='<style>'+css+'</style><script>document.documentElement.classList.add("js")</script><script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>'
+    h=re.sub(r'<style>.*?</style><script>document\.documentElement\.classList\.add\("js"\)</script>(<script src="https://cdn\.jsdelivr[^"]*" defer></script>)?',lambda m:head,h,count=1,flags=re.S)
+    h=re.sub(r'<script>(\(\(\)=>\{\nconst items|document\.addEventListener\(\'DOMContentLoaded\').*?</script>(?=\s*</body>)',lambda m:'<script>'+js+'</script>',h,count=1,flags=re.S)
+    h=h.replace('stop-opacity=".35"','stop-opacity=".5"').replace('stop-color="#fffaf0" stop-opacity=".9"','stop-color="#fffaf0" stop-opacity="1"')
+    open(path,'w').write(h); print('refreshed cinematic layer, bytes:',len(h)); sys.exit()
 css=open(os.path.join(here,'cinematic.css')).read()
 js=open(os.path.join(here,'cinematic.js')).read()
 
-h=re.sub(r'<style>.*?</style>',lambda m:'<style>'+css+'</style><script>document.documentElement.classList.add("js")</script>',h,count=1,flags=re.S)
+h=re.sub(r'<style>.*?</style>',lambda m:'<style>'+css+'</style><script>document.documentElement.classList.add("js")</script><script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>',h,count=1,flags=re.S)
 
 pat=re.compile(r'<image href="(data:image/png;base64,[A-Za-z0-9+/=]+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" preserveAspectRatio="none"/>')
 ids={}; n=[0]
@@ -26,8 +32,8 @@ h=pat.sub(rep,h)
 
 defs=''.join(f'<symbol id="{k}" viewBox="0 0 100 100" preserveAspectRatio="none"><image href="{d}" width="100" height="100" preserveAspectRatio="none"/></symbol>' for d,k in ids.items())
 defs+=('<linearGradient id="sheenG" x1="0" y1="0" x2="1" y2=".35">'
- '<stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#ffe9a8" stop-opacity=".35"/>'
- '<stop offset=".5" stop-color="#fffaf0" stop-opacity=".9"/><stop offset=".53" stop-color="#ffe9a8" stop-opacity=".35"/>'
+ '<stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#ffe9a8" stop-opacity=".5"/>'
+ '<stop offset=".5" stop-color="#fffaf0" stop-opacity="1"/><stop offset=".53" stop-color="#ffe9a8" stop-opacity=".5"/>'
  '<stop offset=".60" stop-color="#fff" stop-opacity="0"/></linearGradient>'
  '<filter id="raise" x="-8%" y="-8%" width="116%" height="124%" color-interpolation-filters="sRGB">'
  '<feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/>'
