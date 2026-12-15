@@ -6,6 +6,7 @@ Renders every design in ART (from the built page) alone in a 300x300 box and che
   - nothing clipped at the edges of the print box
   - every straight line of text sits inside 6..294 and is centered (shadows must drop straight down)
   - no rotate() anywhere in the art (no tilted characters, cans, cards)
+  - no words on top of lines: lettering may not touch or cross any line, ring, ribbon edge or ray (3px clearance)
 Mark a deliberate off-center label (like a number on a helmet) with data-a="skip". A mirrored pair of angled pieces (crossed calls) is allowed with data-sym="1" on each, as long as the pair is symmetric.
 Needs playwright + Chrome (--no-sandbox). Exit code 1 if anything fails."""
 import asyncio, io, re, sys
@@ -32,10 +33,28 @@ async def main(page):
             cx, cy = (xs.min()+xs.max())/4, (ys.min()+ys.max())/4
             clip = xs.min() < 2 or xs.max() > 597 or ys.min() < 2 or ys.max() > 597
             r = await pg.evaluate(JS)
+            # words-on-lines check: render without wear texture, with and without text
+            await pg.evaluate("()=>{document.querySelectorAll('#__a [mask]').forEach(e=>{const m=e.getAttribute('mask');if(/w\\)$/.test(m))e.removeAttribute('mask')})}")
+            full = np.array(Image.open(io.BytesIO(await pg.screenshot())).convert('L')).astype(int)
+            await pg.evaluate("()=>document.querySelectorAll('#__a text').forEach(t=>t.style.visibility='hidden')")
+            notext = np.array(Image.open(io.BytesIO(await pg.screenshot())).convert('L')).astype(int)
+            tx_px = np.abs(full-notext) > 40
+            gx = np.abs(np.diff(notext, axis=1, prepend=notext[:, :1])); gy = np.abs(np.diff(notext, axis=0, prepend=notext[:1]))
+            edges = (gx + gy) > 70
+            d = tx_px.copy()
+            for dy in (-3,-2,-1,0,1,2,3):
+                for dx in (-3,-2,-1,0,1,2,3):
+                    d |= np.roll(np.roll(tx_px, dy, 0), dx, 1)
+            hit = d & edges
+            hits = int(hit.sum())
+            where = ''
+            if hits > 25:
+                ys2, xs2 = np.nonzero(hit); where = f'near ({int(np.median(xs2))/2:.0f},{int(np.median(ys2))/2:.0f})'
+            r['overlap'] = hits
             tx = [x for x in r['texts'] if x['x0'] < 6 or x['x1'] > 294 or abs(x['c']-150) > 2.5]
-            ok = abs(cx-150) <= 2.5 and abs(cy-150) <= 8 and not clip and not tx and not r['rot']
+            ok = abs(cx-150) <= 2.5 and abs(cy-150) <= 8 and not clip and not tx and not r['rot'] and r['overlap'] <= 25
             fails += not ok
-            print(('PASS' if ok else 'FAIL'), k, f'center=({cx:.1f},{cy:.1f}) clipped={clip} tilts={r["rot"][:2]} text={tx[:2]}')
+            print(('PASS' if ok else 'FAIL'), k, f'center=({cx:.1f},{cy:.1f}) clipped={clip} tilts={r["rot"][:2]} text={tx[:2]} words_on_lines={r["overlap"]}px {where}')
         await b.close()
     print('FAILS:', fails); sys.exit(1 if fails else 0)
 asyncio.run(main(sys.argv[1]))

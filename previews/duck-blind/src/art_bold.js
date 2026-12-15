@@ -32,12 +32,12 @@ const camo=(id,cols)=>{let b='';let sd=7;const rnd=()=>{sd=(sd*9301+49297)%23328
 const drakeC=(o)=>drake(Object.assign({},o,{x:(o.x||150)-12*(o.s||1),r:0}));
 const banner=(y,txt,fill,s=26)=>`<rect x="30" y="${y-s*1.15}" width="240" height="${s*1.6}" rx="8" fill="${K}"/>${outl(150,y,s,txt,fill,'font-family="Oswald" font-weight="700" letter-spacing="2"',3)}`;
 Object.assign(ART,{
- drakeBadge:(i,a)=>{const k='b'+(uid++);return `<defs>${arc(k,104,150)}${arcB(k+'b',120,150)}</defs><circle cx="150" cy="150" r="140" fill="${K}"/><circle cx="150" cy="150" r="128" fill="#2f8f3a" stroke="${i}" stroke-width="5"/>${drakeC({x:150,y:166,s:.66,hat:'cap',capc:'#1e2a16'})}
-  <text font-family="Graduate" font-size="30" letter-spacing="3" fill="${i}" stroke="${K}" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><textPath href="#${k}" startOffset="50%" text-anchor="middle">DUCK BLIND</textPath></text>
-  <text font-family="Oswald" font-weight="700" font-size="20" letter-spacing="5" fill="${i}" stroke="${K}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"><textPath href="#${k}b" startOffset="50%" text-anchor="middle">NASHVILLE</textPath></text>`},
+ drakeBadge:(i,a)=>{const k='b'+(uid++);return `<defs>${arc(k,94,150)}${arcB(k+'b',112,150)}</defs><circle cx="150" cy="150" r="140" fill="${K}"/><circle cx="150" cy="150" r="128" fill="#2f8f3a" stroke="${i}" stroke-width="5"/>${drakeC({x:150,y:170,s:.5,hat:'cap',capc:'#1e2a16'})}
+  <text font-family="Graduate" font-size="24" letter-spacing="3" fill="${i}" stroke="${K}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"><textPath href="#${k}" startOffset="50%" text-anchor="middle">DUCK BLIND</textPath></text>
+  <text font-family="Oswald" font-weight="700" font-size="16" letter-spacing="5" fill="${i}" stroke="${K}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><textPath href="#${k}b" startOffset="50%" text-anchor="middle">NASHVILLE</textPath></text>`},
  duckedUp:(i,a)=>{const k='d'+(uid++);return `<defs>${halftone(k+'h','#2f8f3a')}</defs>
   ${burst(150,150,140,116,20,a)}<circle cx="150" cy="150" r="108" fill="url(#${k}h)" opacity=".45"/>
-  ${outl(150,60,34,'GET DUCKED UP',i,'font-family="Graduate"',7)}
+  <rect x="22" y="24" width="256" height="50" rx="10" fill="${K}"/>${outl(150,60,30,'GET DUCKED UP',i,'font-family="Graduate"',5)}
   ${drakeC({x:150,y:160,s:.74,hat:'cap',capc:'#1e2a16'})}${beerCan(232,150,.8,0,'#f2f2f2','#2f8f3a')}${beerCan(68,150,.8,0,'#f2f2f2','#2f8f3a')}
   ${banner(262,'DUCK BLIND · NASHVILLE',i,19)}`},
  tailgate:(i,a)=>`${star(34,130,14,'#ffd23f')}${star(266,130,14,'#ffd23f')}${star(54,170,8,'#fff')}${star(246,170,8,'#fff')}
@@ -58,10 +58,9 @@ Object.assign(ART,{
   <path d="M150 40 V258" stroke="#fff" stroke-width="10"/><path d="M150 40 V258" stroke="${K}" stroke-width="3"/>
   ${drake({x:78,y:150,s:.56,hat:'cap',capc:'#fff'})}<g transform="translate(300 0) scale(-1 1)">${drake({x:78,y:150,s:.56,hat:'cap',capc:'#fff'})}</g>
   ${outl(150,34,28,'HOUSE DIVIDED',i,'font-family="Graduate"',6)}${outl(150,286,19,'SATURDAYS AT THE DUCK BLIND',i,'font-family="Oswald" font-weight="700" letter-spacing="1"',4)}`,
- redClay:(i,a)=>{const k='r'+(uid++);return `<defs>${halftone(k+'h','#c8102e')}</defs>
-  <circle cx="150" cy="150" r="138" fill="#fff" stroke="${K}" stroke-width="8"/><circle cx="150" cy="150" r="124" fill="url(#${k}h)" opacity=".5"/>
-  ${outl(150,70,26,'RED CLAY EDITION','#fff','font-family="Graduate"',6)}
-  <g font-family="Graduate">${T(150,226,170,'07',`fill="${K}"`)}${T(150,218,170,'07',`fill="#c8102e" stroke="${K}" stroke-width="8" paint-order="stroke"`)}</g>
-  ${drakeC({x:150,y:166,s:.5,hat:'helmet',capc:'#c8102e',num:'QB1',shades:false})}
-  <rect x="50" y="232" width="200" height="38" rx="6" fill="#c8102e" stroke="${K}" stroke-width="5"/>${outl(150,259,20,'JACKSONVILLE, ALA. · QB1','#fff','font-family="Oswald" font-weight="700" letter-spacing="1"',3)}`}
+ redClay:(i,a)=>`<circle cx="150" cy="150" r="138" fill="#fff" stroke="${K}" stroke-width="8"/>
+  <rect x="58" y="48" width="184" height="40" rx="6" fill="#c8102e" stroke="${K}" stroke-width="5"/>${outl(150,77,20,'RED CLAY EDITION','#fff','font-family="Graduate"',4)}
+  ${outl(64,186,40,'0','#c8102e','data-a="skip" font-family="Graduate"',5)}${outl(236,186,40,'7','#c8102e','data-a="skip" font-family="Graduate"',5)}
+  ${drakeC({x:150,y:166,s:.5,hat:'helmet',capc:'#c8102e',shades:false})}
+  <rect x="58" y="226" width="184" height="38" rx="6" fill="#c8102e" stroke="${K}" stroke-width="5"/>${outl(150,252,16,'JACKSONVILLE, ALA.','#fff','font-family="Oswald" font-weight="700" letter-spacing="2"',3)}`
 });

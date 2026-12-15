@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riley Green's Duck Blind store preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Sacramento&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Ultra&family=Alfa+Slab+One&family=Sacramento&family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--red:#2f5a26;--deep:#0b0e09;--gold:#f3e7a6;--grn:#569c44;--on:#0f1a0c;--paper:#121710;--card:#1a2117;--ink:#f3eedc;--mute:#b3b9a3;--line:#2f3a2a;--stage:#eceae2;--alt:#0f130d}
 :root[data-look=b]{color-scheme:light;--red:#1e2a16;--deep:#1e2a16;--gold:#569c44;--on:#fffbe8;--paper:#f6f0dc;--card:#fffdf4;--ink:#1e2a16;--mute:#5c6450;--line:#ddd3b6;--stage:#efe9d6;--alt:#ece4c9}
@@ -34,7 +34,7 @@ nav.scroll a{flex:none;color:#f3eedc;text-decoration:none;font-weight:600;font-s
 nav.scroll a:hover{color:var(--gold)}
 </style>
 <div class="top"><div class="wrap"><span>Concept preview by Center Stage HQ for Riley Green's Duck Blind — not for sale</span><span class="looks" role="group" aria-label="Page look">Look <button type="button" data-look="a" aria-pressed="true">A</button><button type="button" data-look="b" aria-pressed="false">B</button><button type="button" data-look="c" aria-pressed="false">C</button></span></div></div>
-<nav class="scroll" aria-label="Sections"><a href="#instock">In stock</a><a href="#menu">Eat &amp; drink</a><a href="#shop">The collection</a><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#story">Our story</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#callshop">Custom call</a><a href="#instock">In stock</a><a href="#menu">Eat &amp; drink</a><a href="#shop">The collection</a><a href="#studio">Merch studio</a><a href="#every">Every product</a><a href="#logos">Logo suite</a><a href="#story">Our story</a></nav>
 
 <style>
 .hero{background:radial-gradient(110% 80% at 70% 10%,#24361d 0%,#0e140b 55%,#000 100%);color:#f3eedc;overflow:hidden}
@@ -65,6 +65,40 @@ nav.scroll a:hover{color:var(--gold)}
   <div class="marq" id="heroArt"></div>
 </div></section>
 
+
+<style>
+.callshop{background:radial-gradient(120% 90% at 50% 0%,#24361d,#0b0e09);color:#f3eedc}
+:root[data-look=b] .callshop{background:radial-gradient(120% 90% at 50% 0%,#f6f0dc,#e7dcbc);color:#1e2a16}
+:root[data-look=c] .callshop{background:radial-gradient(120% 90% at 50% 0%,#5a3a1c,#16241a);color:#f4ead2}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.cwrap{grid-template-columns:1fr}}
+.cstage{background:#f6f2e8;border-radius:18px;padding:10px 6px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.cstage svg{width:100%;height:auto;display:block}
+.ctag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f3e7a6;color:#0f1a0c;margin-bottom:10px}
+.copts{display:grid;gap:14px}
+.copts .lbl{font-size:13px;font-weight:700;letter-spacing:.5px;opacity:.85;margin-bottom:6px}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);background:transparent;color:inherit;font-weight:700}
+.cbtns button[aria-pressed=true]{background:#569c44;border-color:#569c44;color:#0f1a0c}
+.cname{width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);background:rgba(255,255,255,.06);color:inherit;padding:0 14px;font-size:16px;font-family:Oswald,Inter,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.cnote{font-size:13px;opacity:.8;margin:0}
+</style>
+<section class="callshop band sec" id="callshop"><div class="wrap">
+  <span class="ctag">Mockup · coming soon</span>
+  <h2>Duck Blind Custom Shop duck call</h2>
+  <p class="lead">A real hunting call, built to order: pick the finish, pick the engraving, put your name on it.</p>
+  <div class="cwrap">
+    <div class="cstage" id="cstage" role="img" aria-label="Custom duck call preview"></div>
+    <div class="copts">
+      <div><div class="lbl">FINISH</div><div class="cbtns" id="cfin"><button type="button" data-cf="a" aria-pressed="true">Blind Green acrylic</button><button type="button" data-cf="b" aria-pressed="false">Walnut wood</button><button type="button" data-cf="c" aria-pressed="false">Blaze camo</button></div></div>
+      <div><div class="lbl">ENGRAVING</div><div class="cbtns" id="ceng"><button type="button" data-ce="stamp" aria-pressed="true">Duck Blind engraved stamp</button><button type="button" data-ce="logo" aria-pressed="false">Duck Blind sign logo</button></div></div>
+      <div><label class="lbl" for="cnm">YOUR NAME ON THE INSERT</label><input class="cname" id="cnm" maxlength="14" placeholder="YOUR NAME" autocomplete="off"></div>
+      <div class="row"><span class="price">Price coming soon</span></div>
+      <button class="buy" type="button" id="cwait">Join the waitlist · preview</button>
+      <p class="cnote" id="cwn">Engraved calls are made to order and ship from the Duck Blind.</p>
+    </div>
+  </div>
+</div></section>
 <style>
 .tonight{background:var(--grn,#569c44);color:#0f1a0c}
 :root[data-look=b] .tonight{background:#569c44}
@@ -183,7 +217,7 @@ nav.scroll a:hover{color:var(--gold)}
 </style>
 <section class="shop band sec" id="shop"><div class="wrap">
   <h2>Made-to-order collection</h2>
-  <p class="lead">Sixteen new pieces in six collections, each in three colorways, made when you order and shipped to your door. Starring Drake, the Duck Blind's new mascot.</p>
+  <p class="lead">Twenty-three new pieces in seven collections, each in three colorways, made when you order and shipped to your door. Starring Drake, the Duck Blind's new mascot.</p>
   <div class="chips" id="chips" role="group" aria-label="Collections"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -297,7 +331,7 @@ nav.scroll a:hover{color:var(--gold)}
 <section class="band sec" id="logos"><div class="wrap">
   <h2>The logo suite</h2>
   <p class="lead">The Duck Blind's own sign, plus Drake, the bar's new mascot, in big loud designs made for game day. Tap any one to load it in the studio.</p>
-  <h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:20px;margin:6px 0 10px">Their logo</h3>
+  <h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:20px;margin:6px 0 10px">Their logo, then the Duck Blind heritage logos</h3>
   <div class="lgrid" id="lgL"></div>
   <h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:20px;margin:22px 0 10px">New designs by Center Stage HQ</h3>
   <div class="lgrid" id="lgG"></div>
@@ -380,7 +414,7 @@ const IMG={};for(const k in RAW){const b=atob(RAW[k].split(',')[1]);const u=new 
 __ART__
 const BRAND=__BRAND__;window.__ART=ART;
 const DES=[
- ['Logos','logo','Duck Blind logo (their real logo)'],['Logos','logoPlate','Duck Blind logo on a black plate'],
+ ['Logos','logo','Duck Blind logo (their real logo)'],['Logos','logoPlate','Duck Blind logo on a black plate'],['Logos','heritageOval','Heritage: decoy label'],['Logos','outfitter','Heritage: engraved stamp'],['Logos','crest','Heritage: hunt club crest'],
  ['Graphics','drakeBadge','Drake badge'],['Graphics','duckedUp','Get Ducked Up'],['Graphics','tailgate','Tailgate King'],['Graphics','camoBlock','Camo block letters'],['Graphics','westEnd','West End Edition'],['Graphics','houseDivided','House Divided'],
  ['Pending approval','redClay','Red Clay Edition (Riley\'s version)']
 ];
@@ -478,6 +512,15 @@ $('grid').addEventListener('click',e=>{const mz=e.target.closest('.main');if(mz)
  else if(b.dataset.c){const i=+b.dataset.i;st[i].cw=+b.dataset.c;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===st[i].cw));$('cs'+i).innerHTML=gar(i);$('cn'+i).textContent=P[i].cw[st[i].cw][0]}});
 $('heroArt').innerHTML=`<img src="${BRAND.logo}" alt="Riley Green's Duck Blind logo">`;
 $('gcrown').innerHTML=`<div style="background:#0b0e09;border-radius:14px;width:120px;margin:0 auto"><img src="${BRAND.logo}" alt="" width="120" height="120" style="display:block"></div>`;
+/* custom shop duck call */
+const CS={f:'a',e:'stamp',n:''};
+function drawCall(){$('cstage').innerHTML=callSVG(CS.f,CS.e==='logo'?{useLogo:1,name:CS.n||'Your name'}:{logo:c=>ART.outfitter(c,c),name:CS.n||'Your name'});
+ document.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf===CS.f));document.querySelectorAll('[data-ce]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ce===CS.e))}
+$('cfin').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b){CS.f=b.dataset.cf;drawCall()}});
+$('ceng').addEventListener('click',e=>{const b=e.target.closest('[data-ce]');if(b){CS.e=b.dataset.ce;drawCall()}});
+$('cnm').addEventListener('input',e=>{CS.n=e.target.value.replace(/[<>&"]/g,'').slice(0,14);drawCall()});
+$('cwait').addEventListener('click',()=>{$('cwn').textContent='Preview: this is where fans join the waitlist for the first run.'});
+drawCall();
 /* in stock: the bar's own merch, real product photos, ships from the venue */
 const IS=[{n:'Riley Green Mallard hat',img:'is2',p:40,sz:null,d:'Embroidered flying mallard on a two-tone cap.'},{n:'Duck Blind Marsh Tee',img:'is3',p:40,sz:['S','M','L','XL','2XL'],d:'Cream tee with the marsh sunrise back print.'},{n:'RG Duck Blind University crewneck',img:'is1',p:40,sz:['S','M','L','XL','2XL'],d:'Grey crewneck with the Duck Blind University front.'}];
 $('isgrid').innerHTML=IS.map((x,i)=>`<article class="iscard"><img src="${BRAND[x.img]}" alt="${x.n}" loading="lazy"><div class="info"><span class="stk">In stock · ships from Duck Blind</span><h3 style="font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:19px">${x.n}</h3><p class="desc">${x.d}</p>${x.sz?`<div class="sizes" role="group" aria-label="Size">${x.sz.map((z,j)=>`<button type="button" aria-pressed="${j===1}" data-sz="${i}">${z}</button>`).join('')}</div>`:'<p class="mini" style="margin:0">One size</p>'}<div class="row"><span class="price">$${x.p}</span></div><button class="buy" type="button">Add to bag · preview</button></div></article>`).join('');

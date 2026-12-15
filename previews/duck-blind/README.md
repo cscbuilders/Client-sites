@@ -18,3 +18,4 @@ Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.j
 - Dec 13 audit: every design passes shared/merch-audit/audit_art.py (FAILS: 0). No tilts, all centered, no cut-off text. Old first-pass designs deleted.
 - Dec 14: their real logo (the only official Duck Blind logo on their site) is on every chest, hat and beanie and leads the studio and logo suite. Drake and the graphics are labeled New designs by Center Stage HQ.
 - Dec 14: real Game Day Menu with prices loaded from losersmidtown.com/foodmenu (shared Losers + Duck Blind menu). Page shows a teaser; print and the order screen show the full menu.
+- Dec 14: Custom Shop duck call mockup at the top (3 finishes, stamp or sign-logo engraving, live name field, waitlist). New Heritage collection (decoy label, engraved stamp, hunt club crest; 7 pieces) right after Classics. Audit now also fails any lettering touching a line: all 12 designs pass.
