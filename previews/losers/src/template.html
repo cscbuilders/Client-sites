@@ -114,16 +114,16 @@ nav.scroll a:hover{color:var(--gold)}
   <div class="mugblock">
   <span class="ctag">Mockup · coming soon</span>
   <h2>Losers boot beer mug</h2>
-  <p class="lead">The same Losers boot, in glass. A cowboy boot mug filled to the top, with etched stars or their full-color logo on the side and your name under it. Keep it behind the bar as your mug or take it home.</p>
+  <p class="lead">The same Losers boot, in glass. A cowboy boot mug filled to the top, with the Losers logo printed in black on the side and your name under it. Based on a real 22 oz cowboy boot glass with a handle. Keep it behind the bar as your mug or take it home.</p>
   <div class="cwrap">
     <div class="cstage" id="mstage" role="img" aria-label="Losers boot beer mug preview"></div>
     <div class="copts">
       <div><div class="lbl">GLASS</div><div class="cbtns" id="mfin"><button type="button" data-mf="a" aria-pressed="true">Clear glass</button><button type="button" data-mf="b" aria-pressed="false">Frosted glass</button><button type="button" data-mf="c" aria-pressed="false">Smoke glass</button></div></div>
-      <div><div class="lbl">ON THE GLASS</div><div class="cbtns" id="meng"><button type="button" data-me="stars" aria-pressed="true">Losers stars</button><button type="button" data-me="logo" aria-pressed="false">Losers logo decal</button></div></div>
+      <div><div class="lbl">ON THE GLASS</div><div class="cbtns" id="meng"><button type="button" data-me="logo" aria-pressed="true">Losers logo in black</button><button type="button" data-me="stars" aria-pressed="false">Losers stars in black</button></div></div>
       <div><label class="lbl" for="mnm">YOUR NAME ON THE GLASS</label><input class="cname" id="mnm" maxlength="10" placeholder="YOUR NAME" autocomplete="off"></div>
       <div class="row"><span class="price">Price coming soon</span></div>
       <button class="buy" type="button" id="mwait">Join the waitlist · preview</button>
-      <p class="cnote" id="mwn">Etched mugs are made to order. Pick yours up at the bar or have it shipped.</p>
+      <p class="cnote" id="mwn">Made to order. Pick yours up at the bar or have it shipped.</p>
     </div>
   </div>
   </div>
@@ -551,7 +551,7 @@ $('ceng').addEventListener('click',e=>{const b=e.target.closest('[data-ce]');if(
 $('cnm').addEventListener('input',e=>{CS.n=e.target.value.replace(/[<>&"]/g,'').slice(0,10);drawCall()});
 $('cwait').addEventListener('click',()=>{$('cwn').textContent='Preview: this is where fans join the waitlist for the first run.'});
 drawCall();
-const MS={f:'a',e:'stars',n:''};
+const MS={f:'a',e:'logo',n:''};
 function drawMug(){$('mstage').innerHTML=mugSVG(MS.f,{etch:MS.e,name:MS.n||'Your name'});
  document.querySelectorAll('[data-mf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mf===MS.f));document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===MS.e))}
 $('mfin').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){MS.f=b.dataset.mf;drawMug()}});
