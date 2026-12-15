@@ -106,13 +106,15 @@ css="""<style>
 .qrband .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:center}
 .qrcard{background:#fff;border-radius:20px;padding:14px;width:min(250px,70vw);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .qrcard svg{display:block;width:100%;height:auto}
-.tgt{display:flex;gap:6px;margin-bottom:8px}.tgt button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.tgt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c0c0e}\n.qrtxt{max-width:30em}.qrtxt h2{font-size:clamp(30px,4.4vw,44px)}
+.tgt{display:flex;gap:6px;margin-bottom:8px}.tgt button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.tgt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c0c0e}\n.qrpair{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}.qrone{text-align:center}.qrone p{margin:10px 0 0}.qrtxt{max-width:30em}.qrtxt h2{font-size:clamp(30px,4.4vw,44px)}
 </style>"""
 spin=css+"""<section class="spband band" id="spin"><div class="wrap"><h2>Watch them glow</h2><p class="lead">The merch table never sleeps. These four spin all night, logos glowing like the whole crowd just pulled out their phone lights. The drummer already called dibs.</p><div class="sprow" id="sprow"></div></div></section>
 """
 s=s.replace('<section class="studio band" id="studio">',spin+'<section class="studio band" id="studio">',1)
-qr="""<section class="qrband band sec" id="scan"><div class="wrap"><div class="qrcard"><svg viewBox="-3 -3 35 35" role="img" aria-label="QR code for www.centerstagehq.app"><rect x="-3" y="-3" width="35" height="35" fill="#fff"/><path d="%s" fill="#0c0c0e"/></svg></div><div class="qrtxt"><h2>Scan to join Center Stage HQ</h2><p class="lead">Point your phone camera at the code to open the app and set up your band's merch store.</p><p><b>www.centerstagehq.app</b></p></div></div></section>
-""" % qrpath
+def qrcard(name,label):
+    p=open(f"qr/{name}.path").read(); n=int(open(f"qr/{name}.n").read()); v=n+6
+    return '<div class="qrone"><div class="qrcard"><svg viewBox="-3 -3 %d %d" role="img" aria-label="%s"><rect x="-3" y="-3" width="%d" height="%d" fill="#fff"/><path d="%s" fill="#0c0c0e"/></svg></div><p><b>%s</b></p></div>' % (v,v,label,v,v,p,label)
+qr='<section class="qrband band sec" id="scan"><div class="wrap"><div class="qrtxt"><h2>Scan. Download. Take the stage.</h2><p class="lead">Point your phone camera at a code. The first opens the website, the second opens the iPhone app on the App Store.</p></div><div class="qrpair">'+qrcard("web","Open the website")+qrcard("ios","Get the iPhone app")+'</div></div></section>\n'
 s=s.replace('<footer>',qr+'<footer>',1)
 js="""
 function showcase(){const idx=[1,2,3,8];$('sprow').innerHTML=idx.map((i,n)=>{const x=P[i],cw=x.cw[0],bl=POS[x.t],b=B[bl];const fk=x.f[1]==='c'?SL[bl].c:SL[bl].m;const ink=[cw[2],cw[3]];const fv=view(bl,0,b.pl[fk],cw[1],x.f[0],ink,x.fin||'print',x.n+' front'),bv=view(bl,1,b.pl[SL[bl].b],cw[1],x.b[0],ink,'print',x.n+' back');return `<div class="sp" style="--d:${-n*2}s"><div class="spwrap"><div class="spin"><div class="face">${fv}</div><div class="face bk">${bv}</div></div></div><p>${x.n}</p></div>`}).join('')}
