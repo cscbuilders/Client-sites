@@ -1,14 +1,16 @@
 # Losers Bar & Grill store preview
 
-Pitch preview for Losers (1911 Division St, Midtown Nashville), built from the Nashville Palace venue template
-and re-themed to the Losers brand: neon boot + stars logo, black / neon yellow / red / blue, Bungee + Lobster type.
+Pitch preview for Losers (1911 Division St, Midtown Nashville; same owner group as Riley Green's Duck Blind).
+Live: https://previews.centerstagehq.app/losers/
 
-- All client content lives in `profile.json` (CSHQ client profile shape), including the real game-day food menu
-  from losersmidtown.com/foodmenu. Drink list is placeholder rows with no prices until Losers sends theirs.
-- In stock: the two items Losers already sells online (Losers Grey University $40, Grey Losers Horse tee $30),
-  with their own product photos, tagged "In stock · ships from Losers".
-- Made-to-order line: 19 pieces in 8 collections, all from the verified catalog (1717, SS4500, VC300A, EXP52BMR, 3610).
-- Cover is the Losers street-sign ceiling photo from their site. Logo is their own file (img/losers-logo.png).
-- Note: Losers already sells merch online, so the pitch is getting the room's foot traffic to it, not a new store.
+Dec 15 rebuild on the current store system (same as Duck Blind), with every update made since the first build:
+- Their real logo (from losersmidtown.com) leads: hero, every chest, every hat, beanie and bucket. New graphics are labeled "New designs by Center Stage HQ". No invented Losers logos.
+- Three page looks at the top (A black + neon yellow default, B light, C wood).
+- Hats: wide print box in the middle of the front panel so the wide Losers logo sits straight and centered; beanie gets a wide woven-label patch; bucket logo embroidered.
+- Custom Shop boots mockup (CJ's custom Losers boot idea): 3 leathers, stars or logo inlay, name on the pull tab. Concept only, no boot maker named.
+- In stock: Losers Grey University ($40, S-2XL) and Grey Losers Horse ($30, S and 2XL), real photos and prices from their store, "In stock · ships from Losers".
+- Menu: the real Game Day Menu with prices from losersmidtown.com/foodmenu, printed-look sheet in their wood + green style, tap to order (phone or bar staff), print button. No upsell wording.
+- No partner deal on the page. Email gate off in review mode. App Store badge in the footer.
+- Art audit: shared/merch-audit/audit_art.py prints FAILS: 0 (centered, no tilts, nothing clipped, no words on lines). All 22 cards checked front and back on a contact sheet, desktop and phone, zero console errors.
 
-Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json index.html`
+Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json src/brand.json index.html`

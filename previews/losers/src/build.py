@@ -1,28 +1,8 @@
 #!/usr/bin/env python3
-"""Build a client store preview.
-Usage: python3 build.py <template.html> <art_block.js> <garments.json> <out/index.html>
-Replaces __ART__ with the art/collection code and __IMGS__ with the garment cut-outs.
-If profile.json (CSHQ client profile data, same shape as the app's brand_profiles/storefronts)
-sits next to the output, it also fills __PROFILE__ / __SHEETJS__ and builds menu.html and
-menu-print.html from src/menu.html and src/menu-print.html."""
-import json, os, sys
-t, a, g, out = sys.argv[1:5]
-src = os.path.dirname(os.path.abspath(t))
-outdir = os.path.dirname(os.path.abspath(out))
+"""Build: python3 build.py template.html art_block.js garments.json brand.json out/index.html"""
+import json, sys
+t, a, g, br, out = sys.argv[1:6]
 html = open(t).read()
-assert '__ART__' in html and '__IMGS__' in html, 'template is missing placeholders'
-prof_path = os.path.join(outdir, 'profile.json')
-prof = json.dumps(json.load(open(prof_path)), ensure_ascii=False) if os.path.exists(prof_path) else None
-sheet_path = os.path.join(src, 'menu_sheet.js')
-sheet = open(sheet_path).read() if os.path.exists(sheet_path) else ''
-def fill(h):
-    if prof: h = h.replace('__PROFILE__', prof.replace('</', '<\\/'))
-    return h.replace('__SHEETJS__', sheet)
-imgs = json.load(open(g))
-open(out, 'w').write(fill(html.replace('__ART__', open(a).read())).replace('__IMGS__', json.dumps(imgs)))
-print('built', out)
-for name in ('menu.html', 'menu-print.html'):
-    p = os.path.join(src, name)
-    if prof and os.path.exists(p):
-        open(os.path.join(outdir, name), 'w').write(fill(open(p).read()))
-        print('built', name)
+for k in ('__ART__','__IMGS__','__BRAND__'): assert k in html, k
+html = html.replace('__ART__', '\n'.join(open(a.replace('art_block.js',f)).read() for f in ('art_block.js','art_bold.js','art_heritage.js','call_mock.js'))).replace('__IMGS__', json.dumps(json.load(open(g)))).replace('__BRAND__', json.dumps(json.load(open(br))))
+open(out, 'w').write(html); print('built', out, len(html)//1024, 'KB')
