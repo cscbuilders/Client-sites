@@ -16,3 +16,4 @@ Built Dec 13, 2026 with the client-merch-store system, replacing the Dec 12 Lova
 Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json src/brand.json index.html`
 
 - Dec 13 audit: every design passes shared/merch-audit/audit_art.py (FAILS: 0). No tilts, all centered, no cut-off text. Old first-pass designs deleted.
+- Dec 14: their real logo (the only official Duck Blind logo on their site) is on every chest, hat and beanie and leads the studio and logo suite. Drake and the graphics are labeled New designs by Center Stage HQ.
