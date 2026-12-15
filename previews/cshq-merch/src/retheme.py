@@ -108,7 +108,7 @@ css="""<style>
 .qrcard svg{display:block;width:100%;height:auto}
 .tgt{display:flex;gap:6px;margin-bottom:8px}.tgt button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.tgt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c0c0e}\n.qrtxt{max-width:30em}.qrtxt h2{font-size:clamp(30px,4.4vw,44px)}
 </style>"""
-spin=css+"""<section class="spband band" id="spin"><div class="wrap"><h2>Watch them glow</h2><p class="lead">The CS HQ line, spinning on the rack. Every logo lights up.</p><div class="sprow" id="sprow"></div></div></section>
+spin=css+"""<section class="spband band" id="spin"><div class="wrap"><h2>Watch them glow</h2><p class="lead">The merch table never sleeps. These four spin all night, logos glowing like the whole crowd just pulled out their phone lights. The drummer already called dibs.</p><div class="sprow" id="sprow"></div></div></section>
 """
 s=s.replace('<section class="studio band" id="studio">',spin+'<section class="studio band" id="studio">',1)
 qr="""<section class="qrband band sec" id="scan"><div class="wrap"><div class="qrcard"><svg viewBox="-3 -3 35 35" role="img" aria-label="QR code for www.centerstagehq.app"><rect x="-3" y="-3" width="35" height="35" fill="#fff"/><path d="%s" fill="#0c0c0e"/></svg></div><div class="qrtxt"><h2>Scan to join Center Stage HQ</h2><p class="lead">Point your phone camera at the code to open the app and set up your band's merch store.</p><p><b>www.centerstagehq.app</b></p></div></div></section>
