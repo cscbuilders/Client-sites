@@ -14,3 +14,4 @@ Dec 15 rebuild on the current store system (same as Duck Blind), with every upda
 - Art audit: shared/merch-audit/audit_art.py prints FAILS: 0 (centered, no tilts, nothing clipped, no words on lines). All 22 cards checked front and back on a contact sheet, desktop and phone, zero console errors.
 
 Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json src/brand.json index.html`
+- Dec 15: Losers boot beer mug mockup under the custom boots (CJ's ask): glass cowboy-boot mug, clear / frosted / smoke glass, etched stars or their real logo as a color decal, name on the glass.
