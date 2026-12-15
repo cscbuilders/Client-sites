@@ -62,6 +62,29 @@ s=s.replace("Preview only, not for sale yet","Preview only")
 # default art key for empty back
 s=s.replace("x.b?x.b[0]:'crown'","x.b?x.b[0]:'wm'")
 
+
+# --- separate front / back logos ---
+def rep(a,b,cnt=1):
+    global s
+    assert a in s, a[:60]
+    s=s.replace(a,b) if cnt==0 else s.replace(a,b,cnt)
+rep('<label>Design<select id="selD"></select></label>','<label>Front logo<select id="selD"></select></label>\n      <label>Back logo<select id="selD2"></select></label>')
+rep('<div><div class="lstrip" id="lstrip"','<div><div class="tgt" id="tgt"><button type="button" data-t="f" aria-pressed="true">Pick front logo</button><button type="button" data-t="k" aria-pressed="false">Pick back logo</button></div><div class="lstrip" id="lstrip"')
+rep("S={d:'wm'","S={d:'wm',d2:'',tgt:'f'")
+rep("function stage(blank,g,key,ink,fin,plc,label,swap,adj){","function stage(blank,g,key,ink,fin,plc,label,swap,adj,keyB){")
+rep("view(blank,1,s.k,g,key,ink,fin,label+' back',adj&&adj.k)","view(blank,1,s.k,g,keyB||key,ink,fin,label+' back',adj&&adj.k)")
+rep("stage(pr[2],g,S.d,ink,S.f,S.pl,pr[1],S.swap,S.adj)","stage(pr[2],g,S.d,ink,S.f,S.pl,pr[1],S.swap,S.adj,S.d2||S.d)")
+rep('aria-pressed="${d[1]===S.d}"','aria-pressed="${d[1]===(S.tgt===\'k\'?(S.d2||S.d):S.d)}"',0)
+rep("function all(){drawStrip();$('selD').value=S.d;","function all(){drawStrip();$('selD').value=S.d;$('selD2').value=S.d2;document.querySelectorAll('#tgt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tgt));")
+rep("$('selD').addEventListener('change'","""const both=()=>{const pl=placements(PR[S.p][2],PR[S.p]);if(pl.includes('both'))S.pl='both'};
+$('selD2').innerHTML='<option value="">Same as front</option>'+$('selD').innerHTML;
+$('selD2').addEventListener('change',e=>{S.d2=e.target.value;S.tgt='k';S.swap=true;S.edit=false;both();syncProduct(true);all()});
+$('tgt').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tgt=b.dataset.t;S.swap=S.tgt==='k';if(S.tgt==='k')both();syncProduct(true);all()});
+$('selD').addEventListener('change'""")
+rep("const pickD=e=>{const b=e.target.closest('[data-d]');if(!b)return;S.d=b.dataset.d;","const pickD=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(S.tgt==='k'){S.d2=b.dataset.d;S.swap=true;both()}else{S.d=b.dataset.d}")
+rep("$('lstrip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.d=b.dataset.d;S.edit=false;","$('lstrip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(S.tgt==='k'){S.d2=b.dataset.d;S.swap=true;both()}else{S.d=b.dataset.d}S.edit=false;")
+rep("</style>\n<section class=\"spband","\n.tgt{display:flex;gap:6px;margin-bottom:8px}.tgt button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.tgt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c0c0e}\n</style>\n<section class=\"spband") if False else None
+
 qrpath=open("qr/qr.path").read()
 css="""<style>
 .spband{background:radial-gradient(90% 120% at 50% 0%,#26262b 0%,#0c0c0e 70%);color:#f4f4f2;overflow:hidden}
@@ -83,7 +106,7 @@ css="""<style>
 .qrband .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:center}
 .qrcard{background:#fff;border-radius:20px;padding:14px;width:min(250px,70vw);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .qrcard svg{display:block;width:100%;height:auto}
-.qrtxt{max-width:30em}.qrtxt h2{font-size:clamp(30px,4.4vw,44px)}
+.tgt{display:flex;gap:6px;margin-bottom:8px}.tgt button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.tgt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c0c0e}\n.qrtxt{max-width:30em}.qrtxt h2{font-size:clamp(30px,4.4vw,44px)}
 </style>"""
 spin=css+"""<section class="spband band" id="spin"><div class="wrap"><h2>Watch them glow</h2><p class="lead">The CS HQ line, spinning on the rack. Every logo lights up.</p><div class="sprow" id="sprow"></div></div></section>
 """

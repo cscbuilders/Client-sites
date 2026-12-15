@@ -134,15 +134,17 @@ nav.scroll a:hover{color:var(--gold)}
 .qrband .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:center}
 .qrcard{background:#fff;border-radius:20px;padding:14px;width:min(250px,70vw);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .qrcard svg{display:block;width:100%;height:auto}
+.tgt{display:flex;gap:6px;margin-bottom:8px}.tgt button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.tgt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0c0c0e}
 .qrtxt{max-width:30em}.qrtxt h2{font-size:clamp(30px,4.4vw,44px)}
 </style><section class="spband band" id="spin"><div class="wrap"><h2>Watch them glow</h2><p class="lead">The CS HQ line, spinning on the rack. Every logo lights up.</p><div class="sprow" id="sprow"></div></div></section>
 <section class="studio band" id="studio"><div class="wrap">
   <h2>Merch studio</h2>
   <p class="lead">Pick any CSHQ logo or graphic and see it on every product, in every color, placement and finish. Every product, color, print spot and finish here is something we can really make.</p>
   <div class="sgrid">
-    <div><div class="lstrip" id="lstrip" role="group" aria-label="Pick a logo"></div><div class="big" id="big"></div></div>
+    <div><div class="tgt" id="tgt"><button type="button" data-t="f" aria-pressed="true">Pick front logo</button><button type="button" data-t="k" aria-pressed="false">Pick back logo</button></div><div class="lstrip" id="lstrip" role="group" aria-label="Pick a logo"></div><div class="big" id="big"></div></div>
     <form class="ctrl" id="ctrl" onsubmit="return false">
-      <label>Design<select id="selD"></select></label>
+      <label>Front logo<select id="selD"></select></label>
+      <label>Back logo<select id="selD2"></select></label>
       <label>Product<select id="selP"></select></label>
       <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Garment color · <span id="colName"></span></div><div class="cols" id="cols" role="group" aria-label="Garment color"></div></div>
       <label>Placement<select id="selPl"></select></label>
@@ -391,10 +393,10 @@ function defPl(blank,pr){const p=placements(blank,pr);return p.includes('both')?
 function sides(blank,plc){const b=B[blank],pl=b.pl;let f=null,k=null;
  if(plc==='both'){f=pl.chest;k=pl.back}else if(plc==='back'){k=pl.back}else if(pl[plc]&&pl[plc][0]===1){k=pl[plc]}else{f=pl[plc]}
  return {f,k,hasBack:b.img.length>1}}
-function stage(blank,g,key,ink,fin,plc,label,swap,adj){const s=sides(blank,plc);const fv=view(blank,0,s.f,g,key,ink,fin,label+' front',adj&&adj.f),bv=s.hasBack?view(blank,1,s.k,g,key,ink,fin,label+' back',adj&&adj.k):'';
+function stage(blank,g,key,ink,fin,plc,label,swap,adj,keyB){const s=sides(blank,plc);const fv=view(blank,0,s.f,g,key,ink,fin,label+' front',adj&&adj.f),bv=s.hasBack?view(blank,1,s.k,g,keyB||key,ink,fin,label+' back',adj&&adj.k):'';
  const main=swap&&bv?bv:fv,th=swap&&bv?fv:bv;
  return `<div class="main" data-zoom="1">${main}</div>${th?`<button type="button" class="thumb" data-swap="1" aria-label="Show ${swap?'front':'back'}">${th}<span>${swap?'Front':'Back'}</span></button>`:''}<button type="button" class="zbtn" data-zoom="1" aria-label="Zoom in">⤢ Zoom</button>`}
-const S={d:'wm',p:0,c:'',pl:'',f:'print',i:'auto',filter:'All',swap:false,edit:false,adj:{f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}}};
+const S={d:'wm',d2:'',tgt:'f',p:0,c:'',pl:'',f:'print',i:'auto',filter:'All',swap:false,edit:false,adj:{f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}}};
 const $=id=>document.getElementById(id);
 $('selD').innerHTML=['Logos','Graphics'].map(g=>`<optgroup label="${g}">${DES.filter(d=>d[0]===g).map(d=>`<option value="${d[1]}">${d[2]}</option>`).join('')}</optgroup>`).join('');
 const cats=[...new Set(PR.map(p=>p[0]))];
@@ -404,15 +406,19 @@ function syncProduct(keepPl){const pr=PR[S.p];if(!pr[6].includes(S.c))S.c=pr[6][
  $('cols').innerHTML=pr[6].map(c=>`<button type="button" aria-label="${C[c][0]}" aria-pressed="${c===S.c}" data-col="${c}"><span style="background:${C[c][1]}"></span></button>`).join('')}
 function syncFinish(){const pr=PR[S.p];const small=['cap','bean','buck'].includes(pr[2])||S.pl==='chest';const ok={print:pr[9].includes('print'),distress:pr[9].includes('print'),emb:pr[9].includes('emb')&&small,patch:pr[9].includes('patch')&&small};const sel=$('selF');const lab={print:'Screen-style print',distress:'Vintage distressed print',emb:'Embroidery',patch:'Sewn patch'};[...sel.options].forEach(o=>{o.disabled=!ok[o.value];o.textContent=lab[o.value]+(ok[o.value]?'':pr[9].includes(o.value==='distress'?'print':o.value)?' (chest or hats only)':' (not offered on this item)')});if(!ok[S.f]){S.f=Object.keys(ok).find(k=>ok[k]);sel.value=S.f}}
 function drawBig(){syncFinish();const pr=PR[S.p],g=C[S.c][1],ink=inkFor(g,S.i);
- const dd=DES.find(d=>d[1]===S.d),dn=dd[2]+(dd[0].startsWith('Randy')?' · pending approval':'');$('big').innerHTML=stage(pr[2],g,S.d,ink,S.f,S.pl,pr[1],S.swap,S.adj)+`<span class="vlab">${dn} · ${pr[1]} · ${C[S.c][0]}</span><button type="button" class="ebtn${S.edit?' on':''}" data-edit="1" aria-pressed="${S.edit}">${S.edit?'✓ Done editing':'✥ Edit placement'}</button>`;$('big').classList.toggle('editing',S.edit);$('adjBody').hidden=!S.edit;$('adjEdit').textContent=S.edit?'Done editing':'Edit placement';$('adjEdit').classList.toggle('on',S.edit);$('colName').textContent=C[S.c][0];
+ const dd=DES.find(d=>d[1]===S.d),dn=dd[2]+(dd[0].startsWith('Randy')?' · pending approval':'');$('big').innerHTML=stage(pr[2],g,S.d,ink,S.f,S.pl,pr[1],S.swap,S.adj,S.d2||S.d)+`<span class="vlab">${dn} · ${pr[1]} · ${C[S.c][0]}</span><button type="button" class="ebtn${S.edit?' on':''}" data-edit="1" aria-pressed="${S.edit}">${S.edit?'✓ Done editing':'✥ Edit placement'}</button>`;$('big').classList.toggle('editing',S.edit);$('adjBody').hidden=!S.edit;$('adjEdit').textContent=S.edit?'Done editing':'Edit placement';$('adjEdit').classList.toggle('on',S.edit);$('colName').textContent=C[S.c][0];
  $('spec').innerHTML=`<dt>Product</dt><dd>${pr[1]}</dd><dt>Catalog</dt><dd><span class="chk">In catalog</span></dd><dt>Print spots</dt><dd>${pr[8].map(x=>x==='F'?'Front':'Back').join(' · ')}</dd><dt>Placement</dt><dd>${PL[S.pl]}</dd><dt>Finish</dt><dd>${$('selF').selectedOptions[0].text}</dd>`;
  }
 function drawEvery(){const list=PR.map((p,n)=>[p,n]).filter(([p])=>S.filter==='All'||p[0]===S.filter);$('pcount').textContent=PR.length;
  $('fbar').innerHTML=['All',...cats].map(c=>`<button type="button" aria-pressed="${c===S.filter}" data-f="${c}">${c}</button>`).join('');
  $('egrid').innerHTML=list.map(([p,n])=>{const g=C[p[6][0]][1],pl=placements(p[2],p),k=pl.includes('front')?'front':pl.includes('chest')?'chest':pl[0],s=B[p[2]].pl[k];return `<button class="ecard" type="button" aria-pressed="${n===S.p}" data-p="${n}"><div class="s">${view(p[2],s[0],s,g,S.d,inkFor(g,S.i),S.f,p[1])}</div><div class="t">${p[1]}<small>${C[p[6][0]][0]}</small></div></button>`}).join('')}
-function drawLogos(){const mk=g=>DES.filter(d=>d[0]===g).map((d,n)=>{const bg=n%3===1?'light':'dark';const ink=bg==='light'?INK.red:INK.gold;return `<button class="lcard" type="button" aria-pressed="${d[1]===S.d}" data-d="${d[1]}"><svg viewBox="0 0 300 300">${ART[d[1]](ink[0],ink[1])}</svg><span>${d[2]}</span></button>`}).join('');$('lgL').innerHTML=mk('Logos');$('lgG').innerHTML=mk('Graphics');$('lgR').innerHTML=mk('Randy (pending approval)')}
-function drawStrip(){$('lstrip').innerHTML=DES.map((d,n)=>{const ink=n%3===1?INK.red:INK.gold;return `<button type="button" aria-label="${d[2]}" title="${d[2]}" aria-pressed="${d[1]===S.d}" data-d="${d[1]}"><svg viewBox="0 0 300 300">${ART[d[1]](ink[0],ink[1])}</svg></button>`}).join('')}
-function all(){drawStrip();$('selD').value=S.d;$('selP').value=S.p;drawBig();drawEvery();drawLogos();if(window.__adj)syncAdj()}
+function drawLogos(){const mk=g=>DES.filter(d=>d[0]===g).map((d,n)=>{const bg=n%3===1?'light':'dark';const ink=bg==='light'?INK.red:INK.gold;return `<button class="lcard" type="button" aria-pressed="${d[1]===(S.tgt==='k'?(S.d2||S.d):S.d)}" data-d="${d[1]}"><svg viewBox="0 0 300 300">${ART[d[1]](ink[0],ink[1])}</svg><span>${d[2]}</span></button>`}).join('');$('lgL').innerHTML=mk('Logos');$('lgG').innerHTML=mk('Graphics');$('lgR').innerHTML=mk('Randy (pending approval)')}
+function drawStrip(){$('lstrip').innerHTML=DES.map((d,n)=>{const ink=n%3===1?INK.red:INK.gold;return `<button type="button" aria-label="${d[2]}" title="${d[2]}" aria-pressed="${d[1]===(S.tgt==='k'?(S.d2||S.d):S.d)}" data-d="${d[1]}"><svg viewBox="0 0 300 300">${ART[d[1]](ink[0],ink[1])}</svg></button>`}).join('')}
+function all(){drawStrip();$('selD').value=S.d;$('selD2').value=S.d2;document.querySelectorAll('#tgt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tgt));$('selP').value=S.p;drawBig();drawEvery();drawLogos();if(window.__adj)syncAdj()}
+const both=()=>{const pl=placements(PR[S.p][2],PR[S.p]);if(pl.includes('both'))S.pl='both'};
+$('selD2').innerHTML='<option value="">Same as front</option>'+$('selD').innerHTML;
+$('selD2').addEventListener('change',e=>{S.d2=e.target.value;S.tgt='k';S.swap=true;S.edit=false;both();syncProduct(true);all()});
+$('tgt').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tgt=b.dataset.t;S.swap=S.tgt==='k';if(S.tgt==='k')both();syncProduct(true);all()});
 $('selD').addEventListener('change',e=>{S.d=e.target.value;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};S.pl=defPl(PR[S.p][2],PR[S.p]);syncProduct(true);all()});
 $('selP').addEventListener('change',e=>{S.p=+e.target.value;S.swap=false;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncProduct(false);all()});
 $('selPl').addEventListener('change',e=>{S.pl=e.target.value;S.swap=false;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};drawBig();syncAdj()});
@@ -422,8 +428,8 @@ $('selI').addEventListener('change',e=>{S.i=e.target.value;drawBig();drawEvery()
 $('cols').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;S.c=b.dataset.col;syncProduct(true);drawBig()});
 $('fbar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;S.filter=b.dataset.f;drawEvery()});
 $('egrid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.p=+b.dataset.p;syncProduct(false);all();$('studio').scrollIntoView({behavior:'smooth'})});
-const pickD=e=>{const b=e.target.closest('[data-d]');if(!b)return;S.d=b.dataset.d;S.pl=defPl(PR[S.p][2],PR[S.p]);syncProduct(true);all();$('studio').scrollIntoView({behavior:'smooth'})};
-$('lgL').addEventListener('click',pickD);$('lgR').addEventListener('click',pickD);$('lstrip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.d=b.dataset.d;S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncProduct(true);all()});$('lgG').addEventListener('click',pickD);
+const pickD=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(S.tgt==='k'){S.d2=b.dataset.d;S.swap=true;both()}else{S.d=b.dataset.d}S.pl=defPl(PR[S.p][2],PR[S.p]);syncProduct(true);all();$('studio').scrollIntoView({behavior:'smooth'})};
+$('lgL').addEventListener('click',pickD);$('lgR').addEventListener('click',pickD);$('lstrip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(S.tgt==='k'){S.d2=b.dataset.d;S.swap=true;both()}else{S.d=b.dataset.d}S.edit=false;S.adj={f:{sc:1,dx:0,dy:0},k:{sc:1,dx:0,dy:0}};syncProduct(true);all()});$('lgG').addEventListener('click',pickD);
 S.p=3;syncProduct(false);all();
 
 /* curated collection */
