@@ -82,6 +82,17 @@ nav.scroll a:hover{color:var(--gold)}
 .cbtns button[aria-pressed=true]{background:#569c44;border-color:#569c44;color:#0f1a0c}
 .cname{width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);background:rgba(255,255,255,.06);color:inherit;padding:0 14px;font-size:16px;font-family:Oswald,Inter,sans-serif;letter-spacing:2px;text-transform:uppercase}
 .cnote{font-size:13px;opacity:.8;margin:0}
+.callin{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border:2px solid #569c44;border-radius:18px;padding:20px 22px;background:rgba(86,156,68,.12)}
+@media(max-width:700px){.callin{grid-template-columns:1fr}}
+.callin .cbig{font-family:Ultra,Graduate,serif;font-size:clamp(26px,3.6vw,38px);line-height:1.05;letter-spacing:1px;padding:4px 8px 4px 0;color:#f3e7a6;text-shadow:3px 3px 0 #0b0e09}
+:root[data-look=b] .callin .cbig{color:#1e2a16;text-shadow:3px 3px 0 #c9bf9a}
+.callin .cbig small{display:block;font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:15px;letter-spacing:4px;text-shadow:none;margin-top:8px;color:#76c25e}
+.callin ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.callin li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.callin li b{font-family:Oswald,Inter,sans-serif;font-size:17px;display:block}
+.callin .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#569c44;color:#0f1a0c;font-size:18px}
+.callin .ctag{grid-column:1/-1;justify-self:start;margin:0}
+
 </style>
 <section class="callshop band sec" id="callshop"><div class="wrap">
   <span class="ctag">Mockup · coming soon</span>
@@ -97,6 +108,16 @@ nav.scroll a:hover{color:var(--gold)}
       <button class="buy" type="button" id="cwait">Join the waitlist · preview</button>
       <p class="cnote" id="cwn">Engraved calls are made to order and ship from the Duck Blind.</p>
     </div>
+  </div>
+
+  <div class="callin" id="callin">
+    <span class="ctag">Concept · Duck Call Night</span>
+    <div class="cbig">CALL 'EM IN<br>WITH US<small>LIVE AT THE DUCK BLIND</small></div>
+    <ul>
+      <li><span class="ic">🦆</span><div><b>The whole room calls 'em in</b>Bring your call. Right before the band hits the stage, the crowd blows one big call-in together.</div></li>
+      <li><span class="ic">🏆</span><div><b>Best caller wins</b>Loudest, best hail call on the night takes home a Duck Blind Custom Shop call with their name on it.</div></li>
+      <li><span class="ic">📲</span><div><b>Post it, tag the Blind</b>Film the call-in, tag the Duck Blind and get first shot at the next Custom Shop drop.</div></li>
+    </ul>
   </div>
 </div></section>
 <style>
