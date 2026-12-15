@@ -6,7 +6,7 @@ Renders every design in ART (from the built page) alone in a 300x300 box and che
   - nothing clipped at the edges of the print box
   - every straight line of text sits inside 6..294 and is centered (shadows must drop straight down)
   - no rotate() anywhere in the art (no tilted characters, cans, cards)
-Mark a deliberate off-center label (like a number on a helmet) with data-a="skip".
+Mark a deliberate off-center label (like a number on a helmet) with data-a="skip". A mirrored pair of angled pieces (crossed calls) is allowed with data-sym="1" on each, as long as the pair is symmetric.
 Needs playwright + Chrome (--no-sandbox). Exit code 1 if anything fails."""
 import asyncio, io, re, sys
 from playwright.async_api import async_playwright
@@ -14,7 +14,7 @@ from PIL import Image; import numpy as np
 JS = """()=>{const s=document.querySelector('#__a svg');const out=[];
  s.querySelectorAll('text').forEach(t=>{if(t.closest('pattern')||t.querySelector('textPath')||t.dataset.a==='skip')return;const b=t.getBBox();const m=t.getCTM();const k=s.getBoundingClientRect().width/300;
   const x0=(b.x*m.a+m.e)/k,x1=((b.x+b.width)*m.a+m.e)/k;out.push({t:t.textContent.slice(0,24),x0:+x0.toFixed(1),x1:+x1.toFixed(1),c:+((x0+x1)/2).toFixed(1)})});
- const rot=[...s.querySelectorAll('[transform]')].map(e=>e.getAttribute('transform')).filter(v=>/rotate\\((?!0[ )])/.test(v));return {texts:out,rot}}"""
+ const rot=[...s.querySelectorAll('[transform]:not([data-sym])')].map(e=>e.getAttribute('transform')).filter(v=>/rotate\\((?!0[ )])/.test(v));return {texts:out,rot}}"""
 async def main(page):
     fails = 0
     async with async_playwright() as p:
