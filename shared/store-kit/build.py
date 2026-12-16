@@ -42,7 +42,7 @@ def run(cs,out):
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
         for c in cs:
-            f=F[c];d=f'{out}/{f["slug"]}';os.makedirs(d,exist_ok=True);tmf=f'/tmp/{c}.tm.json';tm={}
+            f=F[c];d=os.path.abspath(f'{out}/{f["slug"]}');os.makedirs(d,exist_ok=True);tmf=f'/tmp/{c}.tm.json';tm={}
             g=b.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
             open(d+'/index.html','w').write(make(c,tm));g.goto('file://'+d+'/index.html');g.wait_for_timeout(900)
             if er: print(c,'ERR',er[:3]);g.close();continue
