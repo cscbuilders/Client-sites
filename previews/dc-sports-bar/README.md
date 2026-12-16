@@ -1,5 +1,6 @@
 # DC Sports Bar & Grill store preview
 
-Dickson Sports Bar and Grill, 267 Dickson Plaza Dr, Dickson TN. Pitch preview, open review mode. Logo masks built from the client logo files CJ sent.
+Live: https://previews.centerstagehq.app/dc-sports-bar/
 
-Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json index.html`
+To edit: change `shared/store-kit/stores/dc.js` (designs, pieces, menu, words) or its entry in `shared/store-kit/clients.py` (colors, fonts, logo), then run
+`python3 shared/store-kit/build.py previews dc` and `python3 shared/merch-audit/audit_art.py previews/dc-sports-bar/index.html` (must print FAILS: 0).
