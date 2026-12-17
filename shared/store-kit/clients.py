@@ -55,3 +55,9 @@ F['ht']=dict(slug='honky-tonk-central',title='Honky Tonk Central',fonts='family=
  b=look('#0c0d16','#171a2c','#f5f3f0','#b5b9d0','#333858','#11131f','#e2343a','#ffffff','#05060c','#ffffff','#7fa0ff','#ff6a6f',ov('#05060c',.93,.35),ton='#2a3a82',tonink='#ffffff'),
  c=look('#2b1a10','#3b2517','#fbeedd','#d6bb9f','#5a3b26','#23150c','#f0b03f','#2b1a10','#170d06','#fbeedd','#f0b03f','#f0b03f',ov('#170d06',.94,.4),ton='#b8262c',tonink='#ffffff'),
  sheet="--shbg:#ffffff;--shink:#222f6c;--shacc:#b8262c;--shbd:10px solid #b8262c;--sh4ink:#b8262c;--sh4p:0;--shrad:16px",css=".sheet{outline:3px dashed #222f6c;outline-offset:-22px;padding:34px clamp(26px,4vw,40px) 30px}.sheet h4{font-size:25px}")
+F['tb']=dict(slug='this-bar',title='Morgan Wallen’s This Bar',fonts='family=Bebas+Neue&family=Alfa+Slab+One&family=Rye',fh="'Bebas Neue',sans-serif",hw='400',cover='tb_cover.jpg',logos={'logoL':'tb_l','logoD':'tb_d'},stock='tb_stock.jpg',ht='uppercase',coverpos='center 60%',
+ a=look('#151412','#1f1d1a','#f1ede0','#b9b3a1','#34302a','#1a1815','#ff8200','#141210','#0c0b0a','#e3dfc8','#ffbc7d','#ff8200',ov('#0c0b0a',.94,.45),ton='#ff8200',tonink='#141210'),
+ b=look('#f7f6f0','#ffffff','#1d2a30','#5c6368','#dfddd8','#ebeae4','#34657f','#ffffff','#1d2a30','#f7f6f0','#ffbc7d','#c96500',ov('#14222b',.93,.45),ton='#34657f',tonink='#ffffff'),
+ c=look('#14212a','#1b2d38','#eef1f2','#a9bcc6','#2d4552','#101b22','#e3dfc8','#14212a','#0b141a','#e3dfc8','#ff8200','#ff8200',ov('#0b141a',.93,.4),ton='#e3dfc8',tonink='#14212a'),
+ sheet="--shbg:#e9e2c9 repeating-linear-gradient(0deg,transparent 0 46px,rgba(120,80,30,.10) 46px 47px);--shink:#1d1c1a;--shacc:#94450b;--shbd:3px solid #1d1c1a;--sh4ink:#94450b;--sh4p:0;--shrad:6px;--shlogo:logoD",
+ css="h1,h2,h3{letter-spacing:.01em}.sheet{outline:2px dashed #1d1c1a;outline-offset:-14px}.sheet h4{font-size:26px}.sheet .mh b{font-family:'Rye',serif;font-size:30px}")

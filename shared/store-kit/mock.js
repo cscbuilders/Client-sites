@@ -45,5 +45,28 @@ const MOCK={
   <rect x="158" y="284" width="244" height="96" rx="3" fill="${m}" stroke="${rim}"/>${fitT(280,308,224,14,s.top,'700 $ Oswald','#2a1c05','letter-spacing="1.500"')}${fitT(280,340,222,27,s.name,s.font,'#1a1103')}${fitT(280,366,222,16,s.sub,'700 $ Oswald','#2a1c05','letter-spacing="1"')}`,'Gold record plaque')},
  /* belt buckle */
  buckle(s){const g={a:'url(#mSilv)',b:'url(#mGold)',c:'url(#mCop)'}[s.metal],d={a:'#333b47',b:'#5a3c08',c:'#4f230a'}[s.metal];let rope='';for(let j=0;j<64;j++){const t=j/64*2*Math.PI;rope+=`<ellipse cx="${(280+214*Math.cos(t)).toFixed(1)}" cy="${(206+156*Math.sin(t)).toFixed(1)}" rx="9.500" ry="9.500" fill="${g}" stroke="${d}" stroke-width="1.6"/>`}
-  return svgM(`${shadowE(280,402,200,14)}<ellipse cx="280" cy="206" rx="220" ry="162" fill="${g}" stroke="${d}" stroke-width="2"/>${rope}<ellipse cx="280" cy="206" rx="196" ry="138" fill="${g}" stroke="${d}" stroke-width="2.500"/><ellipse cx="280" cy="206" rx="184" ry="126" fill="${s.enamel}" stroke="${d}" stroke-width="2"/><ellipse cx="280" cy="206" rx="184" ry="126" fill="url(#mFold)" opacity=".25"/>${s.logo()}${fitT(280,s.ny||286,200,s.ns||24,s.name,s.font,'#fff')}${fitT(280,(s.ny||286)+22,130,15,s.sub,'700 $ Oswald','#fff','letter-spacing="2"')}`,'Western belt buckle')}
+  return svgM(`${shadowE(280,402,200,14)}<ellipse cx="280" cy="206" rx="220" ry="162" fill="${g}" stroke="${d}" stroke-width="2"/>${rope}<ellipse cx="280" cy="206" rx="196" ry="138" fill="${g}" stroke="${d}" stroke-width="2.500"/><ellipse cx="280" cy="206" rx="184" ry="126" fill="${s.enamel}" stroke="${d}" stroke-width="2"/><ellipse cx="280" cy="206" rx="184" ry="126" fill="url(#mFold)" opacity=".25"/>${s.logo()}${fitT(280,s.ny||286,200,s.ns||24,s.name,s.font,'#fff')}${fitT(280,(s.ny||286)+22,130,15,s.sub,'700 $ Oswald','#fff','letter-spacing="2"')}`,'Western belt buckle')},
+ /* folding stadium / tailgate chair: s:{fab, print, name, font, logo(k,cx,cy,w), lines:[..]} */
+ chair(s){const F={a:['#ff8200','#c96500'],b:['#1d1c1a','#000'],c:['#2f4a35','#1d3022'],d:['#5d5a40','#3a3826']}[s.fab]||['#1d1c1a','#000'],fab=F[0],dk=F[1],id='ch'+(uid++),ink=lumA(fab)>.42?'#1d1c1a':'#f1ede0',acc=s.fab==='a'?'#1d1c1a':'#ff8200';
+  let camo='';if(s.fab==='d'){let sd=7;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280};for(let j=0;j<46;j++){const x=150+r()*260,y=40+r()*250,w=18+r()*40,h=10+r()*22;camo+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="${h.toFixed(1)}" fill="${['#2f3a22','#7a6a44','#1c2014','#8f845c'][j%4]}" opacity=".9"/>`}}
+  const back='M176 46 Q280 36 384 46 L390 236 Q280 248 170 236Z',seat='M170 236 Q280 248 390 236 L404 286 Q280 300 156 286Z';
+  const leg=(x1,y1,x2,y2,w=9)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="url(#mFrame)" stroke-width="${w}" stroke-linecap="round"/>`;
+  const foot=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="6" fill="#0d0d0e"/>`;
+  let pr='';const cx=280;
+  if(s.print==='logo')pr=s.logo(lumA(fab)>.42?'logoD':'logoL',cx,148,190);
+  else if(s.print==='find')pr=s.logo(lumA(fab)>.42?'logoD':'logoL',cx,104,120)+fitT(cx,170,196,46,'FIND YOURSELF',s.font,ink)+fitT(cx,214,196,46,'IN THIS CHAIR',s.font,acc);
+  else if(s.print==='area')pr=fitT(cx,128,196,70,'615',s.font,ink)+`<g transform="translate(${cx} 150)">${star(16,acc)}</g>`+fitT(cx,222,196,70,'865',s.font,ink);
+  else if(s.print==='mug')pr=`<rect x="196" y="70" width="168" height="150" rx="10" fill="#0d0d0e" stroke="${acc}" stroke-width="3" stroke-dasharray="8 6"/><g transform="translate(${cx} 112)"><rect x="-18" y="-4" width="36" height="28" rx="5" fill="${acc}"/><path d="M-11 -4 V-14 a11 11 0 0 1 22 0 V-4" fill="none" stroke="${acc}" stroke-width="5"/></g>`+fitT(cx,164,150,24,'MUGSHOT EDITION',s.font,'#f1ede0')+fitT(cx,188,150,12,'NEEDS WRITTEN OK FROM','700 $ Oswald','#f1ede0','letter-spacing="1"')+fitT(cx,204,150,12,'MORGAN’S TEAM FIRST','700 $ Oswald','#f1ede0','letter-spacing="1"');
+  return svgM(`${shadowE(280,414,210,14)}
+  ${leg(128,214,146,404)}${leg(432,214,414,404)}${leg(166,286,398,404,8)}${leg(394,286,162,404,8)}${foot(146,406)}${foot(414,406)}${foot(162,406)}${foot(398,406)}
+  ${leg(180,48,170,240,10)}${leg(380,48,390,240,10)}
+  <clipPath id="${id}"><path d="${back}"/><path d="${seat}"/></clipPath>
+  <path d="${back}" fill="${fab}"/><path d="${seat}" fill="${dk}"/><g clip-path="url(#${id})">${camo}<rect x="150" y="30" width="260" height="22" fill="${acc}"/><rect x="150" y="36" width="260" height="22" fill="${acc}"/></g>
+  <path d="M182 60 Q280 52 378 60 L383 228 Q280 238 177 228Z" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="7 5" opacity=".55"/>
+  ${fitT(cx,53,180,16,s.name,"700 $ Oswald",con(acc),'letter-spacing="3"')}
+  ${pr}
+  <path d="${seat}" fill="url(#mFold)" opacity=".5"/><path d="${back}" fill="url(#mFold)" opacity=".35"/>
+  <rect x="104" y="200" width="78" height="20" rx="9" fill="${dk}"/><rect x="378" y="200" width="78" height="20" rx="9" fill="${dk}"/>
+  <ellipse cx="130" cy="214" rx="22" ry="8" fill="#0d0d0e"/><path d="M110 214 L114 246 H146 L150 214" fill="${dk}" opacity=".9"/><path d="M114 222 H146 M116 232 H144" stroke="${ink}" stroke-width="1.4" opacity=".35"/>
+  ${fitT(cx,272,150,15,s.sub||'',"700 $ Oswald",lumA(dk)>.42?'#1d1c1a':'#f1ede0','letter-spacing="3"')}`,'Custom folding tailgate chair')},
 };
