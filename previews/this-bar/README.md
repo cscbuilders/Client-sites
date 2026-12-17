@@ -12,3 +12,4 @@ Built Dec 17, 2026 with the shared store kit (`shared/store-kit`, code `tb`). Re
 - Brand: their real logo (cream + dark recolor), cover photo from their own site (foggy trees), colors from their site CSS (#E3DFC8 cream, #FF8200 orange, #34657F blue). Bebas Neue stands in for their Veneer font.
 - No mascot yet (section hides itself when there's no figure).
 - Art audit: FAILS 0.
+- Dec 17: "Now vs could be" section (store-kit `CFG.compare`): their real store photos and facts next to 8 mockups of their real logo on American Stock's own product photos (`as/`), plus an American Stock strip (American-made blank tee and True Stock line, 5% of every order donated with veterans first, already makes merch for Nashville artists). CJ asked to name and feature American Stock here, so the supplier is named on this page. "Made in USA" badges only on the American Stock Blank tee, the only piece their listing calls made in USA. Don't call them veteran-owned unless CJ confirms it.
