@@ -1,5 +1,5 @@
 /* ---- CSHQ site layer on top of the store template + cinematic.css ---- */
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:auto;scroll-padding-top:64px}
 body{font-family:'DM Sans',system-ui,sans-serif}
 h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 .wrap{max-width:1280px}

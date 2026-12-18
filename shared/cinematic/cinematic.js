@@ -109,6 +109,11 @@ document.querySelectorAll('.item').forEach(it=>{
 /* ---------- scroll: sections fade + drift up ---------- */
 if(on&&M.inView){
   document.querySelectorAll('.lh,.item,.rv').forEach(el=>{el.style.animation='none';el.style.opacity=0});
+  // A menu jump lands on content that is already showing: no blank screen while a long scroll plays out.
+  const shown=el=>{el.style.opacity=1;el.style.transform='none';el.style.filter='none'};
+  const jump=()=>{let t;try{t=location.hash&&document.querySelector(decodeURIComponent(location.hash))}catch(e){}
+    if(!t)return;[t,t.nextElementSibling].forEach(n=>{if(!n)return;if(n.matches('.lh,.item,.rv'))shown(n);n.querySelectorAll('.lh,.item,.rv').forEach(shown)})};
+  addEventListener('hashchange',jump);jump();
   document.querySelectorAll('.rv').forEach((el,i)=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[50,0]},{duration:1.4,delay:(+el.dataset.d||0)*.12,ease})},{margin:'0px 0px -8% 0px'}));
   document.querySelectorAll('.lh').forEach(el=>M.inView(el,()=>{A(el,{opacity:[0,1],y:[40,0],filter:['blur(8px)','blur(0px)']},{duration:1.4,ease})},{margin:'0px 0px -10% 0px'}));
   document.querySelectorAll('.grid').forEach(g=>{const its=[...g.children];
