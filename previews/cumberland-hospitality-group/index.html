@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumberland Hospitality Group × Center Stage HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;800&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b09;--card:#17130f;--line:#2c241b;--ink:#f3ece0;--mute:#b9ad99;--gold:#f6b21b;--red:#b3122b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{background:#000;color:var(--mute);font-size:13px;padding:10px 18px;text-align:center}
+.top b{color:var(--gold)}
+.hero{position:relative;padding:46px 0 34px;text-align:center;background:radial-gradient(80% 70% at 50% 0%,#3a2a10 0%,var(--bg) 70%)}
+.plate{display:inline-block;background:#f7f1e6;border-radius:22px;padding:18px 26px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.plate img{width:min(320px,70vw);display:block}
+.x{font:400 30px 'Bebas Neue';letter-spacing:4px;color:var(--mute);margin:14px 0 4px}
+h1{font:400 clamp(44px,9vw,84px)/.95 'Bebas Neue';letter-spacing:1px;margin:6px 0 12px}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{max-width:640px;margin:0 auto;color:var(--mute);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 0}
+.logos div{background:#1c1712;border:1px solid var(--line);border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:12px}
+.logos img{max-width:100%;max-height:100%;object-fit:contain}
+.logos div.hi{border-color:var(--gold);box-shadow:0 0 0 2px rgba(246,178,27,.25)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.kick{font:800 12px Inter;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h2{font:400 clamp(36px,7vw,58px)/1 'Bebas Neue';margin:8px 0 10px}
+p.sub{color:var(--mute);margin:0 0 18px;max-width:700px}
+.feat{background:linear-gradient(180deg,#3d0812,#1a0508);border:1px solid #5a1422;border-radius:26px;overflow:hidden}
+.feat .cover{position:relative;height:230px;background:#000 url(img/pal_cover.jpg) center/cover}
+.feat .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,#3d0812)}
+.feat .head{display:flex;gap:16px;align-items:center;padding:0 20px;margin-top:-56px;position:relative;z-index:1}
+.feat .head img{width:112px;height:112px;border-radius:24px;background:#f7f1e6;padding:10px;object-fit:contain;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.feat .head h3{font:400 34px/1 Rye;margin:0}
+.feat .head small{color:#e8c98a;font-weight:600}
+.feat .body{padding:18px 20px 22px}
+.merch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 18px}
+.m{background:#f4ede1;border-radius:16px;overflow:hidden;color:#2a0a0f}
+.m img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.m div{padding:9px 11px 11px;font-weight:800;font-size:14px}.m span{display:block;font-weight:600;font-size:12px;color:#7a5a5f}
+.m.stock{outline:3px solid var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;border-radius:99px;padding:12px 20px;border:2px solid var(--gold);color:var(--gold)}
+.btn.solid{background:var(--gold);color:#1b1206}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.v .lg{height:120px;display:flex;align-items:center;justify-content:center;background:#0f0c09;border-radius:14px;padding:10px}
+.v .lg img{max-height:100%;max-width:85%;object-fit:contain}
+.v h3{font:400 28px/1 'Bebas Neue';margin:4px 0 0;letter-spacing:.5px}
+.v .loc{color:var(--mute);font-size:13px}
+.st{align-self:flex-start;font:800 11px Inter;letter-spacing:1.5px;text-transform:uppercase;border-radius:99px;padding:5px 10px}
+.st.ok{background:#1f3b1a;color:#9be07f}.st.next{background:#3a2c10;color:var(--gold)}
+.v .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.v .links a{font-weight:800;font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 12px}
+.v .links a:hover{border-color:var(--gold)}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.w b{display:block;font:400 26px/1 'Bebas Neue';color:var(--gold);margin-bottom:6px;letter-spacing:.5px}
+.w p{margin:0;color:var(--mute);font-size:14px}
+.end{text-align:center;padding:50px 0 70px}
+.pill{display:inline-block;background:var(--gold);color:#1b1206;border-radius:24px;padding:18px 30px;font:400 38px/1 'Bebas Neue';letter-spacing:1px}
+.pill small{display:block;font:800 13px Inter;letter-spacing:2px;margin-top:6px}
+footer{color:#7d7262;font-size:12px;text-align:center;padding:18px;border-top:1px solid var(--line)}
+@media(max-width:560px){.logos{grid-template-columns:repeat(4,1fr);gap:8px}.feat .head img{width:92px;height:92px}.feat .head h3{font-size:28px}}
+</style></head><body>
+<div class="top">Concept preview by <b>Center Stage HQ</b> for Cumberland Hospitality Group · not for sale</div>
+
+<header class="hero"><div class="wrap">
+  <div class="plate"><img src="img/chg.png" alt="Cumberland Hospitality Group"></div>
+  <div class="x">× CENTER STAGE HQ · PARTNERSHIP</div>
+  <h1>Eight venues.<br><em>One guest list.</em></h1>
+  <p class="lede">Every Cumberland Hospitality Group venue gets its own Center Stage HQ page with merch, menus and ordering, plus a door scan that saves every guest to one shared list for the whole group. It starts at the Nashville Palace.</p>
+  <div class="chips"><span class="chip">Free to get in · scan to get in</span><span class="chip">Merch made to order · American Stock</span><span class="chip">Order from the table</span><span class="chip">We run the email blasts</span></div>
+  <div class="logos">
+    <div class="hi"><img src="img/palace_circle.png" alt="Nashville Palace"></div>
+    <div><img src="img/scoreboard.png" alt="Scoreboard Opry"></div>
+    <div><img src="img/docs.png" alt="Doc Holliday's Saloon"></div>
+    <div><img src="img/bootleggers.png" alt="Bootleggers Inn"></div>
+    <div><img src="img/whiskeybent.png" alt="Whiskey Bent Saloon"></div>
+    <div><img src="img/barometer.png" alt="Barometer Waterfront Grille"></div>
+    <div><img src="img/tiki.png" alt="Tiki &amp; Raw Bar"></div>
+    <div><img src="img/donelson.png" alt="Donelson Wine &amp; Spirits"></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="kick">Leading the group</div>
+  <h2>Nashville Palace</h2>
+  <p class="sub">The Palace goes first: its own page, its legendary jackets in stock, a full made-to-order line, the honky-tonk menu with ordering, and the door scan.</p>
+  <div class="feat">
+    <div class="cover"></div>
+    <div class="head"><img src="img/palace.png" alt="Nashville Palace"><div><h3>Nashville Palace</h3><small>Music Valley · since 1977</small></div></div>
+    <div class="body">
+      <div class="merch">
+        <div class="m stock"><img src="img/instock0.jpg" alt=""><div>Palace satin jackets<span>In stock · ships from the Palace</span></div></div>
+        <div class="m"><img src="img/m0.jpg" alt=""><div>Palace satin jacket<span>Made to order</span></div></div>
+        <div class="m"><img src="img/m1.jpg" alt=""><div>Marquee tee<span>Made to order</span></div></div>
+        <div class="m"><img src="img/m2.jpg" alt=""><div>Crown dad hat<span>Made to order</span></div></div>
+        <div class="m"><img src="img/m4.jpg" alt=""><div>Too Country hoodie<span>Made to order</span></div></div>
+        <div class="m"><img src="img/m9.jpg" alt=""><div>Dance floor hoodie<span>Made to order</span></div></div>
+        <div class="m"><img src="img/m11.jpg" alt=""><div>Palace bomber<span>Made to order</span></div></div>
+      </div>
+      <div class="btns"><a class="btn solid" href="../nashville-palace/">Open the Palace page →</a><a class="btn" href="../nashville-palace/partnership.mp4">▶ Partnership video</a><a class="btn" href="../nashville-palace/menu-print.html">Printable menus</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kick">The rest of the family</div>
+  <h2>Built right behind it</h2>
+  <p class="sub">Same system, each in its own brand. Pages and videos marked ready can be opened now.</p>
+  <div class="grid">
+    <div class="v"><div class="lg"><img src="img/scoreboard.png" alt=""></div><span class="st ok">Page + video ready</span><h3>Scoreboard Bar &amp; Grill</h3><div class="loc">2408 Music Valley Dr · Nashville</div>
+      <div class="links"><a href="../scoreboard/">Open page</a><a href="../scoreboard/partnership.mp4">▶ Video</a></div></div>
+    <div class="v"><div class="lg"><img src="img/docs.png" alt=""></div><span class="st ok">Page + video ready</span><h3>Doc Holliday's Saloon</h3><div class="loc">112 2nd Ave N · Downtown Nashville</div>
+      <div class="links"><a href="../doc-hollidays/">Open page</a><a href="../doc-hollidays/partnership.mp4">▶ Video</a></div></div>
+    <div class="v"><div class="lg"><img src="img/barometer.png" alt=""></div><span class="st ok">Page + video ready</span><h3>Barometer Waterfront Grille</h3><div class="loc">27842 Canal Rd · Orange Beach, AL</div>
+      <div class="links"><a href="../barometer/">Open page</a><a href="../barometer/partnership.mp4">▶ Video</a></div></div>
+    <div class="v"><div class="lg"><img src="img/bootleggers.png" alt=""></div><span class="st next">Next up</span><h3>Bootleggers Inn</h3><div class="loc">207 Broadway · Downtown Nashville</div></div>
+    <div class="v"><div class="lg"><img src="img/whiskeybent.png" alt=""></div><span class="st next">Next up</span><h3>Whiskey Bent Saloon</h3><div class="loc">Broadway · Downtown Nashville</div></div>
+    <div class="v"><div class="lg"><img src="img/tiki.png" alt=""></div><span class="st next">Next up</span><h3>Tiki &amp; Raw Bar</h3><div class="loc">by Barometer · Orange Beach, AL</div></div>
+    <div class="v"><div class="lg"><img src="img/donelson.png" alt=""></div><span class="st next">Next up</span><h3>Donelson Wine &amp; Spirits</h3><div class="loc">Donelson · Nashville</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kick">Why one system for the whole group</div>
+  <h2>Every scan works for every venue</h2>
+  <div class="why">
+    <div class="w"><b>One guest list</b><p>A guest who scans in at the Palace is on the group's list, so they hear about game day at Scoreboard and Saturday night on Broadway.</p></div>
+    <div class="w"><b>Send guests next door</b><p>Broadway guests at Bootleggers, Whiskey Bent and Doc's get each other's specials. Music Valley guests get the Palace and Scoreboard.</p></div>
+    <div class="w"><b>Beach to Broadway</b><p>Orange Beach guests at Barometer and Tiki hear about Nashville nights, and Nashville guests hear about the beach.</p></div>
+    <div class="w"><b>Merch with no inventory</b><p>Every venue gets its own made-to-order line, made and shipped by American Stock. In-stock pieces like the Palace jackets sell right beside it.</p></div>
+    <div class="w"><b>One login</b><p>Barrett's team sees every venue's guests, orders and sales in one place, and each manager sees their own.</p></div>
+    <div class="w"><b>We run the emails</b><p>Weekly lineups, event reminders and thank-you notes go out for every venue, in each venue's own brand.</p></div>
+  </div>
+</div></section>
+
+<div class="end wrap">
+  <div class="pill">Start with the Palace<small>FREE 30-DAY TEST · ONE VENUE · REAL NUMBERS</small></div>
+</div>
+<footer>Concept preview by Center Stage HQ. Venue names and logos belong to Cumberland Hospitality Group and its venues. Nothing is sold or saved on this page.</footer>
+</body></html>
