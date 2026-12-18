@@ -531,22 +531,6 @@ let suppress=false;window.__adj=1;syncAdj();
 const gate=$('gate');gate.hidden=true;$('gform').addEventListener('submit',e=>{e.preventDefault();gate.hidden=true});$('gskip').addEventListener('click',()=>{gate.hidden=true});
 }
 </script>
-<script>
-/* Live prices: in-stock cards read price, sale price and stock straight from nuthinfancyco.com
-   (Shopify /products/<handle>.js allows cross-site reads). Baked prices stay if a fetch fails. */
-(function(){
-  var S='color:var(--mute);font-size:16px;font-weight:500;margin-left:6px';
-  function $(c){c=c/100;return '$'+(c%1?c.toFixed(2):c);}
-  document.querySelectorAll('[data-nf]').forEach(function(el){
-    fetch('https://nuthinfancyco.com/products/'+el.dataset.nf+'.js',{credentials:'omit'})
-      .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(d){
-        var p=d.price_min,c=d.compare_at_price_min;
-        el.innerHTML=$(p)+(c&&c>p?' <s style="'+S+'">'+$(c)+'</s>':'');
-        if(!d.available){var card=el.closest('.card'),t=card&&card.querySelector('.tag');if(t)t.textContent='Sold out';}
-      }).catch(function(){});
-  });
-})();
-</script>
+
 </body>
 </html>
