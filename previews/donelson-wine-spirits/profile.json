@@ -1,0 +1,113 @@
+{
+ "schema": "cshq.client_profile.v1",
+ "brand_profile": {
+  "name": "Donelson Wine & Spirits",
+  "slug": "donelson-wine-spirits",
+  "default_role": "venue",
+  "headline": "Donelson's neighborhood wine and liquor store on Lebanon Pike, since 1979.",
+  "bio": "Wine, whiskey, moonshine and more, at Lebanon Pike and McGavock Pike. Part of the Cumberland Hospitality Group family.",
+  "logo_url": "https://static.wixstatic.com/media/89abd1_126dc38668604c498b2518fd8a7bbf9b~mv2.png",
+  "cover_url": "img/cover.jpg",
+  "cover_focus": 50,
+  "location": "2501 Lebanon Pike, Nashville, TN 37214",
+  "contact": {
+   "phone": "(615) 889-3582"
+  },
+  "website": "https://www.cumberlandhospitalitygroup.com",
+  "highlights": [
+   "Since 1979",
+   "Wine & spirits",
+   "Lebanon Pike"
+  ],
+  "theme": {
+   "primary": "#4a1626",
+   "deep": "#2a0c15",
+   "accent": "#c9a45c",
+   "heading_font": "Rye"
+  },
+  "published": false
+ },
+ "storefront": {
+  "name": "The Donelson Store",
+  "slug": "donelson-wine-spirits",
+  "published": false
+ },
+ "hours": [],
+ "menu": {
+  "food": [],
+  "drinks": [
+   {
+    "section": "Wine",
+    "note": "",
+    "items": [
+     {
+      "name": "Red, white & rosé",
+      "price_cents": null,
+      "description": "Everyday bottles to special-occasion pours.",
+      "favorite": false
+     },
+     {
+      "name": "Bubbles",
+      "price_cents": null,
+      "description": "Champagne and sparkling for the celebration.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Spirits",
+    "note": "",
+    "items": [
+     {
+      "name": "Tennessee whiskey & bourbon",
+      "price_cents": null,
+      "description": "Local favorites and hard-to-find bottles.",
+      "favorite": true
+     },
+     {
+      "name": "Moonshine",
+      "price_cents": null,
+      "description": "Tennessee shine, flavored and straight.",
+      "favorite": false
+     },
+     {
+      "name": "Vodka, tequila, rum & gin",
+      "price_cents": null,
+      "description": "The full lineup for the party.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Party pickup",
+    "note": "",
+    "items": [
+     {
+      "name": "Ask the staff",
+      "price_cents": null,
+      "description": "Planning a party or an event? They will help you stock it.",
+      "favorite": false
+     }
+    ]
+   }
+  ]
+ },
+ "ordering": {
+  "modes": [
+   "staff"
+  ],
+  "default_mode": "staff"
+ },
+ "top_friends": [
+  {
+   "name": "Center Stage HQ",
+   "role": "Store partner",
+   "url": "https://www.centerstagehq.app"
+  },
+  {
+   "name": "Cumberland Hospitality Group",
+   "role": "Family",
+   "url": "https://www.cumberlandhospitalitygroup.com"
+  }
+ ]
+}
