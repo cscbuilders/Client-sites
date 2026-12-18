@@ -118,10 +118,12 @@ for f in ['menu_sheet.js', 'menu.html', 'menu-print.html']:
     if f == 'menu_sheet.js':
         s = s.replace('MUSIC VALLEY · EST. 1977', V['sheet_tag'])
         s = s.replace("const s=h.firstElementChild;if(!s)return;", "const s=h.firstElementChild;if(!s)return;shrinkSheet(s);")
-        s += "\nfunction shrinkSheet(s){const c=s.querySelector('.s-cols');if(!c||s.dataset.fit)return;s.dataset.fit=1;const over=s.scrollHeight-s.clientHeight;if(over<=2)return;const H=c.offsetHeight-over-6,W=c.clientWidth;const fit=()=>c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1;c.style.flex='none';c.style.transformOrigin='0 0';const set=m=>{c.style.width=(W/m)+'px';c.style.height=(H/m)+'px';c.style.transform=`scale(${m})`;c.style.marginBottom=(H-H/m)+'px'};let lo=.45,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;set(m);if(fit())lo=m;else hi=m}set(lo)}\n"
+        s += "\nif(document.fonts)document.fonts.ready.then(()=>{try{fitSheets()}catch(e){}});"
+        s += "\nfunction shrinkSheet(s){const c=s.querySelector('.s-cols');if(!c)return;c.style.cssText='';const over=Math.max(0,s.scrollHeight-s.clientHeight),wide=c.scrollWidth>c.clientWidth+1;if(over<=2&&!wide)return;const H=c.offsetHeight-(over>2?over+6:0),W=c.clientWidth;const fit=()=>c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1;c.style.flex='none';c.style.transformOrigin='0 0';const set=m=>{c.style.width=(W/m)+'px';c.style.height=(H/m)+'px';c.style.transform=`scale(${m})`;c.style.marginBottom=(H-H/m)+'px'};let lo=.45,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;set(m);if(fit())lo=m;else hi=m}set(lo)}\n"
         assert 'shrinkSheet(s);' in s and V['sheet_tag'] in s
     open(OUT + '/src/' + f, 'w').write(s)
 shutil.copy(PAL + '/build.py', OUT + '/src/build.py')
+NOFOOD = not V['profile']['menu']['food']
 json.dump(V['profile'], open(OUT + '/profile.json', 'w'), indent=1, ensure_ascii=False)
 r = subprocess.run(['python3', 'src/build.py', 'src/template.html', 'src/art_block.js', 'src/garments.json', 'index.html'], cwd=OUT, capture_output=True, text=True)
 print(r.stdout.strip(), r.stderr.strip()[-400:])
@@ -129,3 +131,12 @@ for f in ['index.html', 'menu.html', 'menu-print.html']:
     s = open(OUT + '/' + f).read().lower()
     bad = [w for w in ['claude', 'apliiq', 'nuthin', 'upsell', 'pitch', 'palace'] if w in s and not (w == 'palace' and V['slug'] == 'nashville-palace')]
     print(f, 'bad words:', bad)
+
+if NOFOOD:
+    JS = "<script>(function(){document.querySelectorAll('[data-kind=food]').forEach(function(h){var c=h.closest('.mcard')||h.closest('.sheet-page')||h.parentElement;c&&c.remove()});var b=document.querySelector('[data-tab=food]');if(b){var d=document.querySelector('[data-tab=drinks]');b.remove();d&&d.click()}})();</script></body>"
+    for f in ['index.html', 'menu.html']:
+        p = OUT + '/' + f; s2 = open(p).read(); assert '</body>' in s2; open(p, 'w').write(s2.replace('</body>', JS, 1)); print('nofood patched', f)
+    p = OUT + '/menu-print.html'; s2 = open(p).read()
+    s2 = R(s2, '<div class="pg" data-sheet-host data-kind="food"></div>', '')
+    s2 = R(s2, 'Page 1 is food, page 2 is drinks. Print them single-sided for table menus, or front and back for a two-sided card.', 'One page: the drink menu. Print it single-sided for table menus.')
+    open(p, 'w').write(s2); print('nofood patched print')

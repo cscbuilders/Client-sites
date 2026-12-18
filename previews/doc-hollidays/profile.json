@@ -1,0 +1,226 @@
+{
+ "schema": "cshq.client_profile.v1",
+ "brand_profile": {
+  "name": "Doc Holliday's Saloon",
+  "slug": "doc-hollidays",
+  "default_role": "venue",
+  "headline": "A little wild. All Nashville. Live music and cold drinks just off Broadway since 2000.",
+  "bio": "An Old West saloon on 2nd Avenue with a dollar wall that goes to charity every year.",
+  "logo_url": "https://static.wixstatic.com/media/85535a_d62f70da1a504a68a2381330ca5254f1~mv2.png",
+  "cover_url": "https://static.wixstatic.com/media/85535a_17863809003a47d19e8ed3665c796b06~mv2.jpg/v1/fill/w_1800,h_760,q_85,enc_auto/docs.jpg",
+  "cover_focus": 50,
+  "location": "112 2nd Ave N, Nashville, TN 37201",
+  "contact": {
+   "phone": "(615) 953-2245"
+  },
+  "website": "https://www.dochollidaysnashville.com",
+  "highlights": [
+   "Since 2000",
+   "Live music",
+   "21+"
+  ],
+  "theme": {
+   "primary": "#3b2416",
+   "deep": "#21140c",
+   "accent": "#c9a25a",
+   "heading_font": "Rye"
+  },
+  "published": false
+ },
+ "storefront": {
+  "name": "The Doc's Store",
+  "slug": "doc-hollidays",
+  "published": false
+ },
+ "hours": [
+  [
+   "Thu–Mon",
+   "10 AM–3 AM"
+  ],
+  [
+   "Tue–Wed",
+   "12 PM–3 AM"
+  ]
+ ],
+ "menu": {
+  "food": [],
+  "drinks": [
+   {
+    "section": "Doc's Snake Oil Elixirs",
+    "note": "",
+    "items": [
+     {
+      "name": "Doc's Tati",
+      "price_cents": null,
+      "description": "Bulleit, tea, lemon, sugar stick.",
+      "favorite": true
+     },
+     {
+      "name": "Earp's Energy Elixir",
+      "price_cents": null,
+      "description": "Don Julio, watermelon Red Bull, lime.",
+      "favorite": false
+     },
+     {
+      "name": "Black Tie Old Fashioned",
+      "price_cents": null,
+      "description": "Bulleit, Mr. Black, orange bitters, simple syrup, orange rind.",
+      "favorite": false
+     },
+     {
+      "name": "Tombstone Tango",
+      "price_cents": null,
+      "description": "21 Seeds cucumber jalapeño tequila, triple sec, sour, lime.",
+      "favorite": false
+     },
+     {
+      "name": "Titan Up",
+      "price_cents": null,
+      "description": "Don Julio, sour, lime juice, blue curaçao, red sugar rim.",
+      "favorite": false
+     },
+     {
+      "name": "Espresso Martini",
+      "price_cents": null,
+      "description": "Hand shaken. Smirnoff vanilla vodka, Kahlúa, St. Brendan's Irish cream, espresso.",
+      "favorite": false
+     },
+     {
+      "name": "Gunslinger's Ginger Glory",
+      "price_cents": null,
+      "description": "Crown Peach, ginger beer, lemon.",
+      "favorite": false
+     },
+     {
+      "name": "Wyatt's Dole Whip",
+      "price_cents": null,
+      "description": "Pineapple RumChata, Rumhaven, pineapple juice.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "The Gunslinger Shots",
+    "note": "",
+    "items": [
+     {
+      "name": "Doc's Dirty Tiny Tini",
+      "price_cents": null,
+      "description": "Shot of Ketel One, olive juice.",
+      "favorite": false
+     },
+     {
+      "name": "Kate's Bustle Bomb",
+      "price_cents": null,
+      "description": "Shot of Deep Eddy lemon, white Red Bull.",
+      "favorite": false
+     },
+     {
+      "name": "Sunny D Shot",
+      "price_cents": null,
+      "description": "Orange vodka, triple sec, Red Bull.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Dust-Cutter Brews · Domestic",
+    "note": "",
+    "items": [
+     {
+      "name": "Bud · Bud Light · Ultra · Busch Light · Yuengling",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Miller Lite · Miller High Life · Coors Light · Coors Banquet",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Pabst tall boy · Samuel Adams seasonal",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Dust-Cutter Brews · Import & Local",
+    "note": "",
+    "items": [
+     {
+      "name": "Corona · Corona Light · Corona 0.0",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Modelo · Stella · Heineken · Blue Moon · Guinness",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Yazoo Gerst · Hop Perfect · Hefeweizen",
+      "price_cents": null,
+      "description": "Local.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Seltzers & Such",
+    "note": "Ask about our THC seltzers",
+    "items": [
+     {
+      "name": "High Noon",
+      "price_cents": null,
+      "description": "Peach or pineapple.",
+      "favorite": false
+     },
+     {
+      "name": "NUTRL · White Claw · Lucky One Lemonade",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Mom Water · Twisted Tea · Liquid Death · Suncruiser",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Wine",
+    "note": "",
+    "items": [
+     {
+      "name": "Barefoot",
+      "price_cents": null,
+      "description": "Pinot Grigio, Chardonnay or Cabernet.",
+      "favorite": false
+     }
+    ]
+   }
+  ]
+ },
+ "ordering": {
+  "modes": [
+   "phone",
+   "staff"
+  ],
+  "default_mode": "phone"
+ },
+ "top_friends": [
+  {
+   "name": "Center Stage HQ",
+   "role": "Store partner",
+   "url": "https://www.centerstagehq.app"
+  }
+ ]
+}

@@ -70,7 +70,8 @@ function sheetHTML(P,kind){const bp=P.brand_profile;const secs=P.menu[kind];cons
  </div></div>`}
 function fitSheets(root){(root||document).querySelectorAll('[data-sheet-host]').forEach(h=>{const s=h.firstElementChild;if(!s)return;shrinkSheet(s);const k=h.clientWidth/816;s.style.transform=`scale(${k})`;s.style.transformOrigin='0 0';h.style.height=(1056*k)+'px'})}
 
-function shrinkSheet(s){const c=s.querySelector('.s-cols');if(!c||s.dataset.fit)return;s.dataset.fit=1;const over=s.scrollHeight-s.clientHeight;if(over<=2)return;const H=c.offsetHeight-over-6,W=c.clientWidth;const fit=()=>c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1;c.style.flex='none';c.style.transformOrigin='0 0';const set=m=>{c.style.width=(W/m)+'px';c.style.height=(H/m)+'px';c.style.transform=`scale(${m})`;c.style.marginBottom=(H-H/m)+'px'};let lo=.45,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;set(m);if(fit())lo=m;else hi=m}set(lo)}
+if(document.fonts)document.fonts.ready.then(()=>{try{fitSheets()}catch(e){}});
+function shrinkSheet(s){const c=s.querySelector('.s-cols');if(!c)return;c.style.cssText='';const over=Math.max(0,s.scrollHeight-s.clientHeight),wide=c.scrollWidth>c.clientWidth+1;if(over<=2&&!wide)return;const H=c.offsetHeight-(over>2?over+6:0),W=c.clientWidth;const fit=()=>c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1;c.style.flex='none';c.style.transformOrigin='0 0';const set=m=>{c.style.width=(W/m)+'px';c.style.height=(H/m)+'px';c.style.transform=`scale(${m})`;c.style.marginBottom=(H-H/m)+'px'};let lo=.45,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;set(m);if(fit())lo=m;else hi=m}set(lo)}
 
 document.head.insertAdjacentHTML('beforeend',`<style>${SHEET_CSS}</style>`);
 document.querySelectorAll('[data-sheet-host]').forEach(h=>h.innerHTML=sheetHTML(PROFILE,h.dataset.kind));
