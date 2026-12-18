@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#231817;--card:#3a2823;--gold:#d9a94e;--gold2:#f3d98f;--cream:#f4e9d2;--muted:#c9b79a;--line:rgba(217,169,78,.4)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--cream);font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(217,169,78,.28),transparent 60%),linear-gradient(#2a1c1a,#160f0e)}
+.grain{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 6px)}
+.sc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 70px 120px}
+h1{font-family:'Playfair Display',serif;font-size:92px;line-height:1.05;text-align:center}
+h2{font-family:'Playfair Display',serif;font-size:76px;line-height:1.08;text-align:center}
+.kick{font-size:30px;letter-spacing:8px;text-transform:uppercase;color:var(--gold);font-weight:800;text-align:center}
+.sub{font-size:40px;color:var(--muted);text-align:center;line-height:1.35;margin-top:30px}
+.west{font-family:Rye,serif}
+.logo{width:620px;height:620px;border-radius:44px;box-shadow:0 0 0 4px var(--gold),0 0 90px rgba(217,169,78,.5)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:34px 40px}
+.mail{width:900px;margin-top:22px;display:flex;gap:26px;align-items:center;font-size:34px}
+.mail .av{width:76px;height:76px;border-radius:50%;background:#5a463d;flex:none;display:grid;place-items:center;font-size:34px}
+.mail small{display:block;color:var(--muted);font-size:26px}
+.ra{color:#e46a4a;font-weight:800}
+.src{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;width:940px;margin-top:70px}
+.src .card{width:440px;text-align:center;font-size:36px;font-weight:700;padding:34px 20px}
+.src .card div{font-size:72px}
+.hub{margin-top:60px;width:760px;text-align:center;border:4px solid var(--gold);background:linear-gradient(#3e2b23,#2c1e1a);border-radius:40px;padding:40px}
+.hub img{width:150px;border-radius:24px}
+.hub b{display:block;font-size:46px;margin-top:16px}
+.hub span{font-size:30px;color:var(--muted)}
+.arrow{font-size:80px;color:var(--gold);margin-top:30px}
+.int{width:920px;margin-top:34px;display:flex;gap:30px;align-items:flex-start}
+.int .n{flex:none;width:84px;height:84px;border-radius:50%;background:var(--gold);color:#1b120d;font-weight:800;font-size:44px;display:grid;place-items:center}
+.int b{font-size:44px;display:block}.int span{font-size:32px;color:var(--muted);line-height:1.35;display:block;margin-top:8px}
+.phone{margin-top:50px;width:640px;border-radius:70px;padding:22px;background:#0b0b0b;box-shadow:0 0 0 4px var(--gold),0 40px 120px rgba(0,0,0,.6)}
+.screen{border-radius:52px;background:#2f201d;padding:34px 26px;min-height:980px}
+.sh{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+.sh img{width:90px;border-radius:18px}.sh b{font-size:34px;display:block}.sh span{font-size:24px;color:var(--muted)}
+.chip{display:inline-block;background:var(--gold);color:#1b120d;font-weight:800;border-radius:99px;padding:10px 24px;font-size:24px;margin-bottom:16px}
+.vn{font-size:23px;color:var(--muted);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#3a2823;border:2px solid var(--line);border-radius:24px;padding:22px 24px;margin:14px 0}
+.row b{font-size:34px;display:block}.row span{font-size:22px;color:var(--muted)}
+.op{text-align:right;margin-right:18px;font-size:20px;color:var(--muted)}.op b{font-size:38px;color:var(--gold2)}
+.bt{border-radius:18px;padding:16px 22px;font-weight:800;font-size:24px;background:var(--gold);color:#1b120d;min-width:190px;text-align:center}
+.full{opacity:.45}.full .bt{background:#666;color:#ddd}
+.toast{margin-top:20px;border-radius:20px;padding:20px 22px;background:rgba(217,169,78,.18);font-size:26px;line-height:1.35}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;border:6px solid #fff;opacity:0}
+.list{width:920px;margin-top:40px}
+.li{display:flex;gap:28px;align-items:center;font-size:38px;font-weight:600;padding:26px 0;border-bottom:2px dashed var(--line)}
+.li i{font-style:normal;font-size:60px;width:80px;text-align:center}
+.cols{display:flex;gap:26px;width:940px;margin-top:40px}
+.cols .card{flex:1;padding:30px}
+.cols h3{font-size:42px;color:var(--gold2);margin-bottom:12px}
+.cols p{font-size:34px;line-height:1.6;color:var(--cream)}
+.btn{margin-top:60px;background:var(--gold);color:#1b120d;font-weight:800;font-size:38px;padding:30px 50px;border-radius:26px}
+.lbl{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:26px;letter-spacing:6px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.bar{position:absolute;bottom:0;left:0;height:8px;background:var(--gold)}
+</style></head><body>
+<div id="bg"></div><div class="grain"></div>
+
+<!-- 1 intro 0-5 -->
+<div class="sc" id="s1" style="justify-content:center;padding-top:0">
+ <img class="logo" id="lg" src="logo.jpg">
+ <div class="kick" style="margin-top:80px">A partnership for songwriter rounds</div>
+ <h1 style="margin-top:26px"><span class="west" style="font-size:86px">6 Strings &amp; Me</span><br><span style="color:var(--gold)">×</span> Center Stage HQ</h1>
+</div>
+
+<!-- 2 problem 5-12.5 -->
+<div class="sc" id="s2">
+ <div class="kick">The booking rush</div>
+ <h2 style="margin-top:24px">Rounds fill in a week.<br>Booking lives in <span style="color:var(--gold)">one big email.</span></h2>
+ <div id="mails" style="margin-top:40px"></div>
+</div>
+
+<!-- 3 keep what you use 12.5-20 -->
+<div class="sc" id="s3">
+ <div class="kick">Already have an app?</div>
+ <h2 style="margin-top:24px">Keep it. Keep all of it.</h2>
+ <div class="src">
+  <div class="card k"><div>📱</div>Your app</div>
+  <div class="card k"><div>📸</div>Your Instagram</div>
+  <div class="card k"><div>✉️</div>Your email</div>
+  <div class="card k"><div>🗓</div>Your listings</div>
+ </div>
+ <div class="arrow" id="ar">⬇</div>
+ <div class="hub" id="hub"><img src="logo.jpg"><b>Your Writers Room</b><span>inside Center Stage HQ</span></div>
+</div>
+
+<!-- 4 how it plugs in 20-31 -->
+<div class="sc" id="s4">
+ <div class="kick">How it plugs in</div>
+ <h2 style="margin-top:24px;font-size:68px">We don't replace your app.<br><span style="color:var(--gold)">We plug into it.</span></h2>
+ <div style="margin-top:40px">
+  <div class="int i"><div class="n">1</div><div><b>A "Book a round" button</b><span>Goes in your app, your link-in-bio and your emails. It opens your board. Your app stays the front door.</span></div></div>
+  <div class="int i"><div class="n">2</div><div><b>Your dates go everywhere</b><span>Post a round once. It feeds your app, your site and every writer's calendar with one live link.</span></div></div>
+  <div class="int i"><div class="n">3</div><div><b>Your list stays yours</b><span>Writers and fans sync both ways. Export anytime. Nothing gets locked in.</span></div></div>
+ </div>
+</div>
+
+<!-- 5 board demo 31-43 -->
+<div class="sc" id="s5" >
+ <div class="kick">The round board</div>
+ <h2 style="margin-top:20px;font-size:64px">Tap a date. That's the booking.</h2>
+ <div class="phone"><div class="screen">
+  <div class="sh"><img src="logo.jpg"><div><b>6 Strings &amp; Me Writers Room</b><span>Glenn's rounds</span></div></div>
+  <div class="chip">January 2027</div>
+  <div class="vn">🎵 Tuesdays · Whiskey Alley Saloon · Columbia</div>
+  <div class="row full"><div><b>Jan 5</b><span>Tuesday</span></div><div style="display:flex;align-items:center"><div class="op"><b>0</b><br>open</div><div class="bt">Full</div></div></div>
+  <div class="row" id="r12"><div><b>Jan 12</b><span>Tuesday</span></div><div style="display:flex;align-items:center"><div class="op"><b id="c12">10</b><br>open</div><div class="bt" id="b12">Request</div></div></div>
+  <div class="row"><div><b>Jan 19</b><span>Tuesday</span></div><div style="display:flex;align-items:center"><div class="op"><b>10</b><br>open</div><div class="bt">Request</div></div></div>
+  <div class="row"><div><b>Jan 26</b><span>Tuesday</span></div><div style="display:flex;align-items:center"><div class="op"><b>10</b><br>open</div><div class="bt">Request</div></div></div>
+  <div class="toast" id="ts">One round a month per writer. Glenn approves every request.</div>
+ </div></div>
+ <div class="tap" id="tap"></div>
+</div>
+
+<!-- 6 what everyone gets 43-52 -->
+<div class="sc" id="s6">
+ <div class="kick">Why make the move?</div>
+ <h2 style="margin-top:24px">More than booking.</h2>
+ <div class="cols">
+  <div class="card g"><h3>🎸 Writers get</h3><p>Rounds on their calendar<br>Day-of reminders<br>Their own artist page<br>Chords &amp; set lists on stage</p></div>
+  <div class="card g"><h3>🤠 The host gets</h3><p>No reply-all chains<br>A live cover list<br>Every venue, one board<br>Fans join by QR at the door</p></div>
+ </div>
+ <div class="card g" style="width:940px;margin-top:30px;font-size:32px;line-height:1.4;text-align:center">Free for the host and the writers to start. <b style="color:var(--gold2)">Nothing to give up.</b></div>
+</div>
+
+<!-- 7 cta 52-58 -->
+<div class="sc" id="s7" style="justify-content:center;padding-top:0">
+ <img class="logo" src="logo.jpg" style="width:420px;height:420px">
+ <h1 style="margin-top:70px">Your rounds.<br>Your name.<br><span style="color:var(--gold)">One room.</span></h1>
+ <div class="btn">Center Stage HQ · on the App Store</div>
+ <div class="sub" style="margin-top:28px">centerstagehq.app</div>
+</div>
+
+<div class="lbl">6 Strings &amp; Me partnership</div>
+<div class="bar" id="bar"></div>
+
+<script>
+const VO=[5.712,9.520,9.752,12.446,13.839,14.954,5.387],LEAD=0.5,TAIL=[0.9,0.8,0.8,0.8,0.8,0.8,2.2];
+const S=[];let acc=0;['s1','s2','s3','s4','s5','s6','s7'].forEach((id,i)=>{const d=LEAD+VO[i]+TAIL[i];S.push([id,acc,acc+d]);acc+=d});
+const TOTAL=acc;window.SCENES=S.map(x=>[x[1],x[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-cl(x),3);
+const p=(t,a,d=.6)=>ease((t-a)/d);
+const st=i=>S[i][1];
+const mails=[['🎸','6 Strings and Me','Booking Jan + Feb. Send requests ASAP!',''],['🙋','Writer','I\'ll take the 19th!','Reply all'],['🙋','Writer','Any Tuesday works for me','Reply all'],['🙋','Writer','Is the 12th still open??','Reply all'],['🙋','Writer','Can I swap with someone?','Reply all']];
+document.getElementById('mails').innerHTML=mails.map((m,i)=>`<div class="card mail m" style="opacity:0"><div class="av">${m[0]}</div><div>${m[2]}<small>${m[1]} ${m[3]?'· <span class="ra">'+m[3]+'</span>':''}</small></div></div>`).join('');
+function setT(t){
+ for(const [id,a,b] of S){const e=document.getElementById(id);const o=Math.min(p(t,a,.5),1-cl((t-(b-.45))/.45));e.style.opacity=(t>=a&&t<b)?o:0;e.style.transform=`translateY(${(1-p(t,a,.7))*40}px)`}
+ const lg=document.getElementById('lg');lg.style.transform=`scale(${.85+.15*p(t,.2,1.4)})`;
+ const s2=st(1);document.querySelectorAll('.m').forEach((m,i)=>{const q=p(t,s2+(i?6.6+i*0.55:3.9),.5);m.style.opacity=q;m.style.transform=`translateX(${(1-q)*(i%2?120:-120)}px) rotate(${i?(i%2?1.5:-1.5)*q:0}deg)`});
+ const s3=st(2);document.querySelectorAll('.k').forEach((k,i)=>{const q=p(t,s3+[1.0,3.2,3.8,4.4][i],.5);k.style.opacity=q;k.style.transform=`scale(${.8+.2*q})`});
+ document.getElementById('ar').style.opacity=p(t,s3+7.1,.5);
+ const h=document.getElementById('hub');const hq=p(t,s3+7.8,.7);h.style.opacity=hq;h.style.transform=`scale(${.85+.15*hq})`;h.style.boxShadow=`0 0 ${80*hq}px rgba(217,169,78,${.5*hq})`;
+ const s4=st(3);document.querySelectorAll('.i').forEach((k,i)=>{const q=p(t,s4+[4.0,7.3,9.8][i],.6);k.style.opacity=q;k.style.transform=`translateX(${(1-q)*-80}px)`});
+ const s5=st(4),tapT=s5+2.9,tap=document.getElementById('tap'),tt=t-tapT;
+ tap.style.left='636px';tap.style.top='909px';
+ tap.style.opacity=(tt>0&&tt<.8)?1-tt/.8:0;tap.style.transform=`scale(${.4+tt*1.2})`;
+ const done=t>=tapT+.2;
+ document.getElementById('c12').textContent=done?'9':'10';
+ const b=document.getElementById('b12');b.textContent=done?'Requested ✓':'Request';b.style.background=done?'#3fa66a':'';b.style.color=done?'#fff':'';
+ document.getElementById('r12').style.borderColor=done?'#3fa66a':'';
+ document.getElementById('ts').innerHTML=!done?'One round a month per writer. Glenn approves every request.':(t<s5+11.2?'✅ Request sent to Glenn for Jan 12.<br><b>Only Glenn sees it. No reply-all.</b>':'📲 Glenn taps approve. Openings update for every writer, and it drops on your calendar.');
+ const s6=st(5);document.querySelectorAll('.g').forEach((k,i)=>{const q=p(t,s6+[2.0,7.0,12.9][i],.6);k.style.opacity=q;k.style.transform=`translateY(${(1-q)*60}px)`});
+ document.getElementById('bar').style.width=(t/TOTAL*100)+'%';
+}
+setT(0);
+</script></body></html>
