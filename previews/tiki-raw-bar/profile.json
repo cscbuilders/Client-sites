@@ -1,0 +1,121 @@
+{
+ "schema": "cshq.client_profile.v1",
+ "brand_profile": {
+  "name": "Tiki & Raw Bar",
+  "slug": "tiki-raw-bar",
+  "default_role": "venue",
+  "headline": "Open-air raw bar and tiki drinks on the water in Orange Beach.",
+  "bio": "Tiki & Raw Bar by Barometer, at Sportsman Marina on Terry Cove.",
+  "logo_url": "https://static.wixstatic.com/media/89abd1_f56f851f941147d2b2db4fdfe9d85742~mv2.png",
+  "cover_url": "img/cover.jpg",
+  "cover_focus": 50,
+  "location": "27844 Canal Rd, Orange Beach, AL 36561",
+  "contact": {
+   "phone": ""
+  },
+  "website": "",
+  "highlights": [
+   "Raw bar",
+   "Tiki drinks",
+   "On the water"
+  ],
+  "theme": {
+   "primary": "#0f4a54",
+   "deep": "#0a2f36",
+   "accent": "#f2a43a",
+   "heading_font": "Anton"
+  },
+  "published": false
+ },
+ "storefront": {
+  "name": "The Tiki & Raw Bar Store",
+  "slug": "tiki-raw-bar",
+  "published": false
+ },
+ "hours": [],
+ "menu": {
+  "food": [
+   {
+    "section": "Raw Bar",
+    "note": "",
+    "items": [
+     {
+      "name": "Oysters",
+      "price_cents": null,
+      "description": "A raw bar favorite.",
+      "favorite": true
+     },
+     {
+      "name": "Fresh tuna",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Game Day Classics",
+    "note": "",
+    "items": [
+     {
+      "name": "Burgers",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Nachos",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Fried green beans",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     }
+    ]
+   }
+  ],
+  "drinks": [
+   {
+    "section": "Tiki Drinks",
+    "note": "",
+    "items": [
+     {
+      "name": "Bushwacker",
+      "price_cents": null,
+      "description": "",
+      "favorite": true
+     },
+     {
+      "name": "Signature tiki drinks",
+      "price_cents": null,
+      "description": "Ask your bartender.",
+      "favorite": false
+     }
+    ]
+   }
+  ]
+ },
+ "ordering": {
+  "modes": [
+   "phone",
+   "staff"
+  ],
+  "default_mode": "phone"
+ },
+ "top_friends": [
+  {
+   "name": "Center Stage HQ",
+   "role": "Store partner",
+   "url": "https://www.centerstagehq.app"
+  },
+  {
+   "name": "Cumberland Hospitality Group",
+   "role": "Family",
+   "url": "https://previews.centerstagehq.app/cumberland-hospitality-group/"
+  }
+ ]
+}

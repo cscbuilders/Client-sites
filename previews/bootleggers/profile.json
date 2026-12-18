@@ -1,0 +1,117 @@
+{
+ "schema": "cshq.client_profile.v1",
+ "brand_profile": {
+  "name": "Bootleggers Inn",
+  "slug": "bootleggers",
+  "default_role": "venue",
+  "headline": "Nashville's only moonshine bar. 40+ moonshines, live music all day, line dancing upstairs.",
+  "bio": "Broadway nights, Bootleggers spirit. Since Prohibition ended, they've been making up for lost time.",
+  "logo_url": "https://static.wixstatic.com/media/89abd1_46ee402b8baa471e9e05d4ace0db4e6b~mv2.webp",
+  "cover_url": "https://static.wixstatic.com/media/85535a_33058787a2cd43d6b64910b056081faf~mv2.jpg",
+  "cover_focus": 50,
+  "location": "207 Broadway, Nashville, TN 37201",
+  "contact": {
+   "phone": ""
+  },
+  "website": "https://www.bootleggersnashville.com",
+  "highlights": [
+   "40+ moonshines",
+   "Live music daily",
+   "Line dancing upstairs"
+  ],
+  "theme": {
+   "primary": "#2b1d12",
+   "deep": "#1a110a",
+   "accent": "#d9a441",
+   "heading_font": "Rye"
+  },
+  "published": false
+ },
+ "storefront": {
+  "name": "The Bootleggers Inn Store",
+  "slug": "bootleggers",
+  "published": false
+ },
+ "hours": [
+  [
+   "Mon–Wed",
+   "Noon–2 AM"
+  ],
+  [
+   "Thu–Sun",
+   "10 AM–2 AM"
+  ]
+ ],
+ "menu": {
+  "food": [],
+  "drinks": [
+   {
+    "section": "Moonshine",
+    "note": "40+ flavors",
+    "items": [
+     {
+      "name": "Moonshine flight",
+      "price_cents": null,
+      "description": "The best way to find your flavor.",
+      "favorite": true
+     },
+     {
+      "name": "Apple Pie",
+      "price_cents": null,
+      "description": "A Southern classic.",
+      "favorite": false
+     },
+     {
+      "name": "Peach",
+      "price_cents": null,
+      "description": "A Southern classic.",
+      "favorite": false
+     },
+     {
+      "name": "Fruit-infused moonshines",
+      "price_cents": null,
+      "description": "Ask your bartender what's pouring.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Whiskey",
+    "note": "Ask for the full list",
+    "items": [
+     {
+      "name": "Bourbons",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Tennessee whiskeys",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     }
+    ]
+   }
+  ]
+ },
+ "ordering": {
+  "modes": [
+   "phone",
+   "staff"
+  ],
+  "default_mode": "phone"
+ },
+ "top_friends": [
+  {
+   "name": "Center Stage HQ",
+   "role": "Store partner",
+   "url": "https://www.centerstagehq.app"
+  },
+  {
+   "name": "Cumberland Hospitality Group",
+   "role": "Family",
+   "url": "https://previews.centerstagehq.app/cumberland-hospitality-group/"
+  }
+ ]
+}

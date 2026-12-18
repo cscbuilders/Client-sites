@@ -1,0 +1,90 @@
+{
+ "schema": "cshq.client_profile.v1",
+ "brand_profile": {
+  "name": "Whiskey Bent Saloon",
+  "slug": "whiskey-bent",
+  "default_role": "venue",
+  "headline": "The heartbeat of Broadway. Live music, whiskey and line dancing.",
+  "bio": "Live bands all day on Broadway in the heart of Nashville, with line dancing lessons every Saturday.",
+  "logo_url": "https://whiskeybentnash.com/assets/wb-logo-CKvSESaI.png",
+  "cover_url": "https://whiskeybentnash.com/assets/line-dancing-C2T7T0rG.jpg",
+  "cover_focus": 50,
+  "location": "Broadway, Nashville, TN",
+  "contact": {
+   "phone": ""
+  },
+  "website": "https://whiskeybentnash.com",
+  "highlights": [
+   "Live bands daily",
+   "Line dancing lessons",
+   "Whiskey"
+  ],
+  "theme": {
+   "primary": "#1c1414",
+   "deep": "#110c0c",
+   "accent": "#c8202b",
+   "heading_font": "Rye"
+  },
+  "published": false
+ },
+ "storefront": {
+  "name": "The Whiskey Bent Saloon Store",
+  "slug": "whiskey-bent",
+  "published": false
+ },
+ "hours": [],
+ "menu": {
+  "food": [],
+  "drinks": [
+   {
+    "section": "Featured",
+    "note": "",
+    "items": [
+     {
+      "name": "Whiskey Bent Old Fashioned",
+      "price_cents": null,
+      "description": "A house favorite.",
+      "favorite": true
+     },
+     {
+      "name": "Cocktails",
+      "price_cents": null,
+      "description": "Ask your bartender what's featured tonight.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Whiskey",
+    "note": "",
+    "items": [
+     {
+      "name": "Whiskey tastings",
+      "price_cents": null,
+      "description": "Ask about a tasting.",
+      "favorite": false
+     }
+    ]
+   }
+  ]
+ },
+ "ordering": {
+  "modes": [
+   "phone",
+   "staff"
+  ],
+  "default_mode": "phone"
+ },
+ "top_friends": [
+  {
+   "name": "Center Stage HQ",
+   "role": "Store partner",
+   "url": "https://www.centerstagehq.app"
+  },
+  {
+   "name": "Cumberland Hospitality Group",
+   "role": "Family",
+   "url": "https://previews.centerstagehq.app/cumberland-hospitality-group/"
+  }
+ ]
+}
