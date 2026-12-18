@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Penny CRM · Center Stage Business HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Same tokens as the CSHQ app (src/styles.css + src/lib/penny-crm.ts): brand black, brand yellow, Black Ops One, DM Sans. */
+:root{--page:#0B0B0D;--page-ink:#F5F4F0;--page-mute:#A8A6A0;--page-line:#2C2C2F;--y:#F5C300}
+.look-A{--bg:#0B0B0D;--card:#1A1A1C;--line:#2C2C2F;--ink:#F5F4F0;--mute:#A8A6A0;--acc:#F5C300;--on:#0B0B0D;--alert:#FF5A4E}
+.look-B{--bg:#0B0618;--card:#160A2E;--line:#4A2A78;--ink:#F5F0FF;--mute:#B3A6CC;--acc:#E879F9;--on:#0B0618;--alert:#FB7185}
+.look-C{--bg:#F4EFE6;--card:#FFFFFF;--line:#C9BFAF;--ink:#16130F;--mute:#5E564D;--acc:#16130F;--on:#F5C300;--alert:#B8261D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--page-ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Black Ops One","Anton",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--page-line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.top img{height:44px;width:auto;border-radius:6px}
+.top .name{flex:1;font-weight:700}
+.looks{display:flex;gap:4px;border:1px solid var(--page-line);border-radius:10px;padding:4px}
+.looks button{min-height:36px;border:0;border-radius:6px;background:transparent;color:var(--page-mute);font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}
+.looks button[aria-pressed=true]{background:var(--y);color:#0B0B0D}
+.hero{padding-block:clamp(40px,7vw,88px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,78px)}
+.hero h1 span{color:var(--y)}
+.lead{color:var(--page-mute);font-size:19px;max-width:36em;margin:18px 0 0}
+.hero figure{margin:0;justify-self:center;text-align:center}
+.hero figure img{width:min(260px,60vw);border-radius:22px;border:3px solid var(--y)}
+.hero figcaption{margin-top:10px;color:var(--page-mute);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.why div{background:#1A1A1C;border:1px solid var(--page-line);border-radius:12px;padding:16px}
+.why strong{display:block;margin-bottom:4px}
+.why span{color:var(--page-mute);font-size:15px}
+.note{display:inline-block;margin-top:22px;border:1px solid var(--page-line);border-radius:8px;padding:6px 10px;color:var(--page-mute);font-size:14px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center;padding-block:56px;border-top:1px solid var(--page-line)}
+.step:nth-of-type(even) .copy{order:2}
+.num{font-family:"IBM Plex Mono",monospace;color:var(--y);font-size:15px;letter-spacing:.1em}
+.step h2{font-size:clamp(30px,4vw,44px);margin:8px 0 14px}
+.step p{margin:0 0 12px;max-width:34em}
+.step .so{color:var(--page-mute)}
+.step .so b{color:var(--page-ink)}
+/* phone */
+.phone{width:380px;max-width:100%;justify-self:center;border:10px solid #232326;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #3a3a3e}
+.scr{background:var(--bg);color:var(--ink);height:720px;display:flex;flex-direction:column;font-size:16px}
+.hd{padding:20px 18px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.hd .k{margin:0;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hd h3{font-size:26px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .t{flex:1}
+.back{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-left:-8px}
+.bd{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.lab{margin:0 0 8px;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--acc);color:var(--on);border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:0 14px}
+.gh{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:inherit;font-weight:700;cursor:pointer;padding:0 12px}
+.in{min-height:46px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 12px}
+textarea.in{padding:10px 12px;min-height:80px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:6px}
+.nav span{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);font-size:11px;font-weight:700}
+.nav span.on{color:var(--acc)}
+.nav svg{width:20px;height:20px}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:4px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.sub{display:block;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:3px 8px;font-size:13px;font-weight:700}
+.due{color:var(--alert);font-size:13px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{font-family:"Black Ops One",Impact,sans-serif;font-weight:400;font-size:32px;line-height:1}
+.stat span{font-size:13px;color:var(--mute);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cols{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-color:var(--line) transparent}
+.col{width:220px;flex:none;display:flex;flex-direction:column;gap:8px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--acc)}
+.mini{min-height:40px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:0 8px}
+.seg{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{flex:1;min-height:34px;border:0;border-radius:6px;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.mail{--bg:#F4EFE6;--ink:#16130F;--mute:#5E564D;--line:#C9BFAF;--card:#E9E1D3}
+.pen{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
+.foot{border-top:1px solid var(--page-line);padding-block:48px;color:var(--page-mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero figure{order:-1}.step{grid-template-columns:1fr;gap:28px}.step:nth-of-type(even) .copy{order:0}.why{grid-template-columns:1fr}.top .name{display:none}}
+@media (max-width:420px){.phone{border-width:6px;border-radius:30px}.scr{height:680px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="business-hq.jpg" alt="Center Stage Business HQ">
+  <div class="name">Penny CRM · inside the CSHQ app</div>
+  <div class="looks" role="group" aria-label="Pick a look for every screen">
+    <button type="button" data-look="A" aria-pressed="true">A · Road Case</button>
+    <button type="button" data-look="B" aria-pressed="false">B · Neon</button>
+    <button type="button" data-look="C" aria-pressed="false">C · Daylight</button>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Every customer.<br>Every follow-up.<br><span>One place.</span></h1>
+    <p class="lead">Penny is the CRM inside Center Stage HQ. A business gets its own workspace for contacts, deals, notes and to-dos. Penny tells the team what's due today and flags anything that's slipping.</p>
+    <div class="why">
+      <div><strong>Nothing slips</strong><span>Penny counts what's due today from your real tasks, so follow-ups don't get forgotten.</span></div>
+      <div><strong>Your data stays yours</strong><span>Each business only ever sees its own workspace. No other business can see in.</span></div>
+      <div><strong>Starts free, grows with you</strong><span>The base CRM covers day-to-day work. Add-ons switch on when you need them.</span></div>
+    </div>
+    <p class="note">Tap through the screens below. They work like the app. Names shown are sample data.</p>
+  </div>
+  <figure><img src="penny.webp" alt="Penny, the CSHQ CRM assistant" width="240" height="240"><figcaption>Meet Penny. She keeps the books straight.</figcaption></figure>
+</section>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section class="step" aria-labelledby="s1">
+  <div class="copy">
+    <p class="num">STEP 01 · HQ</p>
+    <h2 id="s1">Plug in a business</h2>
+    <p>Center Stage HQ picks the business, sets its type and the stages its deals move through, and invites the team by email.</p>
+    <p class="so"><b>Why:</b> setup takes minutes, not a custom build. Type a name here and watch it carry through every screen below.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k">HQ only</p><h3>Plug in a business</h3></div></div>
+    <div class="bd">
+      <label class="f">Business name<input class="in" id="bizName" placeholder="Type a business name" maxlength="60"></label>
+      <div><p class="lab">Workspace type</p><div class="seg" id="kindSeg"><button type="button" data-kind="partner" aria-pressed="true">Partner</button><button type="button" data-kind="venue" aria-pressed="false">Venue</button></div></div>
+      <label class="f">Pipeline stages (comma between each)<input class="in" id="stagesIn" value="New, Order, Fulfillment"></label>
+      <label class="f">Invite the team by email<input class="in" type="email" placeholder="owner@yourbusiness.com"></label>
+      <p class="sub">Plan: Base. Each invite only works for that exact email.</p>
+      <a class="btn" href="#s2">Create workspace</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 2 -->
+<section class="step" aria-labelledby="s2">
+  <div class="copy">
+    <p class="num">STEP 02 · THEIR INBOX</p>
+    <h2 id="s2">The team gets invited</h2>
+    <p>Each person signs in to the CSHQ app with the email they were invited with, and the workspace is waiting.</p>
+    <p class="so"><b>Why:</b> the invite is tied to that email, so a forwarded link can't let anyone else in.</p>
+  </div>
+  <div class="phone"><div class="scr mail">
+    <div class="hd"><div class="t"><p class="k">Their inbox</p><h3>Center Stage HQ</h3></div></div>
+    <div class="bd">
+      <h3 style="font-size:30px"><span class="bizname">Your Business</span>'s Penny is ready</h3>
+      <div class="card" style="display:flex;gap:12px;align-items:center"><img class="pen" src="penny.webp" alt="Penny"><span>Hey, I'm Penny. I keep your contacts, deals and follow-ups in one place, and I flag anything that's slipping.</span></div>
+      <p style="margin:0">Sign in to the CSHQ app with this email address to open your workspace.</p>
+      <a class="btn" style="background:#16130F;color:#F5C300" href="#s3">Open my workspace</a>
+      <p class="sub">This invite only works for the address it was sent to.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3 -->
+<section class="step" aria-labelledby="s3">
+  <div class="copy">
+    <p class="num">STEP 03 · HOME</p>
+    <h2 id="s3">Penny says what's due</h2>
+    <p>The home screen opens on Penny's line for the day, then the pipeline counts and the latest contacts. Each person picks their own look: A, B or C. The logo stays the same; only the colors change.</p>
+    <p class="so"><b>Why:</b> the first thing the team sees is what needs doing today. Penny only counts real tasks; she never guesses.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k">Penny CRM</p><h3 class="bizname">Your Business</h3></div></div>
+    <div class="bd">
+      <div class="seg" role="group" aria-label="Pick your look" data-inline-looks><button type="button" data-look="A" aria-pressed="true">A · Road Case</button><button type="button" data-look="B" aria-pressed="false">B · Neon</button><button type="button" data-look="C" aria-pressed="false">C · Daylight</button></div>
+      <div class="card" style="display:flex;gap:12px;align-items:flex-start"><img class="pen" src="penny.webp" alt="Penny"><div><strong id="pennyLine">1 follow-up is due today</strong><span class="sub" id="pennySub">Reply about the spring order · Sample Artist A</span><a href="#s5" style="display:inline-block;margin-top:6px;font-weight:700;font-size:14px;border-bottom:2px solid var(--acc);text-decoration:none">Open it</a></div></div>
+      <div><p class="lab">Pipeline</p><div class="grid3" id="homeStats"></div></div>
+      <div><p class="lab">Recent contacts</p><div id="homeContacts"></div></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="home"></nav>
+  </div></div>
+</section>
+
+<!-- 4 -->
+<section class="step" aria-labelledby="s4">
+  <div class="copy">
+    <p class="num">STEP 04 · PIPELINE</p>
+    <h2 id="s4">Move deals forward</h2>
+    <p>Deals sit in the business's own stages. One tap moves a deal to the next stage, or marks it won or lost. Try it.</p>
+    <p class="so"><b>Why:</b> anyone on the team can see where every order stands without asking around.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k bizname">Your Business</p><h3>Pipeline</h3></div></div>
+    <div class="bd"><div class="cols" id="cols"></div></div>
+    <nav class="nav" aria-hidden="true" data-nav="pipeline"></nav>
+  </div></div>
+</section>
+
+<!-- 5 -->
+<section class="step" aria-labelledby="s5">
+  <div class="copy">
+    <p class="num">STEP 05 · CONTACT</p>
+    <h2 id="s5">Notes, tasks, history</h2>
+    <p>Every contact has their notes, tasks and the log of who did what. Add a note or a task here, or check one off. Marketing emails stay off until the contact says yes.</p>
+    <p class="so"><b>Why:</b> the whole team works from the same notes, and the log shows exactly who changed what.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k">Contact</p><h3>Sample Artist A</h3></div></div>
+    <div class="bd">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">Stage: Order</span><span class="tag" id="optTag" style="color:var(--mute)">Marketing: not opted in</span></div>
+      <div class="grid3"><a class="btn" href="#s6" style="font-size:14px;padding:0 6px">Draft reply</a><button class="gh" type="button" id="noteBtn" style="font-size:14px">Add note</button><button class="gh" type="button" id="taskBtn" style="font-size:14px">Add task</button></div>
+      <form class="card" id="noteForm" hidden><label class="f">Note<textarea class="in" id="noteIn" maxlength="800"></textarea></label><button class="btn" style="margin-top:10px;width:100%">Save note</button></form>
+      <form class="card" id="taskForm" hidden><label class="f">What needs doing?<input class="in" id="taskIn" maxlength="120"></label><button class="btn" style="margin-top:10px;width:100%">Save task</button></form>
+      <div class="card"><p class="lab">Tasks</p><div id="tasks"></div></div>
+      <div><p class="lab">Notes</p><div id="notes" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px"><input type="checkbox" id="optIn" style="width:20px;height:20px;accent-color:var(--acc)">They said yes to marketing emails</label>
+      <div><p class="lab">Activity</p><ul id="acts" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px"></ul></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="contacts"></nav>
+  </div></div>
+</section>
+
+<!-- 6 -->
+<section class="step" aria-labelledby="s6">
+  <div class="copy">
+    <p class="num">STEP 06 · BOT HQ</p>
+    <h2 id="s6">Nash picks the bot</h2>
+    <p>"Draft reply" opens Bot HQ. Tell Nash what you need and he picks the right bot. Type your own ask here to try it.</p>
+    <p class="so"><b>Why:</b> one assistant to talk to. On the free plan the bot runs in your own AI; on a paid plan Nash runs it right inside CSHQ. Nothing sends until you send it.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k bizname">Your Business</p><h3>Bot HQ</h3></div></div>
+    <div class="bd">
+      <form class="card" id="nashForm" style="background:var(--acc);color:var(--on);border:0"><h3 style="font-size:26px">Ask Nash</h3><label class="f" style="margin-top:8px">Tell Nash what you need. He picks the bot.<input class="in" id="nashIn" style="background:#fff;color:#0B0B0D;border:0" value="Reply to Sample Artist A about the hat quote"></label><button class="btn" style="margin-top:10px;width:100%;background:#0B0B0D;color:#F5C300">Ask Nash</button></form>
+      <div class="card" id="nashOut"><p class="lab">Nash picked</p><strong id="nashBot" style="font-size:20px">Email</strong><p class="sub" id="nashWhy">Drafts replies and follow-ups in your voice.</p><span class="btn" style="margin-top:10px">Start this bot</span></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="bots"></nav>
+  </div></div>
+</section>
+
+<!-- 7 -->
+<section class="step" aria-labelledby="s7">
+  <div class="copy">
+    <p class="num">STEP 07 · ADD-ONS</p>
+    <h2 id="s7">Grow when you're ready</h2>
+    <p>The base CRM is included. Add-ons switch on one at a time when the business asks for them, and the team can invite more people as admins, members or viewers.</p>
+    <p class="so"><b>Why:</b> businesses start simple and only add what they'll use. Prices are set by Center Stage HQ.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k bizname">Your Business</p><h3>Add-ons</h3></div></div>
+    <div class="bd">
+      <p style="margin:0">Your plan: <strong style="color:var(--acc)">Base</strong>. Add-ons switch on one at a time.</p>
+      <div id="mods" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="card"><p class="lab">Invite your team</p><label class="f">Email<input class="in" type="email" placeholder="teammate@yourbusiness.com"></label>
+        <label class="f" style="margin-top:8px">Role<select class="in"><option>Admin: can edit and invite</option><option selected>Member: can edit</option><option>Viewer: can only look</option></select></label></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="add-ons"></nav>
+  </div></div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>Penny CRM is part of the Center Stage HQ app.</span>
+  <a href="https://apps.apple.com/app/id6839295739"><img src="../download-on-the-app-store.svg" alt="Download on the App Store" height="48"></a>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+  var ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',pipeline:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="6" rx="1"/>',contacts:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/>',bots:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/>','add-ons':'<path d="M12 5v14M5 12h14"/>'};
+  var NAV=[['home','Home'],['pipeline','Pipeline'],['contacts','Contacts'],['bots','Bots'],['add-ons','Add-ons']];
+  $$('[data-nav]').forEach(function(n){var on=n.getAttribute('data-nav');n.innerHTML=NAV.map(function(x){return '<span class="'+(x[0]===on?'on':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[x[0]]+'</svg>'+x[1]+'</span>'}).join('')});
+
+  // Sample data, the same shape as the app's penny_* tables.
+  var S={stages:['New','Order','Fulfillment'],
+    deals:[{t:'Sample Artist B',s:0,v:'',st:'open'},{t:'Sample Artist D',s:0,v:'',st:'open'},{t:'Spring hats + tees',s:1,v:'',st:'open',c:'Sample Artist A'},{t:'Sample Artist E',s:1,v:'',st:'open'},{t:'Sample Buyer C',s:2,v:'',st:'open'}],
+    contacts:[['Sample Artist A','Order · follow-up due today'],['Sample Artist B','New this week'],['Sample Buyer C','Shipped']],
+    tasks:[{t:'Reply about the spring order',due:true,done:false}],
+    notes:[{b:'Wants hats too. Asked for a quote on trucker hats.',who:'A teammate',when:'Today'}],
+    acts:[['Today','A teammate','added a note'],['Today','Penny','flagged the follow-up'],['Yesterday','A teammate','moved the deal to Order']]};
+
+  function renderStats(){var open=S.deals.filter(function(d){return d.st==='open'});
+    $('#homeStats').innerHTML=S.stages.map(function(n,i){return '<a class="stat" href="#s4" style="text-decoration:none"><b>'+open.filter(function(d){return d.s===i}).length+'</b><span>'+esc(n)+'</span></a>'}).join('');}
+  function renderPenny(){var due=S.tasks.filter(function(t){return t.due&&!t.done}),open=S.deals.filter(function(d){return d.st==='open'}).length;
+    $('#pennyLine').textContent=due.length?(due.length===1?'1 follow-up is due today':due.length+' follow-ups are due today'):(open?'Nothing due today. '+open+(open===1?' open deal.':' open deals.'):'Nothing due yet. Add your first contact.');
+    $('#pennySub').textContent=due[0]?due[0].t+' · Sample Artist A':'Nice work. The board is clear.';}
+  function renderContacts(){$('#homeContacts').innerHTML=S.contacts.map(function(c){return '<a class="row" href="#s5" style="text-decoration:none"><span class="av">'+esc(c[0].slice(-1))+'</span><span style="flex:1"><strong style="display:block">'+esc(c[0])+'</strong><span class="sub">'+esc(c[1])+'</span></span></a>'}).join('')}
+  function renderCols(){$('#cols').innerHTML=S.stages.map(function(n,i){var ds=S.deals.map(function(d,k){return [d,k]}).filter(function(x){return x[0].s===i&&x[0].st==='open'});
+    return '<section class="col" aria-label="'+esc(n)+'"><p class="lab" style="display:flex;justify-content:space-between;margin:0"><span>'+esc(n)+'</span><span>'+ds.length+'</span></p>'+ds.map(function(x){var d=x[0],k=x[1];
+      return '<div class="deal"><strong>'+esc(d.t)+'</strong>'+(d.c?'<span class="sub">'+esc(d.c)+'</span>':'')+'<div style="display:flex;gap:6px;margin-top:4px">'+(S.stages[i+1]?'<button class="mini" style="flex:1" data-move="'+k+'">To '+esc(S.stages[i+1])+'</button>':'')+'<button class="mini" data-won="'+k+'">Won</button><button class="mini" style="color:var(--mute)" data-lost="'+k+'">Lost</button></div></div>'}).join('')+'</section>'}).join('');}
+  function renderTasks(){$('#tasks').innerHTML=S.tasks.map(function(t,i){return '<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-task="'+i+'" '+(t.done?'checked':'')+' style="width:20px;height:20px;accent-color:var(--acc)"><span><span style="display:block;font-weight:700;'+(t.done?'text-decoration:line-through;opacity:.6':'')+'">'+esc(t.t)+'</span>'+(t.due&&!t.done?'<span class="due">Due today</span>':'')+'</span></label>'}).join('')||'<p class="sub">No tasks.</p>'}
+  function renderNotes(){$('#notes').innerHTML=S.notes.map(function(n){return '<div class="card" style="padding:10px 12px;font-size:15px">'+esc(n.b)+'<span class="sub" style="margin-top:4px">'+esc(n.who)+' · '+esc(n.when)+'</span></div>'}).join('')}
+  function renderActs(){$('#acts').innerHTML=S.acts.slice(0,6).map(function(a){return '<li style="display:flex;gap:10px"><span style="width:72px;flex:none;font-family:IBM Plex Mono,monospace;font-size:12px;color:var(--mute)">'+esc(a[0])+'</span><span><strong>'+esc(a[1])+'</strong> '+esc(a[2])+'</span></li>'}).join('')}
+  function all(){renderStats();renderPenny();renderContacts();renderCols();renderTasks();renderNotes();renderActs()}
+  all();
+
+  // Step 1 carries through
+  $('#bizName').addEventListener('input',function(e){var v=e.target.value.trim()||'Your Business';$$('.bizname').forEach(function(el){el.textContent=v})});
+  $('#stagesIn').addEventListener('input',function(e){var st=e.target.value.split(',').map(function(s){return s.trim()}).filter(Boolean).slice(0,6);if(!st.length)return;S.stages=st;S.deals.forEach(function(d){if(d.s>=st.length)d.s=st.length-1});renderStats();renderCols()});
+  $('#kindSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#kindSeg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    var st=b.getAttribute('data-kind')==='venue'?'New, Booked, Regular':'New, Order, Fulfillment';$('#stagesIn').value=st;$('#stagesIn').dispatchEvent(new Event('input'))});
+  // Pipeline
+  $('#cols').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k;
+    if((k=b.getAttribute('data-move'))!=null){S.deals[k].s++;S.acts.unshift(['Now','You','moved a deal'])}
+    else if((k=b.getAttribute('data-won'))!=null){S.deals[k].st='won';S.acts.unshift(['Now','You','marked a deal won'])}
+    else if((k=b.getAttribute('data-lost'))!=null){S.deals[k].st='lost';S.acts.unshift(['Now','You','marked a deal lost'])}
+    all()});
+  // Contact
+  function toggle(f,o){$(f).hidden=!$(f).hidden;$(o).hidden=true}
+  $('#noteBtn').addEventListener('click',function(){toggle('#noteForm','#taskForm');$('#noteIn').focus()});
+  $('#taskBtn').addEventListener('click',function(){toggle('#taskForm','#noteForm');$('#taskIn').focus()});
+  $('#noteForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#noteIn').value.trim();if(!v)return;S.notes.unshift({b:v,who:'You',when:'Now'});S.acts.unshift(['Now','You','added a note']);$('#noteIn').value='';$('#noteForm').hidden=true;all()});
+  $('#taskForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#taskIn').value.trim();if(!v)return;S.tasks.push({t:v,due:false,done:false});S.acts.unshift(['Now','You','added a task']);$('#taskIn').value='';$('#taskForm').hidden=true;all()});
+  $('#tasks').addEventListener('change',function(e){var i=e.target.getAttribute('data-task');if(i==null)return;S.tasks[i].done=e.target.checked;S.acts.unshift(['Now','You',e.target.checked?'finished a task':'reopened a task']);all()});
+  $('#optIn').addEventListener('change',function(e){var t=$('#optTag');t.textContent='Marketing: '+(e.target.checked?'opted in':'not opted in');t.style.color=e.target.checked?'':'var(--mute)';S.acts.unshift(['Now','You','updated a contact']);renderActs()});
+  // Nash: same keyword pick the app falls back on
+  var BOTS=[['Email','Drafts replies and follow-ups in your voice.',['email','reply','follow','message','write back','quote']],['Social Posts','Writes your posts and captions for the week.',['post','social','caption','instagram','tiktok']],['Event Promo','Plans the promo for each night on your calendar.',['promo','show','event','friday','saturday','night']],['Booking','Helps fill open dates with the right bands.',['book','band','date','gig']],['Bid Writer','Turns your scope notes into a clean bid.',['bid','estimate','scope','roof','job']],['CRM Helper','Keeps track of who to follow up with and when.',['who','list','contacts','crm','track']]];
+  $('#nashForm').addEventListener('submit',function(e){e.preventDefault();var q=$('#nashIn').value.toLowerCase(),best=null,score=0;
+    BOTS.forEach(function(b){var s=b[2].filter(function(w){return q.indexOf(w)>=0}).length;if(s>score){score=s;best=b}});
+    if(!best){$('#nashBot').textContent='No match yet';$('#nashWhy').textContent='Try different words, or open All Bots.';return}
+    $('#nashBot').textContent=best[0];$('#nashWhy').textContent=best[1]});
+  // Add-ons
+  $('#mods').innerHTML=[['Base CRM','Contacts, pipeline, notes, tasks, activity log',1],["Penny's audit",'Flags missed follow-ups and stalled deals'],['Email blasts','Send to contacts who opted in'],['Door scan list','Every QR scan at the door lands here'],['Nash runs the bots','Bots work inside CSHQ, not your own AI']].map(function(m){
+    return '<div class="card" style="display:flex;gap:10px;align-items:center;padding:12px"><span style="flex:1"><strong style="display:block">'+m[0]+'</strong><span class="sub">'+m[1]+'</span></span><span style="font-size:13px;font-weight:700;color:'+(m[2]?'var(--acc)':'var(--mute)')+'">'+(m[2]?'Included':'Ask HQ')+'</span></div>'}).join('');
+  // Looks: one control at the top, plus the picker inside the home screen
+  function setLook(l){$$('[data-look-target]').forEach(function(el){el.className=el.className.replace(/look-[ABC]/,'look-'+l)});
+    $$('[data-look]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-look')===l))});
+    try{localStorage.setItem('pennyPreviewLook',l)}catch(e){}}
+  $$('[data-look]').forEach(function(b){b.addEventListener('click',function(){setLook(b.getAttribute('data-look'))})});
+  try{var saved=localStorage.getItem('pennyPreviewLook');if(saved==='A'||saved==='B'||saved==='C')setLook(saved)}catch(e){}
+})();
+</script>
+</body>
+</html>
