@@ -21,3 +21,4 @@ Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.j
 - Dec 14: Custom Shop duck call mockup at the top (3 finishes, stamp or sign-logo engraving, live name field, waitlist). New Heritage collection (decoy label, engraved stamp, hunt club crest; 7 pieces) right after Classics. Audit now also fails any lettering touching a line: all 12 designs pass.
 - Dec 14: added "Call 'em in with us" Duck Call Night concept under the custom call (crowd call-in before the band, best caller wins a custom call, post and tag). Labeled as a concept; venue-owned, no Riley endorsement implied.
 - Dec 14: removed the "Upsell" label from the phone-ordering option. Never show upsell wording on client pages.
+- Dec 17: partnership.mp4, 63s door-scan partnership video (free to get in, scan to get in, guest list in their CRM, example yearly math). Sources in duck-blind/src-video.

@@ -32,3 +32,4 @@ Print-size rule for the 3610 jacket: each spot (left chest, right chest, back) i
 Scale (rechecked Dec 13): ~11.6 px/in in the 480px mockup (size L, conservative: visible width vs ~25" chest;
 collar-to-hem length gives ~14 px/in). So 13.5" = 157px and 15" = 174px; card x 179-301 (about 10.5 in), y 115-286 (about 15 in); max back box is 157x174px (CJ placed the card ~6" below the collar; confirm the lower placement with Apliiq).
 Set window.__guide=1 and call __drawFounders() to show the print boxes.
+- Dec 17: partnership.mp4, 63s door-scan partnership video (free to get in, scan to get in, guest list in their CRM, example yearly math). Sources in duck-blind/src-video.

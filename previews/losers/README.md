@@ -16,3 +16,4 @@ Dec 15 rebuild on the current store system (same as Duck Blind), with every upda
 Rebuild: `python3 src/build.py src/template.html src/art_block.js src/garments.json src/brand.json index.html`
 - Dec 15: Losers boot beer mug mockup under the custom boots (CJ's ask): glass cowboy-boot mug, clear / frosted / smoke glass, etched stars or their real logo as a color decal, name on the glass.
 - Dec 15: mug redrawn to match the real Final Touch Wild West Boot Glass (GG5026, 22 oz, with handle); Losers logo printed in black (img/losers-logo-black.png, one-color version of their real logo) is the default, black stars as the other option.
+- Dec 17: partnership.mp4, 63s door-scan partnership video (free to get in, scan to get in, guest list in their CRM, example yearly math). Sources in duck-blind/src-video.
