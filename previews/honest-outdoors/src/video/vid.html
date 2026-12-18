@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Smokum&family=Oswald:wght@500;700&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#f36f21;--o2:#fb7a05;--b:#2a1a0b;--d:#140b04;--cr:#f6ead6}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter}
+.sc{position:absolute;inset:0;opacity:0}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#140b04 0%,#3a1d08 38%,#9a3b0c 62%,#f36f21 78%,#2a1a0b 78.1%,#140b04 100%)}
+.dark{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 35%,#4a2a10,#140b04 75%)}
+svg.land{position:absolute;left:0;width:1080px}
+.logo{position:absolute;left:90px;width:900px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.ttl{position:absolute;left:50px;right:50px;text-align:center;font:700 52px/1.1 Oswald;color:var(--cr);letter-spacing:4px}
+.ttl b{display:block;color:var(--o);font:400 150px/1 Smokum;letter-spacing:6px;margin-top:8px}
+.cap{position:absolute;left:0;right:0;text-align:center;font:400 120px/1 Smokum;color:var(--cr);letter-spacing:3px;text-shadow:0 6px 24px rgba(0,0,0,.85)}
+.cap span{color:var(--o)}
+.sub{position:absolute;left:60px;right:60px;text-align:center;font:700 44px/1.2 Oswald;color:var(--o);letter-spacing:4px}
+.chips{position:absolute;left:40px;right:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.chips span{background:var(--o);color:var(--d);font:800 34px Inter;border-radius:40px;padding:18px 32px;opacity:0}
+/* yard sign */
+.sign{position:absolute;left:250px;top:620px;width:580px;background:var(--cr);border-radius:22px;border:12px solid var(--o);text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.6);padding-bottom:24px}
+.sign img.l{width:380px;margin-top:24px}.sign img.q{width:300px;display:block;margin:14px auto 0;border-radius:8px}
+.sign div{font:400 64px/1 Smokum;color:var(--b);margin-top:16px;letter-spacing:2px}
+.stake{position:absolute;left:520px;top:1300px;width:40px;height:420px;background:linear-gradient(90deg,#5a3a1a,#8a6438,#5a3a1a)}
+.phone{position:absolute;left:600px;top:560px;width:420px;height:860px;border-radius:60px;background:#0b0b0c;box-shadow:0 30px 70px rgba(0,0,0,.75),inset 0 0 0 4px #2b2b2e}
+.scr{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:48px;background:var(--cr);overflow:hidden;text-align:center}
+.scr .hd{background:var(--b);padding:64px 20px 24px}.scr .hd img{width:250px}
+.scr h4{font:400 52px/1 Smokum;color:var(--b);margin:26px 0 8px}
+.fld{margin:16px 30px;border:2px solid #d8c4a6;border-radius:14px;padding:18px;text-align:left;font:600 26px Inter;color:#6b5440;background:#fff}
+.btn{margin:22px 30px;background:var(--o);color:var(--d);border-radius:40px;padding:22px;font:800 28px Inter}
+.ok{position:absolute;left:0;right:0;top:330px;font:400 74px/1.05 Smokum;color:var(--b)}
+.ok i{display:block;font-style:normal;font:800 140px Inter;color:#2f8f4e}
+/* list card */
+.card{position:absolute;left:80px;right:80px;top:360px;background:#fbf4e8;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
+.card .top{background:var(--b);padding:30px 36px;display:flex;align-items:center;gap:24px}.card .top img{width:190px}
+.card .top div{font:400 56px/1 Smokum;color:var(--cr)}.card .top small{display:block;font:800 22px Inter;color:var(--o);letter-spacing:3px;margin-top:10px}
+.cnt{padding:30px 40px 10px;font:400 150px/1 Smokum;color:var(--b)}.cnt small{font:600 26px Inter;color:#6b5440;display:block;margin-top:6px}
+.row{display:flex;justify-content:space-between;padding:22px 40px;border-top:2px solid #ecdcc4;font:600 30px Inter;color:#3c2a1a;opacity:0}
+.row em{font-style:normal;color:#2f8f4e;font-weight:800}
+.ex{font:600 22px Inter;color:#9a8a7a;text-align:center;padding:14px}
+.mail{position:absolute;left:120px;right:120px;top:1430px;background:var(--o);border-radius:30px;padding:30px 36px;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0}
+.mail b{display:block;font:800 26px Inter;color:var(--d);letter-spacing:2px}.mail span{display:block;font:400 64px/1.05 Smokum;color:var(--d);margin-top:8px}
+/* phone scroll */
+.pframe{position:absolute;left:152px;top:230px;width:776px;height:1560px;border-radius:96px;background:#0b0b0c;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 4px #2b2b2e}
+.pin{position:absolute;left:170px;top:248px;width:740px;height:1524px;border-radius:80px;overflow:hidden;background:#fff}
+.lab{position:absolute;left:0;right:0;top:70px;text-align:center;font:700 54px/1 Oswald;color:var(--cr);letter-spacing:3px}.lab b{color:var(--o);font-weight:700}
+.bnr{position:absolute;left:90px;right:90px;padding:26px;text-align:center;background:var(--o);color:var(--d);border-radius:28px;font:400 84px/1 Smokum;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0}
+/* end */
+.pill{position:absolute;left:110px;right:110px;top:1300px;background:var(--o);color:var(--d);border-radius:34px;padding:36px;text-align:center;font:400 92px/1 Smokum}.pill small{display:block;font:800 30px Inter;margin-top:16px;letter-spacing:2px}
+.cs{position:absolute;left:0;right:0;text-align:center;font:700 40px Oswald;color:var(--cr);letter-spacing:8px}.cs i{font-style:normal;color:var(--o)}
+#blk{position:absolute;inset:0;background:#000}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="pine" viewBox="-32 -50 64 100"><path d="M0 -50 L17 -24 H9 L25 0 H14 L31 26 H6 V48 H-6 V26 H-31 L-14 0 H-25 L-9 -24 H-17Z"/></symbol>
+</defs></svg>
+<div class="sc" id="s1"><div class="sky"></div><svg class="land" id="land1" style="top:1040px" height="520"></svg>
+ <img class="logo" id="l1" src="logo.png" style="top:250px">
+ <div class="sub" id="t1a" style="top:820px">FREE FIRST HUNTS FOR OKLAHOMA KIDS · SINCE 2020</div>
+ <div class="ttl" id="t1b" style="top:1560px">× CENTER STAGE HQ<b>PARTNERSHIP</b></div></div>
+<div class="sc" id="s2"><div class="sky"></div><svg class="land" id="land2" style="top:1040px" height="520"></svg>
+ <div class="stake"></div><div class="sign" id="sign"><img class="l" src="logo.png"><img class="q" src="qr.png"><div>SCAN TO JOIN</div></div>
+ <div class="phone" id="ph"><div class="scr"><div class="hd"><img src="logo.png"></div><div id="form"><h4>JOIN THE LIST</h4><div class="fld" id="f1">Name</div><div class="fld" id="f2">Email</div><div class="btn">Join Honest Outdoors</div></div><div class="ok" id="okk" style="opacity:0"><i>✓</i>YOU'RE ON<br>THE LIST</div></div></div>
+ <div class="cap" id="c2a" style="top:120px">PUT A <span>QR</span> ON IT</div>
+ <div class="chips" style="top:280px"><span id="k0">Range Day</span><span id="k1">Every shirt</span><span id="k2">Sponsor events</span></div>
+ <div class="cap" id="c2b" style="top:1620px;font-size:96px">SCAN. <span>JOIN.</span> DONE.</div></div>
+<div class="sc" id="s3"><div class="dark"></div>
+ <div class="cap" id="c3" style="top:120px;font-size:96px">YOUR OWN <span>FREE</span> LIST</div>
+ <div class="card"><div class="top"><img src="logo.png"><div>SUPPORTERS<small>YOUR CRM</small></div></div>
+ <div class="cnt"><span id="num">0</span><small>parents, guides and supporters</small></div>
+ <div class="row" id="r0"><span>Parent · j***@gmail.com</span><em>Joined</em></div>
+ <div class="row" id="r1"><span>Guide · t***@yahoo.com</span><em>Joined</em></div>
+ <div class="row" id="r2"><span>Sponsor · k***@company.com</span><em>Joined</em></div>
+ <div class="ex">Example numbers</div></div>
+ <div class="mail" id="mail"><b>EMAIL TO EVERYONE ON THE LIST</b><span>Youth hunt applications are open!</span></div></div>
+<div class="sc" id="s4"><div class="dark"></div><div class="lab">YOUR STORE · <b>MADE TO ORDER</b></div><div class="pframe"></div><div class="pin"><iframe id="fr" src="../../" style="width:390px;height:804px;border:0;transform:scale(1.8974);transform-origin:0 0"></iframe></div>
+ <div style="position:absolute;left:430px;top:266px;width:220px;height:44px;border-radius:22px;background:#0b0b0c"></div>
+ <div class="bnr" id="b1" style="top:1500px">NO BOXES OF SHIRTS</div><div class="bnr" id="b2" style="top:1640px">NO MONEY UP FRONT</div></div>
+<div class="sc" id="s5"><div class="sky"></div><svg class="land" id="land5" style="top:1040px" height="520"></svg>
+ <div class="cap" id="c5a" style="top:330px;font-size:110px">EVERY PIECE</div><div class="cap" id="c5b" style="top:480px;font-size:92px;line-height:1.1">PUTS ANOTHER<br><span>YOUNG HUNTER</span><br>IN THE FIELD</div></div>
+<div class="sc" id="s6"><div class="dark"></div>
+ <img class="logo" id="l6" src="logo.png" style="top:300px"><div class="cs" style="top:880px"><i>×</i> CENTER STAGE HQ</div><div class="ttl" style="top:960px;font-size:46px;color:var(--o)">HONEST OUTDOORS PARTNERSHIP</div>
+ <div class="pill" id="pl">LET'S BUILD THE<br>NEXT HUNT TOGETHER<small>FREE TEST · NO COST TO START</small></div></div>
+<div id="blk"></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),ez=x=>x*x*(3-2*x);
+// land: sun stripes + three pine ridges
+const sun=(cx,cy,r,f)=>{let s='';for(let y=-r;y<0;y+=r/9){const h=y<-r*.5?r/9:r/9*.6,yy=Math.max(-r,Math.min(y+h,0));const w=2*Math.sqrt(Math.max(0,r*r-Math.min(y*y,yy*yy)));s+=`<rect x="${cx-w/2}" y="${cy+y}" width="${w}" height="${Math.min(h,-y)}" fill="${f}"/>`}return s};
+const ridge=(y,sc,n,f,seed)=>{let s='';for(let i=0;i<n;i++){const x=i*1080/(n-1)+((i*37+seed)%23)-11,h=sc*(0.75+((i*53+seed)%7)/14);s+=`<use href="#pine" x="${x-32*h}" y="${y-100*h}" width="${64*h}" height="${100*h}" fill="${f}"/>`}return s+`<rect x="0" y="${y-4}" width="1080" height="${520-y+4}" fill="${f}"/>`};
+const land=sun(540,170,210,'#ffb066')+ridge(250,1.5,13,'#5a2a0c',3)+ridge(340,1.9,10,'#2e1606',11)+ridge(460,2.3,8,'#140b04',29);
+['land1','land2','land5'].forEach(i=>$(i).innerHTML=land);
+const S=[['s1',0,11.6],['s2',11.6,22.5],['s3',22.5,25.9],['s4',25.9,33.1],['s5',33.1,36.3],['s6',36.3,43]];
+window.frame=(t,y)=>{
+ S.forEach(([id,a,b])=>{$(id).style.opacity=(t>=a&&t<b)?1:0});
+ let f=0;S.forEach(([id,a,b],i)=>{if(i>0)f=Math.max(f,1-Math.abs(t-a)/.3)});$('blk').style.opacity=Math.max(f,1-sg(t,0,.6),sg(t,42.3,43));
+ $('l1').style.opacity=sg(t,.4,1.3);$('l1').style.transform=`scale(${.9+.1*ez(sg(t,.4,2))})`;$('t1a').style.opacity=sg(t,4.5,5.2);$('t1b').style.opacity=sg(t,8.4,9.2);
+ $('land1').style.transform=`translateY(${-30*ez(sg(t,0,11.6))}px)`;
+ const u=t-11.6;$('c2a').style.opacity=sg(u,.1,.6);for(let i=0;i<3;i++)$('k'+i).style.opacity=sg(u,[1.2,2.1,3.5][i],[1.6,2.5,3.9][i]);
+ $('ph').style.transform=`translateY(${(1-ez(sg(u,4.9,5.8)))*1500}px)`;$('sign').style.transform=`translateX(${-170*ez(sg(u,4.9,5.8))}px)`;
+ $('f1').textContent=u>6.3?'Jamie R.'.slice(0,Math.ceil((u-6.3)*12)):'Name';$('f2').textContent=u>7.2?'jamie.r@gmail.com'.slice(0,Math.ceil((u-7.2)*16)):'Email';
+ $('form').style.opacity=1-sg(u,8.6,8.9);$('okk').style.opacity=sg(u,8.8,9.1);$('c2b').style.opacity=sg(u,7.1,7.6);
+ const v=t-22.5;$('num').textContent=Math.round(842*ez(sg(v,.1,2.4))).toLocaleString();for(let i=0;i<3;i++)$('r'+i).style.opacity=sg(v,.3+i*.35,.6+i*.35);$('c3').style.opacity=sg(v,0,.4);
+ $('mail').style.opacity=sg(v,1.4,1.8);$('mail').style.transform=`translateY(${40*(1-ez(sg(v,1.4,1.9)))}px)`;
+ if(y!==undefined)$('fr').contentWindow.scrollTo(0,y);
+ const w=t-25.9;$('b1').style.opacity=sg(w,4.3,4.6);$('b2').style.opacity=sg(w,5.8,6.1);
+ const x=t-33.1;$('c5a').style.opacity=sg(x,.1,.5);$('c5b').style.opacity=sg(x,.6,1.1);$('land5').style.transform=`translateY(${-24*ez(sg(x,0,3.2))}px)`;
+ const z=t-36.3;$('l6').style.opacity=sg(z,0,.6);$('l6').style.transform=`scale(${.92+.08*ez(sg(z,0,1.2))})`;$('pl').style.opacity=sg(z,2.6,3.2);
+};frame(0);
+</script></body></html>
