@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;800&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--g:#c9a45c;--w:#4a1626;--d:#2a0c15;--cr:#f2ece0}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter}
+.sc{position:absolute;inset:0;opacity:0}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,#3a0e1c,#160509)}
+.glow{position:absolute;left:-200px;top:-300px;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.28),rgba(201,164,92,0) 60%)}
+.plate{position:absolute;left:190px;top:260px;width:700px;height:646px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.ttl{position:absolute;left:60px;right:60px;text-align:center;font:400 58px/1.05 'Bebas Neue';color:var(--cr);letter-spacing:3px}
+.ttl b{display:block;color:var(--g);font-weight:400;font-size:104px;letter-spacing:8px}
+.cap{position:absolute;left:0;right:0;text-align:center;font:400 104px/1 'Bebas Neue';color:var(--cr);letter-spacing:4px;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+.cap span{color:var(--g)}
+/* register */
+.wall{position:absolute;inset:0;background:linear-gradient(180deg,#2b0b15 0,#3f1220 55%,#1b0609 100%)}
+.shelf{position:absolute;left:0;right:0;height:20px;background:linear-gradient(#6b4a2a,#3a2614);box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.bot{position:absolute;bottom:20px;width:46px;border-radius:14px 14px 6px 6px}
+.counter{position:absolute;left:0;right:0;top:1240px;bottom:0;background:linear-gradient(180deg,#5a3a1e,#2e1b0c 30%,#1d1007);border-top:10px solid #8a6438}
+.sign{position:absolute;left:300px;top:690px;width:480px;height:640px;background:var(--cr);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.6);text-align:center;border:10px solid var(--g)}
+.sign img.l{width:220px;margin-top:26px}.sign img.q{width:300px;display:block;margin:10px auto 0}
+.sign div{font:400 46px/1 'Bebas Neue';color:var(--d);letter-spacing:2px;margin-top:14px}
+.phone{position:absolute;left:600px;top:520px;width:420px;height:860px;border-radius:60px;background:#0b0b0c;box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 0 4px #2b2b2e}
+.scr{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:48px;background:var(--cr);overflow:hidden;text-align:center}
+.scr .hd{background:var(--w);padding:70px 20px 26px}.scr .hd img{width:150px}
+.scr h4{font:400 44px/1 'Bebas Neue';color:var(--d);margin:26px 0 8px;letter-spacing:1px}
+.fld{margin:16px 30px;border:2px solid #cdbfa8;border-radius:14px;padding:18px;text-align:left;font:600 26px Inter;color:#6e5e50;background:#fff}
+.btn{margin:22px 30px;background:var(--g);color:var(--d);border-radius:40px;padding:22px;font:800 28px Inter}
+.ok{position:absolute;left:0;right:0;top:300px;font:400 70px/1.1 'Bebas Neue';color:var(--w)}
+.ok i{display:block;font-style:normal;font-size:150px;color:#2f8f4e}
+/* list */
+.card{position:absolute;left:80px;right:80px;top:330px;background:#fbf7ef;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
+.card .top{background:var(--w);padding:36px 40px;display:flex;align-items:center;gap:26px}.card .top img{width:120px}
+.card .top div{font:400 64px/1 'Bebas Neue';color:var(--cr);letter-spacing:2px}.card .top small{display:block;font:800 22px Inter;color:var(--g);letter-spacing:3px;margin-top:8px}
+.cnt{padding:30px 40px 10px;font:400 150px/1 'Bebas Neue';color:var(--d)}.cnt small{font:600 26px Inter;color:#7a6a5c;display:block;margin-top:6px}
+.row{display:flex;justify-content:space-between;padding:22px 40px;border-top:2px solid #ece3d3;font:600 30px Inter;color:#3c2a22;opacity:0}
+.row em{font-style:normal;color:#2f8f4e;font-weight:800}
+.chips{position:absolute;left:60px;right:60px;top:1420px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.chips span{background:var(--g);color:var(--d);font:800 34px Inter;border-radius:40px;padding:20px 34px;opacity:0}
+.ex{font:600 22px Inter;color:#9a8a7a;text-align:center;padding:14px}
+/* scroll */
+.pframe{position:absolute;left:152px;top:150px;width:776px;height:1637px;border-radius:96px;background:#0b0b0c;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 4px #2b2b2e}
+.pin{position:absolute;left:170px;top:168px;width:740px;height:1601px;border-radius:80px;overflow:hidden;background:#fff}
+.lab{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:400 66px/1 'Bebas Neue';color:var(--cr)}.lab b{color:var(--g);font-weight:400}
+/* end */
+.pill{position:absolute;left:140px;right:140px;top:1330px;background:var(--g);color:var(--d);border-radius:34px;padding:34px;text-align:center;font:400 86px/1 'Bebas Neue'}.pill small{display:block;font:800 32px Inter;margin-top:12px;letter-spacing:2px}
+#blk{position:absolute;inset:0;background:#000}
+</style></head><body>
+<div class="sc" id="s1"><div class="bg"></div><div class="glow" id="g1"></div><img class="plate" id="l1" src="v/logo_white.png"><div class="ttl" id="t1" style="top:1060px">DONELSON WINE &amp; SPIRITS × CENTER STAGE HQ<b>PARTNERSHIP</b></div><div class="ttl" id="t1b" style="top:1330px;font-size:46px;color:#c9a45c">LEBANON PIKE · SINCE 1979</div></div>
+<div class="sc" id="s2"><div class="wall"></div>
+ <div class="shelf" style="top:300px"></div><div class="shelf" style="top:620px"></div>
+ <div id="bots"></div>
+ <div class="counter"></div>
+ <div class="sign" id="sign"><img class="l" src="v/logo_dark.png"><img class="q" src="v/qr.png"><div>SCAN AT CHECKOUT</div></div>
+ <div class="phone" id="ph"><div class="scr"><div class="hd"><img src="v/logo_white.png"></div><div id="form"><h4>JOIN THE DONELSON LIST</h4><div class="fld" id="f1">Name</div><div class="fld" id="f2">Email</div><div class="btn">Join the list</div></div><div class="ok" id="okk" style="opacity:0"><i>✓</i>YOU'RE ON<br>THE LIST</div></div></div>
+ <div class="cap" id="c2a" style="top:110px">SCAN AT <span>CHECKOUT.</span></div><div class="cap" id="c2b" style="top:1500px">JOIN THE <span>LIST.</span></div></div>
+<div class="sc" id="s3"><div class="bg"></div><div class="glow"></div>
+ <div class="card"><div class="top"><img src="v/logo_white.png"><div>DONELSON · CUSTOMER LIST<small>YOUR CRM</small></div></div>
+ <div class="cnt"><span id="num">0</span><small>customers on the list</small></div>
+ <div class="row" id="r0"><span>J*** M. · j***@gmail.com</span><em>Joined</em></div>
+ <div class="row" id="r1"><span>T*** R. · t***@yahoo.com</span><em>Joined</em></div>
+ <div class="row" id="r2"><span>K*** H. · k***@icloud.com</span><em>Joined</em></div>
+ <div class="row" id="r3"><span>D*** P. · d***@gmail.com</span><em>Joined</em></div>
+ <div class="ex">Example numbers</div></div>
+ <div class="chips"><span id="h0">New arrivals</span><span id="h1">Tastings</span><span id="h2">Holiday specials</span></div>
+ <div class="cap" id="c3" style="top:130px;font-size:84px">BY <span>TEXT</span> &amp; <span>EMAIL</span></div></div>
+<div class="sc" id="s4"><div class="bg"></div><div class="pframe"></div><div class="pin"><iframe id="fr" src="index.html" style="width:390px;height:844px;border:0;transform:scale(1.8974);transform-origin:0 0"></iframe></div>
+ <div style="position:absolute;left:430px;top:186px;width:220px;height:44px;border-radius:22px;background:#0b0b0c"></div><div class="lab">DONELSON MERCH · <b>MADE BY AMERICAN STOCK</b></div></div>
+<div class="sc" id="s5"><div class="bg"></div><div class="glow"></div><img class="plate" id="l5" src="v/logo_white.png" style="top:230px"><div class="ttl" style="top:1010px">× CENTER STAGE HQ · PARTNERSHIP</div><div class="ttl" style="top:1110px;font-size:42px;color:#c9a45c">A CUMBERLAND HOSPITALITY GROUP STORE</div>
+ <div class="pill" id="pl">SCAN AT CHECKOUT.<br>JOIN THE LIST.<small>FREE 30-DAY TEST</small></div></div>
+<div id="blk"></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),ez=x=>x*x*(3-2*x);
+const S=[['s1',0,6.5],['s2',6.5,15],['s3',15,22],['s4',22,30],['s5',30,37]];
+// bottles
+let bh='';const cols=['#6b1d2c','#2d4a2a','#8a6a2a','#3b2416','#c9c2b0','#1f2b3f'];
+[[300,0],[620,1]].forEach(([y,k])=>{for(let i=0;i<20;i++){const h=150+((i*37+k*11)%5)*22;bh+=`<div class="bot" style="left:${20+i*53}px;top:${y-h}px;height:${h}px;background:linear-gradient(90deg,${cols[(i+k)%6]},rgba(255,255,255,.25) 40%,${cols[(i+k)%6]})"></div>`}});$('bots').innerHTML=bh;
+window.frame=(t,y)=>{
+ S.forEach(([id,a,b])=>{$(id).style.opacity=(t>=a&&t<b)?1:0});
+ let f=0;S.forEach(([id,a,b],i)=>{if(i>0)f=Math.max(f,1-Math.abs(t-a)/.35)});$('blk').style.opacity=Math.max(f,1-sg(t,0,.5),sg(t,36.4,37));
+ // s1
+ $('l1').style.transform=`scale(${.9+.1*ez(sg(t,.3,1.5))})`;$('l1').style.opacity=sg(t,.3,1.1);$('t1').style.opacity=sg(t,1.3,2.1);$('t1b').style.opacity=sg(t,2.2,3);
+ // s2
+ const u=t-6.5;$('ph').style.transform=`translateY(${(1-ez(sg(u,1.6,2.6)))*1400}px)`;
+ $('sign').style.transform=`translateX(${-220*ez(sg(u,1.6,2.6))}px)`;
+ $('c2a').style.opacity=sg(u,.4,1);$('c2b').style.opacity=sg(u,4.6,5.2);
+ $('f1').textContent=u>3.2?'Jamie M.'.slice(0,Math.ceil((u-3.2)*10)):'Name';$('f2').textContent=u>4.2?'jamie.m@gmail.com'.slice(0,Math.ceil((u-4.2)*14)):'Email';
+ $('form').style.opacity=1-sg(u,5.9,6.2);$('okk').style.opacity=sg(u,6.1,6.4);
+ // s3
+ const v=t-15;$('num').textContent=Math.round(1284*ez(sg(v,.3,3))).toLocaleString();
+ for(let i=0;i<4;i++)$('r'+i).style.opacity=sg(v,.6+i*.45,1+i*.45);
+ for(let i=0;i<3;i++){$('h'+i).style.opacity=sg(v,3.2+i*.5,3.6+i*.5)}$('c3').style.opacity=sg(v,3,3.5);
+ // s4
+ if(y!==undefined)$('fr').contentWindow.scrollTo(0,y);
+ // s5
+ const w=t-30;$('l5').style.transform=`scale(${.92+.08*ez(sg(w,.2,1.2))})`;$('pl').style.opacity=sg(w,1.2,1.8);
+};frame(0);
+</script></body></html>
