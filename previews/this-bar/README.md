@@ -18,3 +18,4 @@ Built Dec 17, 2026 with the shared store kit (`shared/store-kit`, code `tb`). Re
 - Dec 17 (v2): pitch.mp4 replaced: 70s, real-looking photos (Canva AI, generic people, no Morgan likeness), phone scroll of the live page (skips the money/calculator section), narration (Speko, ElevenLabs 'Roger'), original low background track. Source in src-video2/.
 - Dec 17 (v3): pitch.mp4 now 100s: happier photos, 'how it runs today' filmed on mwthisbar.com + shop.mwthisbar.com, 'how it could run' on our page, example-math numbers (20,000 guests/wk x 5% scan x 4% buy x $45 = ~$7,800/mo, labeled example), music lowered.
 - Dec 17 (v4): added the front-door check-in scene (free entry, scan in with the door guy, every scan saves name + email to the bar's own guest list in its CRM). 1:58.
+- Dec 17 (v5): numbers screen now yearly: door scan of every guest, $2.1M / $4.2M / $20.8M a year at 1 in 20 / 1 in 10 / half buying one $40 shirt. 2:01.

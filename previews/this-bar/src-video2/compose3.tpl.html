@@ -7,7 +7,7 @@
 .slo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:400 120px/1.02 'Bebas Neue';color:#f1ede0}.slo span{opacity:0}.slo .o{color:#ff8200}
 .nums{position:absolute;left:60px;right:60px;top:170px;display:grid;gap:22px}.ex{font:800 30px Inter;color:#ffd7a8;letter-spacing:3px;text-transform:uppercase;text-align:center;opacity:0}
 .n{background:rgba(13,12,11,.84);border:3px solid #ff8200;border-radius:28px;padding:22px 30px;opacity:0;display:flex;align-items:center;gap:26px}.n b{font:400 104px/1 'Bebas Neue';color:#ff8200;min-width:330px;text-align:center}.n span{font:600 38px/1.2 Inter;color:#f1ede0}
-.n.big{background:#ff8200}.n.big b{color:#141210}.n.big span{color:#141210;font-weight:800}
+.n.now{background:rgba(40,38,35,.9);border-color:#8a847a}.n.now b{color:#cfc8bb}.n.big{background:#ff8200}.n.big b{color:#141210}.n.big span{color:#141210;font-weight:800}
 .foot{position:absolute;left:60px;right:60px;bottom:120px;text-align:center;font:600 26px Inter;color:#d8d2c2;opacity:0}
 .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
 .end img{width:820px}.x{font:400 66px 'Bebas Neue';color:#f1ede0;letter-spacing:4px}.pill{background:#ff8200;color:#141210;border-radius:30px;padding:30px 60px;font:400 80px/1 'Bebas Neue'}.pill small{display:block;font:800 34px Inter;margin-top:8px}.tag{font:400 84px/1.05 'Bebas Neue';color:#f1ede0}.tag b{color:#ff8200;font-weight:400}
@@ -22,28 +22,29 @@
 <div id="cnt" style="font:400 120px/1 'Bebas Neue';color:#ff8200;margin:10px 0 0">0</div><div style="font:600 28px Inter;color:#d8d2c2;margin-bottom:14px">checked in tonight · names and emails saved</div><div id="rows"></div></div></div>
 <div class="L" id="s5"><img class="bg" src="__Q3__"><div class="vig"></div><div class="cap" id="c5">ONE QR CODE<br><b>ON EVERY TABLE.</b></div></div>
 <div class="L" id="s7"><img class="bg" src="__Q4__"><div class="vig" style="background:rgba(0,0,0,.45)"></div><div class="nums"><div class="ex" id="ex">Example math · plug in your real numbers</div>
+<div class="n now" id="n0"><b>$0</b><span>made at the front door today</span></div>
 <div class="n" id="n1"><b>20,000</b><span>guests come through in a week</span></div>
-<div class="n" id="n2"><b>1 IN 20</b><span>scan the QR at the table</span></div>
-<div class="n" id="n3"><b>4,300+</b><span>new fans on This Bar’s list, every month</span></div>
-<div class="n" id="n4"><b>4%</b><span>pick up a made-to-order piece</span></div>
-<div class="n big" id="n5"><b>≈$7,800</b><span>a month in new merch sales</span></div>
-<div class="n" id="n6"><b>$0</b><span>inventory to buy. Made and shipped by American Stock</span></div></div>
-<div class="foot" id="ft">Example: 20,000 guests a week × 5% scan × 4% buy × $45 average order</div></div>
+<div class="n" id="n2"><b>1M+</b><span>guests a year. Every one scans in at the door</span></div>
+<div class="n" id="n3"><b>$40</b><span>one shirt per buyer</span></div>
+<div class="n" id="n4"><b>$2.1M</b><span>a year if 1 in 20 guests buy</span></div>
+<div class="n" id="n5"><b>$4.2M</b><span>a year if 1 in 10 guests buy</span></div>
+<div class="n big" id="n6"><b>$20.8M</b><span>a year if half your guests buy</span></div></div>
+<div class="foot" id="ft">1,040,000 guests a year × share who buy × $40 · zero inventory, made and shipped by American Stock</div></div>
 <div class="L" id="s8"><img class="bg" src="__Q2__" style="filter:blur(18px) brightness(.28)"><div class="end"><img id="elogo" src="__LOGO__"><div class="x">×&nbsp; CENTER STAGE HQ</div><div class="pill">FREE 30-DAY TEST<small>ONE FLOOR · REAL NUMBERS</small></div><div class="tag">FIND YOURSELF IN THIS BAR.<br><b>THEN TAKE IT HOME.</b></div></div></div>
 <div class="L" id="bgnow"><img class="bg" src="__Q2__" style="filter:blur(22px) brightness(.42)"><div class="lab">HOW IT RUNS <b>TODAY</b></div></div>
 <div class="L" id="bgus"><img class="bg" src="__Q3__" style="filter:blur(22px) brightness(.42)"><div class="lab">HOW IT COULD RUN · <b>ALL IN ONE PLACE</b></div></div>
 <div id="blk" style="position:absolute;inset:0;background:#000;opacity:0"></div>
 <script>
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sg=(t,a,b)=>cl((t-a)/(b-a)),ez=t=>t*t*(3-2*t);
-const S={s1:[0,6],s2:[6,14],s4:[35.5,39.2],sd:[39.2,57],s5:[57,60.2],s7:[70.6,93],s8:[93,100]},X=.6;
+const S={s1:[0,6],s2:[6,14],s4:[35.5,39.2],sd:[39.2,57],s5:[57,60.2],s7:[70.6,96],s8:[96,103]},X=.6;
 const $=i=>document.getElementById(i);const win=(t,a,b,f=.5)=>Math.min(sg(t,a,a+f),1-sg(t,b-f,b));
 window.still=k=>{for(const e of document.querySelectorAll('.L'))e.style.opacity=0;$(k).style.opacity=1;$('blk').style.opacity=0};
 window.frame=t=>{for(const k in S){const [a,b]=S[k],e=$(k);const o=Math.min(sg(t,a-X/2,a+X/2),1-sg(t,b-X/2,b+X/2));e.style.opacity=cl(o);const im=e.querySelector('img.bg');if(im){const p=sg(t,a-X,b+X);im.style.transform=`scale(${1.04+.09*p}) translate(${(k==='s2'?-1:1)*12*(p-.5)}px,${-10*p}px)`}}
  $('lg').style.opacity=win(t,.6,5.4);$('c1').style.opacity=win(t,1.2,5.6);$('c2').style.opacity=win(t,6.6,13.6);$('c5').style.opacity=win(t,57.4,59.9);$('cd1').style.opacity=win(t,40,44.6);$('cd2').style.opacity=win(t,44.8,50);const ck=win(t,49.6,56.6);$('crm').style.opacity=ck;const n=Math.floor(Math.max(0,t-50)*37);$('cnt').textContent=n.toLocaleString('en-US');const names=['Jake · j•••@gmail.com','Emma · e•••@icloud.com','Tyler · t•••@yahoo.com','Kayla · k•••@gmail.com','Cody · c•••@outlook.com'];$('rows').innerHTML=names.slice(0,Math.max(0,Math.min(5,Math.floor((t-50.3)*1.2)))).map(x=>`<div style="display:flex;justify-content:space-between;font:600 30px Inter;color:#f1ede0;padding:10px 0;border-top:1px solid #34302a"><span>${x}</span><span style="color:#76c25e">✓ checked in</span></div>`).join('');
  $('t4a').style.opacity=win(t,35.8,38.9,.5);$('t4b').style.opacity=win(t,37.1,38.9,.5);
- const N=[74.3,77.4,79.6,83.6,86.8,90.0];$('ex').style.opacity=win(t,71.2,92.6);$('ft').style.opacity=win(t,87.5,92.6);
- N.forEach((s,i)=>{const k=sg(t,s,s+.5);const e=$('n'+(i+1));e.style.opacity=Math.min(k,1-sg(t,92.4,93));e.style.transform=`translateX(${(1-ez(k))*-90}px) scale(${i===4?1+.04*Math.sin(cl((t-s)/.6)*Math.PI):1})`});
- $('elogo').style.transform=`scale(${.92+.08*ez(sg(t,93.4,94.4))})`;
- $('blk').style.opacity=Math.max(1-sg(t,0,.8),t<20?sg(t,13.6,14):0,(t>30&&t<37)?1-sg(t,35.5,35.9):0,(t>58&&t<62)?sg(t,59.8,60.2):0,(t>60&&t<80)?1-sg(t,70.6,71):0,sg(t,98.8,100))};
+ const N=[71.6,72.6,75.0,79.3,82.4,85.8,89.8];$('ex').style.opacity=win(t,71.2,95.6);$('ft').style.opacity=win(t,91.8,95.6);
+ N.forEach((s,i)=>{const k=sg(t,s,s+.5);const e=$('n'+i);e.style.opacity=Math.min(k,1-sg(t,95.4,96));e.style.transform=`translateX(${(1-ez(k))*-90}px) scale(${i===6?1+.05*Math.sin(cl((t-s)/.6)*Math.PI):1})`});
+ $('elogo').style.transform=`scale(${.92+.08*ez(sg(t,96.4,97.4))})`;
+ $('blk').style.opacity=Math.max(1-sg(t,0,.8),t<20?sg(t,13.6,14):0,(t>30&&t<37)?1-sg(t,35.5,35.9):0,(t>58&&t<62)?sg(t,59.8,60.2):0,(t>60&&t<80)?1-sg(t,70.6,71):0,sg(t,101.8,103))};
 frame(0);
 </script></body></html>
