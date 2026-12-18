@@ -1,0 +1,665 @@
+{
+ "schema": "cshq.client_profile.v1",
+ "brand_profile": {
+  "name": "Scoreboard Bar & Grill",
+  "slug": "scoreboard",
+  "default_role": "venue",
+  "headline": "Live music daily, hot chicken and smoked BBQ, steps from the Grand Ole Opry. Since 1996.",
+  "bio": "Music Valley's sports bar and BBQ joint, open since July 9, 1996.",
+  "logo_url": "https://static.wixstatic.com/media/85535a_e22ff6f80f74448a925ced976b3e63d7~mv2.png",
+  "cover_url": "https://static.wixstatic.com/media/1c97ba_e668883997e244da9cb51add635817b9~mv2.jpg/v1/fill/w_1800,h_760,q_85,enc_auto/scoreboard.jpg",
+  "cover_focus": 45,
+  "location": "2408 Music Valley Dr, Nashville, TN 37214",
+  "contact": {
+   "phone": "(615) 883-3866"
+  },
+  "website": "https://www.scoreboardopry.com",
+  "highlights": [
+   "Since 1996",
+   "Live music daily",
+   "Hot chicken & BBQ"
+  ],
+  "theme": {
+   "primary": "#1f314f",
+   "deep": "#141f33",
+   "accent": "#e0a93c",
+   "heading_font": "Graduate"
+  },
+  "published": false
+ },
+ "storefront": {
+  "name": "The Scoreboard Store",
+  "slug": "scoreboard",
+  "published": false
+ },
+ "hours": [
+  [
+   "Mon–Sat",
+   "11 AM–3 AM"
+  ],
+  [
+   "Sunday",
+   "10 AM–12 AM"
+  ]
+ ],
+ "menu": {
+  "food": [
+   {
+    "section": "Shareables",
+    "note": "",
+    "items": [
+     {
+      "name": "Ronnie's Platter",
+      "price_cents": 1800,
+      "description": "Sausage, smoked bologna, pepperoncinis and pepper jelly cream cheese with crackers and pita.",
+      "favorite": true
+     },
+     {
+      "name": "Pretzel Bites",
+      "price_cents": 1000,
+      "description": "Soft pretzel bites with housemade queso and spicy mustard.",
+      "favorite": false
+     },
+     {
+      "name": "Nacho Average Nachos",
+      "price_cents": 1600,
+      "description": "Chips, your protein, queso, baked beans, peppers, onions and avocado. Brisket +$3.",
+      "favorite": false
+     },
+     {
+      "name": "Woobie Nuggets",
+      "price_cents": 1200,
+      "description": "Cheddar and pepper jack, breaded and fried.",
+      "favorite": false
+     },
+     {
+      "name": "Coconut Shrimp",
+      "price_cents": 1450,
+      "description": "Crispy shrimp with pepper jelly dipping sauce.",
+      "favorite": false
+     },
+     {
+      "name": "Brisket Brulee Dip",
+      "price_cents": 1500,
+      "description": "Chopped brisket over smoked pepper jelly cream cheese, with pita and chips.",
+      "favorite": false
+     },
+     {
+      "name": "Pickled Pucks",
+      "price_cents": 1000,
+      "description": "Fried pickle slices with housemade ranch.",
+      "favorite": false
+     },
+     {
+      "name": "Potato Skins",
+      "price_cents": 1200,
+      "description": "BBQ chicken, pulled pork or bacon, cheddar jack and sour cream.",
+      "favorite": false
+     },
+     {
+      "name": "Grilled Shrimp",
+      "price_cents": 1500,
+      "description": "Over dirty rice with bang bang sauce.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Salads",
+    "note": "Add pork, salmon or chicken +$4 · brisket or chopped steak +$5",
+    "items": [
+     {
+      "name": "Caesar Salad",
+      "price_cents": 1400,
+      "description": "Romaine, parmesan, croutons, with chicken or salmon.",
+      "favorite": false
+     },
+     {
+      "name": "Scoreboard Supper Salad",
+      "price_cents": 1400,
+      "description": "Romaine, cheddar jack, tomato, onion, croutons, bacon and your protein.",
+      "favorite": false
+     },
+     {
+      "name": "Southwestern Salad",
+      "price_cents": 1500,
+      "description": "Tortilla bowl with romaine, avocado, pico, cheese and bacon.",
+      "favorite": false
+     },
+     {
+      "name": "Hot Chicken Salad",
+      "price_cents": 1500,
+      "description": "Tortilla bowl with fried chicken tossed in your wing flavor.",
+      "favorite": false
+     },
+     {
+      "name": "Cucumber & Tomato Salad",
+      "price_cents": 1200,
+      "description": "Cucumber, cherry tomato, red onion and feta.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Nashville Hot Chicken",
+    "note": "Sissy · Mild · Medium · Hot · Satan's Tongue · Hiroshima",
+    "items": [
+     {
+      "name": "Bitchin' Butch Bites",
+      "price_cents": 1200,
+      "description": "Tender bites in your hot chicken sauce on Texas toast. One side.",
+      "favorite": true
+     },
+     {
+      "name": "Hot Chicken Tenders",
+      "price_cents": 1200,
+      "description": "Glazed in your heat level over Texas toast. One side.",
+      "favorite": false
+     },
+     {
+      "name": "Yard Bird Sandwich",
+      "price_cents": 1400,
+      "description": "Fried or grilled chicken, pepper jack, your hot sauce, brioche. One side.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Wings",
+    "note": "Parmesan Garlic · Teriyaki · Caribbean Jerk · BBQ · Mango Habanero · Buffalo · Satan's Tongue · Hiroshima",
+    "items": [
+     {
+      "name": "Wings, half dozen",
+      "price_cents": 1000,
+      "description": "Traditional, Old Hickory smoked, or smoked & grilled.",
+      "favorite": false
+     },
+     {
+      "name": "Wings, dozen",
+      "price_cents": 1500,
+      "description": "Your style and sauce, with ranch or blue cheese.",
+      "favorite": false
+     },
+     {
+      "name": "Boneless Basket",
+      "price_cents": null,
+      "description": "Any sauce.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Burgers & Sandwiches",
+    "note": "All burgers and sandwiches come with one side",
+    "items": [
+     {
+      "name": "Triple Play Reuben",
+      "price_cents": 1400,
+      "description": "Corned beef, sauerkraut and Swiss on rye.",
+      "favorite": false
+     },
+     {
+      "name": "Catfish Sandwich",
+      "price_cents": 1500,
+      "description": "Grilled or fried Cajun catfish on a hoagie.",
+      "favorite": false
+     },
+     {
+      "name": "All-American Burger",
+      "price_cents": 1500,
+      "description": "Half-pound patty, American cheese, lettuce, tomato, onion.",
+      "favorite": false
+     },
+     {
+      "name": "Big Momma's Buffalo Sky Burger",
+      "price_cents": 1800,
+      "description": "Half-pound buffalo patty with Swiss.",
+      "favorite": false
+     },
+     {
+      "name": "Mac & Cheese Burger",
+      "price_cents": 1500,
+      "description": "Half-pound burger with mac & cheese and bacon bits.",
+      "favorite": false
+     },
+     {
+      "name": "Scoreboard Slopper",
+      "price_cents": 4500,
+      "description": "Two patties, brisket, pulled pork, sausage, fries and slaw. Finish in 30 minutes for a shirt and your name on the wall.",
+      "favorite": true
+     }
+    ]
+   },
+   {
+    "section": "Pit Master Picks",
+    "note": "",
+    "items": [
+     {
+      "name": "Smoked Prime Strip Sandwich",
+      "price_cents": 1600,
+      "description": "Chopped smoked prime strip, onions, mushrooms, peppers, provolone.",
+      "favorite": false
+     },
+     {
+      "name": "Brisket Grilled Cheese",
+      "price_cents": 1200,
+      "description": "House smoked brisket, cheddar and American on Texas toast.",
+      "favorite": false
+     },
+     {
+      "name": "Smoked Brisket Sandwich",
+      "price_cents": 1600,
+      "description": "Chopped brisket, peppers, onions, cheese and BBQ sauce.",
+      "favorite": false
+     },
+     {
+      "name": "Pulled BBQ Sandwich",
+      "price_cents": 1300,
+      "description": "Pulled pork or chicken, slaw and BBQ sauce.",
+      "favorite": false
+     },
+     {
+      "name": "Smoked Half Chicken",
+      "price_cents": 1500,
+      "description": "Smoked in house, BBQ sauce or dry rub, cornbread.",
+      "favorite": false
+     },
+     {
+      "name": "Bama Smoked Chicken Thighs",
+      "price_cents": 1600,
+      "description": "Alabama white BBQ sauce, cornbread.",
+      "favorite": false
+     },
+     {
+      "name": "Ribs, half rack",
+      "price_cents": 1900,
+      "description": "BBQ sauce or dry rub, cornbread and a side.",
+      "favorite": false
+     },
+     {
+      "name": "Ribs, full rack",
+      "price_cents": 2500,
+      "description": "BBQ sauce or dry rub, cornbread and a side.",
+      "favorite": false
+     },
+     {
+      "name": "Smoked Sampler",
+      "price_cents": 4300,
+      "description": "Half chicken, brisket, pulled pork, sausage and half rack, with beans, cornbread and mac.",
+      "favorite": true
+     }
+    ]
+   },
+   {
+    "section": "Entrees",
+    "note": "",
+    "items": [
+     {
+      "name": "Smoked Pork Chop Dinner",
+      "price_cents": 1900,
+      "description": "Cornbread and two sides.",
+      "favorite": false
+     },
+     {
+      "name": "12oz Prime New York Strip",
+      "price_cents": 3000,
+      "description": "Garlic butter, cornbread and two sides.",
+      "favorite": false
+     },
+     {
+      "name": "Texas Brisket Dinner",
+      "price_cents": 1800,
+      "description": "Chopped brisket, peppers and onions, cornbread and a side.",
+      "favorite": false
+     },
+     {
+      "name": "Southern BBQ Dinner",
+      "price_cents": 1800,
+      "description": "Pulled pork, pulled chicken or thighs, cornbread and two sides.",
+      "favorite": false
+     },
+     {
+      "name": "Teriyaki Grilled Chicken Dinner",
+      "price_cents": 1700,
+      "description": "Over dirty rice with pineapple.",
+      "favorite": false
+     },
+     {
+      "name": "Taco Dinner",
+      "price_cents": 1750,
+      "description": "Two tacos, shrimp skewer, dirty rice, chips & queso.",
+      "favorite": false
+     },
+     {
+      "name": "Quesadilla Dinner",
+      "price_cents": 1600,
+      "description": "Your protein, dirty rice, chips & queso.",
+      "favorite": false
+     },
+     {
+      "name": "Cajun Penne Pasta",
+      "price_cents": 1800,
+      "description": "Shrimp, smoked sausage, peppers and onions in Cajun cream.",
+      "favorite": false
+     },
+     {
+      "name": "Baked Salmon",
+      "price_cents": 2200,
+      "description": "Over dirty rice with pepper jelly.",
+      "favorite": false
+     },
+     {
+      "name": "Bayou Style Redfish",
+      "price_cents": 2400,
+      "description": "Cajun seared, crawfish julie sauce.",
+      "favorite": false
+     },
+     {
+      "name": "Catfish Dinner",
+      "price_cents": 1800,
+      "description": "Two fillets, grilled or fried.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Pizzas",
+    "note": "",
+    "items": [
+     {
+      "name": "Build Your Own, 12\"",
+      "price_cents": 1975,
+      "description": "Your sauce and three toppings. 7\" $12 · 16\" $26.",
+      "favorite": false
+     },
+     {
+      "name": "Hot Chicken Pizza",
+      "price_cents": 2000,
+      "description": "Spicy ranch, mozzarella and chopped hot chicken.",
+      "favorite": false
+     },
+     {
+      "name": "Pesto Pizza",
+      "price_cents": 1900,
+      "description": "Alfredo, pesto, grilled chicken, onions, mushrooms, tomato.",
+      "favorite": false
+     },
+     {
+      "name": "BBQ Feast",
+      "price_cents": 2100,
+      "description": "Brisket, caramelized onions, green peppers and pepperoni.",
+      "favorite": false
+     },
+     {
+      "name": "Hawaiian Pizza",
+      "price_cents": 2100,
+      "description": "Ham and pineapple.",
+      "favorite": false
+     },
+     {
+      "name": "Guiltless Pizza",
+      "price_cents": 1900,
+      "description": "Gluten-free crust, marinara, mozzarella and three toppings.",
+      "favorite": false
+     },
+     {
+      "name": "Supreme",
+      "price_cents": 2300,
+      "description": "Pepperoni, sausage, peppers, onions, mushrooms, olives.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "The Schuck Stop",
+    "note": "",
+    "items": [
+     {
+      "name": "Oysters, half dozen",
+      "price_cents": 1500,
+      "description": "Asian Zing, BBQ, Cheesy Mac, Deep Blue, Louisiana, Old Fashioned or raw.",
+      "favorite": false
+     },
+     {
+      "name": "Oysters, dozen",
+      "price_cents": 2500,
+      "description": "Baked or raw, any style.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Sides & Sweets",
+    "note": "",
+    "items": [
+     {
+      "name": "Any side",
+      "price_cents": 500,
+      "description": "Beans, cornbread, slaw, potato salad, fries, chips, mac, onion rings, dirty rice, salads, veggies.",
+      "favorite": false
+     },
+     {
+      "name": "Cheesecake",
+      "price_cents": 700,
+      "description": "Whipped cream, caramel and chocolate drizzle.",
+      "favorite": false
+     },
+     {
+      "name": "Homemade Banana Pudding",
+      "price_cents": 600,
+      "description": "Real bananas, vanilla wafers, whipped cream.",
+      "favorite": false
+     },
+     {
+      "name": "Dessert Pretzel",
+      "price_cents": 900,
+      "description": "Cinnamon sugar and caramel.",
+      "favorite": false
+     },
+     {
+      "name": "Zero-Proof Vanilla Wacker",
+      "price_cents": 800,
+      "description": "A Bushwacker without the booze.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Rookie Menu",
+    "note": "Kids under 12",
+    "items": [
+     {
+      "name": "Kids meal",
+      "price_cents": 800,
+      "description": "Catfish bites, chicken tender, small pizza or Woobie nuggets.",
+      "favorite": false
+     }
+    ]
+   }
+  ],
+  "drinks": [
+   {
+    "section": "Starting Line Up",
+    "note": "Any drink in a bucket or cowboy hat on request",
+    "items": [
+     {
+      "name": "Hobbs Hat Trick",
+      "price_cents": null,
+      "description": "Hunch Punch moonshine, pineapple, orange, cranberry, grenadine.",
+      "favorite": true
+     },
+     {
+      "name": "Scoreboard Hail Mary",
+      "price_cents": null,
+      "description": "Absolut, Altos or Jameson with Bloody Mary mix and the works.",
+      "favorite": false
+     },
+     {
+      "name": "Lambeau Leap",
+      "price_cents": null,
+      "description": "Absolut, ginger beer, cranberry, lime.",
+      "favorite": false
+     },
+     {
+      "name": "The Off Season Old Fashioned",
+      "price_cents": null,
+      "description": "Old Hickory White Label, bitters, maple syrup, orange peel.",
+      "favorite": false
+     },
+     {
+      "name": "Victory Lap Martini",
+      "price_cents": null,
+      "description": "Mr. Black coffee liqueur, Sugarlands pumpkin spice cream.",
+      "favorite": false
+     },
+     {
+      "name": "Red Zone Remedy",
+      "price_cents": null,
+      "description": "Jack Daniel's Honey, lemon, hot apple cider.",
+      "favorite": false
+     },
+     {
+      "name": "Tailgate Tea",
+      "price_cents": null,
+      "description": "Blackberry whiskey or vodka, sweet tea, sour.",
+      "favorite": false
+     },
+     {
+      "name": "Jamie's Jumpshot",
+      "price_cents": null,
+      "description": "Knob Creek, maple syrup, sour mix, cinnamon sugar rim.",
+      "favorite": false
+     },
+     {
+      "name": "Titan Up",
+      "price_cents": null,
+      "description": "Sugarlands Folds of Honor raspberry, lemon-lime, grenadine.",
+      "favorite": false
+     },
+     {
+      "name": "Volunteer Vodka Lemonade",
+      "price_cents": null,
+      "description": "High Rock vodka, mango, lemonade.",
+      "favorite": false
+     },
+     {
+      "name": "The Spicy Skinny Sideline Marg",
+      "price_cents": null,
+      "description": "Jalapeño tequila, lime, orange, Tajín rim.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Pre-Game Shooters",
+    "note": "",
+    "items": [
+     {
+      "name": "Anchor Down",
+      "price_cents": null,
+      "description": "Root beer moonshine and cream.",
+      "favorite": false
+     },
+     {
+      "name": "Big Orange",
+      "price_cents": null,
+      "description": "Orange vodka, triple sec, Red Bull.",
+      "favorite": false
+     },
+     {
+      "name": "Go Pack Go",
+      "price_cents": null,
+      "description": "Jameson, blue curaçao, peach schnapps, Red Bull.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "On Draft",
+    "note": "Ask about seasonal rotators",
+    "items": [
+     {
+      "name": "100oz beer tower",
+      "price_cents": null,
+      "description": "Ask your server.",
+      "favorite": true
+     },
+     {
+      "name": "Scoreboard Lager",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Yazoo Pale Ale",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "TailGate Orange Wheat",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Guinness",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     },
+     {
+      "name": "Bud Light · Michelob Ultra · Miller Lite · Modelo · Yuengling",
+      "price_cents": null,
+      "description": "",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Bottles, Cans & Seltzers",
+    "note": "",
+    "items": [
+     {
+      "name": "Domestic & import bottles",
+      "price_cents": null,
+      "description": "Bud Light, Coors, Corona, Heineken, Michelob Ultra, Miller Lite, Modelo, PBR, Shiner, Yuengling.",
+      "favorite": false
+     },
+     {
+      "name": "Seltzers",
+      "price_cents": null,
+      "description": "High Noon, Sun Cruiser, NUTRL, Bravazzi.",
+      "favorite": false
+     }
+    ]
+   },
+   {
+    "section": "Bourbon List",
+    "note": "",
+    "items": [
+     {
+      "name": "Ask for the bourbon list",
+      "price_cents": null,
+      "description": "Blanton's, Buffalo Trace, Woodford, Maker's Mark, Russell's Reserve and more.",
+      "favorite": false
+     }
+    ]
+   }
+  ]
+ },
+ "ordering": {
+  "modes": [
+   "phone",
+   "staff"
+  ],
+  "default_mode": "phone"
+ },
+ "top_friends": [
+  {
+   "name": "Center Stage HQ",
+   "role": "Store partner",
+   "url": "https://www.centerstagehq.app"
+  }
+ ]
+}
