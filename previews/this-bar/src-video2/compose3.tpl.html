@@ -16,6 +16,10 @@
 <div class="L" id="s1"><img class="bg" src="__Q1__"><div class="vig"></div><img class="logo" id="lg" src="__LOGO__"><div class="cap" id="c1">FRIDAY NIGHT<br><b>LOWER BROADWAY</b></div></div>
 <div class="L" id="s2"><img class="bg" src="__Q2__"><div class="vig"></div><div class="cap" id="c2">SINGING. DANCING.<br><b>MAKING MEMORIES.</b></div></div>
 <div class="L" id="s4" style="background:#0b0a09"><div class="slo"><span id="t4a">IF IT WAS MEANT TO BE…</span><span id="t4b" class="o" style="margin-top:30px">IT SHOULD’VE<br>BEEN BY NOW.</span></div></div>
+<div class="L" id="sd"><img class="bg" src="__Q5__"><div class="vig"></div><div class="cap" id="cd1">STILL <b>FREE</b> TO GET IN.</div><div class="cap" id="cd2">THE WAY IN:<br><b>SCAN AT THE DOOR.</b></div>
+<div id="crm" style="position:absolute;left:90px;right:90px;top:150px;background:rgba(13,12,11,.9);border:3px solid #ff8200;border-radius:30px;padding:26px 30px;opacity:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:400 54px 'Bebas Neue';color:#f1ede0">THIS BAR · GUEST LIST</span><span style="font:800 24px Inter;color:#141210;background:#ff8200;border-radius:99px;padding:6px 14px">YOUR CRM</span></div>
+<div id="cnt" style="font:400 120px/1 'Bebas Neue';color:#ff8200;margin:10px 0 0">0</div><div style="font:600 28px Inter;color:#d8d2c2;margin-bottom:14px">checked in tonight · names and emails saved</div><div id="rows"></div></div></div>
 <div class="L" id="s5"><img class="bg" src="__Q3__"><div class="vig"></div><div class="cap" id="c5">ONE QR CODE<br><b>ON EVERY TABLE.</b></div></div>
 <div class="L" id="s7"><img class="bg" src="__Q4__"><div class="vig" style="background:rgba(0,0,0,.45)"></div><div class="nums"><div class="ex" id="ex">Example math · plug in your real numbers</div>
 <div class="n" id="n1"><b>20,000</b><span>guests come through in a week</span></div>
@@ -31,15 +35,15 @@
 <div id="blk" style="position:absolute;inset:0;background:#000;opacity:0"></div>
 <script>
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sg=(t,a,b)=>cl((t-a)/(b-a)),ez=t=>t*t*(3-2*t);
-const S={s1:[0,6],s2:[6,14],s4:[35.5,39.2],s5:[39.2,42.4],s7:[70.6,93],s8:[93,100]},X=.6;
+const S={s1:[0,6],s2:[6,14],s4:[35.5,39.2],sd:[39.2,57],s5:[57,60.2],s7:[70.6,93],s8:[93,100]},X=.6;
 const $=i=>document.getElementById(i);const win=(t,a,b,f=.5)=>Math.min(sg(t,a,a+f),1-sg(t,b-f,b));
 window.still=k=>{for(const e of document.querySelectorAll('.L'))e.style.opacity=0;$(k).style.opacity=1;$('blk').style.opacity=0};
 window.frame=t=>{for(const k in S){const [a,b]=S[k],e=$(k);const o=Math.min(sg(t,a-X/2,a+X/2),1-sg(t,b-X/2,b+X/2));e.style.opacity=cl(o);const im=e.querySelector('img.bg');if(im){const p=sg(t,a-X,b+X);im.style.transform=`scale(${1.04+.09*p}) translate(${(k==='s2'?-1:1)*12*(p-.5)}px,${-10*p}px)`}}
- $('lg').style.opacity=win(t,.6,5.4);$('c1').style.opacity=win(t,1.2,5.6);$('c2').style.opacity=win(t,6.6,13.6);$('c5').style.opacity=win(t,39.6,42.1);
+ $('lg').style.opacity=win(t,.6,5.4);$('c1').style.opacity=win(t,1.2,5.6);$('c2').style.opacity=win(t,6.6,13.6);$('c5').style.opacity=win(t,57.4,59.9);$('cd1').style.opacity=win(t,40,44.6);$('cd2').style.opacity=win(t,44.8,50);const ck=win(t,49.6,56.6);$('crm').style.opacity=ck;const n=Math.floor(Math.max(0,t-50)*37);$('cnt').textContent=n.toLocaleString('en-US');const names=['Jake · j•••@gmail.com','Emma · e•••@icloud.com','Tyler · t•••@yahoo.com','Kayla · k•••@gmail.com','Cody · c•••@outlook.com'];$('rows').innerHTML=names.slice(0,Math.max(0,Math.min(5,Math.floor((t-50.3)*1.2)))).map(x=>`<div style="display:flex;justify-content:space-between;font:600 30px Inter;color:#f1ede0;padding:10px 0;border-top:1px solid #34302a"><span>${x}</span><span style="color:#76c25e">✓ checked in</span></div>`).join('');
  $('t4a').style.opacity=win(t,35.8,38.9,.5);$('t4b').style.opacity=win(t,37.1,38.9,.5);
  const N=[74.3,77.4,79.6,83.6,86.8,90.0];$('ex').style.opacity=win(t,71.2,92.6);$('ft').style.opacity=win(t,87.5,92.6);
  N.forEach((s,i)=>{const k=sg(t,s,s+.5);const e=$('n'+(i+1));e.style.opacity=Math.min(k,1-sg(t,92.4,93));e.style.transform=`translateX(${(1-ez(k))*-90}px) scale(${i===4?1+.04*Math.sin(cl((t-s)/.6)*Math.PI):1})`});
  $('elogo').style.transform=`scale(${.92+.08*ez(sg(t,93.4,94.4))})`;
- $('blk').style.opacity=Math.max(1-sg(t,0,.8),t<20?sg(t,13.6,14):0,(t>30&&t<37)?1-sg(t,35.5,35.9):0,(t>40&&t<50)?sg(t,42,42.4):0,(t>60&&t<80)?1-sg(t,70.6,71):0,sg(t,98.8,100))};
+ $('blk').style.opacity=Math.max(1-sg(t,0,.8),t<20?sg(t,13.6,14):0,(t>30&&t<37)?1-sg(t,35.5,35.9):0,(t>58&&t<62)?sg(t,59.8,60.2):0,(t>60&&t<80)?1-sg(t,70.6,71):0,sg(t,98.8,100))};
 frame(0);
 </script></body></html>
