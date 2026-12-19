@@ -23,7 +23,7 @@ footer{text-align:center;color:var(--m);font-size:13px;padding:24px}</style></he
 <div class="looks"><button data-k="a" class="on">A · Stage black</button><button data-k="b">B · Chrome</button><button data-k="c">C · Arena white</button></div>
 <main id="m"></main>
 <main><div class="how"><h2 style="margin-top:0">How it works</h2><ol><li>A member picks a piece and a look in their store.</li><li>Their name, logo or scan code goes on it.</li><li>We print it in-house and ship it. Big orders go to our print partner.</li></ol></div></main>
-<footer>Concept preview by Center Stage HQ · prices are suggested retail</footer>
+<main><p style="text-align:center"><a href="ideas/" style="color:#f2b900;font:20px BO">SEE ALL 500 IDEAS →</a></p></main><footer>Concept preview by Center Stage HQ · prices are suggested retail</footer>
 <script src="data.js"></script><script>
 let k='a';const m=document.getElementById('m');
 function draw(){m.innerHTML=SEC.map((s,i)=>`<h2>${s[0]}</h2><p>${s[1]}</p><div class="grid">${P.filter(p=>p[1]==i).map(p=>`<div class="c"><div class="im"><img loading="lazy" src="img/${p[0]}_${k}.webp" alt="${p[2]}"></div><div class="b"><h3>${p[2]}</h3><p>${p[3]}</p><div class="row"><span class="pr">${p[4]}</span><span class="tag">${p[7]}</span></div><div class="st"><span>Print ${p[5]}</span><span>Material ${p[6]}</span></div></div></div>`).join('')}</div>`).join('')}
