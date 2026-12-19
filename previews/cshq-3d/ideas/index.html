@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Center Stage HQ · 500 Print Ideas</title>
+<style>@font-face{font-family:BO;src:url(../fonts/bo.woff2)}
+:root{--bg:#0d0d0f;--card:#18191c;--line:#2a2b30;--y:#f2b900;--t:#ecebe6;--m:#9a9aa2;--tile:radial-gradient(circle at 50% 40%,#3a3220,#141416);--tb:#f2b900}
+body.b{--tile:radial-gradient(circle at 50% 40%,#5b616a,#1d1f23);--tb:#c9cfd6}
+body.c{--tile:radial-gradient(circle at 50% 40%,#ffffff,#e6e3da);--tb:#f2b900}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,-apple-system,sans-serif}
+header{padding:24px 16px 8px;text-align:center;background:radial-gradient(ellipse at 50% 0,#3a2f05,transparent 70%)}header img{width:130px}
+h1{font:30px BO;margin:6px 0 4px}h1 span{color:var(--y)}.sub{color:var(--m);max-width:560px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:#0d0d0fee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 12px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.row::-webkit-scrollbar{display:none}
+.bar button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--t);padding:7px 12px;border-radius:30px;font:600 13px system-ui;cursor:pointer;white-space:nowrap}
+.bar button.on{background:var(--y);color:#111;border-color:var(--y)}
+.bar input{width:100%;margin-top:6px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#141518;color:var(--t);font-size:15px}
+main{max-width:1150px;margin:0 auto;padding:6px 12px 120px}
+h2{font:22px BO;color:var(--y);margin:26px 0 0}h2+p{color:var(--m);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;transition:border-color .15s}
+.c.pk{border-color:var(--y)}.c .t{aspect-ratio:1;background:var(--tile);display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--tb);font-size:62px}
+.c .t img{width:88%;height:88%;object-fit:contain}.c .x{padding:8px 10px 10px}.c b{display:block;font-size:14px}.c small{color:var(--m);font-size:12px}
+.n{position:absolute;top:6px;left:8px;font:12px BO;color:var(--y);text-shadow:0 1px 3px #000}
+.ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff8;background:#0007;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+.c.pk .ck{background:var(--y);border-color:var(--y)}.c.pk .ck:after{content:"✓"}
+.r3{position:absolute;bottom:62px;left:8px;font-size:11px;background:var(--y);color:#111;border-radius:10px;padding:2px 7px;font-weight:700}
+.tray{position:fixed;left:0;right:0;bottom:0;background:#141416f5;border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:center;z-index:6}
+.tray b{color:var(--y);font:20px BO}.tray button{border:0;background:var(--y);color:#111;font:700 15px system-ui;padding:11px 16px;border-radius:30px}.tray .gh{background:#2a2b30;color:var(--t)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--y);color:#111;padding:8px 14px;border-radius:20px;font-weight:700;opacity:0;transition:.3s}.toast.on{opacity:1}
+footer{text-align:center;color:var(--m);font-size:13px;padding:20px}</style></head><body>
+<header><img src="../img/logo.png" alt="Center Stage HQ"><h1>500 PRINT <span>IDEAS</span></h1><p class="sub">Tap any idea to pick it. The ones marked 3D ready are already modeled. Pick your favorites and we'll model them in all three looks.</p></header>
+<div class="bar"><div class="row" id="lk"><button data-k="a" class="on">A · Stage black</button><button data-k="b">B · Chrome</button><button data-k="c">C · Arena white</button></div><div class="row" id="ct"></div><input id="q" placeholder="Search 500 ideas… (try mic, road case, kids)"></div>
+<main id="m"></main><footer>Concept list by Center Stage HQ</footer>
+<div class="tray"><span><b id="cn">0</b> picked</span><button id="cp">Copy my picks</button><button class="gh" id="cl">Clear</button></div><div class="toast" id="to">Copied! Paste it in chat.</div>
+<script src="data.js"></script><script>
+let lk='a',cat='All',q='';const S=new Set(JSON.parse((()=>{try{return localStorage.getItem('cshq500')}catch(e){}})()||'[]'));
+const save=()=>{try{localStorage.setItem('cshq500',JSON.stringify([...S]))}catch(e){};document.getElementById('cn').textContent=S.size};
+const ct=document.getElementById('ct');ct.innerHTML=['All','Picked',...CATS.map(c=>c[0])].map(c=>`<button data-c="${c}" class="${c=='All'?'on':''}">${c}</button>`).join('');
+function draw(){const m=document.getElementById('m');m.innerHTML=CATS.map(c=>{if(cat!='All'&&cat!='Picked'&&cat!=c[0])return'';const it=c[2].filter(i=>(cat!='Picked'||S.has(i[0]))&&(!q||(i[2]+' '+i[3]).toLowerCase().includes(q)));if(!it.length)return'';
+ return `<h2>${c[0]}</h2><p>${c[1]}</p><div class="grid">${it.map(i=>`<div class="c ${S.has(i[0])?'pk':''}" data-i="${i[0]}"><div class="t">${i[4]?`<img loading="lazy" src="../img/${i[4]}_${lk}.webp" alt="">`:i[1]}</div><span class="n">#${i[0]}</span><span class="ck"></span>${i[4]?'<span class="r3">3D ready</span>':''}<div class="x"><b>${i[2]}</b><small>${i[3]}</small></div></div>`).join('')}</div>`}).join('')||'<p style="text-align:center;color:#9a9aa2;padding:40px">Nothing here yet.</p>'}
+document.getElementById('m').onclick=e=>{const c=e.target.closest('.c');if(!c)return;const i=+c.dataset.i;S.has(i)?S.delete(i):S.add(i);c.classList.toggle('pk');save()};
+ct.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;ct.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));draw();scrollTo(0,0)};
+document.getElementById('lk').onclick=e=>{const b=e.target.closest('button');if(!b)return;lk=b.dataset.k;document.body.className=lk=='a'?'':lk;document.querySelectorAll('#lk button').forEach(x=>x.classList.toggle('on',x==b));draw()};
+document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase().trim();draw()};
+document.getElementById('cl').onclick=()=>{S.clear();save();draw()};
+document.getElementById('cp').onclick=async()=>{const all=CATS.flatMap(c=>c[2]);const t='My picks: '+[...S].sort((a,b)=>a-b).map(n=>'#'+n+' '+all[n-1][2]).join(', ');try{await navigator.clipboard.writeText(t)}catch(e){prompt('Copy this:',t)}const o=document.getElementById('to');o.classList.add('on');setTimeout(()=>o.classList.remove('on'),1800)};
+save();draw();
+</script></body></html>
