@@ -57,3 +57,4 @@ Left chip `top:434px` (Book) and toast `top:478px` are taken by live/villeBook.j
 
 ## The Menu gathers left chips (read this before adding a chip)
 `live/villeMenu.js` hides every `position:absolute; left:10px` element whose `top` is between 150px and 700px and lists it in the Menu pop-up, using the chip's own innerHTML as the row label and sending it a `pointerdown` when the row is tapped. So a new chip must still be made exactly that way (left:10px, its own unique top, a pointerdown listener, a short label with an HTML-entity icon), but it will only ever be seen inside the Menu. Do not put anything else at left:10px in that range, and never place cards, toasts or buttons on the left edge.
+Ville Hotel: live/villePiano.js uses right `bottom:148px` inside that room only, the floor around local (-3.8, -5.8) to (-3.8, -3.6), and key `ville15`.

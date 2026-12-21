@@ -13,7 +13,7 @@
 11. CLAIMED (Dec 21, being built right now by another run; do not take it). Golf cart and hot rod: two more rides, done the same way as the hover bike in src/villeBike.src.js (a parked model, a Ride button, faster on roads only).
 12. DONE (Dec 21, live/villeBook.js): Backstage passes and pins: two more hidden collectible sets on roads, plus a collection book chip.
 13. CLAIMED (Dec 21, being built right now by another run; do not take it). Broadway Boot Scoot room (P.room.n === 'Broadway Boot Scoot'): a line-dance game. Arrows scroll, the player taps the matching arrow pad on the beat, the floor tiles light up, coins by score once a day. See src/villeStudio.src.js for how to build inside a room.
-14. CLAIMED (Dec 21, being built right now by another run; do not take it). Ville Hotel room: a lobby piano with 8 on-screen keys that play notes, plus a 'tune of the day' of 6 notes to copy for a once-a-day coin reward.
+14. DONE (Dec 21, live/villePiano.js): Ville Hotel room: a lobby piano with 8 on-screen keys that play notes, plus a 'tune of the day' of 6 notes to copy for a once-a-day coin reward.
 15. Neon Taco and Hot Chicken 3050 rooms: an order-up memory game (the counter shows 3 to 5 toppings for two seconds, the player taps them back in order).
 16. Moon Pie Diner and Rocket Diner rooms: a jukebox with four short original chiptune loops (write your own melodies), and a milkshake tap game.
 17. Volt Up Charging room: a charge-up timing game (stop the meter in the green three times).

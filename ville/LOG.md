@@ -28,3 +28,8 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 
 ## Dec 21, 9:55am
 - live/villeMenu.js: CJ's phone showed the left-side chips covering store cards. All left chips are now hidden and gathered into one Menu button (left:8px, top:160px) that opens a pop-up list; tapping a row taps the hidden chip. CJ's phone also showed `live: 5/5`, so the loader works on iPhone.
+
+## Dec 21, lobby piano
+- live/villePiano.js: an upright piano in the Ville Hotel lobby, at the back left of the room (local -3.8, -5.8) with a gold ring in front of it. Standing on the ring shows 'Play the lobby piano' (right bottom:148px, only inside the hotel). Eight on-screen keys play a C scale. 'Hear the tune of the day' plays six notes and lights the keys; copying them pays 15 coins once a day (in-game only). The tune is made from the date, so it changes daily. State in `ville15`.
+- To try it: walk to the Ville Hotel door on Broadway at (5.8,-77), go in, walk to the gold ring at the back left.
+- Passed the headless test on the build machine only. Not tested on a phone.
