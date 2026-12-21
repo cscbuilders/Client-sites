@@ -22,7 +22,7 @@
 20. DONE (Dec 21, live/villeFair2.js): Fairgrounds, round two, in open ground near (-122,-22): a balloon pop booth and a duck pond pick-a-duck game. Share the 40-coins-a-day fair cap by reading and writing `ville10` (see src/villeFair.src.js).
 21. DONE (Dec 21, live/villeMural.js): Street art wall: a mural wall in open ground where the player taps tiles to paint them from a palette; the painting is saved on the device and redrawn next visit.
 22. DONE (Dec 21, live/villeStreet.js): Ville Radio: a small chip (left side, free spot) that plays one of three original chiptune loops while roaming. Off by default, remembers the choice.
-23. Weekly scavenger hunt: five riddle clues that each point at a known spot in town (stage, dock, Ferris wheel, campfire, home lot); a chip shows the current clue; finishing pays coins once a week.
+23. CLAIMED (Dec 21, afternoon) Weekly scavenger hunt: five riddle clues that each point at a known spot in town (stage, dock, Ferris wheel, campfire, home lot); a chip shows the current clue; finishing pays coins once a week.
 24. DONE (Dec 21, live/villeStreet.js): Photo mode: a camera chip that hides every on-screen button for five seconds so the player can screenshot, then brings them back.
 25. DONE (Dec 21, live/villeStreet.js): Townsfolk: six simple figures that stroll up and down the open stretch of Broadway north of Main Street; standing near one shows a one-line tip about something to do in town.
 26. Songwriter Lounge room: a rhyme game. Show a word and four choices, the player taps the one that rhymes; ten rounds, coins by score once a day. Place it away from the writers round ring at local (3.2, 4.4).
