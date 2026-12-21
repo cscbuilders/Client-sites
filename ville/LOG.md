@@ -1,3 +1,9 @@
+## 2026-12-21 Real-look test room (chat build)
+- Added `live/villeSplat.js`: a glowing doorway marked REAL LOOK on Broadway's east sidewalk at (8.6, 30), a few steps north of the start. Stand on its ring and tap "Step into the real-look room".
+- Inside is one realistic room drawn on the phone itself (a Gaussian splat). First-person view, walk with the stick or by tapping, a "Smoothness" readout in frames a second, a Detail button (Light, Standard, High) and "Leave the room".
+- The room is a public sample scene, not Ville art. It is there to judge the look and the phone speed before paying for a world-making tool.
+- Tested in a desktop test browser only (enter, walk, wall stop, change detail, leave). Not tested on a phone.
+
 # The Ville build log (newest first)
 
 ## Dec 21, Tune Up in Six String Supply
