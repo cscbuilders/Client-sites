@@ -1,3 +1,7 @@
+## 2026-12-21 Real-look building fronts (chat build, owner request)
+- The owner said the town looks like a kids game and asked for different colors, brick and all-glass windows. `live/villeFacade.js` re-skins the 28 street buildings in eight styles (red, dark brown, white, charcoal, buff, sage and navy brick, white stucco, plus all-glass shops), gives the tall buildings and towers glass curtain walls in five tints, swaps the glowing shop fronts for glass storefronts, and turns the neon awnings into striped canvas in a calmer shade of each place's own color.
+- Textures are drawn in code (512 px, with depth and shine maps), nothing is downloaded, and no draw calls are added. Tested in a desktop test browser only.
+
 ## 2026-12-21 Streets cleared of trees (chat build, owner request)
 - The owner said the street trees make it hard to see where you are and what place you are about to enter. `live/villeTidy.js` hides every palm along Broadway and Main Street except one landmark palm at their corner (7.2, 15). `live/villeModels.js` no longer puts model trees on Broadway's sidewalks. Lake palms, countryside trees and the December tree stay.
 
