@@ -1,0 +1,43 @@
+# The Ville: how to add to the game
+
+The Ville is a free-roam 3D town (Nashville, year 3050) inside Center Stage HQ. It runs in a PlayCanvas project.
+Play link: https://launch.playcanvas.com/2716476
+
+## How code gets into the game
+- `ville/base/` holds the scripts already installed in the PlayCanvas project. DO NOT edit them here: changing these files changes nothing in the game.
+- `ville/src/` holds their readable source, for reference only.
+- `ville/live/` is what you add to. A loader in the game fetches `ville/live/manifest.json` from this branch (`ville`) and runs each listed file, in order, about five minutes after a push.
+- To ship a feature: add ONE new file `ville/live/<name>.js` (plain browser JavaScript, an IIFE, no imports), append its file name to `scripts` in `manifest.json`, and raise `v` by 1. Never remove or reorder earlier entries. Never edit an earlier live file except to fix a bug in it.
+
+## The game API (all add-ons use this pattern; read ville/src/villeFun.src.js as the model)
+- `var app = pc.app || pc.AppBase.getApplication();` then do everything inside `app.on('update', function (dt) {...})`, and wait until `window.__v` and `app.root.findByName('VilleWorld')` exist.
+- `window.__v.P` = player: `x`, `z`, `room` (null outdoors), `back` ({x,z} street spot while indoors), `goal` (tap-to-walk target; set null to stop).
+- `window.__v.Z` = camera: `yaw`, `pitch`, `zoom`. `window.__v.door` = map of venue name to its street door `{x,z}`.
+- `window.__vc.add(n)` gives coins, `window.__vc.get()` reads them. Coins are in-game only.
+- Add 3D things as `pc.Entity` with a `render` component (box, sphere, cylinder, cone, capsule, torus) and a `pc.StandardMaterial`, as children of the `VilleWorld` entity. Glow = emissive color with emissiveIntensity about 2.5.
+- UI is plain DOM in a fixed overlay with `pointer-events:none`, buttons `pointer-events:auto`, and handlers on `pointerdown` that call `stopPropagation()` and `preventDefault()`.
+- Save state in `localStorage` under a NEW key `ville7`, `ville8`, ... (ville1 to ville6 are taken). Wrap every read and write in try/catch.
+
+## Map facts
+- Roads (always free of obstacles): Broadway is x from -4.6 to 4.6, z from -99 to 99. Main Street is z from 5.4 to 14.6, x from -124 to 204.
+- Known walkable spots: Downtown (9,34), Ville Pines (-40,34), Midtown (42,34), Fairgrounds (-100,-28), Countryside (118,20), Ville Lake shore (176,-10), the dock (188 to 200, -10).
+- Ville Lake is a circle at (250,-10), radius 62; the player cannot walk on it. Buildings, houses and trees block walking, and you cannot see where they are, so put anything the player must reach on a road or within 6 units of a known walkable spot.
+- Venue rooms are 22 wide by 18 deep, centered on `P.room.x, P.room.z` while the player is inside; `P.room.n` is the venue name.
+- Screen spots already used. Right side buttons at `bottom:` 40, 94, 148, 202, 256, 310 px. Left chips at `top:` 162, 196, 230 px. Top-center toast at `top:` 92 and 128 px. Right `bottom:364px` is shared by the street stage, fishing and the Ferris wheel (they are in different places). Left `top:264px` is the Quests chip. Toast at `top:300px` is the quests toast. Use free spots (for example right `bottom:418px`, left `top:298px`).
+
+## Rules that never bend
+- Family-friendly: no guns, blood, police chases, gambling for real money, alcohol for kids.
+- In-game only. Never add real payments, checkout, real prices, real products, or anything that costs the owner or a player money.
+- No real brands, real company names, real artists, real people or their likenesses.
+- Kids and adults are kept separate: do not add chat or anything that lets strangers talk to each other.
+- Links out of the game may only go to pages under https://www.centerstagehq.app/ and must open in a new tab.
+- Plain, friendly words on screen. Call the place "The Ville", never "Centerville".
+
+## Test before you ship (required)
+1. From the repo root: `npm i playcanvas@2.25.0` (once), `pip install playwright --break-system-packages` and `python3 -m playwright install chromium` if missing.
+2. Start `python3 -m http.server 8765` in the repo root (in the background, in the same shell command as the test). If that port is busy, pick another and set `PORT=<port>` for the test.
+3. Run `python3 ville/test/check.py shot.png`. It must print no page errors, no script errors and `game api ready: True`, and exit 0. Look at the screenshot.
+4. If it fails and you cannot fix it, take your file back out of the manifest. Never push a failing build.
+
+## Log
+After each push, add a dated entry at the top of `ville/LOG.md`: what was added, where in town it is, how to try it, and which rows of `ville/IDEAS.csv` it covers.
