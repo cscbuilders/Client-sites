@@ -1,3 +1,7 @@
+## Dec 21, 4:30pm, open in the app (prepared, NOT live)
+- The owner tapped Sound Rack and the studio station and 'Open in the CSHQ app' opened the website. Today's phone app cannot be opened on a chosen page from outside, so this needs an app update first (center-stage-hq pull request 690).
+- live/villeAppLink.js is built and tested on the build machine but is NOT in the manifest. Once the new app build is on phones, add it to the end of `scripts` and raise `v`. Then every 'Open in the CSHQ app' and 'Play in the CSHQ app' button opens the phone app on that page; if the app does not open, a small bar offers the website.
+
 ## 2026-12-21 Real-look building fronts (chat build, owner request)
 - The owner said the town looks like a kids game and asked for different colors, brick and all-glass windows. `live/villeFacade.js` re-skins the 28 street buildings in eight styles (red, dark brown, white, charcoal, buff, sage and navy brick, white stucco, plus all-glass shops), gives the tall buildings and towers glass curtain walls in five tints, swaps the glowing shop fronts for glass storefronts, and turns the neon awnings into striped canvas in a calmer shade of each place's own color.
 - Textures are drawn in code (512 px, with depth and shine maps), nothing is downloaded, and no draw calls are added. Tested in a desktop test browser only.
