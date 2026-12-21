@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, afternoon
+- live/villeOrder.js: an order window inside Neon Taco and inside Hot Chicken 3050. A counter with six topping tubs and a yellow floor ring sits to the right of where you walk in (room spot 3.4, 2.8). Stand on the ring and tap 'Work the order window' (right bottom:148px). The order shows for two seconds, then you tap the toppings back in the same order: three orders of 3, 4 and 5 toppings. Filling all three pays 12 coins once a day in each kitchen (in-game only). A wrong tap shows the order and lets you start over. State in `ville17`.
+- To try it: walk in the door of Neon Taco or Hot Chicken 3050, step to the yellow ring on the right, tap the button.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## 2026-12-20, built by hand before the overnight runs
 Installed in the PlayCanvas project (ville/base): the town, 19 designed venue rooms with links into the app, the walk-in arcade, horse, hover bike, garage with 7 rides (pickup, work truck, volt truck, tour bus, helicopter, dirt bike, lake boat), street coins, roof signs, 6 travel tubes, daily spin, login streak, 6 hidden gold records, wishing fountain, fireworks, balloon, blimp, levels and a dog.
 
