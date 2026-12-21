@@ -17,3 +17,6 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 - live/villeTown.js: campfire at (126,24), stargazing spot at (140,30), five hay bales near (110,28), buskers at (6.5,-31.5), (-6.5,20), (6.5,70), food trucks at (104,22) and (166,-18), photo spot at (170,-6), benches. State in `ville11`.
 - live/villeExtras.js: skateboard chip (left top:332px), stunt gates on Broadway at z -92, -45, 28, 84, twelve guitar picks, December tree at (-9,3) and snow, October pumpkins, home lot at (-73,56) with trophy shelf. State in `ville12`.
 - All three passed the headless test on the build machine only.
+
+## Dec 21, later morning
+- live/villeStreet.js: Photo chip (left top:366px) hides every button for five seconds; Radio chip (left top:400px) cycles three original loops, off by default; six townsfolk stroll Broadway between z 18 and 96 and show a tip bubble (bottom:504px) when the player is close. No storage key used.

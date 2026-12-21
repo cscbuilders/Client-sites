@@ -52,3 +52,4 @@ Map facts learned: Broadway buildings fill x 8..20 and -20..-8 from z -83 to -6,
 
 ## Pushing when other builders are working
 Several builders may push to the `ville` branch on the same day. Right before every push run `git pull --rebase origin ville`. If manifest.json, NEXT.md, LOG.md or BUILD.md conflict, keep everyone's entries: in the manifest keep every script name already there and put yours last with `v` one higher; in the text files keep both sides. Re-run `ville/test/check.py`, then push. A batch marked CLAIMED in NEXT.md belongs to another builder: skip it.
+Left chips `top:366px` (Photo) and `top:400px` (Radio) are taken; next free left spot is `top:434px`. Tip bubble at `bottom:504px`. Keys `ville13` to `ville15` are reserved by runs in progress; next free key is `ville16`.

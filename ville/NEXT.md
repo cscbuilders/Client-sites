@@ -21,10 +21,10 @@
 19. Ville Lake shore near (176,-4): a stone-skipping timing game, and a few ducks (simple shapes) that paddle in a slow loop near the dock.
 20. Fairgrounds, round two, in open ground near (-122,-22): a balloon pop booth and a duck pond pick-a-duck game. Share the 40-coins-a-day fair cap by reading and writing `ville10` (see src/villeFair.src.js).
 21. Street art wall: a mural wall in open ground where the player taps tiles to paint them from a palette; the painting is saved on the device and redrawn next visit.
-22. CLAIMED (Dec 21, being built right now by another run; do not take it). Ville Radio: a small chip (left side, free spot) that plays one of three original chiptune loops while roaming. Off by default, remembers the choice.
+22. DONE (Dec 21, live/villeStreet.js): Ville Radio: a small chip (left side, free spot) that plays one of three original chiptune loops while roaming. Off by default, remembers the choice.
 23. Weekly scavenger hunt: five riddle clues that each point at a known spot in town (stage, dock, Ferris wheel, campfire, home lot); a chip shows the current clue; finishing pays coins once a week.
-24. CLAIMED (Dec 21, being built right now by another run; do not take it). Photo mode: a camera chip that hides every on-screen button for five seconds so the player can screenshot, then brings them back.
-25. CLAIMED (Dec 21, being built right now by another run; do not take it). Townsfolk: six simple figures that stroll up and down the open stretch of Broadway north of Main Street; standing near one shows a one-line tip about something to do in town.
+24. DONE (Dec 21, live/villeStreet.js): Photo mode: a camera chip that hides every on-screen button for five seconds so the player can screenshot, then brings them back.
+25. DONE (Dec 21, live/villeStreet.js): Townsfolk: six simple figures that stroll up and down the open stretch of Broadway north of Main Street; standing near one shows a one-line tip about something to do in town.
 
 Before placing anything outdoors, check the spot against the map facts in BUILD.md, and keep clear of every spot already listed in LOG.md.
 
