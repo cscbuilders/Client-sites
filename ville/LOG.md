@@ -11,3 +11,9 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 ## Dec 20, night
 - ville/live/villeStudio.js: first add-on shipped through the live folder. Studio Row: glass vocal booth (pink ring, 'Sing a take') and drum pad table (orange ring, 'Play the drum pads'). Songwriter Lounge: writers round (purple ring by the stage, 'Join the writers round'). Buttons sit at right bottom:148px indoors. State in `ville9`.
 - villeLive.js loader written (source in ville/src, built copy in ville/base). It shows a small 'live: N/M' label under the build number.
+
+## Dec 21, morning
+- live/villeFair.js: Fairgrounds high striker at (-118,-30), ring toss at (-120,-44), three coin pinatas, and a Badges chip (left top:298px). Fair games pay at most 40 coins a day. State in `ville10`.
+- live/villeTown.js: campfire at (126,24), stargazing spot at (140,30), five hay bales near (110,28), buskers at (6.5,-31.5), (-6.5,20), (6.5,70), food trucks at (104,22) and (166,-18), photo spot at (170,-6), benches. State in `ville11`.
+- live/villeExtras.js: skateboard chip (left top:332px), stunt gates on Broadway at z -92, -45, 28, 84, twelve guitar picks, December tree at (-9,3) and snow, October pumpkins, home lot at (-73,56) with trophy shelf. State in `ville12`.
+- All three passed the headless test on the build machine only.
