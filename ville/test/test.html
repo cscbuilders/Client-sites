@@ -5,7 +5,7 @@ window.__err=[];window.onerror=function(m){__err.push(String(m))};
 var app=new pc.Application(document.getElementById('c'),{mouse:new pc.Mouse(document.body),touch:new pc.TouchDevice(document.body),graphicsDeviceOptions:{antialias:true}});
 app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);app.setCanvasResolution(pc.RESOLUTION_AUTO);
 function load(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;s.onerror=function(){__err.push('load failed '+u);cb()};document.body.appendChild(s)}
-var BASE=['villeLook','villeMore','villeRide','villeAv','villeArcade','villeBike','villeRooms','villeGarage','villeWorld','villeFun'];
+var BASE=['villeLook','villeMore','villeRide','villeAv','villeArcade','villeBike','villeRooms','villeGarage','villeWorld','villeFun','villeStage','villeQuest'];
 load('../base/ville.js',function(){
   var root=new pc.Entity('Root');app.root.addChild(root);['Camera','Box'].forEach(function(n){root.addChild(new pc.Entity(n))});
   root.addComponent('script');root.script.create('ville');app.start();

@@ -41,3 +41,8 @@ Play link: https://launch.playcanvas.com/2716476
 
 ## Log
 After each push, add a dated entry at the top of `ville/LOG.md`: what was added, where in town it is, how to try it, and which rows of `ville/IDEAS.csv` it covers.
+
+
+## How live add-ons reach the game
+The game has a small loader (villeLive.js) that reads `ville/live/manifest.json` from the `ville` branch on raw.githubusercontent.com, then fetches each script listed there and runs it in order. So a new feature ships by: adding one built `.js` file to `ville/live/`, adding its file name to the end of `scripts` in the manifest, and pushing the `ville` branch. Rules for a live add-on: start with a one-time guard (`if (window.__vXX) return; window.__vXX = 1;`), never assume it loads before the game starts, keep it under about 12 KB built, no `\\u` escapes needed, and never remove or reorder earlier entries in the manifest. GitHub caches raw files for about five minutes.
+Indoor button spots used so far: right `bottom:94px` (room stations) and `bottom:148px` (studio and songwriter add-on).
