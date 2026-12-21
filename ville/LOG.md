@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, lake stone skipping and ducks
+- live/villeLake.js: a stone-skipping game on the Ville Lake shore. A blue ring sits on the grass at (184.5, -5), just north of where the dock meets the shore, with a small pile of stones and a marker post beside it. Standing on the ring shows 'Skip a stone' (right bottom:364px). Tap THROW, then tap SKIP each time the stone comes down to the water (white dot in the green part of the meter). Each skip gets a little quicker with a smaller green zone; tapping too early or too late sinks the stone. Ripples spread where it lands. 2 coins a skip, up to 12 coins a day (in-game only). Best throw saved. Four ducks (two yellow, one brown, one white) paddle in a slow loop on the water just north of the dock around (197, -0.8). State in `ville22`.
+- To try it: travel to Ville Lake, walk east toward the dock, and step onto the blue ring on the left just before the dock goes out over the water. The ducks are on the left as you walk out along the dock.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, Volt Up charge-up
 - live/villeVolt.js: a big battery tower in the middle of the Volt Up Charging room (room spot 0, 0.4) with a yellow floor ring in front of it (room spot 0, 2.7). Standing on the ring shows 'Charge the big battery' (right bottom:148px, only inside Volt Up Charging). A white marker sweeps across a meter; tap Stop while it is inside the green. Three charges, each one quicker with a smaller green zone; a miss lets you try that charge again. The tower's three cells light up as you go. Filling all three pays 10 coins, or 15 with no misses, once a day (in-game only). State in `ville19`.
 - To try it: Volt Up Charging is on Main Street, a short walk east of Broadway (across the street from Rocket Diner). Walk in and go straight ahead to the yellow ring.

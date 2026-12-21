@@ -18,7 +18,7 @@
 16. DONE (Dec 21, live/villeDiner.js): Moon Pie Diner and Rocket Diner rooms: a jukebox with four short original chiptune loops (write your own melodies), and a milkshake tap game.
 17. DONE (Dec 21, live/villeVolt.js): Volt Up Charging room: a charge-up timing game (stop the meter in the green three times).
 18. DONE (Dec 21, live/villeDepot.js): Tour Bus Depot room: a tour map on the wall with five made-up town names, and a quick 'load the bus' packing game (tap the gear in the right order).
-19. CLAIMED (Dec 21, 11:05am) Ville Lake shore near (176,-4): a stone-skipping timing game, and a few ducks (simple shapes) that paddle in a slow loop near the dock.
+19. DONE (Dec 21, live/villeLake.js): Ville Lake shore near (176,-4): a stone-skipping timing game, and a few ducks (simple shapes) that paddle in a slow loop near the dock.
 20. Fairgrounds, round two, in open ground near (-122,-22): a balloon pop booth and a duck pond pick-a-duck game. Share the 40-coins-a-day fair cap by reading and writing `ville10` (see src/villeFair.src.js).
 21. Street art wall: a mural wall in open ground where the player taps tiles to paint them from a palette; the painting is saved on the device and redrawn next visit.
 22. DONE (Dec 21, live/villeStreet.js): Ville Radio: a small chip (left side, free spot) that plays one of three original chiptune loops while roaming. Off by default, remembers the choice.
