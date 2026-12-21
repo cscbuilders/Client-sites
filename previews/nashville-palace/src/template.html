@@ -20,6 +20,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#2a0d12;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="cshq-appstore-css">.cshq-appstore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:22px auto 6px;padding:0 16px;text-align:center;max-width:100%;box-sizing:border-box}.cshq-appstore .cshq-appstore-label{display:block;font-size:14px;line-height:1.4;letter-spacing:.01em;margin:0;opacity:.92}.cshq-appstore a.cshq-appstore-link{display:inline-block;line-height:0;border:0;padding:0;background:none;text-decoration:none;border-radius:8px}.cshq-appstore a.cshq-appstore-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.cshq-appstore img{display:block;height:44px;width:auto;max-width:100%}</style>
 </head>
 <body>
 
@@ -104,13 +105,54 @@ nav.scroll a:hover{color:var(--gold)}
     <div class="friends"><h3>TOP FRIENDS &amp; PARTNERS</h3><div class="frow" id="pFriends"></div></div>
   </div>
 </header>
-<nav class="ptabs" aria-label="Page sections"><a href="#feat">Merch</a><a href="#founders">Founding deal</a><a href="#menu">Menu</a><a href="#events">This week</a><a href="#instock">In stock</a><a href="#studio">Merch studio</a><a href="#shop">Collection</a><a href="#story">Our story</a></nav>
+<nav class="ptabs" aria-label="Page sections"><a href="#feat">Merch</a><a href="#missing">What you're missing</a><a href="#founders">Founding deal</a><a href="#menu">Menu</a><a href="#events">This week</a><a href="#instock">In stock</a><a href="#studio">Merch studio</a><a href="#shop">Collection</a><a href="#story">Our story</a></nav>
 
 <section class="feat band" id="feat"><div class="wrap">
   <h2>Wear the Palace</h2>
   <p class="lead">Start with the jacket the Palace is known for: our satin take on it, in the same shiny nylon satin, with varsity stripes. Plus the marquee tee and crown dad hat. Made when you order and shipped to your door.</p>
   <div class="fgrid" id="fgrid"></div>
 </div></section>
+
+<style>
+.miss{background:var(--paper)}
+.miss h2{font-size:clamp(28px,4vw,40px)}
+.mcalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:18px;padding:22px;margin-top:18px}
+@media(max-width:760px){.mcalc{grid-template-columns:1fr}}
+.mcalc label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:600;font-size:15px;margin-bottom:14px}
+.mcalc label b{font-variant-numeric:tabular-nums;color:var(--red)}
+.mcalc input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--red)}
+.mout{display:grid;gap:10px;align-content:start}
+.mout div{border-radius:14px;padding:14px 16px;background:var(--stage);border:1px solid var(--line)}
+.mout b{display:block;font:700 clamp(28px,4vw,40px)/1.05 Oswald,Inter,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.mout span{font-size:14px;color:var(--mute)}
+.mnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="miss band" id="missing"><div class="wrap">
+  <h2>What you're not seeing</h2>
+  <p class="lead">Today, Palace merch only sells to guests standing at the counter. Slide these to the Palace's real numbers to see the sales and fans that walk out the door every night.</p>
+  <div class="mcalc">
+    <div id="mIn"></div>
+    <div class="mout" id="mOut"></div>
+  </div>
+  <p class="mnote">Example numbers only, not a forecast. Merch sold at the counter today isn't counted here.</p>
+</div></section>
+<script>
+(function(){
+  var IN=[['g','Guests a week',500,15000,250,4000,function(v){return v.toLocaleString('en-US')}],
+          ['s','Guests who scan the QR at the door or table',5,100,5,30,function(v){return v+'%'}],
+          ['b','Scanners who buy a piece',1,15,1,4,function(v){return v+'%'}],
+          ['o','Average order',25,120,5,45,function(v){return '$'+v}]];
+  var box=document.getElementById('mIn'),out=document.getElementById('mOut');
+  box.innerHTML=IN.map(function(n){return '<label for="mc_'+n[0]+'">'+n[1]+' <b id="mv_'+n[0]+'"></b><input type="range" id="mc_'+n[0]+'" min="'+n[2]+'" max="'+n[3]+'" step="'+n[4]+'" value="'+n[5]+'"></label>'}).join('');
+  function f(n){return Math.round(n).toLocaleString('en-US')}
+  function run(){
+    var v={};IN.forEach(function(n){v[n[0]]=+document.getElementById('mc_'+n[0]).value;document.getElementById('mv_'+n[0]).textContent=n[6](v[n[0]])});
+    var fans=v.g*52*v.s/100, orders=fans*v.b/100, sales=orders*v.o;
+    out.innerHTML=[['$'+f(sales),'in online merch sales a year'],[f(orders),'orders a year, shipped to fans after they leave'],[f(fans),'guests a year on the Palace’s own guest list']].map(function(o){return '<div><b>'+o[0]+'</b><span>'+o[1]+'</span></div>'}).join('');
+  }
+  IN.forEach(function(n){document.getElementById('mc_'+n[0]).addEventListener('input',run)});run();
+})();
+</script>
 
 <style>
 .menus{background:repeating-linear-gradient(90deg,#3b2414 0 3px,#4a2d19 3px 70px,#43291a 70px 74px,#523220 74px 140px);color:#f7ecdc;position:relative}
@@ -378,6 +420,8 @@ footer b{color:var(--gold)}
   <div><b>Back the band</b><p>Every band that plays the Palace has its own store a tap away.</p></div>
 </div></section>
 <footer><div class="wrap"><span>Nashville Palace · 2611 McGavock Pike · Music Valley</span><span>Powered by <b>Center Stage HQ</b></span></div></footer>
+<!-- CSHQ App Store badge -->
+<div class="cshq-appstore"><span class="cshq-appstore-label">Center Stage HQ iPhone app · Available now on the App Store</span><a class="cshq-appstore-link" href="https://apps.apple.com/app/id6839295739" target="_blank" rel="noopener" aria-label="Download Center Stage HQ on the App Store"><img src="/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store" loading="lazy" decoding="async"></a></div>
 
 <style>
 .gate{position:fixed;inset:0;background:rgba(30,5,10,.78);display:grid;place-items:center;padding:16px;z-index:9}
