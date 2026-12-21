@@ -49,3 +49,6 @@ Indoor button spots used so far: right `bottom:94px` (room stations) and `bottom
 
 More spots now used: left chips `top:298px` (Badges) and `top:332px` (Board). Toasts at `top:336px`, `bottom:420px`, `bottom:462px`. Right `bottom:364px` is shared by every outdoor action button; only one feature may claim a given place in town. localStorage keys `ville1` to `ville12` are taken.
 Map facts learned: Broadway buildings fill x 8..20 and -20..-8 from z -83 to -6, with doors at each building's middle; the east end of Main Street past x 192 is inside the lake; a barn fills x 104..116, z 32..48; trailers fill parts of x -69..-16, z 18..64.
+
+## Pushing when other builders are working
+Several builders may push to the `ville` branch on the same day. Right before every push run `git pull --rebase origin ville`. If manifest.json, NEXT.md, LOG.md or BUILD.md conflict, keep everyone's entries: in the manifest keep every script name already there and put yours last with `v` one higher; in the text files keep both sides. Re-run `ville/test/check.py`, then push. A batch marked CLAIMED in NEXT.md belongs to another builder: skip it.
