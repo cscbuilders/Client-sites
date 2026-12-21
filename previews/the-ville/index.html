@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Ville · Center Stage HQ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0B0D">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0B0D;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{width:100%;height:100%;display:block}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0B0B0D;color:#F3F3EF;font:800 22px -apple-system,Arial,sans-serif;letter-spacing:3px;z-index:50;transition:opacity .5s}
+#load small{font:500 13px -apple-system,Arial,sans-serif;letter-spacing:0;opacity:.7;margin-top:10px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">THE VILLE<small id="lt">Loading the town&hellip;</small></div>
+<script src="playcanvas.min.js"></script>
+<script src="villeNash.js"></script>
+<script>
+(function () {
+  var lt = document.getElementById('lt'), ld = document.getElementById('load');
+  function fail(m) { lt.textContent = m; }
+  if (!window.pc) return fail('The game could not load. Check your connection and try again.');
+  window.__err = []; window.onerror = function (m) { __err.push(String(m)); };
+  var app;
+  try {
+    app = new pc.Application(document.getElementById('c'), { mouse: new pc.Mouse(document.body), touch: new pc.TouchDevice(document.body), graphicsDeviceOptions: { antialias: true } });
+  } catch (e) { return fail('This device could not start the 3D town.'); }
+  app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW); app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  // sharper picture on phones, stepping back down if the phone cannot keep up
+  var q = /[?&]q=1(&|$)/.test(location.search) ? 1 : Math.min(window.devicePixelRatio || 1, 1.5), ft = 0, fn = 0, warm = 8;
+  app.graphicsDevice.maxPixelRatio = q;
+  window.addEventListener('resize', function () { app.resizeCanvas(); });
+  function load(u, cb) { var s = document.createElement('script'); s.src = u; s.onload = cb; s.onerror = function () { __err.push('load failed ' + u); cb(); }; document.body.appendChild(s); }
+  var REST = ['villeLook', 'villeMore', 'villeRide', 'villeAv', 'villeArcade', 'villeBike', 'villeRooms', 'villeGarage', 'villeWorld', 'villeFun', 'villeStage', 'villeQuest', 'villeLive'];
+  load('ville.js', function () {
+    if (!pc.ScriptHandler && !app.scripts) return fail('The game could not load. Check your connection and try again.');
+    var root = new pc.Entity('Root'); app.root.addChild(root); ['Camera', 'Box'].forEach(function (n) { root.addChild(new pc.Entity(n)); });
+    root.addComponent('script');
+    try { root.script.create('ville'); } catch (e) { return fail('The game could not load. Check your connection and try again.'); }
+    app.start();
+    var i = 0; (function next() { if (i < REST.length) return load(REST[i++] + '.js', next); window.__ready = 1; })();
+    app.on('update', function (dt) {
+      if (ld && window.__v) { ld.style.opacity = '0'; var d = ld; ld = null; setTimeout(function () { d.remove(); }, 600); }
+      if (warm > 0) { warm -= dt; return; }
+      if (q > 1) { ft += dt; fn++; if (ft >= 4) { if (fn / ft < 24) { q = 1; app.graphicsDevice.maxPixelRatio = 1; app.resizeCanvas(); } ft = 0; fn = 0; } }
+    });
+  });
+  // inside the Center Stage HQ app: hand "open in the app" links to the app instead of a new browser tab
+  if (window.parent !== window) document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+    var m = /^https:\/\/(www\.)?centerstagehq\.app(\/[^#]*)?/.exec(a.href); if (!m) return;
+    e.preventDefault(); e.stopPropagation(); try { window.parent.postMessage({ cshqVille: 'open', path: m[2] || '/' }, '*'); } catch (x) { }
+  }, true);
+})();
+</script>
+</body>
+</html>
