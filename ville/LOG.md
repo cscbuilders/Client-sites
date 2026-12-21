@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, Rhyme Time in the Songwriter Lounge
+- live/villeRhyme.js: inside the Songwriter Lounge. A chalkboard that reads RHYME TIME stands at the back left of the room (room spot -7.2, -7.4) with a green ring on the floor in front of it (room spot -7.2, -5). Stand on the ring and tap 'Play Rhyme Time' (right bottom:148px, only inside this room). Each round shows a word and four choices; tap the one that rhymes. The right answer lights green, a wrong pick lights red. Ten rounds, drawn from 16 rhyme families so every game is different. Pays 1 coin per right answer, or 15 for a perfect ten, once a day (in-game only). Best score saved. It is well away from the writers round ring by the stage. State in `ville26`.
+- To try it: the Songwriter Lounge door is on Broadway at (-5.8, -77). Tap Enter, then walk to the back left corner, past the sofas, to the green ring.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, weekly scavenger hunt
 - live/villeHunt.js: a Hunt chip (left top:468px, so it shows as a row in the Menu) opens a card in the middle of the screen with this week's current riddle. Five original riddles point at the street stage (10,45), the dock, the Ferris wheel, the campfire (126,24) and the home lot (-73,56), in an order that changes each week (weeks start on Monday). Read the clue, then walk to the spot: a toast (top:372px) says it is solved and the Hunt row shows 1/5, 2/5 and so on. A clue only counts after it has been read, so walking past a spot by chance does not solve it. 'Give me a hint' names the part of town. Finding all five pays 40 coins once a week (in-game only); the card then says how many days until the next hunt. Nothing new is placed in town. State in `ville25`.
 - To try it: tap Menu, then Hunt, read the riddle, close the card and walk to the place it describes. Open Menu, then Hunt, again for the next clue.
