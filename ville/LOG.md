@@ -81,3 +81,6 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 
 ## Dec 21, 11:50am
 - live/villeLookUp.js: CJ's screen recording showed the far-out view locked looking straight down. Drag up/down now has a wider range. Far out, the camera tilts from top-down to a skyline view (kept above rooftops). Close in, it can look up at the sky and nearly straight down. First-person view gets a wider range too. It moves its own update handler to the front of the app 'update' list so the avatar picture stays lined up; do not copy that trick elsewhere.
+
+## Dec 21, 12:40pm, real 3D models
+- live/villeModels.js with live/models/pack1.glb, city.png, nature.png. First real models in the game, all CC0 (public domain) from Kay Lousberg's KayKit packs on GitHub: City Builder Bits 1.0 and Medieval Hexagon Pack 1.0. The 44 ball-on-a-stick trees are hidden and replaced by modelled trees. Added: 17 parked cars along Main Street, benches, fire hydrants and trash cans on Broadway, bushes, a water tower at (150,30), two traffic lights at the Broadway and Main crossing, rocks, water plants and lilies at the lake, a ring of mountains and hills past the edge of the map, drifting clouds. All static models share one batch group, so the draw-call count did not go up. The pack's police car is not used.
