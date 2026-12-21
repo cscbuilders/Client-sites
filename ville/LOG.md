@@ -38,3 +38,7 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 - live/villePiano.js: an upright piano in the Ville Hotel lobby, at the back left of the room (local -3.8, -5.8) with a gold ring in front of it. Standing on the ring shows 'Play the lobby piano' (right bottom:148px, only inside the hotel). Eight on-screen keys play a C scale. 'Hear the tune of the day' plays six notes and lights the keys; copying them pays 15 coins once a day (in-game only). The tune is made from the date, so it changes daily. State in `ville15`.
 - To try it: walk to the Ville Hotel door on Broadway at (5.8,-77), go in, walk to the gold ring at the back left.
 - Passed the headless test on the build machine only. Not tested on a phone.
+
+## Dec 21, night fix
+- live/villeNight.js: CJ's phone showed the C (night) look with pure black ground away from the roads. Outdoors at night the add-on now adds moonlight (sun 0.95, colour #aebcff, sky light 1.2) so grass, fields and the dog are visible. It also puts sky light back to normal after leaving a room in the day looks. No buttons, no storage key.
+- Passed the headless test on the build machine only.
