@@ -25,6 +25,17 @@
 23. Weekly scavenger hunt: five riddle clues that each point at a known spot in town (stage, dock, Ferris wheel, campfire, home lot); a chip shows the current clue; finishing pays coins once a week.
 24. DONE (Dec 21, live/villeStreet.js): Photo mode: a camera chip that hides every on-screen button for five seconds so the player can screenshot, then brings them back.
 25. DONE (Dec 21, live/villeStreet.js): Townsfolk: six simple figures that stroll up and down the open stretch of Broadway north of Main Street; standing near one shows a one-line tip about something to do in town.
+26. Songwriter Lounge room: a rhyme game. Show a word and four choices, the player taps the one that rhymes; ten rounds, coins by score once a day. Place it away from the writers round ring at local (3.2, 4.4).
+27. Six String Supply room: a tuning game. Six strings, one at a time; stop a swinging needle at the center to tune each one; a strum plays when all six are in tune.
+28. Vinyl Barn room: a record-sorting game. Eight records with made-up titles; tap them in A to Z order against a timer.
+29. Hat Bar and Boots & Brims rooms: a match-the-pairs memory game with twelve face-down cards of hats and boots drawn as simple shapes.
+30. Post Office room plus outdoors: a fan-mail errand. Pick up three letters inside, then walk each to one of three glowing mailboxes placed on open sidewalk on the stretch of Broadway north of Main Street; a timer and a coin reward once a day.
+31. Steel Guitar Saloon room: a slide game. Keep an on-screen slider on a moving target for twenty seconds while a tone follows the slider; score by time on target.
+32. Band Aid Clinic room: a pack-the-gig-bag game. Show a list of six items, then a tray of ten; tap only the six on the list.
+33. Pop-Up Market room: a lucky crate that gives one of twelve made-up stickers a day, and a sticker book card that shows which ones the player has.
+34. Ville Lake dock: a lantern the player can launch once a day from the dock (it drifts out and glows), with a count of lanterns launched.
+35. Countryside near (132,14): a horseshoe toss timing game.
+36. Ville Times: a chip (left side, next free spot) that opens a made-up daily front page whose headlines come from the player's own saved stats (best set, fish caught, badges, picks).
 
 Before placing anything outdoors, check the spot against the map facts in BUILD.md, and keep clear of every spot already listed in LOG.md.
 
