@@ -60,3 +60,4 @@ Left chip `top:434px` (Book) and toast `top:478px` are taken by live/villeBook.j
 Ville Hotel: live/villePiano.js uses right `bottom:148px` inside that room only, the floor around local (-3.8, -5.8) to (-3.8, -3.6), and key `ville15`.
 Inside Neon Taco and Hot Chicken 3050, right `bottom:148px` is the order window button and room spot (3.4, 2.8) is its ring (live/villeOrder.js); in those rooms the exit ring is at (0, 8) and the shop zone is around (0, -3.4). Key `ville17` is taken (order window); next free key is `ville18`.
 Night look: live/villeNight.js owns the sun's intensity and colour and `scene.skyboxIntensity` outdoors whenever the sun intensity is below 1. Other add-ons should not set those.
+Broadway Boot Scoot: live/villeScoot.js uses right `bottom:148px` inside that room only, the dance floor (local x -4..4, z -2..6, ring at 0, 2.8), and key `ville14`.

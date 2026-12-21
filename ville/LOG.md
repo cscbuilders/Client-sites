@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, afternoon (line dance)
+- live/villeScoot.js: a line-dance game inside Broadway Boot Scoot. A green ring sits in the middle of the dance floor (room spot 0, 2.8). Stand on it and tap 'Join the line dance' (right bottom:148px). Arrows scroll down four lanes; tap the matching arrow pad as each one reaches the line. 28 steps to an original backing tune, floor tiles light up on good steps. Coins by score (up to 15) once a day, in-game only. Best dance saved. State in `ville14`.
+- To try it: walk in the door of Broadway Boot Scoot, step forward onto the green ring, tap the button.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, afternoon
 - live/villeOrder.js: an order window inside Neon Taco and inside Hot Chicken 3050. A counter with six topping tubs and a yellow floor ring sits to the right of where you walk in (room spot 3.4, 2.8). Stand on the ring and tap 'Work the order window' (right bottom:148px). The order shows for two seconds, then you tap the toppings back in the same order: three orders of 3, 4 and 5 toppings. Filling all three pays 12 coins once a day in each kitchen (in-game only). A wrong tap shows the order and lets you start over. State in `ville17`.
 - To try it: walk in the door of Neon Taco or Hot Chicken 3050, step to the yellow ring on the right, tap the button.
