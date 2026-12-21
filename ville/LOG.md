@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, weekly scavenger hunt
+- live/villeHunt.js: a Hunt chip (left top:468px, so it shows as a row in the Menu) opens a card in the middle of the screen with this week's current riddle. Five original riddles point at the street stage (10,45), the dock, the Ferris wheel, the campfire (126,24) and the home lot (-73,56), in an order that changes each week (weeks start on Monday). Read the clue, then walk to the spot: a toast (top:372px) says it is solved and the Hunt row shows 1/5, 2/5 and so on. A clue only counts after it has been read, so walking past a spot by chance does not solve it. 'Give me a hint' names the part of town. Finding all five pays 40 coins once a week (in-game only); the card then says how many days until the next hunt. Nothing new is placed in town. State in `ville25`.
+- To try it: tap Menu, then Hunt, read the riddle, close the card and walk to the place it describes. Open Menu, then Hunt, again for the next clue.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, street art wall
 - live/villeMural.js: a brick mural wall on the open Fairgrounds grass at (-88,-42), east of the Ferris wheel and north of the Fairgrounds stage, facing south, with paint cans at its foot and a pink ring in front at (-88,-38.6). Standing on the ring shows 'Paint the wall' (right bottom:364px). A panel (bottom:20px) opens with nine colors and an eraser above a 12 by 8 grid of tiles: pick a color, then tap or drag across the tiles. The big wall in town changes as you paint. 'Clean wall' wipes it (tap twice). The painting is saved on the device and is back on the wall on the next visit. No coins involved. State in `ville24`.
 - To try it: travel to the Fairgrounds, then walk east and a little north past the Ferris wheel to the brick wall with the pink ring in front of it.
