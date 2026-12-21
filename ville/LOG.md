@@ -1,6 +1,11 @@
 ## 2026-12-21 Streets cleared of trees (chat build, owner request)
 - The owner said the street trees make it hard to see where you are and what place you are about to enter. `live/villeTidy.js` hides every palm along Broadway and Main Street except one landmark palm at their corner (7.2, 15). `live/villeModels.js` no longer puts model trees on Broadway's sidewalks. Lake palms, countryside trees and the December tree stay.
 
+## Dec 21, 4:00pm, Vinyl Barn record sorting
+- live/villeVinyl.js: inside the Vinyl Barn. A record rack with a 'SORT THE STACK, A to Z' sign stands against the back wall on the left, with a small record player beside it and a yellow ring on the floor in front (room spot -7.2, -4.6). Stand on the ring and tap 'Sort the records' (right bottom:148px, only in this room). Eight records with made-up titles show in a grid; tap them in A to Z order inside 30 seconds. A wrong tap costs 2 seconds. Each record you get right drops to the lower shelf and glows green. Finishing pays 15, 10 or 6 coins by time left, once a day (in-game only). Best time saved. Titles are picked from 21 made-up ones, so each go is different. State in `ville28`.
+- To try it: the Vinyl Barn door is on the west side of Broadway at (-5.8, -38). Tap Enter, walk forward past the record crates, then left to the back left corner.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## 2026-12-21 Real-look test room hidden (chat build)
 - The owner did not want a test door in the game for everyone. `live/villeSplat.js` now adds nothing at all unless the page link ends in `?look=1`. No door, button or room for normal players.
 
