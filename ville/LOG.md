@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, Volt Up charge-up
+- live/villeVolt.js: a big battery tower in the middle of the Volt Up Charging room (room spot 0, 0.4) with a yellow floor ring in front of it (room spot 0, 2.7). Standing on the ring shows 'Charge the big battery' (right bottom:148px, only inside Volt Up Charging). A white marker sweeps across a meter; tap Stop while it is inside the green. Three charges, each one quicker with a smaller green zone; a miss lets you try that charge again. The tower's three cells light up as you go. Filling all three pays 10 coins, or 15 with no misses, once a day (in-game only). State in `ville19`.
+- To try it: Volt Up Charging is on Main Street, a short walk east of Broadway (across the street from Rocket Diner). Walk in and go straight ahead to the yellow ring.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, afternoon (line dance)
 - live/villeScoot.js: a line-dance game inside Broadway Boot Scoot. A green ring sits in the middle of the dance floor (room spot 0, 2.8). Stand on it and tap 'Join the line dance' (right bottom:148px). Arrows scroll down four lanes; tap the matching arrow pad as each one reaches the line. 28 steps to an original backing tune, floor tiles light up on good steps. Coins by score (up to 15) once a day, in-game only. Best dance saved. State in `ville14`.
 - To try it: walk in the door of Broadway Boot Scoot, step forward onto the green ring, tap the button.

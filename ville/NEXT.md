@@ -16,7 +16,7 @@
 14. DONE (Dec 21, live/villePiano.js): Ville Hotel room: a lobby piano with 8 on-screen keys that play notes, plus a 'tune of the day' of 6 notes to copy for a once-a-day coin reward.
 15. DONE (Dec 21, live/villeOrder.js): Neon Taco and Hot Chicken 3050 rooms: an order-up memory game (the counter shows 3 to 5 toppings for two seconds, the player taps them back in order).
 16. DONE (Dec 21, live/villeDiner.js): Moon Pie Diner and Rocket Diner rooms: a jukebox with four short original chiptune loops (write your own melodies), and a milkshake tap game.
-17. CLAIMED (Dec 21, being built right now by another run; do not take it). Volt Up Charging room: a charge-up timing game (stop the meter in the green three times).
+17. DONE (Dec 21, live/villeVolt.js): Volt Up Charging room: a charge-up timing game (stop the meter in the green three times).
 18. CLAIMED (Dec 21, 10:10am, being built by another run; do not take it). Tour Bus Depot room: a tour map on the wall with five made-up town names, and a quick 'load the bus' packing game (tap the gear in the right order).
 19. Ville Lake shore near (176,-4): a stone-skipping timing game, and a few ducks (simple shapes) that paddle in a slow loop near the dock.
 20. Fairgrounds, round two, in open ground near (-122,-22): a balloon pop booth and a duck pond pick-a-duck game. Share the 40-coins-a-day fair cap by reading and writing `ville10` (see src/villeFair.src.js).

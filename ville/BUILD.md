@@ -62,3 +62,4 @@ Inside Neon Taco and Hot Chicken 3050, right `bottom:148px` is the order window 
 Night look: live/villeNight.js owns the sun's intensity and colour and `scene.skyboxIntensity` outdoors whenever the sun intensity is below 1. Other add-ons should not set those.
 Broadway Boot Scoot: live/villeScoot.js uses right `bottom:148px` inside that room only, the dance floor (local x -4..4, z -2..6, ring at 0, 2.8), and key `ville14`.
 Moon Pie Diner and Rocket Diner: live/villeDiner.js uses right `bottom:148px` inside those two rooms only, a bottom panel at `bottom:20px`, a jukebox at room local (3.6, 1.2) with its ring at (3.6, 2.9), a shake bar on the counter at (-3.4, -5.3) with its ring at (-3.2, -1.4), and key `ville18`. Next free key is `ville19`.
+Volt Up Charging: live/villeVolt.js uses right `bottom:148px` inside that room only, the middle of the floor (tower at local 0, 0.4, ring at 0, 2.7), and key `ville19`. Next free key is `ville20`.
