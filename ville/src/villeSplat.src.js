@@ -3,6 +3,8 @@
 // The room is a public sample scene (MIT licensed demo, github.com/bmild/spark-physics), not Ville art.
 (function () {
   if (window.__vsp) return; window.__vsp = 1;
+  // Private preview only: nothing is added to the game unless the link ends in ?look=1
+  if (!/[?&]look=1(&|$)/.test(location.search)) return;
   var app = pc.app || pc.AppBase.getApplication(), v, world, cam, meE, ready = false;
   var BASE = (window.__VL || 'https://raw.githubusercontent.com/cscbuilders/client-sites/ville/ville/live/') + 'models/';
   var PX = 7, PZ = 30, RX = 1600, RZ = 2400, EYE = 1.6;

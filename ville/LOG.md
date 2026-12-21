@@ -1,3 +1,6 @@
+## 2026-12-21 Real-look test room hidden (chat build)
+- The owner did not want a test door in the game for everyone. `live/villeSplat.js` now adds nothing at all unless the page link ends in `?look=1`. No door, button or room for normal players.
+
 ## 2026-12-21 Real-look test room (chat build)
 - Added `live/villeSplat.js`: a glowing doorway marked REAL LOOK on Broadway's east sidewalk at (8.6, 30), a few steps north of the start. Stand on its ring and tap "Step into the real-look room".
 - Inside is one realistic room drawn on the phone itself (a Gaussian splat). First-person view, walk with the stick or by tapping, a "Smoothness" readout in frames a second, a Detail button (Light, Standard, High) and "Leave the room".
