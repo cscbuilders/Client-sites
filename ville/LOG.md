@@ -47,3 +47,8 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 ## Dec 21, night fix
 - live/villeNight.js: CJ's phone showed the C (night) look with pure black ground away from the roads. Outdoors at night the add-on now adds moonlight (sun 0.95, colour #aebcff, sky light 1.2) so grass, fields and the dog are visible. It also puts sky light back to normal after leaving a room in the day looks. No buttons, no storage key.
 - Passed the headless test on the build machine only.
+
+## Dec 21, diner jukebox and shake bar
+- live/villeDiner.js: inside Moon Pie Diner and Rocket Diner. A jukebox stands right of the middle of the room (local 3.6, 1.2) with a gold ring in front of it: 'Play the jukebox' lists four original chiptune tunes (Moon Pie Shuffle, Rocket Hop, Neon Lullaby, Two-Lane Boogie); tap one to loop it, tap again to stop; it stops when the player leaves the diner. A shake bar sits on the left end of the counter with a ring at local (-3.2, -1.4): 'Make a milkshake' is a tap game, 20 taps in 8 seconds fills the glass; a full glass pays 8 coins once a day in each diner (in-game only). Both buttons are at right bottom:148px, only inside those two rooms. State in `ville18`.
+- To try it: Moon Pie Diner is on the east side of Broadway, Rocket Diner is on Main Street near x 30. Tap Enter, walk forward and right to the gold ring for the jukebox, or forward and left to the ring by the counter for the shake.
+- Passed the headless test on the build machine only. Not tested on a phone.
