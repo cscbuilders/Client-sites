@@ -26,7 +26,7 @@
 24. DONE (Dec 21, live/villeStreet.js): Photo mode: a camera chip that hides every on-screen button for five seconds so the player can screenshot, then brings them back.
 25. DONE (Dec 21, live/villeStreet.js): Townsfolk: six simple figures that stroll up and down the open stretch of Broadway north of Main Street; standing near one shows a one-line tip about something to do in town.
 26. DONE (Dec 21, live/villeRhyme.js): Songwriter Lounge room: a rhyme game. Show a word and four choices, the player taps the one that rhymes; ten rounds, coins by score once a day. Place it away from the writers round ring at local (3.2, 4.4).
-27. Six String Supply room: a tuning game. Six strings, one at a time; stop a swinging needle at the center to tune each one; a strum plays when all six are in tune.
+27. CLAIMED (Dec 21, 3:00pm): Six String Supply room: a tuning game. Six strings, one at a time; stop a swinging needle at the center to tune each one; a strum plays when all six are in tune.
 28. Vinyl Barn room: a record-sorting game. Eight records with made-up titles; tap them in A to Z order against a timer.
 29. Hat Bar and Boots & Brims rooms: a match-the-pairs memory game with twelve face-down cards of hats and boots drawn as simple shapes.
 30. Post Office room plus outdoors: a fan-mail errand. Pick up three letters inside, then walk each to one of three glowing mailboxes placed on open sidewalk on the stretch of Broadway north of Main Street; a timer and a coin reward once a day.
