@@ -10,7 +10,7 @@
 8. DONE (Dec 21): December snow and a lit tree, October pumpkins (live/villeExtras.js). July fireworks already existed.
 9. DONE (Dec 21): 12 hidden guitar picks, counted on the trophy shelf (live/villeExtras.js). Still open: backstage passes and pins, a collection book.
 10. DONE (Dec 21): home lot at (-73,56) with a trophy shelf card (live/villeExtras.js).
-11. CLAIMED (Dec 21, being built right now by another run; do not take it). Golf cart and hot rod: two more rides, done the same way as the hover bike in src/villeBike.src.js (a parked model, a Ride button, faster on roads only).
+11. DONE (Dec 21, live/villeRides.js): Golf cart and hot rod: two more rides, done the same way as the hover bike in src/villeBike.src.js (a parked model, a Ride button, faster on roads only).
 12. DONE (Dec 21, live/villeBook.js): Backstage passes and pins: two more hidden collectible sets on roads, plus a collection book chip.
 13. DONE (Dec 21, live/villeScoot.js): Broadway Boot Scoot room (P.room.n === 'Broadway Boot Scoot'): a line-dance game. Arrows scroll, the player taps the matching arrow pad on the beat, the floor tiles light up, coins by score once a day. See src/villeStudio.src.js for how to build inside a room.
 14. DONE (Dec 21, live/villePiano.js): Ville Hotel room: a lobby piano with 8 on-screen keys that play notes, plus a 'tune of the day' of 6 notes to copy for a once-a-day coin reward.
