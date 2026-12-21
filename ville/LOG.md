@@ -25,3 +25,6 @@ Installed in the PlayCanvas project (ville/base): the town, 19 designed venue ro
 - live/villeBook.js: eight backstage passes (glowing cards floating over the road) on Broadway at z -75, -35, 62, 75 and on Main Street at x -95, -50, 65, 125; eight pins (small shiny buttons low on the road) on Broadway at z -65, -25, 35 and on Main Street at x -90, -15, 20, 110, 170. Walk over one to pick it up: 3 coins each, 60 for a full set (in-game only). A Book chip (left top:434px) opens the collection book, which also counts gold records and guitar picks, 34 items in all. Toast at top:478px. State in `ville16`.
 - To try it: walk north up Broadway from Main Street; the first pin is at (2,35). Then tap the Book chip.
 - Passed the headless test on the build machine only. Not tested on a phone.
+
+## Dec 21, 9:55am
+- live/villeMenu.js: CJ's phone showed the left-side chips covering store cards. All left chips are now hidden and gathered into one Menu button (left:8px, top:160px) that opens a pop-up list; tapping a row taps the hidden chip. CJ's phone also showed `live: 5/5`, so the loader works on iPhone.
