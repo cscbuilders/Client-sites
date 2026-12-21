@@ -1,3 +1,6 @@
+## 2026-12-21 Streets cleared of trees (chat build, owner request)
+- The owner said the street trees make it hard to see where you are and what place you are about to enter. `live/villeTidy.js` hides every palm along Broadway and Main Street except one landmark palm at their corner (7.2, 15). `live/villeModels.js` no longer puts model trees on Broadway's sidewalks. Lake palms, countryside trees and the December tree stay.
+
 ## 2026-12-21 Real-look test room hidden (chat build)
 - The owner did not want a test door in the game for everyone. `live/villeSplat.js` now adds nothing at all unless the page link ends in `?look=1`. No door, button or room for normal players.
 
