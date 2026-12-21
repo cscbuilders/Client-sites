@@ -1,5 +1,10 @@
 # The Ville build log (newest first)
 
+## Dec 21, street art wall
+- live/villeMural.js: a brick mural wall on the open Fairgrounds grass at (-88,-42), east of the Ferris wheel and north of the Fairgrounds stage, facing south, with paint cans at its foot and a pink ring in front at (-88,-38.6). Standing on the ring shows 'Paint the wall' (right bottom:364px). A panel (bottom:20px) opens with nine colors and an eraser above a 12 by 8 grid of tiles: pick a color, then tap or drag across the tiles. The big wall in town changes as you paint. 'Clean wall' wipes it (tap twice). The painting is saved on the device and is back on the wall on the next visit. No coins involved. State in `ville24`.
+- To try it: travel to the Fairgrounds, then walk east and a little north past the Ferris wheel to the brick wall with the pink ring in front of it.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, Fairgrounds round two
 - live/villeFair2.js: two more fair games on the open grass at the north-west corner of the Fairgrounds, just past the high striker. Balloon pop booth at (-124,-25) with its orange ring at (-124,-22): tap 'Pop balloons', then START; balloons puff up on a 12-square board for about a second each, tap them before they shrink. 6 pops in 12 seconds pays 4 coins, 10 pops pays 8 (in-game only). Best score saved. Duck pond at (-131,-27) with its ring at (-131,-23.4): eight ducks paddle in a circle; tap 'Pick a duck' and choose one to turn over its star: gold 6 coins, silver 3, blue 1 (in-game only). Three prize picks a day, after that picks are just for fun. Both use the shared outdoor button at right bottom:364px and a bottom panel at bottom:20px. State in `ville23`.
 - Coin cap: both games count toward the same 40 fair coins a day as the high striker, ring toss and pinatas. This file watches `ville10` once a second, will not pay past 40 in total, and writes the day's total back to `ville10` when the page is hidden or closed. Known limit: villeFair.js only reads `ville10` when the game loads, so coins won here are not seen by the older fair games until the next load.
