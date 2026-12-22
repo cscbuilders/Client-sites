@@ -20,3 +20,10 @@ Two parked props from other add-ons that stood on the new sidewalk (a hatchback 
 
 ## Measured (software-rendered desktop Chrome, SwiftShader; NOT a phone)
 Block: 479 renders, 93 materials, about 21k triangles, 5 lights. Draw calls at the entrance: 217 before, 399 after. Textures 1.2 MB. Real phone FPS: not measured.
+
+
+## Update: batching, labels, Pick Your Studio
+
+- Static facade, dock and sidewalk pieces are merged into one mesh per material. Entrance draw calls, same machine (software-rendered desktop Chrome): old front 217, first block build 399, batched build 230 (forward 113, shadow 102). Lights 6 to 3. Batches 72, 8.9k batched triangles. No phone FPS measured.
+- Proximity labels checked: (62,5.5) Enter Wolves Den; (62,9.2) none; (62,12.8) Enter Strike City Bowl (the bowling door is legitimately there).
+- Architecture: Wolves Den is the ONLY exterior recording-studio entrance. Inside the control room, the "Pick your studio" spot opens a gallery of 50 virtual looks (catalog `ville/live/studios/studios.json`, from the World Tour draft). PROTOTYPE: changes the room's wall, floor and light colours only. Audio engine, gear and mix are unchanged; "Use this room's gear" is not wired. Full interiors and window views are Coming Soon. No separate studio storefronts across town.

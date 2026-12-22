@@ -436,7 +436,7 @@
   // =====================================================================================
   // MAIN STUDIO ROOM: entrance + control room benchmark slice
   // =====================================================================================
-  var GC = null, crBuilt = false, ceilE = null, GE = null, GS = null, GW = null;
+  var SREF = null, STUDIOS = null, studioId = 'wolves-den-studio', GC = null, crBuilt = false, ceilE = null, GE = null, GS = null, GW = null;
   function crBuild() {
     if (crBuilt) return; crBuilt = true; CUR = CRS;
     var HW = CW / 2, HD = CD / 2;
@@ -452,6 +452,7 @@
     B('box', ceilM, 0, CH + 0.15, -9.0, 10.6, 0.3, 8.4);
     var charM = pbr('fabric', 9, 4.5, '#5a5b61', { gloss: 0.05, bump: 1.2, fill: 0.2 }), wallM = flat('#46433f', { gloss: 0.08, fill: 0.3 });
     var slatM = pbr('slat', 2.5, 1.0, '#cfc7bd', { gloss: 0.5, bump: 0.9, fill: 0.2 });
+    SREF = { wall: wallM, floor: floorM, wallC: wallM.diffuse.clone(), wallE: wallM.emissive.clone(), floorC: floorM.diffuse.clone(), floorE: floorM.emissive.clone() };
     // ----- north wall (window wall): charcoal flanks, walnut sill band, glass opening 5.6 x 1.5
     var nz = -HD, NW = 0.3;
     B('box', charM, -3.95, CH / 2, nz, 2.3, CH, NW); B('box', charM, 3.95, CH / 2, nz, 2.3, CH, NW);
@@ -553,7 +554,7 @@
   var btn = document.createElement('div'); btn.id = 'wd-btn'; btn.style.cssText = 'position:absolute;pointer-events:auto;right:10px;bottom:94px;background:#ffd23f;color:#111;border-radius:12px;padding:11px 15px;font-weight:800;font-size:16px;display:none;min-height:44px;box-sizing:border-box;max-width:230px;text-align:center'; ui.appendChild(btn);
   var card = document.createElement('div'); card.id = 'wd-card'; card.style.cssText = 'position:absolute;pointer-events:auto;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,360px);max-height:calc(100% - 96px);overflow:auto;background:#0f1320;color:#fff;border:1px solid #c79a45;border-radius:16px;padding:16px;display:none'; ui.appendChild(card);
   card.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-  card.addEventListener('click', function (e) { if (e.target.dataset && e.target.dataset.x) card.style.display = 'none'; });
+  card.addEventListener('click', function (e) { var t = e.target; while (t && t !== card && !(t.dataset && (t.dataset.x || t.dataset.pick))) t = t.parentNode; if (!t || !t.dataset) return; if (t.dataset.pick) { applyStudio(t.dataset.pick); studioCard(); } else if (t.dataset.x) card.style.display = 'none'; });
   var act = null;
   btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); if (act) { try { act(); } catch (er) { console.error('wd act', er); } } });
   function consoleCard() {
@@ -563,6 +564,33 @@
       (live ? '<a href="cshq://open' + CONSOLE_ROUTE + '" data-cshq="' + CONSOLE_ROUTE + '" style="display:block;margin-top:14px;text-align:center;padding:14px;border-radius:10px;font-weight:900;background:#ffd23f;color:#111;text-decoration:none">Open the Studio in the CSHQ app</a>' : '<div id="wd-soon" style="margin-top:14px;text-align:center;padding:12px;border-radius:10px;font-weight:900;background:#27324a;color:#c9d0d6">Coming soon</div>') +
       '<div data-x="1" style="margin-top:10px;text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>';
     card.style.display = 'block';
+  }
+
+  // ---------- Pick Your Studio (look-only prototype: 50 virtual looks, Wolves Den is the only street entrance) ----------
+  function hexC(h, k) { var c = C(h); return new pc.Color(c.r * k, c.g * k, c.b * k); }
+  function applyStudio(id) {
+    if (!SREF || !STUDIOS) return; var st = null; STUDIOS.forEach(function (x) { if (x.id === id) st = x; }); if (!st) return; studioId = id;
+    var def = id === 'wolves-den-studio';
+    SREF.wall.diffuse = def ? SREF.wallC : hexC(st.wall, 1); SREF.wall.emissive = def ? SREF.wallE : hexC(st.wall, 0.3); SREF.wall.update();
+    SREF.floor.diffuse = def ? SREF.floorC : hexC(st.floor, 2.2); SREF.floor.emissive = def ? SREF.floorE : hexC(st.floor, 0.3); SREF.floor.update();
+    CRS.lights.forEach(function (l) { if (l.light) l.light.color = def ? C('#fff8f0') : hexC(st.accent, 1); });
+  }
+  function studioCard() {
+    function draw() {
+      var cur = null; STUDIOS.forEach(function (x) { if (x.id === studioId) cur = x; });
+      var h = '<div style="height:30px"></div><div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#c79a45">WOLVES DEN STUDIO &middot; CONTROL ROOM</div><div style="font-size:22px;font-weight:900;margin:6px 0">Pick Your Studio</div>' +
+        '<div style="font-size:13px;line-height:1.4;opacity:.85">50 virtual looks, one room. Tap one to change how this room looks without leaving. Prototype: the look only. Sound, gear and your mix stay exactly as they are.</div>' +
+        '<div style="margin:10px 0;padding:10px;border-radius:10px;background:#1a2033;font-size:14px"><b>' + cur.name + '</b><div style="opacity:.8;font-size:12px;margin-top:2px">' + cur.city + ' &middot; ' + cur.blurb + '</div></div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:34vh;overflow:auto">';
+      STUDIOS.forEach(function (x) { var on = x.id === studioId; h += '<div data-pick="' + x.id + '" style="padding:8px 6px;border-radius:8px;font-size:12px;font-weight:700;text-align:left;border:2px solid ' + (on ? '#ffd23f' : 'transparent') + ';background:' + x.wall + ';color:#fff;text-shadow:0 1px 2px #000"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + x.accent + ';margin-right:5px"></span>' + x.name + '</div>'; });
+      h += '</div><div data-x="1" style="margin-top:10px;text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>';
+      card.innerHTML = h; card.style.display = 'block';
+    }
+    if (STUDIOS) return draw();
+    fetch(BASE + 'studios/studios.json').then(function (r) { return r.json(); }).then(function (j) { STUDIOS = j; draw(); }).catch(function () {
+      card.innerHTML = '<div style="font-size:18px;font-weight:900">Pick Your Studio</div><div style="margin:8px 0;font-size:14px">Coming soon.</div><div data-x="1" style="padding:12px;text-align:center;border-radius:10px;background:#c79a45;color:#1b1406;font-weight:800">Back to the room</div>'; card.style.display = 'block';
+    });
+    card._redraw = draw;
   }
   function exitStreet() { var P = v.P; P.x = P.back ? P.back.x : DOOR.x; P.z = P.back ? P.back.z : DOOR.z; P.room = null; P.goal = null; card.style.display = 'none'; }
   function enterWing() { var P = v.P; if (!built) interiorBuild(); P.room = ROOM_OLD; P.x = RX - 20; P.z = RZ + 11; P.goal = null; v.Z.yaw = 0; v.Z.zoom = 0.8; }
@@ -616,6 +644,7 @@
           if (Math.hypot(x - 4.4, z - 2.6) < 1.7) { lab = 'Exit to street'; fn = exitStreet; }
           else if (Math.hypot(x + 4.4, z - 3.4) < 1.7) { lab = 'Live room, amp room, booth'; fn = enterWing; }
           else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the console'; fn = consoleCard; }
+          else if (Math.hypot(x - 3.6, z + 3.4) < 1.6) { lab = 'Pick your studio'; fn = studioCard; }
         }
       } else {
         if (cpos) WALLS_cut(cpos, x, z);
