@@ -6,7 +6,7 @@ import random, subprocess
 import mido
 
 random.seed(7)
-BPM = 100; TPB = 480
+BPM = 122; TPB = 480
 mid = mido.MidiFile(ticks_per_beat=TPB)
 B = 4 * TPB  # one bar
 

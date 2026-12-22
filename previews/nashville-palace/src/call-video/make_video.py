@@ -4,7 +4,10 @@
 import json, os, glob, subprocess, wave
 import numpy as np
 
-sr = 44100; FPS = 30; XF = 0.8
+sr = 44100; FPS = 30; XF = 0.5
+VO_SPEED = 1.06   # a touch quicker than Roger's natural read
+VO_IN = 0.35      # voice starts this long after a slide lands
+VO_TAIL = 0.75    # pause after the voice before the next slide
 MUSIC_GAIN = 10 ** (-20 / 20)   # very low bed under the voice
 S = json.load(open('script.json'))
 slides = sorted(glob.glob('slides/*.png'))
@@ -19,13 +22,20 @@ def rd(f):
     return x
 
 
-vo = [rd(f'vo/{i+1}.wav') if os.path.exists(f'vo/{i+1}.wav') else None for i in range(len(S))]
+def rdvo(f):
+    if VO_SPEED != 1:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-af', f'atempo={VO_SPEED}', '/tmp/_vo.wav'], check=True)
+        f = '/tmp/_vo.wav'
+    return rd(f)
+
+
+vo = [rdvo(f'vo/{i+1}.wav') if os.path.exists(f'vo/{i+1}.wav') else None for i in range(len(S))]
 dur = []
 for i, s in enumerate(S):
     words = len(s['say'].split())
-    d = max(6.0, words / 2.5 + 2.0)          # time to read the slide
-    if vo[i] is not None: d = max(5.0, len(vo[i]) / sr + 1.4)
-    if i == 0: d = max(d, 6.5)
+    d = max(4.5, words / 2.8 + 1.2)          # time to read the slide
+    if vo[i] is not None: d = max(3.5, VO_IN + len(vo[i]) / sr + VO_TAIL)
+    if i == 0: d = max(d, 5.5)
     dur.append(round(d, 2))
 starts = [0.0]
 for d in dur[:-1]: starts.append(starts[-1] + d - XF)
@@ -43,12 +53,12 @@ if mc == 1: m = np.repeat(m, 2, 1)
 assert mr == sr
 if len(m) < N: m = np.concatenate([m] * (N // len(m) + 1))
 music = m[:N] * MUSIC_GAIN
-fi = int(2 * sr); music[:fi] *= np.linspace(0, 1, fi)[:, None]; fo = int(5 * sr); music[-fo:] *= np.linspace(1, 0, fo)[:, None]
+fi = int(2 * sr); music[:fi] *= np.linspace(0, 1, fi)[:, None]; fo = int(3 * sr); music[-fo:] *= np.linspace(1, 0, fo)[:, None]
 
 v = np.zeros(N)
 for i, x in enumerate(vo):
     if x is None: continue
-    s0 = int((starts[i] + 0.6) * sr); e = min(N, s0 + len(x)); v[s0:e] += x[:e - s0]
+    s0 = int((starts[i] + VO_IN) * sr); e = min(N, s0 + len(x)); v[s0:e] += x[:e - s0]
 if np.abs(v).max() > 0:
     v *= .89 / np.abs(v).max()
     envv = np.convolve(np.abs(v), np.ones(4410) / 4410, 'same'); music *= (1 - .45 * np.clip(envv * 20, 0, 1))[:, None]
@@ -64,16 +74,16 @@ for i, (p, d) in enumerate(zip(slides, dur)):
     fr = int(round(d * FPS))
     inp += ['-i', p]
     zin = (i % 2 == 0)  # alternate slow push in / pull out
-    r = 0.045 / fr
-    z = f"1+{r:.6f}*on" if zin else f"1.045-{r:.6f}*on"
+    r = 0.06 / fr
+    z = f"1+{r:.6f}*on" if zin else f"1.06-{r:.6f}*on"
     fc.append(f"[{i}:v]scale=3840:2160,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={fr}:s=1920x1080:fps={FPS},setsar=1,format=yuv420p[v{i}]")
 last = 'v0'; off = 0.0
 for i in range(1, len(slides)):
     off += dur[i - 1] - XF
     fc.append(f"[{last}][v{i}]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]"); last = f'x{i}'
-fc.append(f"[{last}]fade=t=in:st=0:d=0.8,fade=t=out:st={T-1.2:.2f}:d=1.2[vout]")
+fc.append(f"[{last}]fade=t=in:st=0:d=0.5,fade=t=out:st={T-1.0:.2f}:d=1.0[vout]")
 cmd = ['ffmpeg', '-y', '-loglevel', 'error'] + inp + ['-i', 'mix.wav', '-filter_complex', ';'.join(fc),
-       '-map', '[vout]', '-map', f'{len(slides)}:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21',
+       '-map', '[vout]', '-map', f'{len(slides)}:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '28',
        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', 'call.mp4']
 subprocess.run(cmd, check=True)
 print('wrote call.mp4')
