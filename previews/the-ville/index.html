@@ -48,11 +48,16 @@ canvas{width:100%;height:100%;display:block}
       if (q > 1) { ft += dt; fn++; if (ft >= 4) { if (fn / ft < 24) { q = 1; app.graphicsDevice.maxPixelRatio = 1; app.resizeCanvas(); } ft = 0; fn = 0; } }
     });
   });
-  // inside the Center Stage HQ app: hand "open in the app" links to the app instead of a new browser tab
+  // Inside the installed Center Stage HQ app: a building's "Open in the CSHQ app" button asks the app (its parent
+  // screen) to open that page. No browser tab. The app checks the page against its own list before opening it.
+  // Outside the app, the button is a cshq:// link: it opens the installed app, or does nothing on an older version.
+  var APP_HOSTS = ['https://centerstagehq.app', 'https://www.centerstagehq.app'];
   if (window.parent !== window) document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
-    var m = /^https:\/\/(www\.)?centerstagehq\.app(\/[^#]*)?/.exec(a.href); if (!m) return;
-    e.preventDefault(); e.stopPropagation(); try { window.parent.postMessage({ cshqVille: 'open', path: m[2] || '/' }, '*'); } catch (x) { }
+    var a = e.target && e.target.closest ? e.target.closest('a[data-cshq],a[href]') : null; if (!a) return;
+    var path = a.getAttribute('data-cshq');
+    if (!path) { var m = /^https:\/\/(www\.)?centerstagehq\.app(\/[^#]*)?/.exec(a.href); if (!m) return; path = m[2] || '/'; }
+    e.preventDefault(); e.stopPropagation();
+    APP_HOSTS.forEach(function (o) { try { window.parent.postMessage({ cshqVille: 'open', path: path }, o); } catch (x) { } });
   }, true);
 })();
 </script>
