@@ -338,12 +338,12 @@
   function LIB(n) {
     if (lib[n]) return lib[n]; var m = null, S = function (c, o) { return flat(c, o); };
     switch (n) {
-      case 'walnut': m = pbr('slat', 1, 1, '#d9d0c4', { gloss: 0.62, bump: 0.9, fill: 0.12 }); break;
-      case 'walnut_dark': case 'wood_frame': m = pbr('slat', 1, 1, '#a79684', { gloss: 0.55, bump: 0.9, fill: 0.12 }); break;
+      case 'walnut': m = pbr('slat', 1, 1, '#8c8279', { gloss: 0.66, bump: 0.9, fill: 0.1 }); break;
+      case 'walnut_dark': case 'wood_frame': m = pbr('slat', 1, 1, '#9a8c7e', { gloss: 0.55, bump: 0.9, fill: 0.32 }); break;
       case 'leather': m = pbr('leather', 1, 1, '#d2b09a', { gloss: 0.5, bump: 0.8, fill: 0.1 }); break;
       case 'leather_dark': m = S('#2a1a12', { gloss: 0.4 }); break;
       case 'fabric_charcoal': m = pbr('fabric', 1, 1, '#4e4e54', { gloss: 0.05, bump: 1.3, fill: 0.1 }); break;
-      case 'steel_dark': m = S('#17181c', { metal: 0.75, gloss: 0.62 }); break;
+      case 'steel_dark': m = S('#2a2c32', { metal: 0.3, gloss: 0.5, fill: 0.45 }); break;
       case 'strip_edge': m = S('#0e0f12', { metal: 0.5, gloss: 0.5 }); break;
       case 'strip_dark': m = S('#1f2126', { metal: 0.25, gloss: 0.4, fill: 0.1 }); break;
       case 'strip_gray': m = S('#33363c', { metal: 0.25, gloss: 0.4, fill: 0.1 }); break;
@@ -355,6 +355,15 @@
       case 'knob_cream': m = S('#eadfc4', { gloss: 0.6, fill: 0.25 }); break;
       case 'knob_blue': m = S('#2f72bd', { gloss: 0.6, fill: 0.25 }); break;
       case 'knob_green': m = S('#3f8f56', { gloss: 0.6, fill: 0.25 }); break;
+      case 'knob_pre': m = S('#7fa3cf', { gloss: 0.6, fill: 0.25 }); break;
+      case 'knob_dyn': m = S('#2fb0a0', { gloss: 0.6, fill: 0.25 }); break;
+      case 'knob_send': m = S('#d9b84a', { gloss: 0.6, fill: 0.25 }); break;
+      case 'rail_silver': m = S('#cfd3d9', { metal: 1, gloss: 0.85 }); break;
+      case 'fader_a': case 'fader_b': case 'fader_c': case 'fader_d': m = S(({fader_a:'#d7dade',fader_b:'#c9cdd3',fader_c:'#dcded9',fader_d:'#bfc4cb'})[n], { metal: 1, gloss: 0.8 }); break;
+      case 'led_off': m = S('#17181b', { gloss: 0.4, fill: 0 }); break;
+      case 'led_amber': m = S('#000000', { em: '#ffb833', ei: 2.5 }); break;
+      case 'pointer': m = S('#f3efe2', { gloss: 0.3, fill: 0.4 }); break;
+      case 'meter_face': m = new pc.StandardMaterial(); m.useMetalness = true; m.metalness = 0; m.gloss = 0.5; m.diffuse = C('#7a7a7a'); m.emissive = C('#c8a060'); (function (mm) { onTex(texAsset('meter_c'), function (t) { mm.diffuseMap = t; mm.emissiveMap = t; mm.update(); }); })(m); m.update(); break;
       case 'button_amber': m = S('#000000', { em: '#ffb347', ei: 1.3 }); break;
       case 'button_dark': m = S('#25262b', { gloss: 0.5 }); break;
       case 'led_green': m = S('#000000', { em: '#59ff7a', ei: 2.5 }); break;
@@ -370,7 +379,7 @@
       case 'speaker_dust': m = S('#2b2c31', { gloss: 0.35 }); break;
       case 'speaker_surround': m = S('#1b1b1e', { gloss: 0.15 }); break;
       case 'speaker_cone': m = S('#191a1e', { gloss: 0.4, fill: 0.15 }); break;
-      case 'faceplate': m = new pc.StandardMaterial(); m.diffuse = C('#ffffff'); m.useMetalness = true; m.metalness = 0.0; m.gloss = 0.18; m.diffuse = C('#9a9a9a'); m.emissive = C('#9c9c9c'); m.conserveEnergy = true; (function (mm) { onTex(texAsset('faceplate_c'), function (t) { mm.diffuseMap = t; mm.emissiveMap = t; mm.update(); }); })(m); m.update(); break;
+      case 'faceplate': m = new pc.StandardMaterial(); m.diffuse = C('#ffffff'); m.useMetalness = true; m.metalness = 0.35; m.gloss = 0.42; m.diffuse = C('#8a8a8a'); m.emissive = C('#8e8e8e'); m.conserveEnergy = true; (function (mm) { onTex(texAsset('faceplate_c'), function (t) { mm.diffuseMap = t; mm.emissiveMap = t; mm.update(); }); })(m); m.update(); break;
       case 'piano_black': m = S('#0c0c0e', { metal: 0.3, gloss: 0.9, fill: 0.12 }); break;
       case 'key_white': m = S('#e8e4d8', { gloss: 0.5, fill: 0.3 }); break;
       case 'drum_shell': m = S('#4c1b17', { gloss: 0.75, fill: 0.15 }); break;

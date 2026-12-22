@@ -1,21 +1,30 @@
 {
  "console": {
   "file": "console.glb",
-  "tris": 20942,
-  "bytes": 782360,
+  "tris": 45386,
+  "bytes": 1867768,
   "materials": [
    "brass",
    "faceplate",
-   "fader_cream",
+   "fader_a",
+   "fader_b",
+   "fader_c",
+   "fader_d",
    "knob_amber",
    "knob_blue",
    "knob_cream",
+   "knob_dyn",
    "knob_green",
+   "knob_pre",
    "knob_red",
+   "knob_send",
+   "led_amber",
    "led_green",
+   "led_off",
    "led_red",
-   "meter_glow",
-   "needle_black",
+   "meter_face",
+   "pointer",
+   "rail_silver",
    "slot_black",
    "steel_dark",
    "strip_edge",
@@ -26,11 +35,11 @@
    [
     -1.96,
     0.0,
-    -0.7276332711969602
+    -0.8068547166962857
    ],
    [
     1.96,
-    1.2803538333351878,
+    1.291487681411993,
     0.6100000000000001
    ]
   ]

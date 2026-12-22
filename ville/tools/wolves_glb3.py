@@ -38,105 +38,198 @@ def quad(w, d, uv=True):
     return Geo(p, n, t, i)
 
 
+# ---- v3b: premium "Model 3030" hybrid analog board ------------------------------------------------------
+DS = 0.86
+IH = int(round(IW * DS / WS))
+ROWS = {'gain': 0.815, 'hf': 0.755, 'hmf': 0.710, 'lmf': 0.665, 'lf': 0.620, 'dyn': 0.560, 'snd1': 0.505, 'snd2': 0.505,
+        'pan': 0.445, 'mute': 0.385, 'solo': 0.345}
+FADER_V0, FADER_V1 = 0.06, 0.30
+SLOT_DU = -0.016      # slot centre offset from strip centre
+LED_DU = 0.031        # LED bar offset
+SEC = {  # section tint bands (v0, v1, rgb)
+    'pre': (0.775, 0.855, (44, 54, 70)), 'eq': (0.595, 0.775, (50, 46, 46)), 'dyn': (0.535, 0.595, (40, 58, 56)),
+    'snd': (0.480, 0.535, (66, 58, 38)), 'pan': (0.415, 0.480, (52, 52, 56)), 'btn': (0.320, 0.415, (44, 44, 48))}
+COLS = {'gain': (92, 150, 214), 'hf': (214, 62, 52), 'hmf': (232, 164, 52), 'lmf': (70, 130, 206), 'lf': (80, 168, 104),
+        'dyn': (60, 180, 164), 'snd1': (226, 190, 70), 'snd2': (226, 190, 70), 'pan': (214, 210, 196)}
+KNOBMAT = {'gain': 'knob_pre', 'hf': 'knob_red', 'hmf': 'knob_amber', 'lmf': 'knob_blue', 'lf': 'knob_green', 'dyn': 'knob_dyn',
+           'snd1': 'knob_send', 'snd2': 'knob_send', 'pan': 'knob_cream'}
+LEDN = 12
+
+
+def _font(sz, bold=False):
+    try:
+        return ImageFont.load_default(size=sz)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def snd_u(key): return -0.022 if key == 'snd1' else 0.022 if key == 'snd2' else 0.0
+
+
 def draw_faceplate():
-    img = Image.new('RGB', (IW, IH), (30, 32, 36))
-    d = ImageDraw.Draw(img)
-    f = ImageFont.load_default(size=11); f2 = ImageFont.load_default(size=9)
+    img = Image.new('RGB', (IW, IH), (58, 60, 64))
     pxm = IW / WS
+    rnd = np.random.RandomState(7)
+    # brushed graphite: strong horizontal streak noise (anisotropic), slight vertical falloff
+    streak = rnd.normal(0, 1, (IH, 1)); streak = np.convolve(streak[:, 0], np.ones(3) / 3, 'same')[:, None]
+    fine = rnd.normal(0, 1, (IH, IW)) * 0.35
+    base = 56 + streak * 7 + fine * 5
+    arr = np.stack([base, base + 1.5, base + 4.5], -1)
+    img = Image.fromarray(np.clip(arr, 0, 255).astype('uint8'))
+    d = ImageDraw.Draw(img, 'RGBA')
+    f = _font(11); f2 = _font(9); f3 = _font(19); f4 = _font(8)
     def X(u): return (u + WS / 2) * pxm
     def Y(v): return (1 - v / DS) * IH
-    # brushed look: faint horizontal streaks
-    rnd = np.random.RandomState(3)
-    arr = np.array(img).astype(np.int16)
-    arr += rnd.randint(-3, 4, (IH, 1, 1))
-    img = Image.fromarray(np.clip(arr, 0, 255).astype('uint8')); d = ImageDraw.Draw(img)
-    cols = {'hf': (196, 52, 44), 'hmf': (222, 150, 46), 'lmf': (58, 118, 190), 'lf': (66, 150, 92)}
     for k in range(N):
         u = strip_u(k); x0 = X(u - PITCH / 2); x1 = X(u + PITCH / 2)
-        bg = (36, 38, 43) if k % 2 == 0 else (46, 49, 55)
-        d.rectangle([x0 + 1, 0, x1 - 1, IH], fill=bg)
-        d.line([x1, 0, x1, IH], fill=(14, 15, 17), width=2)
-        if k % 4 == 3: d.line([x1 + 1, 0, x1 + 1, IH], fill=(170, 140, 80), width=2)
-        # colour header band at the top (input) and numbers at the bottom
-        d.rectangle([x0 + 3, Y(DS) + 2, x1 - 3, Y(DS) + 9], fill=cols[['hf', 'hmf', 'lmf', 'lf'][(k // 6) % 4]])
-        # rings + labels for knob rows
-        for key, lab in (('gain', 'GAIN'), ('pan', 'PAN'), ('hf', 'HF'), ('hmf', 'HMF'), ('lmf', 'LMF'), ('lf', 'LF')):
-            cx, cy = X(u), Y(ROWS[key]); r = 0.0155 * pxm
-            col = cols.get(key, (210, 205, 190))
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=2)
+        # section tint blocks
+        for nm, (v0, v1, rgb) in SEC.items():
+            d.rectangle([x0 + 3, Y(v1), x1 - 3, Y(v0)], fill=rgb + (150,))
+            d.line([x0 + 3, Y(v1), x1 - 3, Y(v1)], fill=(255, 255, 255, 38), width=1)
+        # recessed strip seam
+        d.line([x1, 0, x1, IH], fill=(10, 11, 13, 255), width=3); d.line([x1 + 2, 0, x1 + 2, IH], fill=(120, 124, 132, 120), width=1)
+        if k % 6 == 5: d.line([x1 + 4, 0, x1 + 4, IH], fill=(176, 148, 86, 255), width=2)
+        # colour code band at top of each strip: group of 6 channels shares a colour
+        d.rectangle([x0 + 3, Y(DS) + 3, x1 - 3, Y(DS) + 10], fill=[(214, 62, 52), (232, 164, 52), (80, 168, 104), (70, 130, 206)][(k // 6) % 4] + (255,))
+        # knob rings, tick arcs and tiny labels
+        labs = {'gain': 'GAIN', 'hf': 'HF', 'hmf': 'HMF', 'lmf': 'LMF', 'lf': 'LF', 'dyn': 'COMP', 'snd1': 'A1', 'snd2': 'A2', 'pan': 'PAN'}
+        for key in ROWS:
+            if key in ('mute', 'solo'): continue
+            cx, cy = X(u + snd_u(key)), Y(ROWS[key]); rr = (0.0125 if key in ('snd1', 'snd2') else 0.0165); r = rr * pxm
+            col = COLS[key]
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(16, 17, 19, 255), outline=col + (255,), width=2)
             for a in range(-135, 136, 45):
                 ax, ay = math.sin(math.radians(a)), -math.cos(math.radians(a))
-                d.line([cx + ax * r * 1.12, cy + ay * r * 1.12, cx + ax * r * 1.38, cy + ay * r * 1.38], fill=(215, 210, 195), width=1)
-            tw = d.textlength(lab, font=f2); d.text((cx - tw / 2, cy + r * 1.45), lab, fill=(205, 200, 185), font=f2)
+                d.line([cx + ax * r * 1.12, cy + ay * r * 1.12, cx + ax * r * 1.4, cy + ay * r * 1.4], fill=(222, 218, 204, 255), width=1)
+            tw = d.textlength(labs[key], font=f4); d.text((cx - tw / 2, cy + r * 1.45), labs[key], fill=(214, 210, 196, 255), font=f4)
+        # PRE section extras: 48V / phase printed buttons
+        for i, lab in enumerate(('48V', 'Ø')):
+            cx, cy = X(u - 0.03 + i * 0.06), Y(0.835); w = 0.011 * pxm; h = 0.0065 * pxm
+            d.rectangle([cx - w, cy - h, cx + w, cy + h], fill=(22, 24, 28, 255) if i else (176, 70, 50, 255), outline=(206, 200, 186, 255))
+            tw = d.textlength(lab, font=f4); d.text((cx - tw / 2, cy - 4), lab, fill=(236, 232, 220, 255), font=f4)
         # buttons
-        for key, lab, c in (('solo', 'SOLO', (230, 170, 50)), ('mute', 'MUTE', (200, 60, 50))):
-            cx, cy = X(u), Y(ROWS[key]); w = 0.036 * pxm / 2; h = 0.0085 * pxm
-            d.rectangle([cx - w, cy - h, cx + w, cy + h], fill=c if (k + (key == 'mute')) % 5 == 0 else (24, 25, 28), outline=(200, 195, 180))
-            tw = d.textlength(lab, font=f2); d.text((cx - tw / 2, cy + h + 1), lab, fill=(205, 200, 185), font=f2)
-        # fader slot guide + dB scale
-        sx = X(u + 0.026)
+        for key, lab, c in (('solo', 'SOLO', (236, 176, 52)), ('mute', 'MUTE', (206, 62, 50))):
+            cx, cy = X(u), Y(ROWS[key]); w = 0.036 * pxm / 2; h = 0.0075 * pxm
+            on = (k * 3 + (key == 'mute')) % 7 == 0
+            d.rectangle([cx - w, cy - h, cx + w, cy + h], fill=c + (255,) if on else (20, 21, 24, 255), outline=(206, 200, 186, 255), width=1)
+            tw = d.textlength(lab, font=f4); d.text((cx - tw / 2, cy - 4), lab, fill=(20, 20, 22, 255) if on else (214, 210, 196, 255), font=f4)
+        # fader scale + recessed-slot guide (silver)
+        sx0 = X(u + SLOT_DU); 
         for t in range(11):
             v = FADER_V0 + (FADER_V1 - FADER_V0) * t / 10; yy = Y(v)
-            d.line([sx, yy, sx + (7 if t % 5 == 0 else 4), yy], fill=(215, 210, 195), width=1)
-        for t, lab in ((0, '-'), (2, '10'), (5, '0'), (8, '10')):
+            L = 8 if t % 5 == 0 else 4
+            d.line([sx0 + 0.0125 * pxm, yy, sx0 + 0.0125 * pxm + L, yy], fill=(222, 218, 204, 255), width=1)
+        for t, lab in ((0, '∞'), (2, '10'), (5, '0'), (8, '+5')):
             v = FADER_V0 + (FADER_V1 - FADER_V0) * t / 10
-            d.text((sx + 9, Y(v) - 5), lab, fill=(205, 200, 185), font=f2)
-        tw = d.textlength(str(k + 1), font=f); d.text((X(u) - tw / 2, Y(0.015) - 12), str(k + 1), fill=(240, 232, 210), font=f)
-    # master wings
-    for s in (-1, 1):
-        uc = wing_u(s); x0 = X(uc - WING / 2); x1 = X(uc + WING / 2)
-        d.rectangle([x0 + 2, 0, x1 - 2, IH], fill=(30, 31, 35))
-        d.line([x0, 0, x0, IH], fill=(170, 140, 80), width=2); d.line([x1, 0, x1, IH], fill=(170, 140, 80), width=2)
+            d.text((sx0 + 0.0125 * pxm + 10, Y(v) - 5), lab, fill=(214, 210, 196, 255), font=f4)
+        # scribble strip + channel number (crisp)
+        sc_x0, sc_x1, sc_y0, sc_y1 = x0 + 5, x1 - 5, Y(0.050), Y(0.004)
+        d.rectangle([sc_x0, sc_y0, sc_x1, sc_y1], fill=(236, 232, 218, 255), outline=(20, 20, 22, 255))
+        names = ['KICK', 'SNR', 'HAT', 'TOM', 'OH L', 'OH R', 'BASS', 'GTR', 'KEYS', 'VOX', 'BV', 'FX']
+        nm = names[k % 12]; tw = d.textlength(nm, font=f2); d.text((x0 + (x1 - x0 - tw) / 2, sc_y0 + 2), nm, fill=(26, 26, 28, 255), font=f2)
+        s = str(k + 1); tw = d.textlength(s, font=f3); d.text((x0 + (x1 - x0 - tw) / 2, Y(0.068) - 14), s, fill=(244, 238, 220, 255), font=f3)
+    # master / bus wings
+    for sg in (-1, 1):
+        uc = wing_u(sg); x0 = X(uc - WING / 2); x1 = X(uc + WING / 2)
+        d.rectangle([x0 + 2, 0, x1 - 2, IH], fill=(40, 42, 46, 255))
+        d.line([x0, 0, x0, IH], fill=(176, 148, 86, 255), width=3); d.line([x1, 0, x1, IH], fill=(176, 148, 86, 255), width=3)
+        title = 'BANK 1-24 / MONITOR' if sg < 0 else 'MASTER / BUS'
+        tw = d.textlength(title, font=f); d.text((X(uc) - tw / 2, Y(0.84)), title, fill=(232, 220, 190, 255), font=f)
+        d.rectangle([x0 + 8, Y(0.80), x1 - 8, Y(0.77)], fill=(18, 19, 22, 255), outline=(176, 148, 86, 255))
         for gi in range(6):
-            cx = X(uc + ((gi % 3) - 1) * 0.14); cy = Y(0.52 + (gi // 3) * 0.1); r = 0.0215 * pxm
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(215, 150, 60), width=2)
-        for bi in range(8):
-            cx = X(uc + ((bi % 4) - 1.5) * 0.1); cy = Y(0.33 - (bi // 4) * 0.06); w = 0.03 * pxm / 2; h = 0.012 * pxm
-            d.rectangle([cx - w, cy - h, cx + w, cy + h], fill=(224, 160, 56) if (bi + s) % 3 == 0 else (24, 25, 28), outline=(200, 195, 180))
-        lab = 'MONITOR' if s < 0 else 'MASTER'; tw = d.textlength(lab, font=f); d.text((X(uc) - tw / 2, Y(0.70)), lab, fill=(215, 210, 195), font=f)
-    img = img.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(0.5))
+            cx = X(uc + ((gi % 3) - 1) * 0.14); cy = Y(0.66 + (gi // 3) * (-0.1)); r = 0.0215 * pxm
+            col = [(232, 164, 52), (70, 130, 206), (214, 62, 52)][gi % 3]
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(16, 17, 19, 255), outline=col + (255,), width=2)
+            for a in range(-135, 136, 45):
+                ax, ay = math.sin(math.radians(a)), -math.cos(math.radians(a)); d.line([cx + ax * r * 1.1, cy + ay * r * 1.1, cx + ax * r * 1.38, cy + ay * r * 1.38], fill=(222, 218, 204, 255), width=1)
+        for bi in range(10):
+            cx = X(uc + ((bi % 5) - 2) * 0.085); cy = Y(0.41 - (bi // 5) * 0.055); w = 0.028 * pxm / 2; h = 0.0105 * pxm
+            on = (bi + (sg > 0)) % 3 == 0
+            d.rectangle([cx - w, cy - h, cx + w, cy + h], fill=(236, 176, 52, 255) if on else (20, 21, 24, 255), outline=(206, 200, 186, 255))
+            lab = ('PLAY', 'STOP', 'REC', 'LOOP', 'AUTO', 'READ', 'WRITE', 'TCH', 'SOLO', 'CUT')[bi]; tw = d.textlength(lab, font=f4); d.text((cx - tw / 2, cy - 4), lab, fill=(20, 20, 22, 255) if on else (214, 210, 196, 255), font=f4)
+        for lab, vv in (('BUS 1-8', 0.30), ):
+            tw = d.textlength(lab, font=f2); d.text((X(uc) - tw / 2, Y(vv) + 2), lab, fill=(214, 210, 196, 255), font=f2)
+    img = img.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(0.45))
     os.makedirs(TEX, exist_ok=True)
-    img.save(os.path.join(TEX, 'faceplate_c.jpg'), quality=90)
+    img.save(os.path.join(TEX, 'faceplate_c.jpg'), quality=92)
     return os.path.getsize(os.path.join(TEX, 'faceplate_c.jpg'))
+
+
+def draw_meter():
+    w, h = 340, 210
+    im = Image.new('RGB', (w, h), (236, 222, 184)); d = ImageDraw.Draw(im, 'RGBA')
+    for yy in range(h):  # warm backlit gradient
+        k = 1 - abs(yy - h * 0.55) / (h * 0.8); d.line([0, yy, w, yy], fill=(int(214 + 30 * k), int(190 + 30 * k), int(140 + 34 * k), 255))
+    cx, cy, R = w / 2, h * 1.05, h * 0.92
+    for i in range(0, 21):
+        a = math.radians(-50 + i * (100 / 20)); r0 = R * (0.88 if i % 5 == 0 else 0.93)
+        col = (180, 30, 24, 255) if i >= 14 else (28, 26, 22, 255)
+        d.line([cx + math.sin(a) * r0, cy - math.cos(a) * r0, cx + math.sin(a) * R, cy - math.cos(a) * R], fill=col, width=3 if i % 5 == 0 else 2)
+    d.arc([cx - R, cy - R, cx + R, cy + R], -90 - 50, -90 + 50, fill=(28, 26, 22, 255), width=3)
+    d.arc([cx - R * 0.96, cy - R * 0.96, cx + R * 0.96, cy + R * 0.96], -90 + 14 * 5, -90 + 50, fill=(180, 30, 24, 255), width=6)
+    f = ImageFont.load_default(size=26)
+    d.text((w / 2 - 22, h * 0.52), 'VU', fill=(30, 28, 24, 255), font=f)
+    a = math.radians(-12); d.line([cx, cy, cx + math.sin(a) * R * 0.95, cy - math.cos(a) * R * 0.95], fill=(14, 14, 14, 255), width=3)
+    d.rectangle([0, 0, w - 1, h - 1], outline=(70, 56, 30, 255), width=5)
+    im.save(os.path.join(TEX, 'meter_c.jpg'), quality=90)
 
 
 def build_console():
     m = Model('console')
     W, D = CW_, CD_
-    m.box('steel_dark', (W - 0.3, 0.1, D - 0.3), (0, 0.05, 0), rad=0.01, bev=1)                 # recessed toe kick
-    m.box('walnut_dark', (W - 0.34, 0.66, D - 0.12), (0, 0.43, -0.03), rad=0.02, bev=2)         # carcass core
-    m.box('steel_dark', (W - 0.34, 0.5, 0.012), (0, 0.45, D / 2 - 0.085), rad=0.004, bev=1)     # dark metal front panel
-    m.box('brass', (W - 0.5, 0.008, 0.01), (0, 0.72, D / 2 - 0.075), rad=0.003, bev=1)         # thin brass inlay line
-    for sx in (-1, 1):                                                                           # walnut side cheeks + armrest wings
-        m.box('walnut', (0.14, 0.86, D), (sx * (W / 2 - 0.07), 0.46, 0), rad=0.02, bev=3)
+    m.box('steel_dark', (W - 0.3, 0.1, D - 0.3), (0, 0.05, 0), rad=0.01, bev=1)
+    m.box('walnut_dark', (W - 0.34, 0.66, D - 0.12), (0, 0.43, -0.03), rad=0.02, bev=2)
+    m.box('steel_dark', (W - 0.34, 0.5, 0.012), (0, 0.45, D / 2 - 0.085), rad=0.004, bev=1)
+    m.box('brass', (W - 0.5, 0.008, 0.01), (0, 0.72, D / 2 - 0.075), rad=0.003, bev=1)
+    for sx in (-1, 1):   # deep walnut cheeks, thicker, with brass cap line
+        m.box('walnut', (0.16, 0.9, D + 0.02), (sx * (W / 2 - 0.08), 0.47, 0), rad=0.025, bev=3)
+        m.box('brass', (0.012, 0.012, D - 0.1), (sx * (W / 2 - 0.16), 0.915, 0), rad=0.003, bev=1)
         m.box('walnut', (0.2, 0.06, 0.36), (sx * (W / 2 - 0.1), BASE_Y + 0.015, D / 2 - 0.1), rad=0.02, bev=3)
-    m.box('walnut', (W - 0.28, 0.06, 0.26), (0, 0.835, D / 2 - 0.1), (-4, 0, 0), rad=0.022, bev=3)   # rounded armrest lip
-    # faceplate (single UV-mapped plate; real printed detail comes from faceplate_c.jpg)
-    fp = Geo(*[a for a in (lambda g: (g.p, g.n, g.uv, g.i))(quad(WS, DS))])
-    # re-map plane to the exact uv convention: v=0 (image top) at the back edge
-    p = fp.p.copy(); p[:, 2] = fp.p[:, 2]
-    m.add('faceplate', Geo(p, fp.n, np.array([[0, 0], [1, 0], [1, 1], [0, 1]], float), fp.i), S(0, DS / 2, 0.0), (SL, 0, 0))
+    m.box('walnut', (W - 0.28, 0.06, 0.26), (0, 0.835, D / 2 - 0.1), (-4, 0, 0), rad=0.022, bev=3)
+    # brushed graphite faceplate
+    fp = quad(WS, DS)
+    m.add('faceplate', Geo(fp.p, fp.n, np.array([[0, 0], [1, 0], [1, 1], [0, 1]], float), fp.i), S(0, DS / 2, 0.0), (SL, 0, 0))
     m.box('strip_edge', (WS + 0.02, 0.03, 0.02), S(0, -0.004, -0.004), (SL, 0, 0), rad=0.004, bev=1)
-    # faders: slot + cap
+    m.box('strip_edge', (WS + 0.02, 0.025, 0.02), S(0, DS + 0.004, -0.004), (SL, 0, 0), rad=0.004, bev=1)
+    cap_mats = ['fader_a', 'fader_b', 'fader_c', 'fader_d']
     for k in range(N):
-        u = strip_u(k)
-        m.box('slot_black', (0.004, 0.003, FADER_V1 - FADER_V0), S(u, (FADER_V0 + FADER_V1) / 2, 0.0015), (SL, 0, 0), rad=0.001, bev=0)
-        pos = FADER_V0 + 0.04 + (((k * 37) % 11) / 10.0) * (FADER_V1 - FADER_V0 - 0.08)
-        m.box('fader_cream', (0.0155, 0.013, 0.026), S(u, pos, 0.0075), (SL, 0, 0), rad=0.003, bev=1)
-        m.box('slot_black', (0.0155, 0.0016, 0.003), S(u, pos, 0.0145), (SL, 0, 0), rad=0.0005, bev=0)
-        for key, mat in (('gain', 'knob_cream'), ('pan', 'knob_cream'), ('hf', 'knob_red'), ('hmf', 'knob_amber'), ('lmf', 'knob_blue'), ('lf', 'knob_green')):
-            rad = 0.0105 if key == 'gain' else 0.0095
-            m.add(mat, knob(rad, 0.017, 8), S(u, ROWS[key], 0.0), (SL, 0, 0))
-        m.box('led_green' if k % 3 else 'led_red', (0.004, 0.003, 0.004), S(u + 0.034, ROWS['gain'] + 0.012, 0.0015), (SL, 0, 0), rad=0.001, bev=0)
-    for s in (-1, 1):
-        uc = wing_u(s)
+        u = strip_u(k); su = u + SLOT_DU
+        slot_len = FADER_V1 - FADER_V0 + 0.03; sv = (FADER_V0 + FADER_V1) / 2
+        m.box('slot_black', (0.0052, 0.003, slot_len), S(su, sv, 0.0012), (SL, 0, 0), rad=0.0008, bev=0)
+        for e in (-1, 1):   # silver rails frame the recessed slot
+            m.box('rail_silver', (0.0016, 0.0024, slot_len + 0.004), S(su + e * 0.0042, sv, 0.0016), (SL, 0, 0), rad=0.0004, bev=0)
+        pos = FADER_V0 + 0.03 + (((k * 37) % 11) / 10.0) * (FADER_V1 - FADER_V0 - 0.06)
+        m.box('slot_black', (0.017, 0.004, 0.030), S(su, pos, 0.0045), (SL, 0, 0), rad=0.003, bev=1)       # cap shoe
+        m.box(cap_mats[(k // 6) % 4], (0.0155, 0.011, 0.026), S(su, pos, 0.0105), (SL, 0, 0), rad=0.003, bev=1)
+        m.box('rail_silver', (0.0155, 0.0014, 0.003), S(su, pos, 0.0165), (SL, 0, 0), rad=0.0004, bev=0)    # cap index line
+        for key, mat in KNOBMAT.items():
+            rad = 0.0118 if key not in ('snd1', 'snd2') else 0.0085
+            if key == 'gain': rad = 0.0125
+            u0 = u + snd_u(key)
+            m.add(mat, knob(rad, 0.019, 12), S(u0, ROWS[key], 0.0), (SL, 0, 0))
+            ang = ((k * 53 + hash(key) % 97) % 270) - 135
+            m.box('pointer', (0.0016, 0.0012, rad * 0.85), S(u0 + math.sin(math.radians(ang)) * rad * 0.45, ROWS[key] + math.cos(math.radians(ang)) * rad * 0.45, 0.0196), (SL, 0, -ang), rad=0.0003, bev=0)
+        # 12-segment LED level bar
+        lvl = 3 + ((k * 5 + 2) % 9)
+        for sgm in range(LEDN):
+            mat = 'led_off' if sgm >= lvl else ('led_red' if sgm >= 10 else 'led_amber' if sgm >= 8 else 'led_green')
+            m.box(mat, (0.0055, 0.0022, 0.0125), S(u + LED_DU, 0.062 + sgm * 0.0205, 0.0014), (SL, 0, 0), rad=0.0004, bev=0)
+    for sgn in (-1, 1):
+        uc = wing_u(sgn)
         for gi in range(6):
-            m.add('knob_cream', knob(0.0165, 0.024, 10), S(uc + ((gi % 3) - 1) * 0.14, 0.52 + (gi // 3) * 0.1, 0.0), (SL, 0, 0))
+            m.add(['knob_amber', 'knob_blue', 'knob_red'][gi % 3], knob(0.0185, 0.026, 12), S(uc + ((gi % 3) - 1) * 0.14, 0.66 + (gi // 3) * (-0.1), 0.0), (SL, 0, 0))
         for fi in range(2):
             u = uc + (fi - 0.5) * 0.16
-            m.box('slot_black', (0.006, 0.003, 0.3), S(u, 0.19, 0.0015), (SL, 0, 0), rad=0.001, bev=0)
-            m.box('fader_cream', (0.026, 0.016, 0.04), S(u, 0.14 + fi * 0.08, 0.009), (SL, 0, 0), rad=0.004, bev=1)
-    # meter bridge: tilted walnut housing, brass-bezelled VU meters, restrained glow
+            m.box('slot_black', (0.007, 0.003, 0.3), S(u, 0.17, 0.0012), (SL, 0, 0), rad=0.001, bev=0)
+            for e in (-1, 1): m.box('rail_silver', (0.0018, 0.0024, 0.304), S(u + e * 0.0052, 0.17, 0.0016), (SL, 0, 0), rad=0.0004, bev=0)
+            m.box(cap_mats[3 if sgn > 0 else 0], (0.028, 0.015, 0.042), S(u, 0.12 + fi * 0.09, 0.0095), (SL, 0, 0), rad=0.004, bev=1)
+        if sgn > 0:   # stereo master LED ladder (L/R, 16 segments)
+            for ch in range(2):
+                for sgm in range(16):
+                    mat = 'led_red' if sgm >= 14 else 'led_amber' if sgm >= 11 else 'led_green'
+                    mat = 'led_off' if sgm >= 11 + ch * 2 else mat
+                    m.box(mat, (0.008, 0.0024, 0.0125), S(uc + 0.19 + ch * 0.016, 0.06 + sgm * 0.0185, 0.0014), (SL, 0, 0), rad=0.0004, bev=0)
+    # meter bridge with dial faces
     ba = 24; by = BASE_Y + DS * math.sin(math.radians(SL)) + 0.12; bz = BASE_Z - DS * math.cos(math.radians(SL)) - 0.12
     m.box('walnut_dark', (WS + 0.1, 0.26, 0.26), (0, by, bz), (-ba, 0, 0), rad=0.02, bev=2)
     m.box('walnut', (WS + 0.12, 0.03, 0.28), (0, by + 0.125, bz - 0.012), (-ba, 0, 0), rad=0.012, bev=2)
@@ -144,9 +237,9 @@ def build_console():
     for i in range(nm):
         ux = -WS / 2 + 0.2 + i * ((WS - 0.4) / (nm - 1))
         fz = bz + 0.135; fy = by + 0.0
-        m.box('brass', (mw, 0.115, 0.012), (ux, fy, fz), (-ba, 0, 0), rad=0.005, bev=1)
-        m.box('meter_glow', (mw - 0.03, 0.085, 0.006), (ux, fy + 0.002, fz + 0.007), (-ba, 0, 0), rad=0.002, bev=0)
-        m.box('needle_black', (0.002, 0.07, 0.003), (ux + 0.015 * ((i * 7) % 5 - 2) / 2, fy + 0.003, fz + 0.011), (-ba, 0, -((i * 13) % 50) + 25), rad=0.0008, bev=0)
+        m.box('brass', (mw, 0.125, 0.014), (ux, fy, fz), (-ba, 0, 0), rad=0.006, bev=1)
+        qd = quad(mw - 0.03, 0.095)
+        m.add('meter_face', Geo(qd.p, qd.n, np.array([[0, 0], [1, 0], [1, 1], [0, 1]], float), qd.i), (ux, fy + 0.0035, fz + 0.0075), (90 - ba, 0, 0))
     m.box('steel_dark', (WS, 0.02, 0.06), (0, 0.9, -D / 2 + 0.02), rad=0.005, bev=1)
     return m
 
@@ -288,7 +381,7 @@ def build_pophead():
 
 
 def stats_and_write():
-    draw = draw_faceplate()
+    draw = draw_faceplate(); draw_meter()
     models = {'console': build_console, 'nearstand': build_nearstand, 'windowframe': build_window, 'slatpanel': build_slat, 'acpanel': build_acpanel,
               'diffuser': build_diffuser, 'piano': build_piano, 'drums': build_drums, 'guitar': build_guitar, 'gobo': build_gobo, 'micstand': build_micstand}
     st = json.load(open(os.path.join(OUT, 'stats.json')))
