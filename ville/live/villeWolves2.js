@@ -443,7 +443,7 @@
     function grp(n) { var g = new pc.Entity(n); GC.addChild(g); return g; }
     GE = grp('wdE'); GS = grp('wdS'); GW = grp('wdW');
     // floors: neutral hardwood in both rooms
-    var floorM = pbr('floor', 3.2, 3.2, '#b4b0aa', { gloss: 0.38, bump: 0.7, fill: 0.2 });
+    var floorM = pbr('floor', 3.2, 3.2, '#8a8780', { gloss: 0.45, bump: 0.7, fill: 0.1 });
     B('box', floorM, 0, -0.1, 0, CW + 0.6, 0.2, CD + 0.6);
     B('box', floorM, 0, -0.1, -9.0, 10.6, 0.2, 8.4);
     var ceilM = flat('#26272c', { gloss: 0.15, fill: 0.3 });
@@ -492,6 +492,22 @@
       var art = artMat(256, 320, function (g) { g.fillStyle = '#17120e'; g.fillRect(0, 0, 256, 320); g.strokeStyle = '#c79a45'; g.lineWidth = 3; g.beginPath(); for (var x = 0; x <= 256; x += 4) { var y = 160 + Math.sin(x / (14 + i * 6)) * (28 + (x % 70) * 0.4) * (1 - Math.abs(x - 128) / 170); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); });
       B('box', BRASS(), -4.78, 1.75, zz, 0.04, 0.8, 0.62, null, GW); B('box', art, -4.755, 1.75, zz, 0.03, 0.7, 0.52, null, GW);
     });
+    // ----- wall screen: the studio's main menu (tap to open Record; stays Coming soon)
+    (function () {
+      var scr = canvasMat(512, 288, function (g) {
+        g.fillStyle = '#0a0f1a'; g.fillRect(0, 0, 512, 288);
+        var gr = g.createLinearGradient(0, 0, 0, 288); gr.addColorStop(0, '#16233a'); gr.addColorStop(1, '#0a0f1a'); g.fillStyle = gr; g.fillRect(0, 0, 512, 288);
+        g.fillStyle = '#c79a45'; g.font = '700 26px Georgia'; g.textAlign = 'left'; g.fillText('WOLVES DEN', 24, 44);
+        g.fillStyle = '#8fa3bf'; g.font = '16px Arial'; g.fillText('MASTER  \u00b7  MAIN MENU', 24, 70);
+        for (var i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#141d2e' : '#18243a'; g.fillRect(24, 90 + i * 24, 300, 20); g.fillStyle = '#d7dde8'; g.font = '13px Arial'; g.fillText(['Drums', 'Bass', 'Guitar', 'Keys', 'Vocal', 'Mix'][i], 34, 105 + i * 24); g.fillStyle = '#4fd37a'; g.fillRect(150, 96 + i * 24, 40 + ((i * 53) % 110), 8); }
+        g.fillStyle = '#d63a30'; g.beginPath(); g.arc(420, 130, 42, 0, 6.3); g.fill(); g.fillStyle = '#fff'; g.font = '700 20px Arial'; g.textAlign = 'center'; g.fillText('REC', 420, 137);
+        g.fillStyle = '#8fa3bf'; g.font = '14px Arial'; g.fillText('Tap to record', 420, 200); g.fillStyle = '#6b7b95'; g.fillText('Coming soon', 420, 222);
+        g.fillStyle = '#4fd37a'; for (var k = 0; k < 20; k++) g.fillRect(24 + k * 14, 252, 10, 10 + ((k * 7) % 18));
+      }, 1.0);
+      B('box', flat('#08090b', { gloss: 0.6 }), 0, 2.3, -3.7, 1.5, 0.88, 0.06, null, GC);
+      B('box', scr, 0, 2.3, -3.665, 1.4, 0.78, 0.01, null, GC);
+      B('box', flat('#1a1b1f', { gloss: 0.5 }), 0, 2.97, -3.72, 0.05, 0.5, 0.05, null, GC); B('box', flat('#1a1b1f', { gloss: 0.5 }), 0, 2.72, -3.7, 0.4, 0.04, 0.08, null, GC);
+    })();
     // ----- doors: street entrance (east), wing (west); exit sign and mats
     put('door', GE, HW - 0.1, 0, 2.6, -90, 0.9); put('door', GW, -HW + 0.1, 0, 3.4, 90, 0.9);
     B('box', canvasMat(256, 64, function (g) { g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#9be3a4'; g.font = '700 34px Arial'; g.textAlign = 'center'; g.fillText('EXIT', 128, 44); }, 1.0), HW - 0.17, 2.32, 2.6, 0.03, 0.14, 0.5, null, GE);
@@ -560,8 +576,8 @@
     var ds = app.root.find(function (e) { return e.light && e.light.type === 'directional' && e.enabled; }); if (ds.length) { saved.sun = ds[0]; saved.si = ds[0].light.intensity; }
   }
   function indoorTick() {
-    app.scene.ambientLight = C('#8d877f'); if (saved.sun) saved.sun.light.intensity = 0.0;
-    var env = makeEnv(); if (env) { app.scene.envAtlas = env; app.scene.skyboxIntensity = 2.4; }
+    app.scene.ambientLight = C('#6f6c68'); if (saved.sun) saved.sun.light.intensity = 0.0;
+    var env = makeEnv(); if (env) { app.scene.envAtlas = env; app.scene.skyboxIntensity = 1.8; }
     if (v.cam.camera) v.cam.camera.toneMapping = pc.TONEMAP_ACES;
   }
   function indoorOff() {
@@ -598,7 +614,7 @@
         if (card.style.display === 'none') {
           if (Math.hypot(x - 4.4, z - 2.6) < 1.7) { lab = 'Exit to street'; fn = exitStreet; }
           else if (Math.hypot(x + 4.4, z - 3.4) < 1.7) { lab = 'Live room, amp room, booth'; fn = enterWing; }
-          else if (Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) { lab = 'Use the console'; fn = consoleCard; }
+          else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the console'; fn = consoleCard; }
         }
       } else {
         if (cpos) WALLS_cut(cpos, x, z);
