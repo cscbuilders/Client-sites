@@ -10,7 +10,7 @@
   var TEX = BASE + 'tex/wolves/', MM = BASE + 'models/wolves/';
   var FILL = 0.28;
   var RX = 2000, RZ = 2000, RW = 46, RD = 32, WH = 5.2;                 // wing (first pass)
-  var RX2 = 2000, RZ2 = 2200, CW = 28, CD = 26, CH = 4.3;               // main studio room
+  var RX2 = 2000, RZ2 = 2200, CW = 10, CD = 10, CH = 3.2;               // main studio room
   var DOOR = { x: 62, z: 4.4 }, LOT = { x: 62, z: -4 };
   var ROOM_OLD = { x: RX, z: RZ, w: RW, d: RD, n: 'Wolves Den Wing' };
   var ROOM_CR = { x: RX2, z: RZ2, w: CW, d: CD, n: 'Wolves Den Studio' };
@@ -338,7 +338,7 @@
   function LIB(n) {
     if (lib[n]) return lib[n]; var m = null, S = function (c, o) { return flat(c, o); };
     switch (n) {
-      case 'walnut': m = pbr('slat', 1, 1, '#f0e2cf', { gloss: 0.62, bump: 0.9, fill: 0.12 }); break;
+      case 'walnut': m = pbr('slat', 1, 1, '#d9d0c4', { gloss: 0.62, bump: 0.9, fill: 0.12 }); break;
       case 'walnut_dark': case 'wood_frame': m = pbr('slat', 1, 1, '#a79684', { gloss: 0.55, bump: 0.9, fill: 0.12 }); break;
       case 'leather': m = pbr('leather', 1, 1, '#d2b09a', { gloss: 0.5, bump: 0.8, fill: 0.1 }); break;
       case 'leather_dark': m = S('#2a1a12', { gloss: 0.4 }); break;
@@ -370,6 +370,12 @@
       case 'speaker_dust': m = S('#2b2c31', { gloss: 0.35 }); break;
       case 'speaker_surround': m = S('#1b1b1e', { gloss: 0.15 }); break;
       case 'speaker_cone': m = S('#191a1e', { gloss: 0.4, fill: 0.15 }); break;
+      case 'faceplate': m = new pc.StandardMaterial(); m.diffuse = C('#ffffff'); m.useMetalness = true; m.metalness = 0.0; m.gloss = 0.18; m.diffuse = C('#9a9a9a'); m.emissive = C('#9c9c9c'); m.conserveEnergy = true; (function (mm) { onTex(texAsset('faceplate_c'), function (t) { mm.diffuseMap = t; mm.emissiveMap = t; mm.update(); }); })(m); m.update(); break;
+      case 'piano_black': m = S('#0c0c0e', { metal: 0.3, gloss: 0.9, fill: 0.12 }); break;
+      case 'key_white': m = S('#e8e4d8', { gloss: 0.5, fill: 0.3 }); break;
+      case 'drum_shell': m = S('#4c1b17', { gloss: 0.75, fill: 0.15 }); break;
+      case 'drum_head': m = S('#e4e0d4', { gloss: 0.3, fill: 0.3 }); break;
+      case 'guitar_body': m = S('#a8651f', { gloss: 0.8, fill: 0.2 }); break;
       case 'door_slab': m = pbr('slat', 1, 1, '#9a8672', { gloss: 0.5, bump: 0.8, fill: 0.1 }); break;
       case 'door_panel': m = pbr('slat', 1, 1, '#7d6a58', { gloss: 0.5, bump: 0.8, fill: 0.1 }); break;
       case 'lamp_glow': m = S('#000000', { em: '#ffdca0', ei: 3 }); break;
@@ -406,10 +412,10 @@
     if (envTried) return envAtlas; envTried = true;
     try {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; var g = cv.getContext('2d');
-      var gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#3d2c20'); gr.addColorStop(0.42, '#8a6a50'); gr.addColorStop(0.5, '#a07c5c'); gr.addColorStop(0.58, '#4a3a2e'); gr.addColorStop(1, '#2a1f17');
+      var gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#34302c'); gr.addColorStop(0.42, '#7a726a'); gr.addColorStop(0.5, '#908678'); gr.addColorStop(0.58, '#423d38'); gr.addColorStop(1, '#262321');
       g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
       var spots = [[40, 60, 22], [120, 70, 16], [200, 58, 20], [290, 66, 18], [370, 60, 22], [450, 72, 16], [80, 120, 34], [330, 118, 40]];
-      spots.forEach(function (s) { var r = g.createRadialGradient(s[0], s[1], 1, s[0], s[1], s[2]); r.addColorStop(0, 'rgba(255,225,170,1)'); r.addColorStop(0.4, 'rgba(255,190,110,0.55)'); r.addColorStop(1, 'rgba(255,170,90,0)'); g.fillStyle = r; g.fillRect(s[0] - s[2], s[1] - s[2], s[2] * 2, s[2] * 2); });
+      spots.forEach(function (s) { var r = g.createRadialGradient(s[0], s[1], 1, s[0], s[1], s[2]); r.addColorStop(0, 'rgba(255,240,215,1)'); r.addColorStop(0.4, 'rgba(255,215,170,0.5)'); r.addColorStop(1, 'rgba(255,170,90,0)'); g.fillStyle = r; g.fillRect(s[0] - s[2], s[1] - s[2], s[2] * 2, s[2] * 2); });
       var t = new pc.Texture(app.graphicsDevice, { width: 512, height: 256, format: pc.PIXELFORMAT_RGBA8, mipmaps: false, projection: pc.TEXTUREPROJECTION_EQUIRECT, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_CLAMP_TO_EDGE });
       t.setSource(cv);
       envAtlas = pc.EnvLighting.generateAtlas(t);
@@ -420,83 +426,100 @@
   // =====================================================================================
   // MAIN STUDIO ROOM: entrance + control room benchmark slice
   // =====================================================================================
-  var GC = null, crBuilt = false, ceilE = null;
+  var GC = null, crBuilt = false, ceilE = null, GE = null, GS = null, GW = null;
   function crBuild() {
     if (crBuilt) return; crBuilt = true; CUR = CRS;
-    var HW = CW / 2, WZ = -12.5;
+    var HW = CW / 2, HD = CD / 2;
     G = GC = new pc.Entity('WolvesDenStudio'); world.addChild(GC); GC.setLocalPosition(RX2, 0, RZ2);
-    // neutral dark floor (desaturated walnut), polished
-    var floorM = pbr('floor', 7, 24, '#a7a29a', { gloss: 0.7, bump: 0.7, fill: 0.08 });
-    B('box', floorM, 0, -0.1, -10, CW + 2, 0.2, 62);
-    var ceilM = flat('#1d1e23', { gloss: 0.2, fill: 0.2 }); ceilM.cull = pc.CULLFACE_FRONT; ceilM.update();
-    ceilE = B('box', ceilM, 0, CH + 0.15, -10, CW + 40, 0.3, 96);
-    // ----- walls
-    var wallM = LIB('wall_dark'), ply = pbr('slat', 8, 1, '#8f7e6c', { gloss: 0.5, bump: 0.9, fill: 0.1 });
-    B('box', wallM, -HW - 0.15, CH / 2, -10, 0.3, CH, 62); B('box', wallM, HW + 0.15, CH / 2, -10, 0.3, CH, 62);
-    B('box', wallM, 0, CH / 2, WZ - 0.15, CW + 0.6, CH, 0.3);
-    B('box', ply, 0, 0.5, WZ + 0.02, CW, 1.0, 0.1); B('box', ply, 0, 3.95, WZ + 0.02, CW, 0.7, 0.1);   // under + over the window
-    // acoustic slat panels: north wall flanks, west + east walls
-    [-12.8, -10.4, 10.4, 12.8].forEach(function (x) { put('slatpanel', GC, x, 0.1, WZ + 0.16, 0); });
-    for (var k = 0; k < 9; k++) {
-      var z = -11.2 + k * 2.4;
-      if (Math.abs(z - 7.0) > 1.4) put('slatpanel', GC, HW - 0.1, 0.1, z, -90);
-      if (Math.abs(z - 8.0) > 1.4) put('slatpanel', GC, -HW + 0.1, 0.1, z, 90);
-    }
-    // window: glass, brass-and-walnut frame
-    B('box', flat('#a9c8cc', { op: 0.1, gloss: 0.98 }), 0, 2.3, WZ + 0.1, 18, 2.6, 0.03);
-    put('windowframe', GC, 0, 1.0, WZ + 0.12, 0);
-    // ----- the console (24 channels), chair, near-field and soffit monitors, racks
-    put('console', GC, 0, 0, -7.0, 0); sol(0, -7.0, 11.4, 2.9);
-    put('chair', GC, 0, 0, -4.2, 180); sol(0, -4.2, 0.7, 0.7);
-    put('nearfield', GC, -2.9, 1.74, -8.05, 6, 1); put('nearfield', GC, 2.9, 1.74, -8.05, -6, 1);
-    put('speaker', GC, -10.9, 1.45, -11.85, 0, 1.15); put('speaker', GC, 10.9, 1.45, -11.85, 0, 1.15);
-    put('rack', GC, -13.2, 0, -9.6, 90); sol(-12.95, -9.6, 0.5, 0.65); put('rack', GC, -13.2, 0, -8.2, 90); sol(-12.95, -8.2, 0.5, 0.65);
-    put('rack', GC, 13.2, 0, -9.6, -90); sol(12.95, -9.6, 0.5, 0.65); put('rack', GC, 13.2, 0, -8.2, -90); sol(12.95, -8.2, 0.5, 0.65);
-    put('lamp', GC, -5.6, 1.08, -7.3, 0, 0.9); put('lamp', GC, 5.6, 1.08, -7.3, 0, 0.9);
-    put('plant', GC, 12.3, 0, -4.4, 20, 1.5); sol(12.3, -4.4, 0.8, 0.8); put('plant', GC, -12.3, 0, -3.4, 80, 1.3); sol(-12.3, -3.4, 0.8, 0.8);
-    // ----- lobby seating
-    var rug = pbr('rug', 3, 2, '#9a6f66', { gloss: 0.1, bump: 1, fill: 0.08 });
-    B('box', rug, -9.6, 0.012, 4.2, 6.2, 0.024, 4.2);
-    put('couch', GC, -12.35, 0, 4.2, 90); sol(-12.35, 4.2, 1.0, 2.4);
-    put('coffeetable', GC, -10.4, 0, 4.2, 90); sol(-10.4, 4.2, 0.65, 1.25);
-    put('lamp', GC, -12.7, 0.0, 2.6, 0, 1.0);
-    // wall art (original abstract wave prints in brass frames)
-    [-1.2, 0, 1.2].forEach(function (dz, i) {
+    function grp(n) { var g = new pc.Entity(n); GC.addChild(g); return g; }
+    GE = grp('wdE'); GS = grp('wdS'); GW = grp('wdW');
+    // floors: neutral hardwood in both rooms
+    var floorM = pbr('floor', 3.2, 3.2, '#b4b0aa', { gloss: 0.38, bump: 0.7, fill: 0.2 });
+    B('box', floorM, 0, -0.1, 0, CW + 0.6, 0.2, CD + 0.6);
+    B('box', floorM, 0, -0.1, -9.0, 10.6, 0.2, 8.4);
+    var ceilM = flat('#26272c', { gloss: 0.15, fill: 0.3 });
+    ceilE = grp('wdC'); B('box', ceilM, 0, CH + 0.15, 0, CW + 0.6, 0.3, CD + 0.6, null, ceilE);
+    B('box', ceilM, 0, CH + 0.15, -9.0, 10.6, 0.3, 8.4);
+    var charM = pbr('fabric', 9, 4.5, '#5a5b61', { gloss: 0.05, bump: 1.2, fill: 0.2 }), wallM = flat('#46433f', { gloss: 0.08, fill: 0.3 });
+    var slatM = pbr('slat', 2.5, 1.0, '#cfc7bd', { gloss: 0.5, bump: 0.9, fill: 0.2 });
+    // ----- north wall (window wall): charcoal flanks, walnut sill band, glass opening 5.6 x 1.5
+    var nz = -HD, NW = 0.3;
+    B('box', charM, -3.95, CH / 2, nz, 2.3, CH, NW); B('box', charM, 3.95, CH / 2, nz, 2.3, CH, NW);
+    B('box', slatM, 0, 0.475, nz, 5.6, 0.95, NW); B('box', charM, 0, 2.725, nz, 5.6, 0.55, NW);
+    // west / east / south walls (grouped so they can be cut away when the camera is outside them)
+    B('box', wallM, -HW, CH / 2, 0, 0.3, CH, CD + 0.3, null, GW); B('box', wallM, HW, CH / 2, 0, 0.3, CH, CD + 0.3, null, GE); B('box', wallM, 0, CH / 2, HD, CW + 0.3, CH, 0.3, null, GS);
+    var wx = HW - 0.15, wz = HD - 0.15;
+    // slats and charcoal panels (inner faces at x = +-4.85, z = 4.85)
+    put('slatpanel', GW, -wx, 0.0, -1.2, 90); put('slatpanel', GW, -wx, 0.0, 1.2, 90); put('acpanel', GW, -wx, 0.0, 4.35, 90);
+    put('slatpanel', GE, wx, 0.0, -0.7, -90); put('acpanel', GE, wx, 0.0, 1.1, -90); put('acpanel', GE, wx, 0.0, 4.2, -90);
+    put('slatpanel', GS, 0, 0.0, wz, 180); put('slatpanel', GS, -2.4, 0.0, wz, 180); put('slatpanel', GS, 2.4, 0.0, wz, 180);
+    put('diffuser', GS, 0, 1.55, wz, 180);
+    // window: thin tinted glass, brass + walnut frame
+    B('box', flat('#a9c8cc', { op: 0.07, gloss: 0.98 }), 0, 1.7, nz + 0.12, 5.6, 1.5, 0.02);
+    put('windowframe', GC, 0, 0.95, nz + 0.16, 0);
+    // ----- ceiling: walnut beams, suspended acoustic cloud over the console, recessed cans
+    var beamM = pbr('slat', 3, 0.3, '#cfc5b8', { gloss: 0.4, bump: 0.8, fill: 0.2 });
+    [-3.6, -1.2, 1.2, 3.6].forEach(function (z) { B('box', beamM, 0, CH - 0.09, z, CW - 0.2, 0.18, 0.18, null, ceilE); });
+    B('box', charM, 0, CH - 0.5, -2.65, 3.9, 0.07, 1.7, null, ceilE); [-1.7, 1.7].forEach(function (x) { [-3.2, -2.1].forEach(function (z) { B('cylinder', BRASS(), x, CH - 0.28, z, 0.015, 0.42, 0.015, null, ceilE); }); });
+    var canM = flat('#000000', { em: '#fff3e2', ei: 2.0 }), canR = BLACK();
+    [[-1.7, -0.6], [1.7, -0.6], [-3.0, 1.4], [0, 1.4], [3.0, 1.4], [-2.0, 3.4], [2.0, 3.4]].forEach(function (p) {
+      B('cylinder', canR, p[0], CH - 0.015, p[1], 0.26, 0.03, 0.26); B('cylinder', canM, p[0], CH - 0.035, p[1], 0.19, 0.01, 0.19);
+    });
+    // ----- the console (3.9 m, 24 channels), operator chair, near-field monitors on stands, soffit monitors, racks
+    put('console', GC, 0, 0, -2.65, 0); sol(0, -2.7, 3.9, 1.2);
+    put('chair', GC, 0.0, 0, -1.2, 180); sol(0, -1.2, 0.5, 0.5);
+    [-1, 1].forEach(function (s) {
+      put('nearstand', GC, s * 2.4, 0, -3.0); put('nearfield', GC, s * 2.4, 1.045, -3.0, s * 14, 0.9);
+      put('speaker', GC, s * 3.95, 1.15, -4.5, 0, 1.0);
+      put('rack', GC, s * 4.72, 0, -3.2, -s * 90); sol(s * 4.72, -3.2, 0.5, 0.7);
+    });
+    // ----- lounge: couch, coffee table + lamp, rug, art, plants
+    var rug = pbr('rug', 2, 2, '#8e7c70', { gloss: 0.1, bump: 1, fill: 0.2 });
+    B('box', rug, -3.2, 0.012, 0.9, 2.7, 0.024, 3.1);
+    put('couch', GC, -4.37, 0, 0.9, 90); sol(-4.37, 0.9, 1.0, 2.4);
+    put('coffeetable', GC, -3.0, 0, 0.9, 90); sol(-3.0, 0.9, 0.7, 1.3); put('lamp', GC, -3.0, 0.45, 0.5, 0, 0.9);
+    put('plant', GC, 4.3, 0, 4.3, 20, 1.2); sol(4.3, 4.3, 0.8, 0.8); put('plant', GC, -4.35, 0, -0.25, 80, 1.0);
+    [-0.8, 0.9, 2.6].forEach(function (zz, i) {
       var art = artMat(256, 320, function (g) { g.fillStyle = '#17120e'; g.fillRect(0, 0, 256, 320); g.strokeStyle = '#c79a45'; g.lineWidth = 3; g.beginPath(); for (var x = 0; x <= 256; x += 4) { var y = 160 + Math.sin(x / (14 + i * 6)) * (28 + (x % 70) * 0.4) * (1 - Math.abs(x - 128) / 170); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); });
-      B('box', BRASS(), -13.6, 2.3, 4.2 + dz * 1.5, 0.06, 1.1, 0.85); B('box', art, -13.56, 2.3, 4.2 + dz * 1.5, 0.04, 0.96, 0.72);
+      B('box', BRASS(), -4.78, 1.75, zz, 0.04, 0.8, 0.62, null, GW); B('box', art, -4.755, 1.75, zz, 0.03, 0.7, 0.52, null, GW);
     });
-    // ----- doors: street entrance (east), wing (west); exit sign and mat
-    put('door', GC, HW - 0.05, 0, 7.0, -90); put('door', GC, -HW + 0.05, 0, 8.0, 90);
-    B('box', canvasMat(256, 64, function (g) { g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#9be3a4'; g.font = '700 34px Arial'; g.textAlign = 'center'; g.fillText('EXIT', 128, 44); }, 1.6), HW - 0.14, 2.75, 7.0, 0.04, 0.3, 1.1);
-    B('box', flat('#0c0d10', { gloss: 0.2 }), 12.5, 0.016, 7.0, 1.7, 0.03, 1.5); B('box', BRASS(), 11.62, 0.02, 7.0, 0.03, 0.03, 1.5);
-    B('box', canvasMat(256, 64, function (g) { g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#c79a45'; g.font = '700 22px Georgia'; g.textAlign = 'center'; g.fillText('LIVE ROOM · AMP ROOM · BOOTH', 128, 40); }, 1.2), -HW + 0.08, 2.75, 8.0, 0.03, 0.3, 1.3);
-    // ----- contact shadows
-    blob(0, -7.0, 12.4, 3.8, 0.9); blob(0, -4.2, 1.5, 1.5, 0.9); blob(-12.2, 4.2, 1.9, 3.2, 0.9); blob(-10.4, 4.2, 1.1, 1.8, 0.9); blob(-12.9, -8.9, 1.4, 2.6, 0.9); blob(12.9, -8.9, 1.4, 2.6, 0.9);
-    blob(12.3, -4.4, 1.5, 1.5, 0.9); blob(-12.3, -3.4, 1.4, 1.4, 0.9);
-    // ----- practical lighting: spots over console / seating / racks, lamp pools, window-side fill. Everything warm, nothing blown out.
-    function slight(x, z, col, inten, rng, inner, outer, y) {
+    // ----- doors: street entrance (east), wing (west); exit sign and mats
+    put('door', GE, HW - 0.1, 0, 2.6, -90, 0.9); put('door', GW, -HW + 0.1, 0, 3.4, 90, 0.9);
+    B('box', canvasMat(256, 64, function (g) { g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#9be3a4'; g.font = '700 34px Arial'; g.textAlign = 'center'; g.fillText('EXIT', 128, 44); }, 1.0), HW - 0.17, 2.32, 2.6, 0.03, 0.14, 0.5, null, GE);
+    B('box', canvasMat(256, 64, function (g) { g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#c79a45'; g.font = '700 20px Georgia'; g.textAlign = 'center'; g.fillText('LIVE ROOM · AMP · BOOTH', 128, 40); }, 1.0), -HW + 0.17, 2.32, 3.4, 0.03, 0.16, 0.9, null, GW);
+    B('box', flat('#0c0d10', { gloss: 0.2 }), 4.3, 0.014, 2.6, 1.2, 0.028, 1.4); B('box', flat('#0c0d10', { gloss: 0.2 }), -4.3, 0.014, 3.4, 1.2, 0.028, 1.4);
+    // ----- live room, seen through the window: piano, drums, gobos, guitar, rug, mic
+    var lrug = pbr('rug', 2, 2, '#7b6d63', { gloss: 0.1, bump: 1, fill: 0.2 });
+    B('box', lrug, 0, 0.012, -8.7, 4.4, 0.024, 3.4);
+    B('box', slatM, -4.55, CH / 2, -9.0, 0.2, CH, 8.4); B('box', slatM, 4.55, CH / 2, -9.0, 0.2, CH, 8.4); B('box', charM, 0, CH / 2, -13.2, 9.4, CH, 0.2);
+    put('piano', GC, -2.5, 0, -9.3, 25); put('drums', GC, 2.3, 0, -10.2, -160);
+    put('gobo', GC, -0.9, 0, -7.1, 14); put('gobo', GC, 3.3, 0, -8.0, -24); put('gobo', GC, -3.7, 0, -6.6, 8);
+    put('guitar', GC, 0.2, 0, -10.8, -10); put('micstand', GC, 0.8, 0, -8.0, 160);
+    [-2.8, 0, 2.8].forEach(function (x) { put('acpanel', GC, x, 0.2, -13.05, 0); });
+    CRS.SOL.push([-HW, HW, -HD - 8.5, -HD + 0.2]);   // the live room is behind glass (no walking in)
+    // ----- soft contact shadows (baked-style decals)
+    blob(0, -2.7, 4.6, 1.8, 0.8); blob(0, -1.2, 0.9, 0.9, 0.8); blob(-4.37, 0.9, 1.4, 2.7, 0.8); blob(-3.0, 0.9, 1.0, 1.7, 0.7);
+    blob(-4.72, -3.2, 0.9, 1.6, 0.8); blob(4.72, -3.2, 0.9, 1.6, 0.8); blob(-2.5, -9.3, 2.0, 2.6, 0.7); blob(2.3, -10.0, 2.4, 2.0, 0.7);
+    // ----- lighting: five dynamic lights only; the rest is emissive fill + environment reflections
+    function slight(x, y, z, col, inten, rng, inner, outer) {
       var e = new pc.Entity(); e.addComponent('light', { type: 'spot', color: C(col), intensity: inten, range: rng, innerConeAngle: inner, outerConeAngle: outer, castShadows: false });
-      e.setLocalPosition(x, y || CH - 0.12, z); GC.addChild(e); CRS.lights.push(e);
+      e.setLocalPosition(x, y, z); GC.addChild(e); CRS.lights.push(e);
     }
-    slight(0, -6.2, '#fff0dc', 3.2, 9, 30, 62); slight(-3.6, -5.5, '#ffeedb', 2.0, 8, 28, 60); slight(3.6, -5.5, '#ffeedb', 2.0, 8, 28, 60);
-    slight(-10.2, 4.2, '#ffeedb', 2.2, 8, 30, 62); slight(0, 5.5, '#fff0e0', 1.8, 10, 34, 70); slight(-12.0, -8.9, '#ffead2', 1.8, 6, 30, 55); slight(12.0, -8.9, '#ffead2', 1.8, 6, 30, 55);
-    slight(8.5, 3.5, '#fff0e0', 1.2, 9, 32, 65);
-    light(-5.6, 2.0, -7.2, '#ffe9cc', 0.9, 5); light(5.6, 2.0, -7.2, '#ffe9cc', 0.9, 5); light(-12.7, 1.4, 2.6, '#ffe9cc', 0.8, 5);
-    // recessed can fixtures (visible trim ring + warm lens)
-    [[-6, -6], [0, -6], [6, -6], [-10, 4], [-4, 5], [4, 5], [10, 3], [-10, -9], [10, -9]].forEach(function (p) {
-      B('cylinder', BLACK(), p[0], CH - 0.02, p[1], 0.62, 0.05, 0.62); B('cylinder', flat('#000000', { em: '#ffe9cc', ei: 3.2 }), p[0], CH - 0.06, p[1], 0.46, 0.02, 0.46);
-    });
-    // ----- live room visible through the glass (first-pass set dressing, seen at distance): rotated instance of the live-room builder
-    var LV = new pc.Entity('LiveBackdrop'); GC.addChild(LV); LV.setLocalPosition(6, 0, -19); LV.setLocalEulerAngles(0, 90, 0);
-    var sg = G; G = LV; var keepSol = CRS.SOL.length; liveBuild(); CRS.SOL.length = keepSol; G = sg;
-    var slatB = pbr('slat', 14, 1.4, '#8f7e6c', { gloss: 0.5, bump: 0.9, fill: 0.12 });
-    B('box', slatB, -11, CH / 2, -29, 0.3, CH, 34); B('box', slatB, 11, CH / 2, -29, 0.3, CH, 34); B('box', slatB, 0, CH / 2, -45.5, 22.6, CH, 0.3);
-    light(-6, 3.4, -20, '#ffe6cc', 1.5, 14); light(6, 3.4, -20, '#ffe6cc', 1.5, 14); light(0, 3.4, -30, '#ffead2', 1.6, 16); light(0, 3.4, -40, '#ffe6cc', 1.4, 14);
+    slight(0, CH - 0.2, -1.0, '#fff8f0', 2.4, 6, 34, 70); slight(-3.1, CH - 0.2, 0.9, '#fff8f0', 1.8, 5, 30, 66); slight(1.5, CH - 0.2, 2.6, '#fff8f0', 1.2, 6, 34, 72);
+    light(0, 2.7, -8.6, '#ffedd6', 1.4, 9); light(0, 2.2, -4.0, '#fff1de', 0.7, 5);
     CUR = WING;
   }
 
-  var fillL = null;
-  function crEnter(x, z) { var P = v.P; crBuild(); P.room = ROOM_CR; P.x = RX2 + x; P.z = RZ2 + z; P.goal = null; v.Z.yaw = 0; v.Z.pitch = 0.2; v.Z.zoom = 0.62; }
+  var fillL = null, hudHid = [];
+  function hudClean(on) {
+    if (on && !hudHid.length) {
+      Array.prototype.forEach.call(document.querySelectorAll('body div'), function (d) {
+        if (d.children.length > 4 || !d.textContent) return; var t = d.textContent;
+        if (/^build \d+/.test(t) || /^avatar:/.test(t) || /IN-GAME ONLY/.test(t) && /Cash/.test(t)) { hudHid.push([d, d.style.visibility]); d.style.visibility = 'hidden'; }
+      });
+    } else if (!on && hudHid.length) { hudHid.forEach(function (h) { h[0].style.visibility = h[1]; }); hudHid = []; }
+  }
+  function crEnter(x, z) { var P = v.P; crBuild(); P.room = ROOM_CR; P.x = RX2 + x; P.z = RZ2 + z; P.goal = null; v.Z.yaw = 0.7; v.Z.pitch = 0.25; v.Z.zoom = 0.5; }
 
 
   // ---------- UI ----------
@@ -528,7 +551,7 @@
     var ds = app.root.find(function (e) { return e.light && e.light.type === 'directional' && e.enabled; }); if (ds.length) { saved.sun = ds[0]; saved.si = ds[0].light.intensity; }
   }
   function indoorTick() {
-    app.scene.ambientLight = C('#8c7a68'); if (saved.sun) saved.sun.light.intensity = 0.0;
+    app.scene.ambientLight = C('#8d877f'); if (saved.sun) saved.sun.light.intensity = 0.0;
     var env = makeEnv(); if (env) { app.scene.envAtlas = env; app.scene.skyboxIntensity = 2.4; }
     if (v.cam.camera) v.cam.camera.toneMapping = pc.TONEMAP_ACES;
   }
@@ -541,16 +564,16 @@
     var P = v.P, r = P.room, lab = '', fn = null;
     var inCR = !!r && r.n === ROOM_CR.n, inWG = !!r && r.n === ROOM_OLD.n;
     if (!inCR && !inWG) {
-      if (fillL) fillL.enabled = false;
+      if (fillL) fillL.enabled = false; hudClean(false);
       if (saved) { indoorOff(); if (GC) GC.enabled = false; if (WG) WG.enabled = false; CRS.lights.concat(WING.lights).forEach(function (l) { l.enabled = false; }); }
       card.style.display = 'none';
       var dd = Math.hypot(P.x - DOOR.x, P.z - DOOR.z);
       if (!facade && dd < 90) buildFacade();
       if (facade && !doorsOn && dd < 26) { doorsOn = true; put('door', FRONT, -0.66, 0, 5.5, 0); put('door', FRONT, 0.66, 0, 5.5, 0); }
       if (!r) { if (P.x > LOTB[0] && P.x < LOTB[1] && P.z > LOTB[2] && P.z < LOTB[3]) { P.x = lx; P.z = lz; P.goal = null; } lx = P.x; lz = P.z; }
-      if (!r && dd < 4.2) { lab = 'Enter Wolves Den'; fn = function () { P.back = { x: DOOR.x, z: DOOR.z }; crEnter(11.0, 7.0); }; }
+      if (!r && dd < 4.2) { lab = 'Enter Wolves Den'; fn = function () { P.back = { x: DOOR.x, z: DOOR.z }; crEnter(4.0, 2.6); }; }
     } else {
-      indoorOn(); indoorTick();
+      indoorOn(); indoorTick(); hudClean(true);
       if (!fillL) { fillL = new pc.Entity('wdFill'); fillL.addComponent('light', { type: 'omni', color: C('#fff1e0'), intensity: 0.9, range: 4.2, castShadows: false }); world.addChild(fillL); }
       fillL.enabled = true; fillL.setPosition(P.x, 2.6, P.z + 1.6);
       var set = inCR ? CRS : WING, other = inCR ? WING : CRS;
@@ -562,16 +585,16 @@
       lx = P.x; lz = P.z; x = P.x - rx; z = P.z - rz;
       var cpos = v.cam && v.cam.getPosition ? v.cam.getPosition() : null;
       if (inCR) {
-        if (ceilE && cpos) ceilE.enabled = cpos.y < CH - 0.25;
+        if (cpos) { var cxl = cpos.x - RX2, czl = cpos.z - RZ2; if (ceilE) ceilE.enabled = cpos.y < CH - 0.1; GE.enabled = cxl < CW / 2 - 0.25; GW.enabled = cxl > -CW / 2 + 0.25; GS.enabled = czl < CD / 2 - 0.25; }
         if (card.style.display === 'none') {
-          if (Math.hypot(x - 12.4, z - 7.0) < 2.3) { lab = 'Exit to street'; fn = exitStreet; }
-          else if (Math.hypot(x + 12.4, z - 8.0) < 2.3) { lab = 'Live room, amp room, booth'; fn = enterWing; }
-          else if (Math.abs(x) < 6.6 && z < -3.2 && z > -5.5) { lab = 'Use the console'; fn = consoleCard; }
+          if (Math.hypot(x - 4.4, z - 2.6) < 1.7) { lab = 'Exit to street'; fn = exitStreet; }
+          else if (Math.hypot(x + 4.4, z - 3.4) < 1.7) { lab = 'Live room, amp room, booth'; fn = enterWing; }
+          else if (Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) { lab = 'Use the console'; fn = consoleCard; }
         }
       } else {
         if (cpos) WALLS_cut(cpos, x, z);
         if (card.style.display === 'none') {
-          if (Math.hypot(x + 11, z - 13.6) < 2.4) { lab = 'Back to main studio'; fn = function () { crEnter(-11.6, 8.0); }; }
+          if (Math.hypot(x + 11, z - 13.6) < 2.4) { lab = 'Back to main studio'; fn = function () { crEnter(-4.0, 3.4); }; }
           else if (Math.hypot(x + 9.6, z + 6) < 2.4) { lab = 'Use the console'; fn = consoleCard; }
         }
       }

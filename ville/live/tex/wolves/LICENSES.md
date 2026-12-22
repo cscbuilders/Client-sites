@@ -14,3 +14,6 @@ Downloaded Dec 21 2026 as the free 1K-JPG sets, resized to 512x512 JPEG (color, 
 No credits or purchases were used. No studio branding, artist likenesses or third-party models are included.
 
 Note: floor, slat and leather color maps were desaturated/brightened for this build (derived work, still CC0).
+
+| faceplate_ | original artwork | drawn by ville/tools/wolves_glb3.py (not from ambientCG) |
+slat_c and leather_c were desaturated again in v3 (derived, still CC0).

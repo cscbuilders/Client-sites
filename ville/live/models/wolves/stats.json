@@ -1,12 +1,11 @@
 {
  "console": {
   "file": "console.glb",
-  "tris": 29940,
-  "bytes": 1299228,
+  "tris": 20942,
+  "bytes": 782360,
   "materials": [
    "brass",
-   "button_amber",
-   "button_dark",
+   "faceplate",
    "fader_cream",
    "knob_amber",
    "knob_blue",
@@ -15,34 +14,31 @@
    "knob_red",
    "led_green",
    "led_red",
-   "mark_cream",
    "meter_glow",
    "needle_black",
    "slot_black",
    "steel_dark",
-   "strip_dark",
    "strip_edge",
-   "strip_gray",
    "walnut",
    "walnut_dark"
   ],
   "bounds": [
    [
-    -5.8500000000000005,
+    -1.96,
     0.0,
-    -1.525
+    -0.7276332711969602
    ],
    [
-    5.8500000000000005,
-    1.910257235724274,
-    1.54
+    1.96,
+    1.2803538333351878,
+    0.6100000000000001
    ]
   ]
  },
  "rack": {
   "file": "rack.glb",
   "tris": 8028,
-  "bytes": 315276,
+  "bytes": 315288,
   "materials": [
    "brass",
    "button_amber",
@@ -76,7 +72,7 @@
  "speaker": {
   "file": "speaker.glb",
   "tris": 2036,
-  "bytes": 78364,
+  "bytes": 78368,
   "materials": [
    "brass",
    "chrome",
@@ -128,7 +124,7 @@
  "couch": {
   "file": "couch.glb",
   "tris": 5948,
-  "bytes": 202000,
+  "bytes": 202004,
   "materials": [
    "brass",
    "leather",
@@ -216,8 +212,8 @@
  },
  "slatpanel": {
   "file": "slatpanel.glb",
-  "tris": 3300,
-  "bytes": 133104,
+  "tris": 2436,
+  "bytes": 98160,
   "materials": [
    "fabric_charcoal",
    "walnut",
@@ -227,19 +223,19 @@
    [
     -1.2,
     0.0,
-    -0.06
+    -0.05
    ],
    [
     1.2,
-    4.1,
-    0.07
+    2.9,
+    0.060000000000000005
    ]
   ]
  },
  "door": {
   "file": "door.glb",
   "tris": 3504,
-  "bytes": 125296,
+  "bytes": 125300,
   "materials": [
    "brass",
    "chrome",
@@ -262,8 +258,8 @@
  },
  "windowframe": {
   "file": "windowframe.glb",
-  "tris": 5652,
-  "bytes": 195892,
+  "tris": 1848,
+  "bytes": 71148,
   "materials": [
    "brass",
    "walnut",
@@ -271,14 +267,14 @@
   ],
   "bounds": [
    [
-    -9.3,
-    -0.12,
-    -0.17
+    -2.98,
+    -0.07,
+    -0.1
    ],
    [
-    9.3,
-    2.82,
-    0.33
+    2.98,
+    1.6400000000000001,
+    0.2
    ]
   ]
  },
@@ -322,6 +318,181 @@
     0.4394147974985042,
     1.173993233118487,
     0.4465624537361578
+   ]
+  ]
+ },
+ "nearstand": {
+  "file": "nearstand.glb",
+  "tris": 480,
+  "bytes": 17540,
+  "materials": [
+   "chrome",
+   "steel_dark"
+  ],
+  "bounds": [
+   [
+    -0.14,
+    0.0,
+    -0.14
+   ],
+   [
+    0.14,
+    1.039957735026919,
+    0.14
+   ]
+  ]
+ },
+ "acpanel": {
+  "file": "acpanel.glb",
+  "tris": 612,
+  "bytes": 24828,
+  "materials": [
+   "brass",
+   "fabric_charcoal",
+   "steel_dark"
+  ],
+  "bounds": [
+   [
+    -0.6,
+    0.0,
+    -0.035
+   ],
+   [
+    0.6,
+    2.4,
+    0.05
+   ]
+  ]
+ },
+ "diffuser": {
+  "file": "diffuser.glb",
+  "tris": 1404,
+  "bytes": 58852,
+  "materials": [
+   "walnut",
+   "walnut_dark"
+  ],
+  "bounds": [
+   [
+    -0.63,
+    -0.030000000000000027,
+    -0.015
+   ],
+   [
+    0.63,
+    1.23,
+    0.20500000000000002
+   ]
+  ]
+ },
+ "piano": {
+  "file": "piano.glb",
+  "tris": 2904,
+  "bytes": 101956,
+  "materials": [
+   "brass",
+   "key_white",
+   "piano_black",
+   "steel_dark"
+  ],
+  "bounds": [
+   [
+    -0.725,
+    0.0,
+    -1.145
+   ],
+   [
+    0.725,
+    1.9148907691367727,
+    1.8
+   ]
+  ]
+ },
+ "drums": {
+  "file": "drums.glb",
+  "tris": 5808,
+  "bytes": 189080,
+  "materials": [
+   "brass",
+   "chrome",
+   "drum_head",
+   "drum_shell",
+   "steel_dark"
+  ],
+  "bounds": [
+   [
+    -1.0192360573928045,
+    0.0,
+    -0.5858690100461732
+   ],
+   [
+    1.2098345783268336,
+    1.4340506013366365,
+    1.3754870241927282
+   ]
+  ]
+ },
+ "guitar": {
+  "file": "guitar.glb",
+  "tris": 480,
+  "bytes": 20828,
+  "materials": [
+   "chrome",
+   "guitar_body",
+   "walnut_dark"
+  ],
+  "bounds": [
+   [
+    -0.26726339286622136,
+    0.0,
+    -0.15122618294437337
+   ],
+   [
+    0.2672633928662214,
+    1.344957735026919,
+    0.30497291666658594
+   ]
+  ]
+ },
+ "gobo": {
+  "file": "gobo.glb",
+  "tris": 816,
+  "bytes": 31776,
+  "materials": [
+   "fabric_charcoal",
+   "walnut_dark"
+  ],
+  "bounds": [
+   [
+    -0.6,
+    0.0,
+    -0.25
+   ],
+   [
+    0.6,
+    1.88,
+    0.25
+   ]
+  ]
+ },
+ "micstand": {
+  "file": "micstand.glb",
+  "tris": 504,
+  "bytes": 18624,
+  "materials": [
+   "chrome",
+   "steel_dark"
+  ],
+  "bounds": [
+   [
+    -0.18,
+    0.0,
+    -0.1754870241927283
+   ],
+   [
+    0.18,
+    1.5738549774637365,
+    0.47758660529971997
    ]
   ]
  }

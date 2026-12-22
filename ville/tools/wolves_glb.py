@@ -180,7 +180,7 @@ def write_glb(models, path):
             accs.append({'bufferView': vp, 'componentType': 5126, 'count': len(P), 'type': 'VEC3', 'min': P.min(0).tolist(), 'max': P.max(0).tolist()}); ap = len(accs) - 1
             accs.append({'bufferView': vn, 'componentType': 5126, 'count': len(Nn), 'type': 'VEC3'}); an = len(accs) - 1
             accs.append({'bufferView': vu, 'componentType': 5126, 'count': len(U), 'type': 'VEC2'}); au = len(accs) - 1
-            accs.append({'bufferView': vi, 'componentType': 5125, 'count': len(I), 'type': 'SCALAR'}); ai = len(accs) - 1
+            accs.append({'bufferView': vi, 'componentType': 5125, 'count': int(I.size), 'type': 'SCALAR'}); ai = len(accs) - 1
             prims.append({'attributes': {'POSITION': ap, 'NORMAL': an, 'TEXCOORD_0': au}, 'indices': ai, 'material': matidx[mat], 'mode': 4})
         meshes.append({'name': m.name, 'primitives': prims})
         nodes.append({'name': m.name, 'mesh': len(meshes) - 1})
