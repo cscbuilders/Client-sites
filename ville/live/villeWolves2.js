@@ -513,6 +513,9 @@
       B('box', scr, 0, 2.3, -3.665, 1.4, 0.78, 0.01, null, GC);
       B('box', flat('#1a1b1f', { gloss: 0.5 }), 0, 2.97, -3.72, 0.05, 0.5, 0.05, null, GC); B('box', flat('#1a1b1f', { gloss: 0.5 }), 0, 2.72, -3.7, 0.4, 0.04, 0.08, null, GC);
     })();
+    // ----- studio plaque (walk up to read about this studio and its features)
+    B('box', BRASS(), 1.5, 1.5, HD - 0.26, 0.62, 0.42, 0.03, null, GS);
+    B('box', canvasMat(256, 176, function (g) { g.fillStyle = '#16110a'; g.fillRect(0, 0, 256, 176); g.strokeStyle = '#c79a45'; g.lineWidth = 3; g.strokeRect(8, 8, 240, 160); g.fillStyle = '#c79a45'; g.font = '700 26px Georgia'; g.textAlign = 'center'; g.fillText('THE STUDIO', 128, 62); g.font = '16px Arial'; g.fillStyle = '#e8dfc8'; g.fillText('Walk up to read', 128, 96); g.fillText('about this room', 128, 120); }, 0.9), 1.5, 1.5, HD - 0.28, 0.56, 0.36, 0.01, null, GS);
     // ----- doors: street entrance (east), wing (west); exit sign and mats
     put('door', GE, HW - 0.1, 0, 2.6, -90, 0.9); put('door', GW, -HW + 0.1, 0, 3.4, 90, 0.9);
     B('box', canvasMat(256, 64, function (g) { g.fillStyle = '#0d0d10'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#9be3a4'; g.font = '700 34px Arial'; g.textAlign = 'center'; g.fillText('EXIT', 128, 44); }, 1.0), HW - 0.17, 2.32, 2.6, 0.03, 0.14, 0.5, null, GE);
@@ -613,6 +616,20 @@
     });
     card._redraw = draw;
   }
+
+  function infoCard() {
+    var st = null; if (STUDIOS) STUDIOS.forEach(function (x) { if (x.id === studioId) st = x; });
+    function row(k, v) { return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #243049;font-size:13px"><span style="opacity:.7">' + k + '</span><span style="text-align:right;font-weight:700">' + v + '</span></div>'; }
+    var h;
+    if (!st) { h = '<div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#c79a45">THE STUDIO</div><div style="font-size:22px;font-weight:900;margin:6px 0">Wolves Den Studio</div><div style="font-size:13px;opacity:.9;line-height:1.4">Nashville. Warm walnut, bronze and deep rack walls around a big tracking room.</div>' + row('Console', 'Model 3030 board') + row('Live room', 'Behind the glass') + row('Looks', '3 full 3D rooms, 47 look-only (see Pick your studio)'); }
+    else {
+      var real = REAL_LOOKS[st.id], ceil = { flat: 'Flat with beams', curve: 'Curved timber', truss: 'Exposed trusses' }[st.ceiling] || st.ceiling, vw = st.view === 'live' ? 'Live room through the glass' : st.view.charAt(0).toUpperCase() + st.view.slice(1) + ' view';
+      h = '<div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#c79a45">THE STUDIO &middot; ' + st.city.toUpperCase() + '</div><div style="font-size:22px;font-weight:900;margin:6px 0">' + st.name + '</div><div style="font-size:13px;opacity:.9;line-height:1.4;margin-bottom:6px">' + st.blurb + '</div>' +
+        row('Console', 'Model 3030 board') + row('Walls', st.pattern.charAt(0).toUpperCase() + st.pattern.slice(1)) + row('Ceiling', ceil) + row('Window', vw) + row('Signature piece', st.signature.name) + row('Room', real ? 'Full 3D room' : 'Look only, coming soon');
+    }
+    h += '<div style="font-size:11px;opacity:.65;margin:8px 0">Your sound, gear and mix stay the same in every look.</div><div data-x="1" style="text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>';
+    card.innerHTML = h; card.style.display = 'block';
+  }
   function exitStreet() { var P = v.P; if (studioId !== 'wolves-den-studio' && STUDIOS) applyStudio('wolves-den-studio'); P.x = P.back ? P.back.x : DOOR.x; P.z = P.back ? P.back.z : DOOR.z; P.room = null; P.goal = null; card.style.display = 'none'; }
   function enterWing() { var P = v.P; if (!built) interiorBuild(); P.room = ROOM_OLD; P.x = RX - 20; P.z = RZ + 11; P.goal = null; v.Z.yaw = 0; v.Z.zoom = 0.8; }
 
@@ -666,6 +683,7 @@
           else if (Math.hypot(x + 4.4, z - 3.4) < 1.7) { lab = 'Live room, amp room, booth'; fn = enterWing; }
           else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the console'; fn = consoleCard; }
           else if (Math.hypot(x - 3.6, z + 3.4) < 1.6) { lab = 'Pick your studio'; fn = studioCard; }
+          else if (Math.hypot(x - 1.5, z - 4.0) < 1.6) { lab = 'Read the studio plaque'; fn = infoCard; }
         }
       } else {
         if (cpos) WALLS_cut(cpos, x, z);
