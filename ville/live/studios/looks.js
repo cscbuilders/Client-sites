@@ -145,8 +145,25 @@
       });
       [-3.6, -1.5, 1.5, 3.6].forEach(function (z) { E('box', beam, 0, 3.12, z, 9.6, 0.1, 0.1, null, L.C); });
       // window becomes a porch with a forest view (shared forest backdrop from the studio catalog)
-      var fv = A.viewMat('forest');
-      E('plane', fv, 0, 1.9, -6.9, 14, 1, 5.2, [90, 0, 0], L.G);
+      // layered forest (original, drawn in code): dawn sky, far ridge, three tree layers at different depths, two mist sheets
+      var sky = cm('gz_sky', 8, 256, function (g) { var gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#6f8fa8'); gr.addColorStop(0.55, '#e9c9a0'); gr.addColorStop(1, '#f3e2c4'); g.fillStyle = gr; g.fillRect(0, 0, 8, 256); }, 1.0);
+      E('plane', sky, 0, 3.0, -13.5, 30, 1, 10, [90, 0, 0], L.G);
+      var layers = [[-12.5, 'gz_far', '#7c9488', 0.62, 1.6, 9, 1.2, 1], [-10.5, 'gz_mid', '#4f6e5c', 0.9, 1.9, 7, 1.0, 1], [-8.6, 'gz_near', '#2c4a38', 1.0, 2.6, 5, 0.8, 1], [-7.2, 'gz_front', '#16301f', 1.0, 3.4, 3.4, 0.7, 1]];
+      layers.forEach(function (ly, li) {
+        var m = A.layerMat(ly[1], 2048, 512, function (g) {
+          var seed = 7 + li * 13; function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+          g.fillStyle = ly[2];
+          if (li === 0) { g.beginPath(); g.moveTo(0, 512); for (var x = 0; x <= 2048; x += 32) g.lineTo(x, 330 - 60 * Math.sin(x / 210) - 40 * Math.sin(x / 70 + 2) - r() * 12); g.lineTo(2048, 512); g.fill(); }
+          var n = [60, 34, 22, 12][li];
+          for (var i = 0; i < n; i++) {
+            var x0 = r() * 2048, h = 150 + r() * 240 * (0.6 + li * 0.35), w = h * (0.32 + r() * 0.1), tiers = 7;
+            g.fillRect(x0 - 3, 512 - h * 0.12, 6, h * 0.14);
+            for (var t = 0; t < tiers; t++) { var ty = 512 - h * 0.1 - (h * 0.9) * t / tiers, tw = w * (1 - t / tiers) * 0.5 + 4; g.beginPath(); g.moveTo(x0 - tw, ty); g.lineTo(x0 + tw, ty); g.lineTo(x0, ty - h * 0.26); g.fill(); }
+          }
+        });
+        E('plane', m, 0, ly[4], ly[0], 24, 1, ly[5], [90, 0, 0], L.G);
+      });
+      [-9.4, -7.9].forEach(function (z, i) { E('plane', A.layerMat('gz_mist' + i, 512, 128, function (g) { var gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,244,230,0)'); gr.addColorStop(0.5, 'rgba(255,244,230,' + (0.5 - i * 0.15) + ')'); gr.addColorStop(1, 'rgba(255,244,230,0)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 128); }), 0, 1.1 + i * 0.3, z, 24, 1, 2.6, [90, 0, 0], L.G); });
       E('box', beam, 0, 2.55, -4.72, 6.2, 0.28, 0.22, null, L.G); E('box', beam, 0, 0.93, -4.68, 6.2, 0.1, 0.34, null, L.G);
       [-2.9, 2.9].forEach(function (x) { E('box', beam, x, 1.75, -4.72, 0.22, 1.8, 0.22, null, L.G); });
       E('box', plankD, 0, 0.02, -5.7, 9.6, 0.05, 2.0, null, L.G);
@@ -174,7 +191,7 @@
 
   window.__wdLooks = {
     real: REAL,
-    init: function (api) { A = api; if (!A.viewMat) A.viewMat = function (v) { return viewMat(v); }; },
+    init: function (api) { A = api; A.layerMat = layerMat; if (!A.viewMat) A.viewMat = function (v) { return viewMat(v); }; },
     // returns { ok, entities, lights } ; 'wolves-den-studio' restores the default room
     apply: function (id, st) {
       if (!A) return null; destroyCur(); var d = A.dressing; A.GL.enabled = true;
@@ -192,6 +209,15 @@
     }
   };
 
+
+  var lmats = {};
+  function layerMat(key, w, h, fn) {
+    if (lmats[key]) return lmats[key];
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); fn(g);
+    var t = new pc.Texture(A.app.graphicsDevice, { mipmaps: true }); t.setSource(c); t.addressU = t.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    var m = new pc.StandardMaterial(); m.diffuse = col('#000000'); m.emissive = col('#ffffff'); m.emissiveMap = t; m.emissiveIntensity = 1; m.opacityMap = t; m.opacityMapChannel = 'a'; m.blendType = pc.BLEND_NORMAL; m.depthWrite = false; m.useLighting = false; m.update();
+    lmats[key] = m; return m;
+  }
   var vmats = {};
   function viewMat(v) {
     if (vmats[v]) return vmats[v];
