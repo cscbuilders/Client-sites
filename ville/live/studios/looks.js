@@ -113,7 +113,7 @@
       var amber = A.flat('#000', { em: '#ff9a3a', ei: 1.1 });
       [-3, -1, 1, 3].forEach(function (x) { E('box', amber, x, 2.6, -12.9, 0.5, 0.06, 0.05, null, L.LV); });
       L.live = lamp(L.LV, 0, 2.6, -8.6, '#ff9a3a', 1.7, 9);
-      lamp(L.G, 0, 2.5, 0.5, '#f1d6ff', 0.8, 6);
+      lamp(L.G, 0, 2.5, 0.5, '#f1d6ff', 1.6, 8); lamp(L.G, 0, 2.3, 3.2, '#ffd9a8', 1.3, 7); lamp(L.G, -2.5, 2.3, -1.5, '#e6d0ff', 1.0, 6);
       L.fill = '#b89ad8';
     },
 
@@ -157,7 +157,7 @@
       sofa(L.G, -2.5, 0.9, -90, leather, beam);
       var face = rackFace('grizzly_rack', '#2a1a10', '#d9a441', ['meter', 'meter', 'knobs', 'comp', 'knobs', 'plate']);
       [-1, 1].forEach(function (s) { rack(L.G, s * 4.5, -3.2, -s * 90, beam, face); });
-      lamp(L.G, 0, 2.5, -4.2, '#bfe8c8', 1.0, 7);
+      lamp(L.G, 0, 2.5, -4.2, '#cfeed6', 1.6, 8); lamp(L.G, 0, 2.4, 2.2, '#ffd9a0', 1.6, 8); lamp(L.G, 2.5, 2.3, -1.0, '#ffd9a0', 1.1, 6);
       L.live = null; L.fill = '#c08a58';
     }
   };
