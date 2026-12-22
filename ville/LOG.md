@@ -1,3 +1,8 @@
+## Dec 22, overnight, Studio World Tour (chat build, PRIVATE draft, not on the live branch)
+- live/villeWorldTour.js: only with `?studios=1` in the link. A globe with a 'Studio World Tour' sign on Main Street, ring at (42.5, 12.4). Tap 'Studio World Tour' to pick from 50 studios, walk around each 3D control room, tap 'Next studio' or 'Leave the studio'. Visited studios are remembered. It pays no coins and has no links out.
+- Studio names are proposed and need the owner's approval before this is shown to players.
+- Passed the headless test on the build machine only. Not tested on a phone.
+
 ## Dec 21, 11:40pm, the last three queue batches (chat build)
 - live/villeLantern.js: on the Ville Lake dock, an orange ring at (190.5, -10) beside a small stand of paper lanterns. Stand on the ring and tap 'Launch a lantern' (right bottom:364px). One lantern a day drifts out from the end of the dock and stays glowing on the lake; up to ten of your lanterns float there. Each launch pays 5 in-game coins. The button then shows how many you have launched.
 - live/villeShoe.js: a horseshoe pit in the Countryside just north of Main Street. Silver ring at (134, 17.5), sand pit and stake at (134, 23.5) under a HORSESHOES sign. Tap 'Toss horseshoes' (right bottom:364px), then tap TOSS when the dot is in the green: ringer 3, leaner 2, close 1. Three shoes a round, 2 in-game coins a point, at most 12 coins a day here.
