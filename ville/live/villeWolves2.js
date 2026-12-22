@@ -436,13 +436,15 @@
   // =====================================================================================
   // MAIN STUDIO ROOM: entrance + control room benchmark slice
   // =====================================================================================
-  var SREF = null, STUDIOS = null, studioId = 'wolves-den-studio', GC = null, crBuilt = false, ceilE = null, GE = null, GS = null, GW = null;
+  var GD = null, GL = null, DW = null, DE = null, DS = null, DC = null, LOOKAPI = null, SREF = null, STUDIOS = null, studioId = 'wolves-den-studio', GC = null, crBuilt = false, ceilE = null, GE = null, GS = null, GW = null;
   function crBuild() {
     if (crBuilt) return; crBuilt = true; CUR = CRS;
     var HW = CW / 2, HD = CD / 2;
     G = GC = new pc.Entity('WolvesDenStudio'); world.addChild(GC); GC.setLocalPosition(RX2, 0, RZ2);
     function grp(n) { var g = new pc.Entity(n); GC.addChild(g); return g; }
     GE = grp('wdE'); GS = grp('wdS'); GW = grp('wdW');
+    // default-room dressing lives in groups so a studio look can swap it out and restore it
+    GD = grp('wdDress'); GL = grp('wdLive'); DW = new pc.Entity('wdDW'); GW.addChild(DW); DE = new pc.Entity('wdDE'); GE.addChild(DE); DS = new pc.Entity('wdDS'); GS.addChild(DS);
     // floors: neutral hardwood in both rooms
     var floorM = pbr('floor', 3.2, 3.2, '#8a8780', { gloss: 0.45, bump: 0.7, fill: 0.1 });
     B('box', floorM, 0, -0.1, 0, CW + 0.6, 0.2, CD + 0.6);
@@ -461,17 +463,18 @@
     B('box', wallM, -HW, CH / 2, 0, 0.3, CH, CD + 0.3, null, GW); B('box', wallM, HW, CH / 2, 0, 0.3, CH, CD + 0.3, null, GE); B('box', wallM, 0, CH / 2, HD, CW + 0.3, CH, 0.3, null, GS);
     var wx = HW - 0.15, wz = HD - 0.15;
     // slats and charcoal panels (inner faces at x = +-4.85, z = 4.85)
-    put('slatpanel', GW, -wx, 0.0, -1.2, 90); put('slatpanel', GW, -wx, 0.0, 1.2, 90); put('acpanel', GW, -wx, 0.0, 4.35, 90);
-    put('slatpanel', GE, wx, 0.0, -0.7, -90); put('acpanel', GE, wx, 0.0, 1.1, -90); put('acpanel', GE, wx, 0.0, 4.2, -90);
-    put('slatpanel', GS, 0, 0.0, wz, 180); put('slatpanel', GS, -2.4, 0.0, wz, 180); put('slatpanel', GS, 2.4, 0.0, wz, 180);
-    put('diffuser', GS, 0, 1.55, wz, 180);
+    put('slatpanel', DW, -wx, 0.0, -1.2, 90); put('slatpanel', DW, -wx, 0.0, 1.2, 90); put('acpanel', DW, -wx, 0.0, 4.35, 90);
+    put('slatpanel', DE, wx, 0.0, -0.7, -90); put('acpanel', DE, wx, 0.0, 1.1, -90); put('acpanel', DE, wx, 0.0, 4.2, -90);
+    put('slatpanel', DS, 0, 0.0, wz, 180); put('slatpanel', DS, -2.4, 0.0, wz, 180); put('slatpanel', DS, 2.4, 0.0, wz, 180);
+    put('diffuser', DS, 0, 1.55, wz, 180);
     // window: thin tinted glass, brass + walnut frame
     B('box', flat('#a9c8cc', { op: 0.07, gloss: 0.98 }), 0, 1.7, nz + 0.12, 5.6, 1.5, 0.02);
     put('windowframe', GC, 0, 0.95, nz + 0.16, 0);
     // ----- ceiling: walnut beams, suspended acoustic cloud over the console, recessed cans
+    DC = new pc.Entity('wdDC'); ceilE.addChild(DC);
     var beamM = pbr('slat', 3, 0.3, '#cfc5b8', { gloss: 0.4, bump: 0.8, fill: 0.2 });
-    [-3.6, -1.2, 1.2, 3.6].forEach(function (z) { B('box', beamM, 0, CH - 0.09, z, CW - 0.2, 0.18, 0.18, null, ceilE); });
-    B('box', charM, 0, CH - 0.5, -2.65, 3.9, 0.07, 1.7, null, ceilE); [-1.7, 1.7].forEach(function (x) { [-3.2, -2.1].forEach(function (z) { B('cylinder', BRASS(), x, CH - 0.28, z, 0.015, 0.42, 0.015, null, ceilE); }); });
+    [-3.6, -1.2, 1.2, 3.6].forEach(function (z) { B('box', beamM, 0, CH - 0.09, z, CW - 0.2, 0.18, 0.18, null, DC); });
+    B('box', charM, 0, CH - 0.5, -2.65, 3.9, 0.07, 1.7, null, DC); [-1.7, 1.7].forEach(function (x) { [-3.2, -2.1].forEach(function (z) { B('cylinder', BRASS(), x, CH - 0.28, z, 0.015, 0.42, 0.015, null, DC); }); });
     var canM = flat('#000000', { em: '#fff3e2', ei: 2.0 }), canR = BLACK();
     [[-1.7, -0.6], [1.7, -0.6], [-3.0, 1.4], [0, 1.4], [3.0, 1.4], [-2.0, 3.4], [2.0, 3.4]].forEach(function (p) {
       B('cylinder', canR, p[0], CH - 0.015, p[1], 0.26, 0.03, 0.26); B('cylinder', canM, p[0], CH - 0.035, p[1], 0.19, 0.01, 0.19);
@@ -482,17 +485,17 @@
     [-1, 1].forEach(function (s) {
       put('nearstand', GC, s * 2.4, 0, -3.0); put('nearfield', GC, s * 2.4, 1.045, -3.0, s * 14, 0.9);
       put('speaker', GC, s * 3.95, 1.15, -4.5, 0, 1.0);
-      put('rack', GC, s * 4.72, 0, -3.2, -s * 90); sol(s * 4.72, -3.2, 0.5, 0.7);
+      put('rack', GD, s * 4.72, 0, -3.2, -s * 90); sol(s * 4.72, -3.2, 0.5, 0.7);
     });
     // ----- lounge: couch, coffee table + lamp, rug, art, plants
     var rug = pbr('rug', 2, 2, '#8e7c70', { gloss: 0.1, bump: 1, fill: 0.2 });
-    B('box', rug, -3.2, 0.012, 0.9, 2.7, 0.024, 3.1);
-    put('couch', GC, -4.37, 0, 0.9, 90); sol(-4.37, 0.9, 1.0, 2.4);
-    put('coffeetable', GC, -3.0, 0, 0.9, 90); sol(-3.0, 0.9, 0.7, 1.3); put('lamp', GC, -3.0, 0.45, 0.5, 0, 0.9);
-    put('plant', GC, 4.3, 0, 4.3, 20, 1.2); sol(4.3, 4.3, 0.8, 0.8); put('plant', GC, -4.35, 0, -0.25, 80, 1.0);
+    B('box', rug, -3.2, 0.012, 0.9, 2.7, 0.024, 3.1, null, GD);
+    put('couch', GD, -4.37, 0, 0.9, 90); sol(-4.37, 0.9, 1.0, 2.4);
+    put('coffeetable', GD, -3.0, 0, 0.9, 90); sol(-3.0, 0.9, 0.7, 1.3); put('lamp', GD, -3.0, 0.45, 0.5, 0, 0.9);
+    put('plant', GD, 4.3, 0, 4.3, 20, 1.2); sol(4.3, 4.3, 0.8, 0.8); put('plant', GD, -4.35, 0, -0.25, 80, 1.0);
     [-0.8, 0.9, 2.6].forEach(function (zz, i) {
       var art = artMat(256, 320, function (g) { g.fillStyle = '#17120e'; g.fillRect(0, 0, 256, 320); g.strokeStyle = '#c79a45'; g.lineWidth = 3; g.beginPath(); for (var x = 0; x <= 256; x += 4) { var y = 160 + Math.sin(x / (14 + i * 6)) * (28 + (x % 70) * 0.4) * (1 - Math.abs(x - 128) / 170); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); });
-      B('box', BRASS(), -4.78, 1.75, zz, 0.04, 0.8, 0.62, null, GW); B('box', art, -4.755, 1.75, zz, 0.03, 0.7, 0.52, null, GW);
+      B('box', BRASS(), -4.78, 1.75, zz, 0.04, 0.8, 0.62, null, DW); B('box', art, -4.755, 1.75, zz, 0.03, 0.7, 0.52, null, DW);
     });
     // ----- wall screen: the studio's main menu (tap to open Record; stays Coming soon)
     (function () {
@@ -517,12 +520,12 @@
     B('box', flat('#0c0d10', { gloss: 0.2 }), 4.3, 0.014, 2.6, 1.2, 0.028, 1.4); B('box', flat('#0c0d10', { gloss: 0.2 }), -4.3, 0.014, 3.4, 1.2, 0.028, 1.4);
     // ----- live room, seen through the window: piano, drums, gobos, guitar, rug, mic
     var lrug = pbr('rug', 2, 2, '#7b6d63', { gloss: 0.1, bump: 1, fill: 0.2 });
-    B('box', lrug, 0, 0.012, -8.7, 4.4, 0.024, 3.4);
-    B('box', slatM, -4.55, CH / 2, -9.0, 0.2, CH, 8.4); B('box', slatM, 4.55, CH / 2, -9.0, 0.2, CH, 8.4); B('box', charM, 0, CH / 2, -13.2, 9.4, CH, 0.2);
-    put('piano', GC, -2.5, 0, -9.3, 25); put('drums', GC, 2.3, 0, -10.2, -160);
-    put('gobo', GC, -0.9, 0, -7.1, 14); put('gobo', GC, 3.3, 0, -8.0, -24); put('gobo', GC, -3.7, 0, -6.6, 8);
-    put('guitar', GC, 0.2, 0, -10.8, -10); put('micstand', GC, 0.8, 0, -8.0, 160);
-    [-2.8, 0, 2.8].forEach(function (x) { put('acpanel', GC, x, 0.2, -13.05, 0); });
+    B('box', lrug, 0, 0.012, -8.7, 4.4, 0.024, 3.4, null, GL);
+    B('box', slatM, -4.55, CH / 2, -9.0, 0.2, CH, 8.4, null, GL); B('box', slatM, 4.55, CH / 2, -9.0, 0.2, CH, 8.4, null, GL); B('box', charM, 0, CH / 2, -13.2, 9.4, CH, 0.2, null, GL);
+    put('piano', GL, -2.5, 0, -9.3, 25); put('drums', GL, 2.3, 0, -10.2, -160);
+    put('gobo', GL, -0.9, 0, -7.1, 14); put('gobo', GL, 3.3, 0, -8.0, -24); put('gobo', GL, -3.7, 0, -6.6, 8);
+    put('guitar', GL, 0.2, 0, -10.8, -10); put('micstand', GL, 0.8, 0, -8.0, 160);
+    [-2.8, 0, 2.8].forEach(function (x) { put('acpanel', GL, x, 0.2, -13.05, 0); });
     CRS.SOL.push([-HW, HW, -HD - 8.5, -HD + 0.2]);   // the live room is behind glass (no walking in)
     // ----- soft contact shadows (baked-style decals)
     blob(0, -2.7, 4.6, 1.8, 0.8); blob(0, -1.2, 0.9, 0.9, 0.8); blob(-4.37, 0.9, 1.4, 2.7, 0.8); blob(-3.0, 0.9, 1.0, 1.7, 0.7);
@@ -534,6 +537,7 @@
     }
     slight(0, CH - 0.2, -1.0, '#fff8f0', 2.4, 6, 34, 70); slight(-3.1, CH - 0.2, 0.9, '#fff8f0', 1.8, 5, 30, 66); slight(1.5, CH - 0.2, 2.6, '#fff8f0', 1.2, 6, 34, 72);
     light(0, 2.7, -8.6, '#ffedd6', 1.4, 9); light(0, 2.2, -4.0, '#fff1de', 0.7, 5);
+    LOOKAPI = { app: app, pc: pc, BASE: BASE, CRS: CRS, GC: GC, GW: GW, GE: GE, GS: GS, ceilE: ceilE, GL: GL, pbr: pbr, flat: flat, canvasMat: canvasMat, BRASS: BRASS, dressing: [DW, DE, DS, DC, GD], liveLightBase: CRS.lights.filter(function (l) { return l.light && l.light.type === 'omni' && Math.abs(l.getLocalPosition().z + 8.6) < 0.01; })[0] };
     CUR = WING;
   }
 
@@ -568,21 +572,38 @@
 
   // ---------- Pick Your Studio (look-only prototype: 50 virtual looks, Wolves Den is the only street entrance) ----------
   function hexC(h, k) { var c = C(h); return new pc.Color(c.r * k, c.g * k, c.b * k); }
-  function applyStudio(id) {
-    if (!SREF || !STUDIOS) return; var st = null; STUDIOS.forEach(function (x) { if (x.id === id) st = x; }); if (!st) return; studioId = id;
-    var def = id === 'wolves-den-studio';
+  var REAL_LOOKS = { 'wolves-den-studio': 1, 'moon-studio': 1, 'grizzly-creek': 1 }, looksState = 0, studioInfo = '';
+  function ensureLooks(cb) {
+    if (window.__wdLooks) { window.__wdLooks.init(LOOKAPI); return cb(); }
+    if (looksState === 1) return; looksState = 1;
+    var sc = document.createElement('script'); sc.src = BASE + 'studios/looks.js'; sc.onload = function () { looksState = 2; window.__wdLooks.init(LOOKAPI); cb(); }; sc.onerror = function () { looksState = 0; studioInfo = 'Could not load this room. Coming soon.'; studioCard(); };
+    document.body.appendChild(sc);
+  }
+  function tint(st, def) {
     SREF.wall.diffuse = def ? SREF.wallC : hexC(st.wall, 1); SREF.wall.emissive = def ? SREF.wallE : hexC(st.wall, 0.3); SREF.wall.update();
-    SREF.floor.diffuse = def ? SREF.floorC : hexC(st.floor, 2.2); SREF.floor.emissive = def ? SREF.floorE : hexC(st.floor, 0.3); SREF.floor.update();
-    CRS.lights.forEach(function (l) { if (l.light) l.light.color = def ? C('#fff8f0') : hexC(st.accent, 1); });
+    var real = REAL_LOOKS[st.id]; var FT = { 'moon-studio': '#8c7a9c', 'grizzly-creek': '#b99a68' }[st.id]; SREF.floor.diffuse = def ? SREF.floorC : FT ? C(FT) : hexC(st.floor, 2.2); SREF.floor.emissive = def ? SREF.floorE : FT ? hexC(FT, 0.3) : hexC(st.floor, 0.3); SREF.floor.update();
+  }
+  function applyStudio(id) {
+    if (!SREF || !STUDIOS) return; var st = null; STUDIOS.forEach(function (x) { if (x.id === id) st = x; }); if (!st) return;
+    var def = id === 'wolves-den-studio';
+    function done() {
+      studioId = id; tint(st, def);
+      CRS.lights.forEach(function (l) { if (l.light && l.light.type === 'spot') l.light.color = def || REAL_LOOKS[id] ? C('#fff8f0') : hexC(st.accent, 1); });
+      var r = window.__wdLooks && window.__wdLooks.apply(REAL_LOOKS[id] ? id : 'wolves-den-studio', st);
+      if (!REAL_LOOKS[id] && window.__wdLooks) window.__wdLooks.apply('wolves-den-studio', st);
+      studioInfo = ''; window.__wdStudioStat = r; studioCard();
+    }
+    if (def && !window.__wdLooks) { studioId = id; tint(st, true); studioInfo = ''; return studioCard(); }
+    ensureLooks(done);
   }
   function studioCard() {
     function draw() {
       var cur = null; STUDIOS.forEach(function (x) { if (x.id === studioId) cur = x; });
       var h = '<div style="height:30px"></div><div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#c79a45">WOLVES DEN STUDIO &middot; CONTROL ROOM</div><div style="font-size:22px;font-weight:900;margin:6px 0">Pick Your Studio</div>' +
-        '<div style="font-size:13px;line-height:1.4;opacity:.85">50 virtual looks, one room. Tap one to change how this room looks without leaving. Prototype: the look only. Sound, gear and your mix stay exactly as they are.</div>' +
-        '<div style="margin:10px 0;padding:10px;border-radius:10px;background:#1a2033;font-size:14px"><b>' + cur.name + '</b><div style="opacity:.8;font-size:12px;margin-top:2px">' + cur.city + ' &middot; ' + cur.blurb + '</div></div>' +
+        '<div style="font-size:13px;line-height:1.4;opacity:.85">3 looks are full 3D rooms (Wolves Den, Moon Studio, Grizzly Creek). The other 47 only recolor the room and are coming soon. Switch without leaving. Sound, gear and your mix never change.</div>' +
+        '<div style="margin:10px 0;padding:10px;border-radius:10px;background:#1a2033;font-size:14px"><b>' + cur.name + '</b><div style="opacity:.8;font-size:12px;margin-top:2px">' + cur.city + ' &middot; ' + cur.blurb + (REAL_LOOKS[cur.id] ? '' : ' (look only, coming soon)') + '</div>' + (studioInfo ? '<div style="color:#ffd23f;font-size:12px">' + studioInfo + '</div>' : '') + '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:34vh;overflow:auto">';
-      STUDIOS.forEach(function (x) { var on = x.id === studioId; h += '<div data-pick="' + x.id + '" style="padding:8px 6px;border-radius:8px;font-size:12px;font-weight:700;text-align:left;border:2px solid ' + (on ? '#ffd23f' : 'transparent') + ';background:' + x.wall + ';color:#fff;text-shadow:0 1px 2px #000"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + x.accent + ';margin-right:5px"></span>' + x.name + '</div>'; });
+      STUDIOS.forEach(function (x) { var on = x.id === studioId, real = REAL_LOOKS[x.id]; h += '<div data-pick="' + x.id + '" style="padding:8px 6px;border-radius:8px;font-size:12px;font-weight:700;text-align:left;border:2px solid ' + (on ? '#ffd23f' : 'transparent') + ';background:' + x.wall + ';color:#fff;text-shadow:0 1px 2px #000"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + x.accent + ';margin-right:5px"></span>' + x.name + (real ? ' <span style="font-size:10px;color:#ffd23f">3D room</span>' : ' <span style="font-size:10px;opacity:.7">look only</span>') + '</div>'; });
       h += '</div><div data-x="1" style="margin-top:10px;text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>';
       card.innerHTML = h; card.style.display = 'block';
     }
@@ -592,7 +613,7 @@
     });
     card._redraw = draw;
   }
-  function exitStreet() { var P = v.P; P.x = P.back ? P.back.x : DOOR.x; P.z = P.back ? P.back.z : DOOR.z; P.room = null; P.goal = null; card.style.display = 'none'; }
+  function exitStreet() { var P = v.P; if (studioId !== 'wolves-den-studio' && STUDIOS) applyStudio('wolves-den-studio'); P.x = P.back ? P.back.x : DOOR.x; P.z = P.back ? P.back.z : DOOR.z; P.room = null; P.goal = null; card.style.display = 'none'; }
   function enterWing() { var P = v.P; if (!built) interiorBuild(); P.room = ROOM_OLD; P.x = RX - 20; P.z = RZ + 11; P.goal = null; v.Z.yaw = 0; v.Z.zoom = 0.8; }
 
   // ---------- per-frame ----------
