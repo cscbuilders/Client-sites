@@ -142,6 +142,7 @@ nav.scroll a:hover{color:var(--gold)}
   <h2>Register to race</h2>
   <p class="lead">Saturday, March 13, 2027 at Buffalo River Resort in Lobelville, Tennessee. Pick how you're coming, add the PT Challenge if you're up for it, and you're in. Every entry gets a race bib and a check-in QR code by email.</p>
   <div class="rgrid" id="rtypes" role="group" aria-label="Runner type"></div>
+  <div id="ebBox" hidden style="margin-top:18px;text-align:center"><a class="cta" id="ebGo" href="#register" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Get your ticket</a><p class="rmsg" style="margin-top:10px;color:inherit;opacity:.85">Secure checkout by Eventbrite. Fees and sales tax are added at checkout. No refunds, but you can transfer your ticket.</p></div>
   <form class="rform" id="rform" novalidate>
     <label class="full">Email<input id="rEmail" type="email" autocomplete="email" placeholder="you@email.com" required></label>
     <label>First name<input id="rFirst" autocomplete="given-name" required></label>
@@ -519,6 +520,16 @@ const DA=[22,50,100,250];let da=22;const dEl=document.getElementById('dAmts');
 const dd=()=>{dEl.innerHTML=DA.map(a=>`<button type="button" aria-pressed="${a===da}" data-da="${a}">$${a}</button>`).join('');const o=+document.getElementById('dOther').value;const amt=o>0?Math.round(o):da;document.getElementById('dGo').textContent='Donate $'+amt};
 dEl.addEventListener('click',e=>{const b=e.target.closest('[data-da]');if(b){da=+b.dataset.da;document.getElementById('dOther').value='';dd()}});document.getElementById('dOther').addEventListener('input',dd);dd();
 document.getElementById('dGo').addEventListener('click',()=>{const m=document.getElementById('dMsg');if(!okE(document.getElementById('dEmail').value.trim())){m.textContent='Enter a valid email first.';m.style.color='#b22234';return}m.style.color='';m.textContent='Donations open soon. Checkout is being set up, so nothing was charged yet.'});}
+/* Eventbrite: set id and url to open registration. Empty = "opens soon" form. */
+const EB={id:'2007692063006',url:'https://www.eventbrite.com/e/veteran-ventures-outdoors-llc-22-a-day-event-tickets-2007692063006'};
+if(EB.url){const a=document.getElementById('ebGo'),u=new URL(EB.url);u.searchParams.set('aff',new URLSearchParams(location.search).get('aff')||'website');a.href=u;
+ document.getElementById('ebBox').hidden=false;document.getElementById('rform').hidden=true;document.getElementById('rform').style.display='none';
+ /* tickets as listed on Eventbrite; early bird ends Feb 1, 2027 */
+ const early=Date.now()<Date.parse('2027-02-01T00:00:00-06:00'),T=early?[['Until Feb 1','Early Bird','$35','Run, walk or ruck. Event shirt included.'],['Until Feb 1','Team of 4 Early Bird','$160','One ticket for a team of four. Shirts included.'],['From Feb 1','General Admission','$45','$50 with an event shirt. $55 at the gate on race day.']]:[['With shirt','General Admission + shirt','$50','Run, walk or ruck. Event shirt included.'],['No shirt','General Admission','$45','Run, walk or ruck.'],['Race day','At the gate','$55','Pay when you arrive on March 13.']];
+ document.getElementById('rtypes').innerHTML=T.map(t=>`<div class="rcard" style="cursor:default"><span class="tg">${t[0]}</span><b>${t[1]}</b><div class="pr">${t[2]}</div><small>${t[3]}</small></div>`).join('');document.getElementById('rtypes').setAttribute('aria-label','Ticket types');
+ document.querySelector('#register .lead').textContent='Saturday, March 13, 2027 at Buffalo River Resort in Lobelville, Tennessee. Check-in opens at 8:30 AM and the race starts at 10:00 AM Central.';
+ document.querySelector('.top span').textContent='22 A Day 5K · registration is open · gear store coming soon';
+ if(EB.id){const w=document.createElement('script');w.src='https://www.eventbrite.com/static/widgets/eb_widgets.js';w.onload=()=>{try{window.EBWidgets.createWidget({widgetType:'checkout',eventId:EB.id,modal:true,modalTriggerElementId:'ebGo'});a.addEventListener('click',e=>e.preventDefault())}catch(_){}};document.head.appendChild(w)}}
 const CSHQ={gate:false,live:false,client:'veteran-ventures-outdoors',clientName:'Veteran Ventures Outdoors',endpoint:''};
 const gate=$('gate'),gk='cshq_joined_'+CSHQ.client;
 if(!CSHQ.gate&&!CSHQ.live)gate.hidden=true;
