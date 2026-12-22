@@ -580,8 +580,8 @@
     document.body.appendChild(sc);
   }
   function tint(st, def) {
-    SREF.wall.diffuse = def ? SREF.wallC : hexC(st.wall, 1); SREF.wall.emissive = def ? SREF.wallE : hexC(st.wall, 0.3); SREF.wall.update();
-    var real = REAL_LOOKS[st.id]; var FT = { 'moon-studio': '#8c7a9c', 'grizzly-creek': '#b99a68' }[st.id]; SREF.floor.diffuse = def ? SREF.floorC : FT ? C(FT) : hexC(st.floor, 2.2); SREF.floor.emissive = def ? SREF.floorE : FT ? hexC(FT, 0.3) : hexC(st.floor, 0.3); SREF.floor.update();
+    var WT = { 'moon-studio': '#3c3350', 'grizzly-creek': '#4a3826' }[st.id]; SREF.wall.diffuse = def ? SREF.wallC : WT ? C(WT) : hexC(st.wall, 1); SREF.wall.emissive = def ? SREF.wallE : WT ? hexC(WT, 0.25) : hexC(st.wall, 0.3); SREF.wall.update();
+    var real = REAL_LOOKS[st.id]; var FT = { 'moon-studio': '#8c7a9c', 'grizzly-creek': '#a8906a' }[st.id]; SREF.floor.diffuse = def ? SREF.floorC : FT ? C(FT) : hexC(st.floor, 2.2); SREF.floor.emissive = def ? SREF.floorE : FT ? hexC(FT, 0.3) : hexC(st.floor, 0.3); SREF.floor.update();
   }
   function applyStudio(id) {
     if (!SREF || !STUDIOS) return; var st = null; STUDIOS.forEach(function (x) { if (x.id === id) st = x; }); if (!st) return;
