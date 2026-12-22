@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Academy Google Ads · Inside report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-look="a"]{--bg:#0b0b0c;--card:#141316;--ink:#f3f3ee;--mute:#b9b4a6;--acc:#f5c518;--line:#2c2920;--on-acc:#0b0b0c;--bar:#f5c518;--empty:#2a2720;color-scheme:dark}
+[data-look="b"]{--bg:#f3f0e6;--card:#ffffff;--ink:#141316;--mute:#5d584c;--acc:#b8860b;--line:#ddd6c3;--on-acc:#ffffff;--bar:#b8860b;--empty:#e7e1d0;color-scheme:light}
+[data-look="c"]{--bg:#0a1020;--card:#111a30;--ink:#eef2fb;--mute:#9fb0cf;--acc:#5ec8ff;--line:#22304f;--on-acc:#0a1020;--bar:#5ec8ff;--empty:#1b2540;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.05}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:48px;width:auto;display:block;border-radius:6px}
+.brand span{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:20px;letter-spacing:.02em}
+.looks{display:flex;gap:8px;align-items:center}
+.looks small{color:var(--mute);margin-right:4px}
+.looks button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.looks button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.hero{padding:44px 0 24px;text-align:center}
+.kick{color:var(--acc);letter-spacing:.3em;font-size:13px;font-weight:700;text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,64px)}
+.hero p{color:var(--mute);max-width:640px;margin:14px auto 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-family:'Anton',Impact,sans-serif;font-size:42px;font-weight:400;color:var(--acc);line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+section{margin:36px 0}
+section h2{font-size:28px;margin-bottom:14px;text-align:center}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.camp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.camp h3{font-size:20px;margin-bottom:10px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--acc);color:var(--on-acc);margin-bottom:10px}
+.camp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.camp dt{color:var(--mute)}
+.camp dd{margin:0;font-weight:500}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:180px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars i{display:block;width:70%;max-width:56px;border-radius:8px 8px 0 0;background:var(--bar)}
+.bars i.zero{background:var(--empty);height:4px!important;border-radius:4px}
+.bars em{font-style:normal;font-weight:700;margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:8px;text-align:center;color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+.note{color:var(--mute);font-size:14px;text-align:center;margin-top:10px}
+.what{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.what ul{margin:0;padding-left:20px}
+.what li{margin:6px 0}
+.serp{background:#fff;color:#202124;border-radius:16px;padding:22px 24px;max-width:720px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.serp .q{border:1px solid #dfe1e5;border-radius:24px;padding:10px 18px;color:#202124;margin-bottom:18px;font-size:15px}
+.serp .sp{font-weight:700;font-size:13px;margin-bottom:4px}
+.serp .url{font-size:13px;color:#4d5156;margin-bottom:4px}
+.serp .hl{font-size:20px;color:#1a0dab;line-height:1.3;margin-bottom:4px}
+.serp .ds{font-size:14px;color:#4d5156;line-height:1.5}
+.cap{color:var(--mute);font-size:14px;text-align:center;margin-top:12px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lines .camp ul{margin:0;padding-left:18px}
+.lines .camp li{margin:4px 0}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.kwg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kwg .camp h3{font-size:18px}.kwg .chips{justify-content:flex-start}.kwg .chips span{font-size:14px;padding:6px 12px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500}
+@media (max-width:760px){.lines,.kwg{grid-template-columns:1fr}.serp .hl{font-size:18px}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.camps{grid-template-columns:1fr}.brand span{font-size:16px}th,td{padding:10px 8px;font-size:14px}}
+
+.warn{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:20px 24px;max-width:820px;margin:0 auto}
+.warn h3{font-size:22px;margin-bottom:8px;color:var(--acc)}
+.warn p{margin:6px 0}
+.stats5{grid-template-columns:repeat(5,1fr)}
+.stat small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.wide{overflow-x:auto}
+.wide table{min-width:640px}
+.kwg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kwg .camp h3{font-size:18px}
+.kt{border:0;border-radius:0;font-size:14px}
+.kt th,.kt td{padding:7px 6px}
+.flag{display:inline-block;background:var(--acc);color:var(--on-acc);border-radius:999px;padding:1px 8px;font-size:11px;margin-left:6px;vertical-align:middle}
+.checks{display:grid;gap:10px;max-width:880px;margin:0 auto}
+.chk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
+.chk .st{font-weight:700;border-radius:999px;padding:3px 10px;text-align:center;font-size:13px}
+.st.ok{background:var(--empty);color:var(--ink)}
+.st.risk{background:var(--acc);color:var(--on-acc)}
+.chk b{display:block}
+.chk span{color:var(--mute);font-size:14px}
+.todo{list-style:none;padding:0;margin:0 auto;max-width:880px;display:grid;gap:12px}
+.todo li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.todo li b{display:block;margin-bottom:4px}
+.todo code{background:var(--empty);border-radius:6px;padding:2px 8px;font-size:14px}
+@media (max-width:760px){.stats5{grid-template-columns:repeat(2,1fr)}.kwg{grid-template-columns:1fr}.chk{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-look="a">
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="logo.png" alt="Center Stage HQ"><span>Academy Ads · Inside report</span></div>
+    <div class="looks" role="group" aria-label="Color scheme">
+      <small>Look</small>
+      <button data-look="a" aria-pressed="true">A</button>
+      <button data-look="b" aria-pressed="false">B</button>
+      <button data-look="c" aria-pressed="false">C</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kick">For the Center Stage HQ team · not for the client</p>
+    <h1>The ads are barely serving</h1>
+    <p>Both campaigns are on and approved, but Google showed them only twice in the last 30 days and none of the $329 a day Ad Grant has been used. The main reason looks fixable: the app campaign is set to chase sign-ups, and the website can't report sign-ups yet.</p>
+  </div>
+
+  <div class="stats stats5">
+    <div class="stat"><b>$0</b><span>Ad Grant used</span><small>of $329 a day</small></div>
+    <div class="stat"><b>2</b><span>Showings</span><small>all on Dec 18</small></div>
+    <div class="stat"><b>0</b><span>Clicks</span><small>last 30 days</small></div>
+    <div class="stat"><b>0%</b><span>Click rate</span><small>Google wants 5% a month</small></div>
+    <div class="stat"><b>0</b><span>Sign-ups tracked</span><small>no Google tag yet</small></div>
+  </div>
+
+  <section>
+    <div class="warn">
+      <h3>Why it's stuck, and why the fix works</h3>
+      <p>The Center Stage HQ App campaign uses "Maximize conversions". That setting tells Google to bid only where it expects a sign-up. Google emailed on Dec 17 that it found no Google tag on centerstagebuildacademy.org, so it has never seen a single sign-up and has nothing to aim at. That's why the campaign reads "Limited" and hardly enters any searches.</p>
+      <p>Adding the Google tag with a sign-up conversion gives Google the signal it's missing. Ad Grants also requires that a campaign on this kind of bidding reports at least 1 conversion a month, so the tag protects the grant too. Until sign-ups record, switching this campaign to "Maximize clicks" lets it start showing right away.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Campaigns</h2>
+    <div class="wide"><table>
+      <thead><tr><th>Campaign</th><th>Status</th><th>Google says</th><th>Bidding</th><th>Daily budget</th><th>Groups · ads · searches</th><th>Shown</th></tr></thead>
+      <tbody>
+        <tr><td>Center Stage HQ App</td><td>On</td><td>Limited · learning</td><td>Maximize conversions</td><td>$329</td><td>3 · 3 · 28</td><td>2</td></tr>
+        <tr><td>Youth App &amp; Arts Tech Class</td><td>On</td><td>Learning</td><td>Maximize clicks</td><td>$329</td><td>2 · 4 · 16</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The Youth campaign is already on Maximize clicks and still hasn't shown, so it's likely still in its first days of learning. Worth checking again by Dec 29.</p>
+  </section>
+
+  <section>
+    <h2>Day by day</h2>
+    <div class="wide"><table>
+      <thead><tr><th>Day</th><th>App: shown</th><th>App: clicks</th><th>Youth: shown</th><th>Youth: clicks</th><th>Sign-ups</th><th>Grant used</th></tr></thead>
+      <tbody><tr><td>Tue, Dec 16</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr><tr><td>Wed, Dec 17</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr><tr><td>Thu, Dec 18</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr><tr><td>Fri, Dec 19</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr><tr><td>Sat, Dec 20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr><tr><td>Sun, Dec 21</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr><tr><td>Mon, Dec 22*</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>$0</td></tr></tbody>
+    </table></div>
+    <p class="note">*Today so far. Nothing else showed from Nov 24 to Dec 15. The 2 showings came from the exact search "set list app for bands".</p>
+  </section>
+
+  <section>
+    <h2>Ad Grants rules check</h2>
+    <div class="checks">
+      <div class="chk"><div class="st risk">At risk</div><div><b>Conversion tracking</b><span>Smart bidding accounts must report at least 1 conversion a month. No Google tag is on the site yet, so this one fails first.</span></div></div>
+      <div class="chk"><div class="st risk">Watch</div><div><b>5% click rate each month</b><span>0% on 2 showings is too little to judge, but two months in a row under 5% can shut the grant off. More showings on tight searches is how it gets there.</span></div></div>
+      <div class="chk"><div class="st ok">Pass</div><div><b>No one-word searches</b><span>Every search is 2 words or more. I skipped "music app" because Google pauses searches that broad.</span></div></div>
+      <div class="chk"><div class="st ok">Pass</div><div><b>No low quality scores</b><span>All 44 searches show as not rated yet, which Google doesn't count against the account. Scores of 1 or 2 would have to be paused.</span></div></div>
+      <div class="chk"><div class="st ok">Pass</div><div><b>2 or more ad groups per campaign</b><span>The app campaign has 3 and the youth campaign has 2.</span></div></div>
+      <div class="chk"><div class="st risk">Not checked</div><div><b>2 or more sitelinks per campaign</b><span>Google requires them. I couldn't read sitelinks from here, so they need a look in Google Ads.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every search, by ad group</h2>
+    <p class="cap" style="margin:0 0 16px">44 searches (40 different ones). All are on. Exact means only that search; phrase means searches that contain it.</p>
+    <div class="kwg">
+<div class="camp"><span class="pill">Center Stage HQ App</span><h3>Set Lists and Band Tools · 10</h3><table class="kt"><thead><tr><th>Search</th><th>Match</th><th>Shown</th></tr></thead><tbody><tr><td>set list app for bands</td><td>Exact</td><td>2</td></tr><tr><td>setlist app for musicians</td><td>Phrase</td><td>0</td></tr><tr><td>set list app for bands</td><td>Phrase</td><td>0</td></tr><tr><td>set list app iphone</td><td>Phrase</td><td>0</td></tr><tr><td>band set list app</td><td>Phrase</td><td>0</td></tr><tr><td>share set list with band</td><td>Phrase</td><td>0</td></tr><tr><td>live show cues for bands</td><td>Phrase</td><td>0</td></tr><tr><td>band gig organizer app</td><td>Phrase</td><td>0</td></tr><tr><td>set list organizer app</td><td>Phrase</td><td>0</td></tr><tr><td>music app for bands <b class="flag">Duplicate</b></td><td>Phrase</td><td>0</td></tr></tbody></table></div>
+<div class="camp"><span class="pill">Center Stage HQ App</span><h3>Free App for Independent Musicians · 10</h3><table class="kt"><thead><tr><th>Search</th><th>Match</th><th>Shown</th></tr></thead><tbody><tr><td>free app for musicians</td><td>Exact</td><td>0</td></tr><tr><td>app for independent artists</td><td>Phrase</td><td>0</td></tr><tr><td>free app for musicians</td><td>Phrase</td><td>0</td></tr><tr><td>free musician app iphone</td><td>Phrase</td><td>0</td></tr><tr><td>free app for bands</td><td>Phrase</td><td>0</td></tr><tr><td>music app for bands <b class="flag">Duplicate</b></td><td>Phrase</td><td>0</td></tr><tr><td>band management app free</td><td>Phrase</td><td>0</td></tr><tr><td>app for independent musicians</td><td>Phrase</td><td>0</td></tr><tr><td>musician tools app free</td><td>Phrase</td><td>0</td></tr><tr><td>free music app for artists</td><td>Phrase</td><td>0</td></tr></tbody></table></div>
+<div class="camp"><span class="pill">Center Stage HQ App</span><h3>Artist Profile and EPK · 8</h3><table class="kt"><thead><tr><th>Search</th><th>Match</th><th>Shown</th></tr></thead><tbody><tr><td>epk for musicians</td><td>Exact</td><td>0</td></tr><tr><td>free epk builder</td><td>Phrase</td><td>0</td></tr><tr><td>epk for musicians</td><td>Phrase</td><td>0</td></tr><tr><td>electronic press kit for musicians</td><td>Phrase</td><td>0</td></tr><tr><td>musician press kit app</td><td>Phrase</td><td>0</td></tr><tr><td>artist profile for musicians</td><td>Phrase</td><td>0</td></tr><tr><td>band press kit online</td><td>Phrase</td><td>0</td></tr><tr><td>music artist profile page</td><td>Phrase</td><td>0</td></tr></tbody></table></div>
+<div class="camp"><span class="pill">Youth App &amp; Arts Tech Class</span><h3>App Building Class · 8</h3><table class="kt"><thead><tr><th>Search</th><th>Match</th><th>Shown</th></tr></thead><tbody><tr><td>learn to build an app</td><td>Phrase</td><td>0</td></tr><tr><td>app development class for students</td><td>Phrase</td><td>0</td></tr><tr><td>app building class for teens</td><td>Phrase</td><td>0</td></tr><tr><td>youth coding program nashville</td><td>Phrase</td><td>0</td></tr><tr><td>teen tech program nashville</td><td>Phrase</td><td>0</td></tr><tr><td>free coding class for teens</td><td>Phrase</td><td>0</td></tr><tr><td>youth tech nonprofit nashville</td><td>Phrase</td><td>0</td></tr><tr><td>after school tech program nashville</td><td>Phrase</td><td>0</td></tr></tbody></table></div>
+<div class="camp"><span class="pill">Youth App &amp; Arts Tech Class</span><h3>Music &amp; Arts Tech · 8</h3><table class="kt"><thead><tr><th>Search</th><th>Match</th><th>Shown</th></tr></thead><tbody><tr><td>music program for youth nashville</td><td>Phrase</td><td>0</td></tr><tr><td>youth music nonprofit nashville</td><td>Phrase</td><td>0</td></tr><tr><td>arts and technology program for teens</td><td>Phrase</td><td>0</td></tr><tr><td>music and tech class for teens</td><td>Phrase</td><td>0</td></tr><tr><td>after school music program nashville</td><td>Phrase</td><td>0</td></tr><tr><td>music mentorship for youth</td><td>Phrase</td><td>0</td></tr><tr><td>creative tech class for teens</td><td>Phrase</td><td>0</td></tr><tr><td>studio access for youth</td><td>Phrase</td><td>0</td></tr></tbody></table></div>
+    </div>
+    <p class="note">"music app for bands" sits in two app groups, so they compete with each other for the same search. Keeping it only in Free App for Independent Musicians is cleaner.</p>
+  </section>
+
+  <section>
+    <h2>What to do next</h2>
+    <ul class="todo">
+      <li><b>🔴 🌐 1. Put the Google tag and a sign-up conversion on centerstagebuildacademy.org.</b>This gives Google the sign-ups it needs to aim the app campaign and keeps the grant's tracking rule met. Reply: <code>Add the Google tag</code></li>
+      <li><b>🟠 🎯 2. Switch the app campaign to Maximize clicks for now.</b>The campaign can start showing today instead of waiting on sign-up data. Switch it back once sign-ups record. Reply: <code>Switch to clicks</code></li>
+      <li><b>🟢 🔑 3. Remove the duplicate "music app for bands".</b>Keep it in Free App for Independent Musicians so the two groups stop competing. Reply: <code>Remove the duplicate</code></li>
+      <li><b>🔵 🔗 4. Check each campaign has 2 sitelinks.</b>Google requires it for Ad Grants, and sitelinks also lift click rate. Reply: <code>Check sitelinks</code></li>
+    </ul>
+  </section>
+</main>
+
+<footer>Updated Dec 22, 2026 · Google Ads account 652-406-7548 · Last 30 days · Inside report for the Center Stage HQ team</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.looks button');
+  function set(l){document.body.setAttribute('data-look',l);btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.look===l?'true':'false')});try{localStorage.setItem('academyAdsInsideLook',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.look)})});
+  try{var s=localStorage.getItem('academyAdsInsideLook');if(s)set(s)}catch(e){}
+})();
+</script>
+</body>
+</html>

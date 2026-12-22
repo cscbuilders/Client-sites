@@ -69,8 +69,9 @@ tr:last-child td{border-bottom:0}
 .lines .camp ul{margin:0;padding-left:18px}
 .lines .camp li{margin:4px 0}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.kwg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kwg .camp h3{font-size:18px}.kwg .chips{justify-content:flex-start}.kwg .chips span{font-size:14px;padding:6px 12px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500}
-@media (max-width:760px){.lines{grid-template-columns:1fr}.serp .hl{font-size:18px}}
+@media (max-width:760px){.lines,.kwg{grid-template-columns:1fr}.serp .hl{font-size:18px}}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.camps{grid-template-columns:1fr}.brand span{font-size:16px}th,td{padding:10px 8px;font-size:14px}}
 </style>
@@ -92,18 +93,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
   <div class="hero">
     <p class="kick">Google Search ads · Daily report</p>
     <h1>Your ads are live on Google</h1>
-    <p>Your ad is approved and showing to musicians who search Google for a set list app. Google is in its learning period right now, testing which searches to show it on, so showings are just starting.</p>
+    <p>Two campaigns with 7 ads are set up on Google Search: one for the Center Stage HQ app for musicians, one for the Academy's youth app and arts tech class. The first showings came in on Dec 18. Google is in its learning period right now, testing which searches to show the ads on, so showings are just starting.</p>
   </div>
 
   <div class="stats">
     <div class="stat"><b>2</b><span>Campaigns live</span></div>
-    <div class="stat"><b>14</b><span>Ad lines approved</span></div>
+    <div class="stat"><b>7</b><span>Ads running</span></div>
     <div class="stat"><b>2</b><span>Times the ad showed</span></div>
     <div class="stat"><b>0</b><span>Clicks so far</span></div>
   </div>
 
   <section>
-    <h2>Your ad on Google</h2>
+    <h2>One of your ads on Google</h2>
     <div class="serp" aria-label="Preview of the ad in Google search">
       <div class="q">set list app for bands</div>
       <div class="sp">Sponsored</div>
@@ -115,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
   </section>
 
   <section>
-    <h2>Everything in the ad</h2>
+    <h2>Everything in the set list ad</h2>
     <div class="lines">
       <div class="camp">
         <span class="pill">10 headlines · all approved</span>
@@ -148,9 +149,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
   </section>
 
   <section>
-    <h2>Searches the ad is set to show on</h2>
-    <div class="chips"><span>set list app for bands</span><span>setlist app for musicians</span><span>music app for bands</span></div>
-    <p class="cap">Close matches to these searches can show the ad too.</p>
+    <h2>Searches the ads are set to show on</h2>
+    <p class="cap" style="margin:0 0 16px">40 searches in 5 groups. Close matches to these searches can show the ads too.</p>
+    <div class="kwg">
+      <div class="camp"><span class="pill">Center Stage HQ App</span><h3>Set Lists and Band Tools</h3><div class="chips"><span>set list app for bands</span><span>setlist app for musicians</span><span>set list app iphone</span><span>band set list app</span><span>share set list with band</span><span>live show cues for bands</span><span>band gig organizer app</span><span>set list organizer app</span><span>music app for bands</span></div></div>
+      <div class="camp"><span class="pill">Center Stage HQ App</span><h3>Free App for Independent Musicians</h3><div class="chips"><span>free app for musicians</span><span>app for independent artists</span><span>free musician app iphone</span><span>free app for bands</span><span>music app for bands</span><span>band management app free</span><span>app for independent musicians</span><span>musician tools app free</span><span>free music app for artists</span></div></div>
+      <div class="camp"><span class="pill">Center Stage HQ App</span><h3>Artist Profile and EPK</h3><div class="chips"><span>epk for musicians</span><span>free epk builder</span><span>electronic press kit for musicians</span><span>musician press kit app</span><span>artist profile for musicians</span><span>band press kit online</span><span>music artist profile page</span></div></div>
+      <div class="camp"><span class="pill">Youth App &amp; Arts Tech Class</span><h3>App Building Class</h3><div class="chips"><span>learn to build an app</span><span>app development class for students</span><span>app building class for teens</span><span>youth coding program nashville</span><span>teen tech program nashville</span><span>free coding class for teens</span><span>youth tech nonprofit nashville</span><span>after school tech program nashville</span></div></div>
+      <div class="camp"><span class="pill">Youth App &amp; Arts Tech Class</span><h3>Music &amp; Arts Tech</h3><div class="chips"><span>music program for youth nashville</span><span>youth music nonprofit nashville</span><span>arts and technology program for teens</span><span>music and tech class for teens</span><span>after school music program nashville</span><span>music mentorship for youth</span><span>creative tech class for teens</span><span>studio access for youth</span></div></div>
+    </div>
   </section>
 
   <section>
@@ -161,8 +168,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
         <h3>Center Stage HQ App</h3>
         <dl>
           <dt>Shows on</dt><dd>Google Search</dd>
-          <dt>Ad group</dt><dd>Set Lists and Band Tools</dd>
-          <dt>Ad</dt><dd>Approved</dd>
+          <dt>Ad groups</dt><dd>Set Lists and Band Tools, Free App for Independent Musicians, Artist Profile and EPK</dd>
+          <dt>Ads</dt><dd>3</dd>
+          <dt>Searches</dt><dd>28</dd>
           <dt>Shown so far</dt><dd>2 times</dd>
         </dl>
       </div>
@@ -171,7 +179,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
         <h3>Youth App &amp; Arts Tech Class</h3>
         <dl>
           <dt>Shows on</dt><dd>Google Search</dd>
-          <dt>Status</dt><dd>Learning</dd>
+          <dt>Ad groups</dt><dd>App Building Class, Music &amp; Arts Tech</dd>
+          <dt>Ads</dt><dd>4</dd>
+          <dt>Searches</dt><dd>16</dd>
           <dt>Shown so far</dt><dd>Not yet</dd>
         </dl>
       </div>
@@ -215,7 +225,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
     <h2>What it's doing for you</h2>
     <div class="what">
       <ul>
-        <li>Your ad is approved and in Google's lineup for musicians searching for a set list app, the exact people the app is built for.</li>
+        <li>The ads are in Google's lineup for musicians looking for band tools and for families looking for youth tech and music programs in Nashville, the exact people the Academy serves.</li>
         <li>Every showing puts the Academy's name and the app in front of a band at the moment they're looking for this kind of tool.</li>
         <li>Google is still learning which searches work best, so showings and clicks usually grow once that period ends.</li>
         <li>Next, the Google tag goes on the Academy's website so this report can count sign-ups from the ad.</li>
