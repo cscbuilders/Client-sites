@@ -58,6 +58,19 @@ tr:last-child td{border-bottom:0}
 .what{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
 .what ul{margin:0;padding-left:20px}
 .what li{margin:6px 0}
+.serp{background:#fff;color:#202124;border-radius:16px;padding:22px 24px;max-width:720px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.serp .q{border:1px solid #dfe1e5;border-radius:24px;padding:10px 18px;color:#202124;margin-bottom:18px;font-size:15px}
+.serp .sp{font-weight:700;font-size:13px;margin-bottom:4px}
+.serp .url{font-size:13px;color:#4d5156;margin-bottom:4px}
+.serp .hl{font-size:20px;color:#1a0dab;line-height:1.3;margin-bottom:4px}
+.serp .ds{font-size:14px;color:#4d5156;line-height:1.5}
+.cap{color:var(--mute);font-size:14px;text-align:center;margin-top:12px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lines .camp ul{margin:0;padding-left:18px}
+.lines .camp li{margin:4px 0}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500}
+@media (max-width:760px){.lines{grid-template-columns:1fr}.serp .hl{font-size:18px}}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.camps{grid-template-columns:1fr}.brand span{font-size:16px}th,td{padding:10px 8px;font-size:14px}}
 </style>
@@ -77,38 +90,89 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 
 <main class="wrap">
   <div class="hero">
-    <p class="kick">Google Ad Grants · Daily report</p>
-    <h1>Your ads are live and warming up</h1>
-    <p>Both campaigns are set up and the ad is approved by Google. They're in Google's learning period, so only a handful of searches have shown the ad so far.</p>
+    <p class="kick">Google Search ads · Daily report</p>
+    <h1>Your ads are live on Google</h1>
+    <p>Your ad is approved and showing to musicians who search Google for a set list app. Google is in its learning period right now, testing which searches to show it on, so showings are just starting.</p>
   </div>
 
   <div class="stats">
-    <div class="stat"><b>2</b><span>Campaigns on</span></div>
+    <div class="stat"><b>2</b><span>Campaigns live</span></div>
+    <div class="stat"><b>14</b><span>Ad lines approved</span></div>
     <div class="stat"><b>2</b><span>Times the ad showed</span></div>
-    <div class="stat"><b>0</b><span>Clicks</span></div>
-    <div class="stat"><b>$0</b><span>Cost to the Academy</span></div>
+    <div class="stat"><b>0</b><span>Clicks so far</span></div>
   </div>
+
+  <section>
+    <h2>Your ad on Google</h2>
+    <div class="serp" aria-label="Preview of the ad in Google search">
+      <div class="q">set list app for bands</div>
+      <div class="sp">Sponsored</div>
+      <div class="url">centerstagebuildacademy.org › Center-Stage-HQ › Set-Lists</div>
+      <div class="hl">Set Lists for Bands | Share Set Lists by Link or QR | Made by a Nashville Nonprofit</div>
+      <div class="ds">Keep a master set list, share sets with your band, and send stage cues to every phone. Build a Rockstar EPK with your music, videos and photos, plus a QR code fans can scan.</div>
+    </div>
+    <p class="cap">One example of how the ad can look. Google mixes the approved headlines and descriptions below to find the best version for each search.</p>
+  </section>
+
+  <section>
+    <h2>Everything in the ad</h2>
+    <div class="lines">
+      <div class="camp">
+        <span class="pill">10 headlines · all approved</span>
+        <ul>
+          <li>Set Lists for Bands</li>
+          <li>Share Set Lists by Link or QR</li>
+          <li>Keep Your Master Set List</li>
+          <li>Run the Show From the Stage</li>
+          <li>Join the Band, Share the Gig</li>
+          <li>Free App for Musicians</li>
+          <li>Center Stage HQ on iPhone</li>
+          <li>Download Free on the App Store</li>
+          <li>Free Home Base for Bands</li>
+          <li>Made by a Nashville Nonprofit</li>
+        </ul>
+      </div>
+      <div class="camp">
+        <span class="pill">4 descriptions · all approved</span>
+        <ul>
+          <li>Keep a master set list, share sets with your band, and send stage cues to every phone.</li>
+          <li>Free app for independent musicians and bands. Set lists, EPKs and band tools in one place.</li>
+          <li>Build a Rockstar EPK with your music, videos and photos, plus a QR code fans can scan.</li>
+          <li>Funded by Center Stage Build Academy, a Nashville nonprofit for youth music mentorship.</li>
+        </ul>
+        <dl style="margin-top:14px">
+          <dt>Sends people to</dt><dd>centerstagebuildacademy.org/apps</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Searches it's showing on</h2>
+    <div class="chips"><span>set list app for bands</span><span>setlist app for musicians</span></div>
+    <p class="cap">Google adds similar searches as it learns which ones bring the right people.</p>
+  </section>
 
   <section>
     <h2>Campaigns</h2>
     <div class="camps">
       <div class="camp">
-        <span class="pill">On · Limited while learning</span>
+        <span class="pill">Live · Learning</span>
         <h3>Center Stage HQ App</h3>
         <dl>
-          <dt>Type</dt><dd>Google Search ads</dd>
-          <dt>Daily budget</dt><dd>$329 (Google Ad Grant)</dd>
+          <dt>Shows on</dt><dd>Google Search</dd>
+          <dt>Ad group</dt><dd>Set Lists and Band Tools</dd>
           <dt>Ad</dt><dd>Approved</dd>
-          <dt>Sends people to</dt><dd>centerstagebuildacademy.org/apps</dd>
+          <dt>Shown so far</dt><dd>2 times</dd>
         </dl>
       </div>
       <div class="camp">
-        <span class="pill">On · Learning</span>
+        <span class="pill">Live · Learning</span>
         <h3>Youth App &amp; Arts Tech Class</h3>
         <dl>
-          <dt>Type</dt><dd>Google Search ads</dd>
-          <dt>Daily budget</dt><dd>$329 (Google Ad Grant)</dd>
-          <dt>Status</dt><dd>Learning, no showings yet</dd>
+          <dt>Shows on</dt><dd>Google Search</dd>
+          <dt>Status</dt><dd>Learning</dd>
+          <dt>Shown so far</dt><dd>Not yet</dd>
         </dl>
       </div>
     </div>
@@ -133,27 +197,28 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
   <section>
     <h2>Day by day</h2>
     <table>
-      <thead><tr><th>Day</th><th>Showed</th><th>Clicks</th><th>Cost</th><th>Sign-ups</th></tr></thead>
+      <thead><tr><th>Day</th><th>Showed</th><th>Clicks</th><th>Sign-ups</th></tr></thead>
       <tbody>
-        <tr><td>Tue, Dec 16</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
-        <tr><td>Wed, Dec 17</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
-        <tr><td>Thu, Dec 18</td><td>2</td><td>0</td><td>$0</td><td>0</td></tr>
-        <tr><td>Fri, Dec 19</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
-        <tr><td>Sat, Dec 20</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
-        <tr><td>Sun, Dec 21</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
-        <tr><td>Mon, Dec 22*</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Tue, Dec 16</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Wed, Dec 17</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Thu, Dec 18</td><td>2</td><td>0</td><td>0</td></tr>
+        <tr><td>Fri, Dec 19</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Sat, Dec 20</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Sun, Dec 21</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Mon, Dec 22*</td><td>0</td><td>0</td><td>0</td></tr>
       </tbody>
     </table>
     <p class="note">*Today so far. Google's numbers can take a few hours to come in.</p>
   </section>
 
   <section>
-    <h2>What this means</h2>
+    <h2>What it's doing for you</h2>
     <div class="what">
       <ul>
-        <li>Google gives the Academy up to $329 a day in free search ads through its nonprofit Ad Grant, so these ads cost the Academy nothing.</li>
-        <li>New campaigns start in a learning period, where Google tests which searches to show the ad on. Showings usually pick up once it finishes.</li>
-        <li>Sign-up tracking needs the Google tag on the Academy's website. Once it's added, this report will show sign-ups too.</li>
+        <li>Your ad is approved and in Google's lineup for musicians searching for a set list app, the exact people the app is built for.</li>
+        <li>Every showing puts the Academy's name and the app in front of a band at the moment they're looking for this kind of tool.</li>
+        <li>Google is still learning which searches work best, so showings and clicks usually grow once that period ends.</li>
+        <li>Next, the Google tag goes on the Academy's website so this report can count sign-ups from the ad.</li>
       </ul>
     </div>
   </section>
