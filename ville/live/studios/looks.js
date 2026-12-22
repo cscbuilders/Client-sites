@@ -109,10 +109,14 @@
       sofa(L.G, -4.1, 0.9, 90, velvet, woodD);
       E('cylinder', wood, -2.9, 0.38, 0.9, 0.8, 0.04, 0.8, null, L.G); E('cylinder', brass, -2.9, 0.18, 0.9, 0.08, 0.36, 0.08, null, L.G);
       floorLamp(L.G, -4.3, -0.5, stem, shade, '#ffb45a', 1.5); floorLamp(L.G, -4.3, 2.4, stem, shade, '#ffb45a', 1.3); floorLamp(L.G, 4.2, 4.2, stem, shade, '#ffb45a', 1.2);
-      // live room: dark amber (walls tinted, warm light), curtain of amber light bars
-      var amber = A.flat('#000', { em: '#ff9a3a', ei: 1.1 });
-      [-3, -1, 1, 3].forEach(function (x) { E('box', amber, x, 2.6, -12.9, 0.5, 0.06, 0.05, null, L.LV); });
-      L.live = lamp(L.LV, 0, 2.6, -8.6, '#ff9a3a', 1.7, 9);
+      // live room (own layout): dark amber fabric walls, riser with a rug, gobo screens, a keyboard rig, pendant lamps
+      var amber = A.flat('#000', { em: '#ff9a3a', ei: 1.3 }), afab = A.pbr('fabric', 3, 1.2, '#7a4a22', { gloss: 0.05, bump: 1.2, fill: 0.45 }), blk = A.flat('#17141a', { gloss: 0.5, fill: 0.3 });
+      E('box', afab, -4.45, 1.6, -9.0, 0.1, 3.0, 8.2, null, L.LV); E('box', afab, 4.45, 1.6, -9.0, 0.1, 3.0, 8.2, null, L.LV); E('box', afab, 0, 1.6, -13.0, 8.8, 3.0, 0.1, null, L.LV);
+      E('box', woodD, 0, 0.08, -10.6, 3.6, 0.16, 2.4, null, L.LV); E('cylinder', rugM, 0, 0.18, -10.6, 2.6, 0.02, 2.6, null, L.LV);
+      E('box', blk, -3.0, 0.45, -9.0, 1.3, 0.9, 0.6, null, L.LV); E('box', A.flat('#e9e2d0', { gloss: 0.5, fill: 0.5 }), -3.0, 0.93, -8.8, 1.2, 0.04, 0.3, null, L.LV);
+      [[-1.6, -7.2, 10], [2.2, -7.6, -12], [3.6, -9.4, -80]].forEach(function (g) { E('box', fabD, g[0], 0.9, g[1], 1.3, 1.8, 0.12, [0, g[2], 0], L.LV); E('box', woodD, g[0], 0.05, g[1], 1.4, 0.1, 0.3, [0, g[2], 0], L.LV); });
+      [-2.5, 0, 2.5].forEach(function (x) { E('cylinder', brass, x, 2.9, -9.2, 0.03, 0.4, 0.03, null, L.LV); E('cylinder', amber, x, 2.6, -9.2, 0.5, 0.22, 0.5, null, L.LV); });
+      L.live = lamp(L.LV, 0, 2.5, -8.6, '#ff9a3a', 1.9, 9);
       lamp(L.G, 0, 2.5, 0.5, '#f1d6ff', 1.6, 8); lamp(L.G, 0, 2.3, 3.2, '#ffd9a8', 1.3, 7); lamp(L.G, -2.5, 2.3, -1.5, '#e6d0ff', 1.0, 6);
       L.fill = '#b89ad8';
     },
@@ -179,11 +183,11 @@
       if (A.liveLightBase) { A.liveLightBase.light.color = col('#ffedd6'); A.liveLightBase.enabled = true; }
       if (def) return { ok: true, entities: 0, lights: 0 };
       cur = { n: 0, lights: [], root: [] };
-      var L = { W: G('lkW', A.GW), E: G('lkE', A.GE), S: G('lkS', A.GS), C: G('lkC', A.ceilE), G: G('lkG', A.GC), LV: G('lkLive', A.GL) };
+      var L = { W: G('lkW', A.GW), E: G('lkE', A.GE), S: G('lkS', A.GS), C: G('lkC', A.ceilE), G: G('lkG', A.GC), LV: G('lkLive', id === 'moon-studio' ? A.GC : A.GL) };
       cur.root = [L.W, L.E, L.S, L.C, L.G, L.LV];
       LOOKS[id](st, L);
       if (id === 'grizzly-creek') { A.GL.enabled = false; if (A.liveLightBase) A.liveLightBase.enabled = false; }
-      else { A.GL.enabled = true; if (L.live && A.liveLightBase) A.liveLightBase.enabled = false; }
+      else { A.GL.enabled = id !== 'moon-studio'; if (L.live && A.liveLightBase) A.liveLightBase.enabled = false; }
       return { ok: true, entities: cur.n, lights: cur.lights.length };
     }
   };
