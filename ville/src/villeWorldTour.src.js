@@ -5,7 +5,7 @@
   if (!/[?&]studios=1(&|$)/.test(location.search)) return;
   var app = pc.app || pc.AppBase.getApplication(), v, world, cam, meE, ready = false, tm = 0;
   var BASE = (window.__VL || 'https://raw.githubusercontent.com/cscbuilders/client-sites/ville/ville/live/') + 'studios/';
-  var KX = 42.5, KZ = 12.4, RX = 1600, RZ = -2400, list = null, rm = null, cur = null, inside = false, busy = false, keep = null, rc = null, ROOM = null, lx = 0, lz = 0, globe, seen = {}, suns = [];
+  var KX = 42.5, KZ = 12.4, RX = 1600, RZ = -2400, list = null, rm = null, cur = null, inside = false, busy = false, keep = null, rc = null, ROOM = null, lx = 0, lz = 0, lit = 0, globe, seen = {}, suns = [];
   try { (localStorage.getItem('ville36') || '').split(',').forEach(function (k) { if (k) seen[k] = 1; }); } catch (e) { }
   var ui = document.createElement('div'); ui.style.cssText = 'position:fixed;inset:0;pointer-events:none;font-family:-apple-system,Arial,sans-serif;z-index:12;user-select:none;-webkit-user-select:none'; document.body.appendChild(ui);
   function el(css, html, fn) { var d = document.createElement('div'); d.style.cssText = css; d.innerHTML = html || ''; if (fn) d.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); fn(e); }); ui.appendChild(d); return d; }
@@ -42,14 +42,15 @@
         if (rm) { rm.destroy(); rm = null; }
         var s = list[i], P = v.P, Z = v.Z, c = cam.camera, sc = app.scene;
         rm = window.VilleRoom.build(app, s, { views: BASE + 'views/' }); rm.root.setLocalPosition(RX, 0, RZ); app.root.addChild(rm.root); app.batcher.generate([rm.batch]); cur = i;
+        var mine = rm; mine.wear(BASE + 'bake/').then(function (e) { if (e && rm === mine && inside) { lit = e; } }).catch(function () { });
         if (!inside) {
           keep = { x: P.x, z: P.z, yaw: Math.PI, pitch: Z.pitch, me: meE ? meE.enabled : true, amb: sc.ambientLight.clone(), sky: sc.skyboxIntensity, exp: sc.exposure };
           suns = app.root.findComponents('light').filter(function (l) { return l.type === 'directional' && l.enabled; });
           P.back = { x: P.x, z: P.z }; ROOM = { x: RX, z: RZ, w: 14, d: 14, n: 'Studio World Tour' };
           if (!rc) { rc = new pc.Entity('VilleTourCam'); rc.addComponent('camera', { clearColor: new pc.Color(0, 0, 0), nearClip: 0.05, farClip: 60, fov: 72, layers: [sc.layers.getLayerByName('World').id] }); rc.camera.gammaCorrection = pc.GAMMA_SRGB; rc.camera.toneMapping = pc.TONEMAP_ACES; app.root.addChild(rc); }
-          rc.enabled = true; c.enabled = false; av(true); inside = true;
+          rc.enabled = true; rc.camera.toneMapping = pc.TONEMAP_ACES; c.enabled = false; av(true); inside = true;
         }
-        suns.forEach(function (l) { l.enabled = false; }); sc.skyboxIntensity = 0; sc.exposure = 1; sc.ambientLight = s.light ? new pc.Color(0.36, 0.35, 0.34) : new pc.Color(0.4, 0.37, 0.35);
+        suns.forEach(function (l) { l.enabled = false; }); lit = 0; sc.skyboxIntensity = 0; sc.exposure = 1; sc.ambientLight = s.light ? new pc.Color(0.36, 0.35, 0.34) : new pc.Color(0.4, 0.37, 0.35);
         P.room = ROOM; P.x = RX; P.z = RZ + 3.4; P.goal = null; lx = P.x; lz = P.z; Z.yaw = 0; Z.pitch = 0.3;
         seen[s.id] = 1; try { localStorage.setItem('ville36', Object.keys(seen).join(',')); } catch (e) { }
         say(s.name + ', ' + s.city, 6000);
@@ -87,7 +88,7 @@
     if (inside && P.room !== ROOM) tidy();
     if (inside && rm) {
       if (rm.solid(P.x - RX, P.z - RZ)) { if (!rm.solid(P.x - RX, lz - RZ)) P.z = lz; else if (!rm.solid(lx - RX, P.z - RZ)) P.x = lx; else { P.x = lx; P.z = lz; } P.goal = null; }
-      lx = P.x; lz = P.z; if (meE) meE.enabled = false; rm.update(dt);
+      if (lit && app.scene.exposure !== lit * 1.7) { app.scene.exposure = lit * 1.7; app.scene.ambientLight = new pc.Color(0, 0, 0); rc.camera.toneMapping = pc.TONEMAP_HEJL; } lx = P.x; lz = P.z; if (meE) meE.enabled = false; rm.update(dt);
       rc.camera.fov = innerWidth < innerHeight ? 80 : 66; var p = Math.max(-0.8, Math.min(1, (Z.pitch - 0.27) * 1.5)), cx = Math.sin(Z.yaw) * Math.cos(p), cz = Math.cos(Z.yaw) * Math.cos(p);
       cam.setLocalPosition(P.x, 1.6, P.z); cam.lookAt(P.x - cx, 1.6 - Math.sin(p), P.z - cz); rc.setPosition(cam.getPosition()); rc.setRotation(cam.getRotation());
     }

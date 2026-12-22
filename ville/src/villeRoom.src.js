@@ -37,7 +37,7 @@
   function tex(app, src, srgb) { var t = new pc.Texture(app.graphicsDevice, { width: src.width, height: src.height, format: srgb ? pc.PIXELFORMAT_SRGBA8 : pc.PIXELFORMAT_RGBA8, mipmaps: true, anisotropy: 8, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT }); t.setSource(src); return t; }
 
   function build(app, s, opt) {
-    var YO = 0, W = 11, D = 9.5, HT = 3.7, root = new pc.Entity('StudioRoom'), own = [], mats = {}, needles = [], tm = 0, ac = s.accent, r = rnd(s.id);
+    var lights = [], YO = 0, W = 11, D = 9.5, HT = 3.7, root = new pc.Entity('StudioRoom'), own = [], mats = {}, needles = [], tm = 0, ac = s.accent, r = rnd(s.id);
     var grp = app.batcher.addGroup('room-' + s.id + Date.now(), false, 60);
     function keep(m) { own.push(m); return m; }
     function M(hex, gloss, metal, glow) { var k = [hex, gloss, metal, glow].join(); if (mats[k]) return mats[k]; var m = keep(new pc.StandardMaterial()); m.diffuse = col(hex); m.useMetalness = true; m.metalness = metal || 0; m.gloss = gloss || 0.3; if (glow) { m.emissive = col(hex); m.emissiveIntensity = glow; } m.update(); return mats[k] = m; }
@@ -120,7 +120,7 @@
     /* racks */
     function rack(x, z, ry) { var e = new pc.Entity(); e.setLocalPosition(x, 0, z); e.setLocalEulerAngles(0, ry, 0); root.addChild(e); b('box', wd, 0, 0.75, 0, 0.72, 1.5, 0.6, 0, 0, 0, e); b('box', dark, 0, 0.77, 0.29, 0.62, 1.34, 0.04, 0, 0, 0, e); var pal = ['#6b3532', '#3d434c', '#26476b', '#6a4522', '#5d625f', '#1d1d1f', '#746a58', mix(ac, '#1a1512', 0.5)]; for (var j = 0; j < 8; j++) { var y = 0.21 + j * 0.16; b('box', M(pal[Math.floor(r() * 8)], 0.55, 0.4), 0, y, 0.315, 0.58, 0.145, 0.02, 0, 0, 0, e); for (var t = 0; t < 4; t++) b('cylinder', t % 2 ? dark : chrome, -0.2 + t * 0.085, y, 0.335, 0.05, 0.03, 0.05, 90, 0, 0, e); if (j % 2) b('box', warm, 0.18, y, 0.327, 0.12, 0.07, 0.006, 0, 0, 0, e); else b('sphere', M('#ff5b3a', 0.4, 0, 4), 0.22, y, 0.33, 0.02, 0.02, 0.02, 0, 0, 0, e); } }
     rack(-3.35, -1.5, 58); rack(3.35, -1.5, -58);
-    b('cylinder', T('plaster', mix(ac, s.floor, 0.6), 2, 2, 0.06), 0, 0.012, 0.5, 5.6, 0.02, 3.6);
+    b('cylinder', T('plaster', mix(ac, s.floor, 0.6), 7, 7, 0.06), 0, 0.012, 0.5, 5.6, 0.02, 3.6);
 
     /* furniture and props */
     function grp2(x, z, ry, f) { var e = new pc.Entity(); e.setLocalPosition(x, 0, z); e.setLocalEulerAngles(0, ry, 0); root.addChild(e); f(function (t, m, a, c, d, u, v, w, rx, ryy, rz) { return b(t, m, a, c, d, u, v, w, rx, ryy, rz, e); }); }
@@ -149,13 +149,60 @@
     b('plane', P(sg, 1.2), 0, 2.72, D / 2 - 0.02, 3, 1, 0.56, 90, 180);
 
     /* light */
-    function light(x, y, z, c, i, rg, sh) { var e = new pc.Entity(); e.addComponent('light', { type: 'omni', color: col(c), intensity: i, range: rg, castShadows: !!sh, shadowResolution: 512, shadowBias: 0.2, normalOffsetBias: 0.05, falloffMode: pc.LIGHTFALLOFF_LINEAR }); e.setLocalPosition(x, y, z); root.addChild(e); return e; }
+
+    function light(x, y, z, c, i, rg, sh) { var e = new pc.Entity(); e.addComponent('light', { type: 'omni', color: col(c), intensity: i, range: rg, castShadows: !!sh, shadowResolution: 512, shadowBias: 0.2, normalOffsetBias: 0.05, falloffMode: pc.LIGHTFALLOFF_LINEAR }); e.setLocalPosition(x, y, z); root.addChild(e); lights.push(e); return e; }
     var day = win && !/night|stars|skyline/.test(s.view), wl = mix(ac, '#ffd7a6', 0.72);
     light(0, 3.0, 0.6, s.light ? '#fff1dc' : '#fff0dc', s.light ? 1.15 : 1.9, 12, 1); light(-3.9, 2.0, 2.4, wl, s.light ? 0.7 : 1.3, 7); light(3.9, 2.0, 2.4, wl, s.light ? 0.7 : 1.3, 7); light(0, 2.3, -1.2, '#fff4e6', s.light ? 0.4 : 0.9, 6); light(0, 2.1, -3.6, day ? '#d9e8f5' : wl, day ? 1.2 : 0.7, 7);
     var dead = false;
+    /* Wears light that was traced offline (bake/<id>.jpg and .bin). Every shape is rebuilt into one mesh per material, so it also draws faster. */
+    function wear(base) {
+      function shapes(NS) {
+        var P2 = Math.PI * 2, S = Math.sin, C = Math.cos, Q = [0, 0, 1, 0, 1, 1, 0, 1];
+        function grid(nu, nv, f) { var v = [], u = [], q = []; for (var b = 0; b <= nv; b++) for (var a = 0; a <= nu; a++) { v.push.apply(v, f(a / nu, b / nv)); u.push(a / nu, b / nv); } for (b = 0; b < nv; b++) for (a = 0; a < nu; a++) { var o = b * (nu + 1) + a; q.push(o, o + 1, o + nu + 2, o, o + nu + 2, o + nu + 1); } return { v: v, u: u, q: q, n: [] }; }
+        function disc(y, s) { var n = NS, v = [0, y, 0], u = [0.5, 0.5], q = [], N = [0, s, 0]; for (var i = 0; i < n; i++) { var t = P2 * i / n; v.push(0.5 * S(t), y, 0.5 * C(t)); u.push(0.5 + 0.5 * S(t), 0.5 - 0.5 * s * C(t)); N.push(0, s, 0); if (s > 0) q.push(0, 1 + i, 1 + (i + 1) % n); else q.push(0, 1 + (i + 1) % n, 1 + i); } return { v: v, u: u, q: q, n: N }; }
+        var F = [[-1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1, 1, 0, 0, 1], [1, -1, -1, -1, -1, -1, -1, 1, -1, 1, 1, -1, 0, 0, -1], [-1, 1, 1, 1, 1, 1, 1, 1, -1, -1, 1, -1, 0, 1, 0], [-1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 0, -1, 0], [1, -1, 1, 1, -1, -1, 1, 1, -1, 1, 1, 1, 1, 0, 0], [-1, -1, -1, -1, -1, 1, -1, 1, 1, -1, 1, -1, -1, 0, 0]];
+        function rp(n) { return n.concat(n, n, n); }
+        function side(g, slope) { for (var i = 0; i < g.v.length; i += 3) { var a = g.u[i / 3 * 2] * P2; g.n.push(S(a), slope, C(a)); } return g; }
+        var sp = grid(20, 12, function (a, b) { return [0.5 * S(P2 * a) * S(Math.PI * b), -0.5 * C(Math.PI * b), 0.5 * C(P2 * a) * S(Math.PI * b)]; }); sp.n = sp.v.map(function (x) { return x * 2; });
+        var to = grid(36, 8, function (a, b) { var r = 0.485 + 0.028 * C(P2 * b); return [r * S(P2 * a), 0.028 * S(P2 * b), r * C(P2 * a)]; }); for (var i = 0; i < to.u.length; i += 2) to.n.push(C(P2 * to.u[i + 1]) * S(P2 * to.u[i]), S(P2 * to.u[i + 1]), C(P2 * to.u[i + 1]) * C(P2 * to.u[i]));
+        return { box: F.map(function (f) { return { v: f.slice(0, 12).map(function (x) { return x / 2; }), u: Q, q: [0, 1, 2, 0, 2, 3], n: rp(f.slice(12)) }; }),
+          cylinder: [side(grid(NS, 1, function (a, b) { return [0.5 * S(P2 * a), b - 0.5, 0.5 * C(P2 * a)]; }), 0), disc(0.5, 1), disc(-0.5, -1)],
+          cone: [side(grid(20, 1, function (a, b) { return [0.5 * (1 - b) * S(P2 * a), b - 0.5, 0.5 * (1 - b) * C(P2 * a)]; }), 0.5), disc(-0.5, -1)],
+          sphere: [sp], torus: [to], plane: [{ v: [-0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5], u: Q, q: [0, 1, 2, 0, 2, 3], n: rp([0, 1, 0]) }] };
+      }
+      return fetch(base + s.id + '.bin').then(function (r) { if (!r.ok) throw Error('no light'); return r.arrayBuffer(); }).then(function (b) { var at = 8 + new DataView(b).getUint16(2, true) * 8; return createImageBitmap(new Blob([b.slice(at)], { type: 'image/jpeg' })).then(function (im) { return [b, im]; }); }).then(function (got) {
+        if (dead) return null; var dv = new DataView(got[0]), SZ = dv.getUint16(0, true), n = dv.getUint16(2, true), ex = dv.getFloat32(4, true), R = new Uint16Array(got[0].slice(8, 8 + n * 8)), im = got[1];
+        var sh = shapes(20), big = shapes(64), wd = new pc.Vec3(), G = new Map(), k = 0, gone = [], inv = root.getWorldTransform().clone().invert(), w = new pc.Mat4(), nm = new pc.Mat4(), p = new pc.Vec3(), list = [];
+        root.forEach(function (e) { if (e.render && e.render.meshInstances && e.render.meshInstances.length) list.push(e); });
+        list.forEach(function (e) {
+          var ty = e.render.type === 'asset' ? 'torus' : e.render.type, mt = e.render.meshInstances[0].material, live = e.render.batchGroupId < 0; w.mul2(inv, e.getWorldTransform()); nm.copy(w).invert().transpose();
+          w.getScale(wd); ((ty === 'cylinder' && wd.x > 0.8 ? big : sh)[ty] || []).forEach(function (c) {
+            var r = k * 4; k++; if (live) return; var g = G.get(mt); if (!g) G.set(mt, g = [[]]); var b = g[g.length - 1]; if (!b.p || b.p.length / 3 + c.v.length / 3 > 65000) { b = { p: [], n: [], u: [], l: [], i: [] }; if (!g[0].p) g[0] = b; else g.push(b); }
+            var o = b.p.length / 3; for (var i = 0; i < c.v.length; i += 3) { p.set(c.v[i], c.v[i + 1], c.v[i + 2]); w.transformPoint(p, p); b.p.push(p.x, p.y, p.z); p.set(c.n[i], c.n[i + 1], c.n[i + 2]); nm.transformVector(p, p).normalize(); b.n.push(p.x, p.y, p.z); var a = i / 3 * 2; b.u.push(c.u[a], 1 - c.u[a + 1]); b.l.push((R[r] + 1 + c.u[a] * (R[r + 2] - 2)) / SZ, 1 - (R[r + 1] + 1 + c.u[a + 1] * (R[r + 3] - 2)) / SZ); }
+            c.q.forEach(function (q) { b.i.push(o + q); });
+          }); if (!live) gone.push(e);
+        });
+        if (k !== n) throw Error('light does not match the room ' + k + ' ' + n);
+        var gd = app.graphicsDevice, tex = keep(new pc.Texture(gd, { width: SZ, height: SZ, format: pc.PIXELFORMAT_SRGBA8, mipmaps: false, minFilter: pc.FILTER_LINEAR, magFilter: pc.FILTER_LINEAR, addressU: pc.ADDRESS_CLAMP_TO_EDGE, addressV: pc.ADDRESS_CLAMP_TO_EDGE })); var cv = document.createElement('canvas'); cv.width = cv.height = SZ; var cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(im, 0, 0); var id = cx.getImageData(0, 0, SZ, SZ), D8 = id.data; for (var z = 0; z < D8.length; z += 4) { var lu = D8[z] * 0.3 + D8[z + 1] * 0.59 + D8[z + 2] * 0.11; D8[z] = lu + (D8[z] - lu) * 0.45; D8[z + 1] = lu + (D8[z + 1] - lu) * 0.45; D8[z + 2] = lu + (D8[z + 2] - lu) * 0.45; } cx.putImageData(id, 0, 0); tex.setSource(cv);
+        var all = [], body = new pc.Entity(), mis = [];
+        G.forEach(function (gs, mt) { mt.lightMap = tex; mt.lightMapUv = 1; mt.ambient = new pc.Color(0, 0, 0); if (mt.emissiveIntensity && (mt.emissive.r + mt.emissive.g + mt.emissive.b) > 0) mt.emissiveIntensity *= (mt.emissiveMap ? 1 : 2.2) / ex; mt.update(); all.push(mt); gs.forEach(function (b) { var m = new pc.Mesh(gd); m.setPositions(b.p); m.setNormals(b.n); m.setUvs(0, b.u); m.setUvs(1, b.l); m.setIndices(b.i); if (mt.normalMap) m.setVertexStream(pc.SEMANTIC_TANGENT, pc.calculateTangents(b.p, b.n, b.u, b.i), 4); m.update(); mis.push(new pc.MeshInstance(m, mt)); }); });
+        lights.forEach(function (l) { l.enabled = false; }); gone.forEach(function (e) { e.render.batchGroupId = -1; e.enabled = true; e.removeComponent('render'); });
+        body.addComponent('render', { meshInstances: mis, castShadows: false, receiveShadows: false }); root.addChild(body); app.batcher.generate([grp.id]);
+        // the room reflects itself: one look around from the middle, blurred for rough things
+        function shine() {
+          if (dead) return; var cube = new pc.Texture(gd, { cubemap: true, width: 128, height: 128, format: pc.PIXELFORMAT_RGBA8, mipmaps: false }), E = [[0, 90, 0], [0, -90, 0], [-90, 0, 180], [90, 0, 180], [0, 180, 0], [0, 0, 0]], cams = [], q = root.getPosition();
+          E.forEach(function (a, f) { var rt = new pc.RenderTarget({ colorBuffer: cube, depth: true, face: f, flipY: !gd.isWebGPU }), c = new pc.Entity(); c.addComponent('camera', { fov: 90, aspectRatioMode: pc.ASPECT_MANUAL, aspectRatio: 1, nearClip: 0.05, farClip: 60, renderTarget: rt, priority: -20 + f, layers: [app.scene.layers.getLayerByName('World').id] }); c.camera.gammaCorrection = pc.GAMMA_NONE; c.camera.toneMapping = pc.TONEMAP_LINEAR; app.root.addChild(c); c.setPosition(q.x, q.y + 1.5, q.z + 1.2); c.setEulerAngles(a[0], a[1], a[2]); cams.push([c, rt]); });
+          app.once('postrender', function () { setTimeout(function () { cams.forEach(function (c) { c[0].destroy(); c[1].destroy(); }); if (dead) { cube.destroy(); return; } try { var at = keep(pc.EnvLighting.generateAtlas(cube, { size: 256 })); all.forEach(function (m) { m.envAtlas = at; m.reflectivity = 1; m.update(); }); } catch (e) { } cube.destroy(); }, 0); });
+        }
+        try { shine(); } catch (e) { }
+        return ex * (s.light ? 0.62 : 1);
+      });
+    }
+
     return {
       root: root, w: W, d: D, desk: { x: 0, z: 0.0 }, batch: grp.id,
       solid: function (x, z) { return Math.abs(x) > W / 2 - 1.15 || z > D / 2 - 0.5 || z < -D / 2 + 0.6 || (Math.abs(x) < 2.75 && z < -0.55) || (Math.abs(x) > 2.6 && z < -0.75); },
+      wear: wear,
       update: function (dt) { tm += dt; needles.forEach(function (p) { p[0].setLocalEulerAngles(0, 0, 38 - 52 * (0.45 + 0.4 * Math.sin(tm * (3.1 + p[1] * 0.37) + p[1]) * Math.sin(tm * 1.3 + p[1] * 2)) - 10); }); },
       destroy: function () { dead = true; root.destroy(); app.batcher.removeGroup(grp.id); own.forEach(function (o) { o.destroy(); }); }
     };
