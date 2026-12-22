@@ -1,10 +1,11 @@
-# Times the scenes, makes the music bed (plus narration from vo/N.wav when present),
+# Times the scenes, mixes the music bed (music.wav) (plus narration from vo/N.wav when present),
 # and renders call.mp4 (1920x1080, 30 fps) with ffmpeg.
 # Run from this folder after build_slides.py: python3 make_video.py
 import json, os, glob, subprocess, wave
 import numpy as np
 
 sr = 44100; FPS = 30; XF = 0.8
+MUSIC_GAIN = 10 ** (-20 / 20)   # very low bed under the voice
 S = json.load(open('script.json'))
 slides = sorted(glob.glob('slides/*.png'))
 assert len(slides) == len(S)
@@ -33,45 +34,16 @@ json.dump([[a, a + d] for a, d in zip(starts, dur)], open('scenes.json', 'w'))
 print('total %.1fs' % T)
 
 # ---- audio -------------------------------------------------------------
-N = int(sr * T); t = np.arange(N) / sr
-hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-# warm pad: G, Em, C, D
-chords = [[43, 55, 59, 62], [40, 52, 55, 59], [36, 48, 55, 60], [38, 50, 57, 62]]
-bar = 4.0; pad = np.zeros(N)
-for k in range(int(T / bar) + 2):
-    c = chords[(k // 2) % 4]; s0 = int(k * bar * sr)
-    if s0 >= N: break
-    e = min(N, s0 + int((bar + 2) * sr)); tt = np.arange(e - s0) / sr
-    env = np.minimum(1, tt / 1.2) * np.clip((bar + 2 - tt) / 2, 0, 1)
-    pad[s0:e] += sum(np.sin(2 * np.pi * hz(m) * tt) * (.5 if j == 0 else .3) for j, m in enumerate(c)) * env
-F = np.fft.rfft(pad); f = np.fft.rfftfreq(N, 1 / sr); F *= 1 / (1 + (f / 700) ** 4); pad = np.fft.irfft(F, N)
-pad /= np.abs(pad).max()
-
-
-def pluck(m, length=1.6):  # Karplus-Strong string, soft
-    p = int(sr / hz(m)); n = int(length * sr)
-    buf = np.random.RandomState(m).uniform(-1, 1, p); out = np.zeros(n)
-    for i in range(n):
-        out[i] = buf[i % p]; buf[i % p] = .996 * .5 * (buf[i % p] + buf[(i + 1) % p])
-    return out * np.exp(-np.arange(n) / sr * 1.8)
-
-
-cache = {}
-gtr = np.zeros(N); beat = 60 / 84  # a slow two-step feel
-patterns = {0: [55, 59, 62, 59], 1: [52, 55, 59, 55], 2: [48, 55, 60, 55], 3: [50, 57, 62, 57]}
-bass = {0: 43, 1: 40, 2: 36, 3: 38}
-k = 0; tcur = 1.5
-while tcur < T - 3:
-    ci = int(tcur // (2 * bar)) % 4
-    notes = [bass[ci], patterns[ci][k % 4]] if k % 2 == 0 else [patterns[ci][k % 4]]
-    for n_ in notes:
-        if n_ not in cache: cache[n_] = pluck(n_)
-        x = cache[n_] * (.9 if n_ < 47 else .45); s0 = int(tcur * sr); e = min(N, s0 + len(x)); gtr[s0:e] += x[:e - s0]
-    k += 1; tcur += beat
-gtr /= np.abs(gtr).max()
-
-music = pad * 10 ** (-23 / 20) + gtr * 10 ** (-21 / 20)
-fi = int(2 * sr); music[:fi] *= np.linspace(0, 1, fi); fo = int(4 * sr); music[-fo:] *= np.linspace(1, 0, fo)
+# Music bed: music.wav from compose_music.py (original bluegrass-gospel instrumental,
+# no vocals), kept very low, faded in and out, and ducked further under the narration.
+N = int(sr * T)
+w = wave.open('music.wav'); mr = w.getframerate(); mc = w.getnchannels()
+m = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32).reshape(-1, mc) / 32768
+if mc == 1: m = np.repeat(m, 2, 1)
+assert mr == sr
+if len(m) < N: m = np.concatenate([m] * (N // len(m) + 1))
+music = m[:N] * MUSIC_GAIN
+fi = int(2 * sr); music[:fi] *= np.linspace(0, 1, fi)[:, None]; fo = int(5 * sr); music[-fo:] *= np.linspace(1, 0, fo)[:, None]
 
 v = np.zeros(N)
 for i, x in enumerate(vo):
@@ -79,12 +51,12 @@ for i, x in enumerate(vo):
     s0 = int((starts[i] + 0.6) * sr); e = min(N, s0 + len(x)); v[s0:e] += x[:e - s0]
 if np.abs(v).max() > 0:
     v *= .89 / np.abs(v).max()
-    envv = np.convolve(np.abs(v), np.ones(4410) / 4410, 'same'); music *= 1 - .55 * np.clip(envv * 20, 0, 1)
-mix = v + music
+    envv = np.convolve(np.abs(v), np.ones(4410) / 4410, 'same'); music *= (1 - .45 * np.clip(envv * 20, 0, 1))[:, None]
+mix = v[:, None] + music
 mix /= max(1, np.abs(mix).max() / .95)
 with wave.open('mix.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
-    w.writeframes((np.stack([mix, mix], 1) * 32767).astype('<i2').tobytes())
+    w.writeframes((mix * 32767).astype('<i2').tobytes())
 
 # ---- video -------------------------------------------------------------
 inp = []; fc = []
