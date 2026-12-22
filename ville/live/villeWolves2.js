@@ -78,6 +78,7 @@
   function buildFacade() {
     if (facade) return; facade = true;
     var F = FRONT = new pc.Entity('WolvesDenFront'); world.addChild(F); F.setLocalPosition(LOT.x, 0, LOT.z);
+    if (window.__vsrBuild) { window.__vsrBuild(world, F, { pbr: pbr, flat: flat, canvasMat: canvasMat, BRASS: BRASS }); return; }
     var brick = pbr('brick', 5, 1.9, '#b9a398', { gloss: 0.25 }), brickSide = pbr('brick', 3, 1.9, '#a89488', { gloss: 0.25 });
     function f(type, mt, x, y, z, sx, sy, sz, rot, sh) { var e = B(type, mt, x, y, z, sx, sy, sz, rot, F, sh); return e; }
     // main block, 16 wide, 12 deep, 11 tall, front toward +z
@@ -595,7 +596,7 @@
       var dd = Math.hypot(P.x - DOOR.x, P.z - DOOR.z);
       if (!facade && dd < 90) buildFacade();
       if (facade && !doorsOn && dd < 26) { doorsOn = true; put('door', FRONT, -0.66, 0, 5.5, 0); put('door', FRONT, 0.66, 0, 5.5, 0); }
-      if (!r) { if (P.x > LOTB[0] && P.x < LOTB[1] && P.z > LOTB[2] && P.z < LOTB[3]) { P.x = lx; P.z = lz; P.goal = null; } lx = P.x; lz = P.z; }
+      if (!r) { var bx = [LOTB].concat(window.__vsrSol || []); for (var bi = 0; bi < bx.length; bi++) if (P.x > bx[bi][0] && P.x < bx[bi][1] && P.z > bx[bi][2] && P.z < bx[bi][3]) { P.x = lx; P.z = lz; P.goal = null; break; } lx = P.x; lz = P.z; }
       if (!r && dd < 4.2) { lab = 'Enter Wolves Den'; fn = function () { P.back = { x: DOOR.x, z: DOOR.z }; crEnter(4.0, 2.6); }; }
     } else {
       indoorOn(); indoorTick(); hudClean(true);
