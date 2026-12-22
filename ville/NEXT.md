@@ -29,7 +29,7 @@
 27. DONE (Dec 21, live/villeTune.js): Six String Supply room: a tuning game. Six strings, one at a time; stop a swinging needle at the center to tune each one; a strum plays when all six are in tune.
 28. DONE (Dec 21, live/villeVinyl.js): Vinyl Barn room: a record-sorting game. Eight records with made-up titles; tap them in A to Z order against a timer.
 29. DONE (Dec 21, live/villePairs.js): Hat Bar and Boots & Brims rooms: a match-the-pairs memory game with twelve face-down cards of hats and boots drawn as simple shapes.
-30. Post Office room plus outdoors: a fan-mail errand. Pick up three letters inside, then walk each to one of three glowing mailboxes placed on open sidewalk on the stretch of Broadway north of Main Street; a timer and a coin reward once a day.
+30. CLAIMED (Dec 21, 6:00pm): Post Office room plus outdoors: a fan-mail errand. Pick up three letters inside, then walk each to one of three glowing mailboxes placed on open sidewalk on the stretch of Broadway north of Main Street; a timer and a coin reward once a day.
 31. Steel Guitar Saloon room: a slide game. Keep an on-screen slider on a moving target for twenty seconds while a tone follows the slider; score by time on target.
 32. Band Aid Clinic room: a pack-the-gig-bag game. Show a list of six items, then a tray of ten; tap only the six on the list.
 33. Pop-Up Market room: a lucky crate that gives one of twelve made-up stickers a day, and a sticker book card that shows which ones the player has.
