@@ -33,9 +33,9 @@
 31. DONE (Dec 21, live/villeSlide.js): Steel Guitar Saloon room: a slide game. Keep an on-screen slider on a moving target for twenty seconds while a tone follows the slider; score by time on target.
 32. DONE (Dec 21, live/villeGigBag.js): Band Aid Clinic room: a pack-the-gig-bag game. Show a list of six items, then a tray of ten; tap only the six on the list.
 33. DONE (Dec 21, live/villeCrate.js): Pop-Up Market room: a lucky crate that gives one of twelve made-up stickers a day, and a sticker book card that shows which ones the player has.
-34. Ville Lake dock: a lantern the player can launch once a day from the dock (it drifts out and glows), with a count of lanterns launched.
-35. Countryside near (132,14): a horseshoe toss timing game.
-36. Ville Times: a chip (left side, next free spot) that opens a made-up daily front page whose headlines come from the player's own saved stats (best set, fish caught, badges, picks).
+34. DONE (Dec 21, live/villeLantern.js): Ville Lake dock: a lantern the player can launch once a day from the dock (it drifts out and glows), with a count of lanterns launched.
+35. DONE (Dec 21, live/villeShoe.js): Countryside near (132,14): a horseshoe toss timing game.
+36. DONE (Dec 21, live/villeTimes.js): Ville Times: a chip (left side, next free spot) that opens a made-up daily front page whose headlines come from the player's own saved stats (best set, fish caught, badges, picks).
 
 Before placing anything outdoors, check the spot against the map facts in BUILD.md, and keep clear of every spot already listed in LOG.md.
 
