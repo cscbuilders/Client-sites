@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Center Stage Build Academy · Google Ads daily report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-look="a"]{--bg:#0b0b0c;--card:#141316;--ink:#f3f3ee;--mute:#b9b4a6;--acc:#f5c518;--line:#2c2920;--on-acc:#0b0b0c;--bar:#f5c518;--empty:#2a2720;color-scheme:dark}
+[data-look="b"]{--bg:#f3f0e6;--card:#ffffff;--ink:#141316;--mute:#5d584c;--acc:#b8860b;--line:#ddd6c3;--on-acc:#ffffff;--bar:#b8860b;--empty:#e7e1d0;color-scheme:light}
+[data-look="c"]{--bg:#0a1020;--card:#111a30;--ink:#eef2fb;--mute:#9fb0cf;--acc:#5ec8ff;--line:#22304f;--on-acc:#0a1020;--bar:#5ec8ff;--empty:#1b2540;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.05}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:48px;width:auto;display:block;border-radius:6px}
+.brand span{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:20px;letter-spacing:.02em}
+.looks{display:flex;gap:8px;align-items:center}
+.looks small{color:var(--mute);margin-right:4px}
+.looks button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.looks button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.hero{padding:44px 0 24px;text-align:center}
+.kick{color:var(--acc);letter-spacing:.3em;font-size:13px;font-weight:700;text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,64px)}
+.hero p{color:var(--mute);max-width:640px;margin:14px auto 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-family:'Anton',Impact,sans-serif;font-size:42px;font-weight:400;color:var(--acc);line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+section{margin:36px 0}
+section h2{font-size:28px;margin-bottom:14px;text-align:center}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.camp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.camp h3{font-size:20px;margin-bottom:10px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--acc);color:var(--on-acc);margin-bottom:10px}
+.camp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.camp dt{color:var(--mute)}
+.camp dd{margin:0;font-weight:500}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:180px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars i{display:block;width:70%;max-width:56px;border-radius:8px 8px 0 0;background:var(--bar)}
+.bars i.zero{background:var(--empty);height:4px!important;border-radius:4px}
+.bars em{font-style:normal;font-weight:700;margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:8px;text-align:center;color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+.note{color:var(--mute);font-size:14px;text-align:center;margin-top:10px}
+.what{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.what ul{margin:0;padding-left:20px}
+.what li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.camps{grid-template-columns:1fr}.brand span{font-size:16px}th,td{padding:10px 8px;font-size:14px}}
+</style>
+</head>
+<body data-look="a">
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="logo.png" alt="Center Stage HQ"><span>Center Stage Build Academy</span></div>
+    <div class="looks" role="group" aria-label="Color scheme">
+      <small>Look</small>
+      <button data-look="a" aria-pressed="true">A</button>
+      <button data-look="b" aria-pressed="false">B</button>
+      <button data-look="c" aria-pressed="false">C</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kick">Google Ad Grants · Daily report</p>
+    <h1>Your ads are live and warming up</h1>
+    <p>Both campaigns are set up and the ad is approved by Google. They're in Google's learning period, so only a handful of searches have shown the ad so far.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>2</b><span>Campaigns on</span></div>
+    <div class="stat"><b>2</b><span>Times the ad showed</span></div>
+    <div class="stat"><b>0</b><span>Clicks</span></div>
+    <div class="stat"><b>$0</b><span>Cost to the Academy</span></div>
+  </div>
+
+  <section>
+    <h2>Campaigns</h2>
+    <div class="camps">
+      <div class="camp">
+        <span class="pill">On · Limited while learning</span>
+        <h3>Center Stage HQ App</h3>
+        <dl>
+          <dt>Type</dt><dd>Google Search ads</dd>
+          <dt>Daily budget</dt><dd>$329 (Google Ad Grant)</dd>
+          <dt>Ad</dt><dd>Approved</dd>
+          <dt>Sends people to</dt><dd>centerstagebuildacademy.org/apps</dd>
+        </dl>
+      </div>
+      <div class="camp">
+        <span class="pill">On · Learning</span>
+        <h3>Youth App &amp; Arts Tech Class</h3>
+        <dl>
+          <dt>Type</dt><dd>Google Search ads</dd>
+          <dt>Daily budget</dt><dd>$329 (Google Ad Grant)</dd>
+          <dt>Status</dt><dd>Learning, no showings yet</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Times the ad showed, by day</h2>
+    <div class="chart">
+      <div class="bars">
+        <div><em>0</em><i class="zero"></i></div>
+        <div><em>0</em><i class="zero"></i></div>
+        <div><em>2</em><i style="height:100%"></i></div>
+        <div><em>0</em><i class="zero"></i></div>
+        <div><em>0</em><i class="zero"></i></div>
+        <div><em>0</em><i class="zero"></i></div>
+        <div><em>0</em><i class="zero"></i></div>
+      </div>
+      <div class="days"><span>Dec 16</span><span>Dec 17</span><span>Dec 18</span><span>Dec 19</span><span>Dec 20</span><span>Dec 21</span><span>Dec 22*</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Day by day</h2>
+    <table>
+      <thead><tr><th>Day</th><th>Showed</th><th>Clicks</th><th>Cost</th><th>Sign-ups</th></tr></thead>
+      <tbody>
+        <tr><td>Tue, Dec 16</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Wed, Dec 17</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Thu, Dec 18</td><td>2</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Fri, Dec 19</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Sat, Dec 20</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Sun, Dec 21</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+        <tr><td>Mon, Dec 22*</td><td>0</td><td>0</td><td>$0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">*Today so far. Google's numbers can take a few hours to come in.</p>
+  </section>
+
+  <section>
+    <h2>What this means</h2>
+    <div class="what">
+      <ul>
+        <li>Google gives the Academy up to $329 a day in free search ads through its nonprofit Ad Grant, so these ads cost the Academy nothing.</li>
+        <li>New campaigns start in a learning period, where Google tests which searches to show the ad on. Showings usually pick up once it finishes.</li>
+        <li>Sign-up tracking needs the Google tag on the Academy's website. Once it's added, this report will show sign-ups too.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>Updated Dec 22, 2026 · Google Ads account 652-406-7548 · Prepared by Center Stage HQ</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.looks button');
+  function set(l){document.body.setAttribute('data-look',l);btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.look===l?'true':'false')});try{localStorage.setItem('academyAdsLook',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.look)})});
+  try{var s=localStorage.getItem('academyAdsLook');if(s)set(s)}catch(e){}
+})();
+</script>
+</body>
+</html>
