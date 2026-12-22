@@ -57,8 +57,8 @@
     function brickBox(x0, x1, y0, y1, zf, tint, sh) { if (x1 - x0 < 0.02 || y1 - y0 < 0.02) return; B('box', pbr('brick', x1 - x0, y1 - y0, 1.8, tint, { gloss: 0.3 }), (x0 + x1) / 2, (y0 + y1) / 2, zf - WD / 2, x1 - x0, y1 - y0, WD, null, sh); }
     function band(x0, x1, y0, y1, holes, zf, tint) {
       var cur = x0; holes.sort(function (a, b) { return a[0] - b[0]; });
-      holes.forEach(function (h) { brickBox(cur, h[0], y0, y1, zf, tint, true); brickBox(h[0], h[1], h[3], y1, zf, tint); brickBox(h[0], h[1], y0, h[2], zf, tint); cur = h[1]; });
-      brickBox(cur, x1, y0, y1, zf, tint, true);
+      holes.forEach(function (h) { brickBox(cur, h[0], y0, y1, zf, tint); brickBox(h[0], h[1], h[3], y1, zf, tint); brickBox(h[0], h[1], y0, h[2], zf, tint); cur = h[1]; });
+      brickBox(cur, x1, y0, y1, zf, tint);
     }
     var T = '#d9c7bd', T2 = '#cdb9ae';
     var XL = -8.2, XR = 8.2;
@@ -79,14 +79,14 @@
     function windowAt(h, i, ground, Z) {
       Z = Z == null ? Z : Z;
       var w = h[1] - h[0], cx = (h[0] + h[1]) / 2, y0 = h[2], y1 = h[3], hh = y1 - y0, gc = glowCols[i % glowCols.length], sy = (y0 + y1) / 2;
-      B('box', flat('#000000', { em: gc, ei: ground ? 1.3 : 1.0 }), cx, sy, Z - WD + 0.04, w, hh, 0.04);                       // lit room behind
+      B('box', flat('#000000', { em: gc, ei: ground ? 1.6 : 1.7 }), cx, sy, Z - WD + 0.04, w, hh, 0.04);                       // lit room behind
       for (var k = 0; k < 3; k++) B('box', flat('#2a1d15', { fill: 0.1 }), cx + (k - 1) * w * 0.28, y0 + hh * 0.35, Z - WD + 0.1, w * 0.04, hh * 0.7, 0.02);   // curtain folds / shelf silhouettes
       var fz = Z - 0.3, ft = 0.07, dk = DARK();
       box(dk, h[0], h[1], y0, y0 + ft, fz - 0.05, fz + 0.05); box(dk, h[0], h[1], y1 - ft, y1, fz - 0.05, fz + 0.05); box(dk, h[0], h[0] + ft, y0, y1, fz - 0.05, fz + 0.05); box(dk, h[1] - ft, h[1], y0, y1, fz - 0.05, fz + 0.05);
       box(dk, cx - 0.03, cx + 0.03, y0, y1, fz - 0.04, fz + 0.04); box(dk, h[0], h[1], y0 + hh * 0.7, y0 + hh * 0.7 + 0.05, fz - 0.04, fz + 0.04);
       B('box', flat('#9fb4c4', { op: 0.16, gloss: 0.97 }), cx, sy, fz + 0.01, w, hh, 0.02);
-      box(st, h[0] - 0.15, h[1] + 0.15, y0 - 0.14, y0 + 0.02, Z - 0.5, Z + 0.3, true);                                         // sill
-      box(st, h[0] - 0.2, h[1] + 0.2, y1, y1 + 0.28, Z - 0.5, Z + 0.18, true); box(st, cx - 0.12, cx + 0.12, y1 + 0.28, y1 + 0.42, Z - 0.2, Z + 0.2);   // lintel + keystone
+      box(st, h[0] - 0.15, h[1] + 0.15, y0 - 0.14, y0 + 0.02, Z - 0.5, Z + 0.3);                                         // sill
+      box(st, h[0] - 0.2, h[1] + 0.2, y1, y1 + 0.28, Z - 0.5, Z + 0.18); box(st, cx - 0.12, cx + 0.12, y1 + 0.28, y1 + 0.42, Z - 0.2, Z + 0.2);   // lintel + keystone
     }
     gh.forEach(function (h, i) { if (h[2] > 0) windowAt(h, i, true); }); uh.forEach(function (h, i) { windowAt(h, i + 1, false); });
     // ---- entrance: stone surround, deep recess, transom, walnut frame (doors themselves are placed by villeWolves2 at z 5.5), kick plates, plaque, canopy
@@ -119,7 +119,7 @@
     for (var j = 0; j < 4; j++) box(DARK(), -8.1, -7.9, 1 + j * 2.6, 1.3 + j * 2.6, ZF + 0.02, ZF + 0.14);
     box(flat('#26282d', { metal: 0.6 }), 2.0, 2.15, 0.2, 4.6, ZF + 0.02, ZF + 0.1); B('box', flat('#303338', { metal: 0.5 }), 2.1, 3.0, ZF + 0.12, 0.34, 0.4, 0.14);
     // ---- planters
-    [-2.7, 2.7].forEach(function (x) { B('box', pbr('conc', 1, 1, 3, '#9a948a', { gloss: 0.2 }), x, 0.42, ZF + 1.2, 0.9, 0.84, 0.7, null, true); B('sphere', flat('#2f5a34', { gloss: 0.1 }), x, 1.25, ZF + 1.2, 0.95, 1.05, 0.7); });
+    [-2.7, 2.7].forEach(function (x) { B('box', pbr('conc', 1, 1, 3, '#9a948a', { gloss: 0.2 }), x, 0.42, ZF + 1.2, 0.9, 0.84, 0.7, null, false); B('sphere', flat('#2f5a34', { gloss: 0.1 }), x, 1.25, ZF + 1.2, 0.95, 1.05, 0.7); });
     // ---- right neighbour: low loading-dock warehouse (set back, shorter, painted darker brick), raised dock, roll-up door, cases
     var WZ = 5.2, WL = 9.0, WR = 24.0, WT = '#bba89d';
     band(WL, WR, 0, 4.5, [[11.6, 16.9, 1.15, 4.5], [17.9, 19.3, 0, 2.5]], WZ, WT);
@@ -143,7 +143,7 @@
     function roadCase(x, y, z, w, h, d, label, ry) {
       var g = new pc.Entity(); g.setLocalPosition(x, y, z); g.setLocalEulerAngles(0, ry || 0, 0); F.addChild(g); cnt++;
       var body = flat('#202228', { gloss: 0.45, fill: 0.3 });
-      B('box', body, 0, h / 2, 0, w, h, d, null, true, g); var tr = flat('#9aa1a8', { metal: 1, gloss: 0.6 });
+      B('box', body, 0, h / 2, 0, w, h, d, null, false, g); var tr = flat('#9aa1a8', { metal: 1, gloss: 0.6 });
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { B('box', tr, c[0] * (w / 2 - 0.02), h / 2, c[1] * (d / 2 - 0.02), 0.06, h + 0.02, 0.06, null, false, g); });
       B('box', tr, 0, h - 0.02, d / 2, w, 0.05, 0.03, null, false, g); B('box', tr, 0, 0.03, d / 2, w, 0.05, 0.03, null, false, g);
       B('box', tr, -w * 0.22, h * 0.7, d / 2 + 0.012, 0.12, 0.07, 0.03, null, false, g); B('box', tr, w * 0.22, h * 0.7, d / 2 + 0.012, 0.12, 0.07, 0.03, null, false, g);
