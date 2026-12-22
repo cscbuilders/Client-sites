@@ -1,11 +1,11 @@
 {
  "paint": {
-  "tris": 3644,
-  "bytes": 130312
+  "tris": 17248,
+  "bytes": 656868
  },
  "robot": {
-  "tris": 5324,
-  "bytes": 217132
+  "tris": 11648,
+  "bytes": 505700
  },
  "note": "original procedural geometry, no third-party assets"
 }

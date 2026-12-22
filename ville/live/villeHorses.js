@@ -19,18 +19,18 @@
   function M(c, o) {
     o = o || {}; var m = new pc.StandardMaterial(); m.diffuse = C(c); m.useMetalness = true; m.metalness = o.metal || 0; m.gloss = o.gloss == null ? 0.4 : o.gloss;
     if (o.em) { m.emissive = C(o.em); m.emissiveIntensity = o.ei || 2.4; LED.push(m); m.baseEi = m.emissiveIntensity; }
-    else { var f = o.fill == null ? 0.22 : o.fill, k = C(c); m.emissive = new pc.Color(k.r * f, k.g * f, k.b * f); }
+    else { var f = o.fill == null ? 0.22 : o.fill, k = C(c); m.emissive = new pc.Color(k.r * f, k.g * f, k.b * f); m.diffuseVertexColor = true; m.emissiveVertexColor = true; }
     m.update(); return m;
   }
   var LIB = null;
   function lib() {
     if (LIB) return LIB;
-    var coat = M('#ffffff', { gloss: 0.42, fill: 0 }); coat.emissive = new pc.Color(0.3, 0.3, 0.3);
+    var coat = M('#ffffff', { gloss: 0.42, fill: 0 }); coat.emissive = new pc.Color(0.3, 0.3, 0.3); coat.diffuseVertexColor = true; coat.emissiveVertexColor = true;
     coatTex(function (t) { coat.diffuseMap = t; coat.emissiveMap = t; coat.update(); });
     LIB = {
-      coat: coat, mane: M('#0e0d10', { gloss: 0.3, fill: 0.3 }), hoof: M('#2a2019', { gloss: 0.5 }), eye: M('#17110f', { gloss: 0.95, fill: 0.1 }), nostril: M('#3b2a2c', { gloss: 0.2 }),
-      bridle: M('#5b3a22', { gloss: 0.45 }), blanket: M('#2e8797', { gloss: 0.1 }), leather: M('#6e4226', { gloss: 0.5, fill: 0.12 }), steel: M('#cfd3d9', { metal: 1, gloss: 0.8, fill: 0 }),
-      robo_dark: M('#262a32', { metal: 0.55, gloss: 0.6, fill: 0.3 }), robo_metal: M('#9aa3ac', { metal: 0.7, gloss: 0.65, fill: 0.34 }), robo_trim: M('#c79a45', { metal: 0.9, gloss: 0.7, fill: 0.2 }),
+      coat: coat, mane: M('#0e0d10', { gloss: 0.3, fill: 0.3 }), hoof: M('#2a2019', { gloss: 0.5 }), eye: M('#120c0a', { gloss: 0.98, fill: 0.05 }), eye_hi: M('#ffffff', { fill: 1 }), nostril: M('#3b2a2c', { gloss: 0.2 }),
+      bridle: M('#5b3a22', { gloss: 0.45 }), blanket: M('#2a7e8e', { gloss: 0.1 }), blanket_trim: M('#e8dcc4', { gloss: 0.2 }), leather: M('#4e2e1a', { gloss: 0.55, fill: 0.1 }), steel: M('#cfd3d9', { metal: 1, gloss: 0.8, fill: 0 }),
+      robo_dark: M('#262a33', { metal: 0.45, gloss: 0.55, fill: 0.4 }), robo_metal: M('#8d97a3', { metal: 0.6, gloss: 0.7, fill: 0.44 }), robo_trim: M('#c79a45', { metal: 0.9, gloss: 0.7, fill: 0.2 }),
       led_cyan: M('#000000', { em: '#39c6ff', ei: 2.6 }), led_amber: M('#000000', { em: '#ffb347', ei: 2.2 })
     };
     return LIB;

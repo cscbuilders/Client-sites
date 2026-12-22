@@ -9,7 +9,7 @@ from PIL import Image, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'live', 'models', 'horses'); TEX = os.path.join(ROOT, 'live', 'tex', 'horses')
 os.makedirs(OUT, exist_ok=True); os.makedirs(TEX, exist_ok=True)
-RING = 16
+RING = 22
 
 
 def nrm(v):
@@ -28,8 +28,21 @@ def uv_side(P, origin, flip=0.0):
     return np.stack([(W[:, 2] + 1.5) / 3.6 + flip + 0.18 * np.sign(W[:, 0]), W[:, 1] / 2.4 + 0.12 * W[:, 0]], 1)
 
 
-def loft(path, hw, hh, ring=RING, up=(0, 1, 0), cap=True):
-    """Elliptical tube along path (list of xyz). hw/hh = half width/height at each point."""
+def catmull(a, sub):
+    a = np.asarray(a, float); n = len(a); out = []
+    ext = np.vstack([a[0] * 2 - a[1], a, a[-1] * 2 - a[-2]])
+    for i in range(n - 1):
+        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+        for k in range(sub):
+            t = k / sub
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    out.append(a[-1]); return np.array(out)
+
+
+def loft(path, hw, hh, ring=RING, up=(0, 1, 0), cap=True, sub=1):
+    """Elliptical tube along path (list of xyz). hw/hh = half width/height at each point. sub>1 spline-smooths the sections."""
+    if sub > 1:
+        path = catmull(path, sub); hw = np.maximum(catmull(np.array(hw, float)[:, None], sub)[:, 0], 1e-3); hh = np.maximum(catmull(np.array(hh, float)[:, None], sub)[:, 0], 1e-3)
     path = np.array(path, float); n = len(path); up = np.array(up, float)
     t = np.gradient(path, axis=0); t = nrm(t)
     P = []; N = []
@@ -129,13 +142,19 @@ def write_glb(parts, path, parents):
                 Ps.append(P); Ns.append(N); Us.append(UV); Is.append(I + off); off += len(P)
             P = np.concatenate(Ps).astype('<f4'); N = np.concatenate(Ns).astype('<f4'); U = np.concatenate(Us).astype('<f4'); I = np.concatenate(Is).astype('<u4')
             a = []
-            for data, tg in ((P.tobytes(), 34962), (N.tobytes(), 34962), (U.tobytes(), 34962), (I.tobytes(), 34963)): a.append(view(data, tg))
+            W = P + pt.origin
+            ao = 0.50 + 0.50 * np.clip(N[:, 1] * 0.5 + 0.5, 0, 1) ** 0.8                     # undersides darker
+            ao *= np.clip(0.55 + (W[:, 1] / 1.1), 0.55, 1.0)                                  # lower legs / belly shade
+            ao *= 1.0 - 0.28 * np.clip(1.0 - np.abs(W[:, 0]) / 0.35, 0, 1) * (W[:, 1] < 1.0)  # inner legs / between legs
+            col = np.stack([ao, ao, ao, np.ones_like(ao)], 1).astype('<f4')
+            for data, tg in ((P.tobytes(), 34962), (N.tobytes(), 34962), (U.tobytes(), 34962), (I.tobytes(), 34963), (col.tobytes(), 34962)): a.append(view(data, tg))
             accs.append({'bufferView': a[0], 'componentType': 5126, 'count': len(P), 'type': 'VEC3', 'min': P.min(0).tolist(), 'max': P.max(0).tolist()})
             accs.append({'bufferView': a[1], 'componentType': 5126, 'count': len(N), 'type': 'VEC3'})
             accs.append({'bufferView': a[2], 'componentType': 5126, 'count': len(U), 'type': 'VEC2'})
             accs.append({'bufferView': a[3], 'componentType': 5125, 'count': int(I.size), 'type': 'SCALAR'})
-            k = len(accs) - 4
-            prims.append({'attributes': {'POSITION': k, 'NORMAL': k + 1, 'TEXCOORD_0': k + 2}, 'indices': k + 3, 'material': matidx[mat], 'mode': 4})
+            accs.append({'bufferView': a[4], 'componentType': 5126, 'count': len(P), 'type': 'VEC4'})
+            k = len(accs) - 5
+            prims.append({'attributes': {'POSITION': k, 'NORMAL': k + 1, 'TEXCOORD_0': k + 2, 'COLOR_0': k + 4}, 'indices': k + 3, 'material': matidx[mat], 'mode': 4})
         meshes.append({'name': pt.name, 'primitives': prims})
         nodes.append({'name': pt.name, 'mesh': len(meshes) - 1, 'translation': pt.origin.tolist()})
     tris = 0
@@ -164,58 +183,72 @@ def write_glb(parts, path, parents):
 # ------------------------------------------------------------------ PAINT HORSE
 def paint_parts():
     parts = []; par = {}
-    # body barrel + rump (path along z, centre height varies)
-    S = [(-1.22, 1.28, .05, .05), (-1.14, 1.30, .17, .20), (-.92, 1.31, .28, .31), (-.45, 1.23, .285, .35), (0, 1.15, .27, .37), (.45, 1.17, .26, .36), (.80, 1.23, .25, .34), (1.00, 1.28, .20, .28), (1.10, 1.30, .06, .06)]
+    # barrel + croup + chest, more sections for withers, back dip, croup, belly tuck and chest
+    S = [(-1.24, 1.29, .04, .05), (-1.17, 1.31, .12, .15), (-1.05, 1.34, .22, .25), (-.88, 1.34, .28, .31), (-.65, 1.29, .29, .34), (-.35, 1.22, .285, .36),
+         (-.05, 1.16, .275, .38), (.25, 1.15, .27, .38), (.55, 1.19, .265, .37), (.78, 1.25, .26, .35), (.95, 1.29, .24, .32), (1.06, 1.30, .17, .26), (1.14, 1.29, .07, .13), (1.17, 1.29, .03, .04)]
     body = Part('body'); par['body'] = None
-    add_part(body, 'coat', loft([(0, s[1], s[0]) for s in S], [s[2] for s in S], [s[3] for s in S])); parts.append(body)
-    neck = Part('neck', (0, 1.30, 0.80)); par['neck'] = 'body'
-    pts = [(0, 0, 0), (0, .22, .22), (0, .48, .42), (0, .68, .56)]
-    add_part(neck, 'coat', loft(pts, [.18, .155, .125, .105], [.27, .23, .18, .15])); parts.append(neck)
-    # mane along neck crest
-    add_part(neck, 'mane', loft([(0, .27, -.03), (0, .50, .15), (0, .74, .33), (0, .90, .46)], [.025, .03, .03, .025], [.12, .14, .13, .08]))
-    head = Part('head', (0, 1.98, 1.36)); par['head'] = 'neck'
-    hp = [(0, .04, -.02), (0, -.10, .14), (0, -.30, .28), (0, -.46, .36), (0, -.51, .395)]
-    add_part(head, 'coat', loft(hp, [.105, .098, .072, .062, .03], [.14, .125, .095, .075, .035]))
+    add_part(body, 'coat', loft([(0, s_[1], s_[0]) for s_ in S], [s_[2] for s_ in S], [s_[3] for s_ in S], sub=3)); parts.append(body)
+    neck = Part('neck', (0, 1.30, 0.82)); par['neck'] = 'body'
+    pts = [(0, -0.02, -0.06), (0, .12, .10), (0, .30, .26), (0, .50, .42), (0, .66, .55), (0, .72, .60)]
+    add_part(neck, 'coat', loft(pts, [.19, .175, .15, .125, .105, .095], [.29, .27, .22, .18, .155, .15], sub=3)); parts.append(neck)
+    # mane: ribbon of hanging hair on the crest, thicker then thinning
+    add_part(neck, 'mane', loft([(0, .28, -.02), (0, .42, .08), (0, .58, .22), (0, .74, .38), (0, .88, .50), (0, .92, .55)], [.022, .03, .034, .03, .026, .02], [.10, .14, .15, .14, .11, .06], sub=3))
+    head = Part('head', (0, 1.98, 1.37)); par['head'] = 'neck'
+    hp = [(0, .05, -.03), (0, .0, .06), (0, -.10, .16), (0, -.22, .25), (0, -.34, .31), (0, -.44, .35), (0, -.50, .375), (0, -.53, .385)]
+    add_part(head, 'coat', loft(hp, [.105, .108, .10, .082, .066, .06, .056, .03], [.14, .14, .125, .105, .085, .072, .062, .035], sub=3))
+    add_part(head, 'coat', loft([(0, -.30, .24), (0, -.38, .26)], [.07, .045], [.06, .045], ring=14))          # chin / jaw underside
     for sx in (-1, 1):
-        add_part(head, 'coat', loft([(sx * .07, .12, -.02), (sx * .085, .22, -.04)], [.03, .006], [.05, .01], ring=8))
-        add_part(head, 'eye', sph_geo(.022, (sx * .095, -.03, .08), (1, 1, 1), 8))
-        add_part(head, 'nostril', sph_geo(.014, (sx * .028, -.50, .40), (1, .8, .6), 6))
-    add_part(head, 'mane', loft([(0, .08, -.03), (0, .06, .06), (0, -.04, .1)], [.03, .05, .02], [.05, .08, .03]))   # forelock
-    add_part(head, 'bridle', loft([(-.092, -.02, .0), (-.1, -.12, .12), (0, -.18, .17), (.1, -.12, .12), (.092, -.02, .0)], [.012] * 5, [.008] * 5, cap=True))  # browband
-    add_part(head, 'bridle', loft([(-.07, -.33, .27), (0, -.30, .31), (.07, -.33, .27)], [.012] * 3, [.01] * 3))
+        add_part(head, 'coat', loft([(sx * .075, .12, -.03), (sx * .09, .21, -.055), (sx * .095, .27, -.07)], [.034, .028, .006], [.052, .042, .008], ring=12, sub=2))   # ear
+        add_part(head, 'nostril', loft([(sx * .075, .13, -.026), (sx * .085, .19, -.045)], [.016, .012], [.03, .024], ring=8))                                           # ear inner
+        add_part(head, 'eye', sph_geo(.024, (sx * .103, -.01, .075), (.55, 1, 1), 10))
+        add_part(head, 'eye_hi', sph_geo(.007, (sx * .113, .0, .082), (1, 1, 1), 6))
+        add_part(head, 'nostril', sph_geo(.016, (sx * .033, -.50, .384), (.6, 1, .7), 8))
+        add_part(head, 'coat', sph_geo(.05, (sx * .085, -.18, .17), (.8, 1, 1.3), 10))                           # cheek muscle
+    add_part(head, 'mane', loft([(0, .09, -.04), (0, .08, .05), (0, .02, .10), (0, -.07, .13)], [.025, .045, .05, .02], [.05, .08, .08, .03], sub=2))   # forelock
+    br = []   # bridle: browband, cheekpieces, noseband, throatlatch
+    add_part(head, 'bridle', loft([(-.098, -.01, .0), (-.108, -.08, .09), (-.0, -.13, .13), (.108, -.08, .09), (.098, -.01, .0)], [.011] * 5, [.007] * 5, sub=3))
+    for sx in (-1, 1):
+        add_part(head, 'bridle', loft([(sx * .102, .0, .0), (sx * .098, -.14, .13), (sx * .075, -.27, .22)], [.01] * 3, [.007] * 3, ring=8, sub=2))
+        add_part(head, 'steel', sph_geo(.013, (sx * .076, -.28, .225), (1, 1, 1), 6))
+    add_part(head, 'bridle', loft([(-.075, -.30, .255), (0, -.28, .29), (.075, -.30, .255)], [.011] * 3, [.009] * 3, ring=8, sub=3))
+    add_part(head, 'bridle', loft([(-.09, -.06, .10), (0, -.30, .12), (.09, -.06, .10)], [.009] * 3, [.007] * 3, ring=8, sub=3))
     parts.append(head)
-    tail = Part('tail', (0, 1.28, -1.17)); par['tail'] = 'body'
-    add_part(tail, 'mane', loft([(0, 0, 0), (0, -.15, -.09), (0, -.40, -.14), (0, -.68, -.12), (0, -.86, -.10)], [.04, .07, .09, .08, .03], [.05, .08, .08, .07, .03])); parts.append(tail)
-    # legs: front (+z), hind (-z); sx = +1 right(+x) / -1 left
+    tail = Part('tail', (0, 1.29, -1.19)); par['tail'] = 'body'
+    for sx, rr in ((-.03, .0), (0, .0), (.03, .0)):
+        add_part(tail, 'mane', loft([(sx, 0, 0), (sx * 2, -.14, -.10), (sx * 3.5, -.38, -.16), (sx * 4, -.66, -.14), (sx * 3, -.90, -.10), (sx * 2, -1.02, -.08)], [.035, .055, .065, .06, .04, .012], [.045, .07, .07, .06, .035, .01], ring=12, sub=3))
+    parts.append(tail)
+    # legs
     for nm, z0, front in (('F', .58, True), ('H', -.85, False)):
         for sx, sn in ((1, 'R'), (-1, 'L')):
-            org = (sx * .20, 1.02, z0)
+            org = (sx * .20, 1.04, z0)
             up = Part('leg%s%s_u' % (nm, sn), org); par[up.name] = 'body'
             if front:
-                path = [(0, .1, 0), (0, -.1, .0), (0, -.3, .01), (0, -.52, .0)]; hw = [.10, .095, .075, .055]; hh = [.12, .11, .085, .06]
+                path = [(0, .10, 0), (0, -.02, .0), (0, -.18, .005), (0, -.34, .01), (0, -.50, .005), (0, -.54, .0)]; hw = [.11, .105, .085, .062, .052, .056]; hh = [.14, .125, .10, .078, .06, .062]
             else:
-                path = [(0, .12, 0), (0, -.08, -.03), (0, -.3, -.04), (0, -.53, .03)]; hw = [.13, .12, .085, .052]; hh = [.20, .17, .10, .058]
-            add_part(up, 'coat', loft(path, hw, hh)); parts.append(up)
-            lo = Part('leg%s%s_l' % (nm, sn), (org[0], org[1] - .53, org[2] + (0 if front else .03))); par[lo.name] = up.name
-            add_part(lo, 'coat', loft([(0, 0, 0), (0, -.16, 0), (0, -.32, 0), (0, -.38, .02), (0, -.44, .06)], [.045, .036, .036, .045, .04], [.056, .042, .042, .05, .042]))   # cannon + fetlock + pastern
-            add_part(lo, 'hoof', loft([(0, -.44, .06), (0, -.47, .075), (0, -.52, .095)], [.042, .058, .072], [.05, .06, .075]))
+                path = [(0, .13, 0), (0, -.02, -.03), (0, -.20, -.05), (0, -.36, -.03), (0, -.50, .03), (0, -.54, .05)]; hw = [.135, .125, .10, .07, .05, .056]; hh = [.21, .19, .13, .085, .07, .075]
+            add_part(up, 'coat', loft(path, hw, hh, sub=3)); parts.append(up)
+            lo = Part('leg%s%s_l' % (nm, sn), (org[0], org[1] - .54, org[2] + (0 if front else .05))); par[lo.name] = up.name
+            add_part(lo, 'coat', loft([(0, 0, 0), (0, -.05, 0), (0, -.16, 0), (0, -.30, 0), (0, -.375, .005), (0, -.41, .03), (0, -.455, .075)], [.05, .042, .034, .033, .040, .036, .033], [.058, .05, .038, .036, .05, .042, .038], sub=3))
+            add_part(lo, 'hoof', loft([(0, -.445, .068), (0, -.475, .083), (0, -.505, .102), (0, -.508, .105)], [.040, .054, .068, .070], [.044, .058, .074, .076], ring=18, sub=2))
             parts.append(lo)
     return parts, par
 
 
 def saddle_parts(par):
     s = Part('saddle', (0, 1.50, -.02)); par['saddle'] = 'body'
-    add_part(s, 'blanket', box_geo(.62, .035, .86, (0, -.045, -.02)), uv=None)
-    add_part(s, 'leather', loft([(0, .0, -.33), (0, .012, -.2), (0, .0, .0), (0, .02, .2), (0, .045, .33)], [.14, .17, .15, .10, .07], [.035, .04, .035, .04, .05]))
+    add_part(s, 'blanket', loft([(0, -.035, -.40), (0, -.03, -.2), (0, -.03, .0), (0, -.03, .22), (0, -.035, .42)], [.27, .31, .31, .30, .26], [.04, .05, .05, .05, .04], sub=2), uv=None)
+    add_part(s, 'blanket_trim', loft([(0, -.038, -.43), (0, -.038, .45)], [.285, .285], [.012, .012], ring=10), uv=None)
+    add_part(s, 'leather', loft([(0, .0, -.30), (0, .012, -.18), (0, .0, .0), (0, .018, .18), (0, .05, .31)], [.12, .15, .13, .09, .06], [.03, .035, .03, .035, .045], sub=3))
     for sx in (-1, 1):
-        add_part(s, 'leather', box_geo(.045, .38, .50, (sx * .30, -.18, -.02), (0, 0, sx * 6)), uv=None)    # fenders/skirts
-        add_part(s, 'steel', cyl_geo(.012, .22, 8, (sx * .33, -.38, -.02), (0, 0, 90)), uv=None)
-    add_part(s, 'leather', box_geo(.09, .12, .08, (0, .08, .30), (0, 0, 0)), uv=None)       # pommel swell
-    add_part(s, 'steel', cyl_geo(.038, .016, 12, (0, .165, .30)), uv=None)                    # horn cap
-    add_part(s, 'leather', box_geo(.22, .07, .06, (0, .06, -.34), (-12, 0, 0)), uv=None)    # cantle
-    for sx in (-1, 1):
-        add_part(s, 'leather', box_geo(.03, .5, .018, (sx * .35, -.35, -.02)), uv=None)      # stirrup leathers
-        add_part(s, 'steel', box_geo(.1, .018, .035, (sx * .35, -.60, -.02)), uv=None)       # stirrup tread
+        add_part(s, 'leather', loft([(sx * .17, -.02, -.28), (sx * .27, -.1, -.28), (sx * .30, -.24, -.2), (sx * .29, -.30, -.1)], [.012] * 4, [.012] * 4, ring=6), uv=None)
+        add_part(s, 'leather', loft([(sx * .22, -.03, -.30), (sx * .30, -.12, -.30), (sx * .315, -.26, -.30)], [.025, .03, .02], [.20, .22, .17], ring=10, sub=2), uv=None)   # skirt
+        add_part(s, 'steel', cyl_geo(.009, .07, 8, (sx * .335, -.40, -.02), (0, 0, 90)), uv=None)
+        add_part(s, 'leather', loft([(sx * .345, -.06, -.02), (sx * .345, -.32, -.02)], [.014, .014], [.006, .006], ring=8), uv=None)    # stirrup leather
+        add_part(s, 'steel', loft([(sx * .345, -.34, -.07), (sx * .345, -.40, -.07), (sx * .345, -.40, .03), (sx * .345, -.34, .03)], [.005] * 4, [.005] * 4, ring=6), uv=None)  # stirrup iron
+    add_part(s, 'leather', sph_geo(.05, (0, .075, .30), (1, 1, .8), 10), uv=None)       # pommel swell
+    add_part(s, 'steel', cyl_geo(.03, .02, 12, (0, .13, .30)), uv=None)                   # horn cap
+    add_part(s, 'leather', loft([(0, .01, -.3), (0, .07, -.34)], [.11, .1], [.025, .035], ring=10), uv=None)  # cantle roll
+    add_part(s, 'leather', loft([(-.30, -.28, .05), (0, -.34, .05), (.30, -.28, .05)], [.016] * 3, [.008] * 3, ring=8, sub=3), uv=None)    # cinch
     return [s]
 
 
@@ -240,62 +273,73 @@ def paint_texture():
 def robot_parts():
     parts = []; par = {}
     body = Part('body'); par['body'] = None
-    S = [(-1.15, 1.26, .06, .08), (-1.05, 1.28, .17, .19), (-.8, 1.29, .25, .27), (-.4, 1.22, .27, .31), (0, 1.16, .27, .33), (.45, 1.18, .26, .32), (.80, 1.24, .25, .31), (1.0, 1.27, .17, .22), (1.08, 1.28, .05, .06)]
-    add_part(body, 'robo_dark', loft([(0, s[1], s[0]) for s in S], [s[2] * .93 for s in S], [s[3] * .93 for s in S], ring=12), uv=None)
-    # armour plates: top spine plate, side plates, ribs
-    add_part(body, 'robo_metal', box_geo(.40, .05, 1.5, (0, 1.545, 0)), uv=None)
+    S = [(-1.20, 1.27, .05, .07), (-1.12, 1.29, .14, .17), (-.95, 1.31, .23, .26), (-.6, 1.25, .27, .31), (-.2, 1.19, .275, .335), (.2, 1.17, .27, .335), (.55, 1.2, .265, .33), (.85, 1.26, .25, .31), (1.03, 1.28, .19, .25), (1.12, 1.28, .09, .13), (1.16, 1.28, .03, .04)]
+    pth = [(0, s_[1], s_[0]) for s_ in S]
+    add_part(body, 'robo_dark', loft(pth, [s_[2] * .94 for s_ in S], [s_[3] * .94 for s_ in S], ring=16, sub=2), uv=None)                # frame core
+    add_part(body, 'robo_metal', loft(pth, [s_[2] * 1.0 for s_ in S], [s_[3] * 1.0 for s_ in S], ring=16, sub=2), uv=None)               # armour shell is the same envelope, trimmed below by panel gaps
+    # panel gaps: dark bands around the barrel
+    for z in (-.9, -.55, -.2, .15, .5, .8):
+        k = min(range(len(S)), key=lambda i: abs(S[i][0] - z))
+        add_part(body, 'robo_dark', cyl_geo(S[k][2] * 1.012 + .004, .022, 22, (0, S[k][1], z), (90, 0, 0)), uv=None)
+        add_part(body, 'robo_trim', cyl_geo(S[k][2] * 1.004, .006, 22, (0, S[k][1], z + .016), (90, 0, 0)), uv=None)
     for sx in (-1, 1):
-        add_part(body, 'robo_metal', box_geo(.035, .36, 1.1, (sx * .30, 1.20, -.12), (0, 0, sx * -8)), uv=None)
-        add_part(body, 'robo_trim', box_geo(.012, .02, 1.05, (sx * .318, 1.06, -.12)), uv=None)
-        add_part(body, 'led_cyan', box_geo(.01, .014, 0.95, (sx * .322, 1.12, -.12)), uv=None)
-        add_part(body, 'robo_metal', box_geo(.03, .30, .38, (sx * .30, 1.24, .70), (0, 0, sx * -8)), uv=None)
-    for k in range(6):
-        add_part(body, 'robo_metal', cyl_geo(.34, .028, 18, (0, 1.17, -.85 + k * .26), (90, 0, 0)), uv=None)
-    add_part(body, 'led_amber', sph_geo(.05, (0, 1.20, .92), (1, 1, .5), 10), uv=None)       # chest core
-    add_part(body, 'robo_trim', cyl_geo(.075, .03, 16, (0, 1.20, .905), (90, 0, 0)), uv=None)
+        add_part(body, 'led_cyan', box_geo(.01, .018, 1.0, (sx * .285, 1.10, -.15)), uv=None)            # side light bar
+        add_part(body, 'robo_dark', box_geo(.02, .13, .5, (sx * .282, 1.25, -.3)), uv=None)               # vent plate
+        for k in range(6): add_part(body, 'robo_dark', box_geo(.022, .01, .44, (sx * .29, 1.2 + k * .018, -.3)), uv=None)
+    add_part(body, 'robo_trim', box_geo(.06, .02, 1.3, (0, 1.65, -.05)), uv=None)                            # spine rail
+    add_part(body, 'led_amber', sph_geo(.055, (0, 1.2, .95), (1, 1, .55), 10), uv=None)                       # chest core
+    add_part(body, 'robo_trim', cyl_geo(.085, .03, 20, (0, 1.2, .925), (90, 0, 0)), uv=None)
     parts.append(body)
-    neck = Part('neck', (0, 1.30, 0.80)); par['neck'] = 'body'
-    for k, (y, z, r) in enumerate([(.05, .05, .15), (.22, .20, .14), (.40, .34, .125), (.56, .46, .11)]):
-        add_part(neck, 'robo_dark', sph_geo(r * .95, (0, y, z), (1, 1.1, 1), 10), uv=None)
-        add_part(neck, 'robo_metal', cyl_geo(r * 1.02, .05, 14, (0, y + .06, z + .06), (-35, 0, 0)), uv=None)
-    for sx in (-1, 1): add_part(neck, 'robo_trim', cyl_geo(.012, .7, 6, (sx * .09, .32, .28), (-35, 0, 0)), uv=None)
+    neck = Part('neck', (0, 1.30, 0.82)); par['neck'] = 'body'
+    pts = [(0, -.02, -.06), (0, .12, .10), (0, .30, .26), (0, .50, .42), (0, .66, .55), (0, .72, .60)]
+    add_part(neck, 'robo_dark', loft(pts, [.15, .14, .12, .10, .085, .08], [.24, .22, .18, .15, .13, .12], ring=14, sub=3), uv=None)
+    for k, (y, z, w, h) in enumerate([(.10, .09, .17, .25), (.26, .22, .15, .21), (.42, .36, .13, .17), (.57, .48, .11, .145)]):
+        add_part(neck, 'robo_metal', cyl_geo(1.0, .06, 20, (0, y, z), (-38, 0, 0)), uv=None) if False else None
+        add_part(neck, 'robo_metal', loft([(0, y - .015, z - .02), (0, y + .02, z + .02)], [w * 1.02, w * 1.03], [h * 1.03, h * 1.03], ring=16), uv=None)
+        add_part(neck, 'robo_trim', loft([(0, y + .022, z + .022), (0, y + .028, z + .028)], [w * 1.04, w * 1.04], [h * 1.04, h * 1.04], ring=16), uv=None)
+    for sx in (-1, 1): add_part(neck, 'led_cyan', loft([(sx * .105, .12, .08), (sx * .09, .5, .40)], [.007, .006], [.007, .006], ring=6), uv=None)
     parts.append(neck)
-    head = Part('head', (0, 1.98, 1.36)); par['head'] = 'neck'
-    add_part(head, 'robo_metal', loft([(0, .04, -.02), (0, -.10, .14), (0, -.30, .27), (0, -.45, .35), (0, -.50, .38)], [.10, .09, .065, .055, .04], [.13, .11, .085, .06, .035], ring=8), uv=None)
-    add_part(head, 'robo_dark', box_geo(.18, .035, .16, (0, -.04, .12), (-20, 0, 0)), uv=None)
+    head = Part('head', (0, 1.98, 1.37)); par['head'] = 'neck'
+    hp = [(0, .05, -.03), (0, .0, .06), (0, -.10, .16), (0, -.22, .25), (0, -.34, .31), (0, -.44, .35), (0, -.50, .375), (0, -.53, .385)]
+    add_part(head, 'robo_metal', loft(hp, [.10, .105, .095, .078, .062, .056, .05, .03], [.135, .135, .12, .10, .08, .068, .058, .033], ring=12, sub=3), uv=None)
+    add_part(head, 'robo_dark', loft([(0, -.30, .27), (0, -.46, .36), (0, -.52, .385)], [.045, .042, .03], [.02, .02, .018], ring=8), uv=None)
     for sx in (-1, 1):
-        add_part(head, 'led_cyan', box_geo(.012, .035, .07, (sx * .092, -.02, .09), (0, 0, 0)), uv=None)    # visor eyes
-        add_part(head, 'robo_metal', box_geo(.03, .16, .06, (sx * .075, .17, -.04), (0, 0, sx * 12)), uv=None)  # ear blades
-        add_part(head, 'led_cyan', box_geo(.008, .05, .012, (sx * .078, .22, -.04), (0, 0, sx * 12)), uv=None)
-    add_part(head, 'robo_trim', box_geo(.12, .02, .03, (0, -.44, .38)), uv=None)
+        add_part(head, 'led_cyan', loft([(sx * .10, .0, .04), (sx * .11, -.045, .10)], [.012, .008], [.022, .016], ring=8), uv=None)    # eye light
+        add_part(head, 'robo_dark', loft([(sx * .075, .12, -.03), (sx * .1, .26, -.08)], [.03, .012], [.045, .012], ring=8, sub=2), uv=None)  # ear blade
+        add_part(head, 'led_cyan', loft([(sx * .078, .16, -.04), (sx * .095, .24, -.07)], [.007, .004], [.01, .006], ring=6), uv=None)
+        add_part(head, 'robo_trim', sph_geo(.02, (sx * .045, -.5, .38), (1, 1, .7), 8), uv=None)
+    add_part(head, 'robo_dark', box_geo(.2, .03, .11, (0, -.065, .095), (-26, 0, 0)), uv=None)        # visor
     parts.append(head)
-    tail = Part('tail', (0, 1.26, -1.12)); par['tail'] = 'body'
-    for k in range(6):
-        add_part(tail, 'robo_dark', sph_geo(.05 - k * .004, (0, -.08 - k * .13, -.04 - k * .025), (1, 1, 1), 8), uv=None)
-    add_part(tail, 'led_cyan', sph_geo(.035, (0, -.86, -.17), (1, 1, 1), 8), uv=None)
+    tail = Part('tail', (0, 1.28, -1.17)); par['tail'] = 'body'
+    for sx in (-.025, 0, .025):
+        add_part(tail, 'robo_dark', loft([(sx, 0, 0), (sx * 2, -.14, -.09), (sx * 3, -.40, -.14), (sx * 3.5, -.68, -.12), (sx * 3, -.86, -.09)], [.014, .016, .016, .014, .01], [.014, .016, .016, .014, .01], ring=8, sub=3), uv=None)
+    add_part(tail, 'led_cyan', sph_geo(.026, (0, -.88, -.09), (1, 1, 1), 8), uv=None)
+    add_part(tail, 'robo_trim', cyl_geo(.045, .05, 14, (0, -.02, -.02), (60, 0, 0)), uv=None)
     parts.append(tail)
     for nm, z0, front in (('F', .58, True), ('H', -.85, False)):
         for sx, sn in ((1, 'R'), (-1, 'L')):
-            org = (sx * .22, 1.02, z0)
+            org = (sx * .21, 1.04, z0)
             up = Part('leg%s%s_u' % (nm, sn), org); par[up.name] = 'body'
-            add_part(up, 'robo_dark', sph_geo(.11, (0, 0, 0), (1, 1, 1), 10), uv=None)             # hip/shoulder joint
-            add_part(up, 'robo_metal', box_geo(.12, .50, .15 if front else .18, (0, -.27, 0), (0, 0, 0)), uv=None)
-            add_part(up, 'robo_trim', cyl_geo(.02, .42, 8, (sx * .075, -.27, .075)), uv=None)        # hydraulic rod
-            add_part(up, 'led_cyan', box_geo(.01, .36, .014, (sx * .062, -.27, -.076 if not front else -.078)), uv=None)
+            add_part(up, 'robo_dark', sph_geo(.115, (0, 0, 0), (1, 1, 1), 14), uv=None)
+            path = [(0, .0, 0), (0, -.18, .005), (0, -.36, .0), (0, -.52, -.01)] if front else [(0, .0, 0), (0, -.17, -.04), (0, -.34, -.04), (0, -.51, .03)]
+            add_part(up, 'robo_metal', loft(path, [.095, .085, .065, .05], [.12 if front else .16, .1, .075, .055], ring=14, sub=3), uv=None)
+            add_part(up, 'robo_trim', loft([(sx * .07, -.05, .07), (sx * .066, -.38, .06)], [.014, .011], [.014, .011], ring=8), uv=None)        # piston rod
+            add_part(up, 'robo_dark', loft([(sx * .07, -.02, .07), (sx * .068, -.20, .065)], [.024, .024], [.024, .024], ring=10), uv=None)       # piston sleeve
+            add_part(up, 'led_cyan', box_geo(.008, .30, .012, (sx * .056, -.26, -.06 if front else -.085)), uv=None)
             parts.append(up)
-            lo = Part('leg%s%s_l' % (nm, sn), (org[0], org[1] - .53, org[2])); par[lo.name] = up.name
-            add_part(lo, 'robo_dark', sph_geo(.06, (0, 0, 0), (1, 1, 1), 10), uv=None)
-            add_part(lo, 'robo_metal', box_geo(.07, .36, .08, (0, -.2, 0)), uv=None)
-            add_part(lo, 'robo_trim', cyl_geo(.03, .06, 10, (0, -.38, .01), (0, 0, 90)), uv=None)    # fetlock motor
-            add_part(lo, 'robo_dark', cyl_geo(.078, .07, 14, (0, -.46, .02)), uv=None)                # foot pad
-            add_part(lo, 'led_amber', cyl_geo(.08, .012, 14, (0, -.50, .02)), uv=None)
+            lo = Part('leg%s%s_l' % (nm, sn), (org[0], org[1] - .54, org[2] + (0 if front else .05))); par[lo.name] = up.name
+            add_part(lo, 'robo_dark', sph_geo(.058, (0, 0, 0), (1, 1, 1), 12), uv=None)
+            add_part(lo, 'robo_metal', loft([(0, 0, 0), (0, -.16, 0), (0, -.32, 0), (0, -.38, .01)], [.04, .034, .032, .038], [.05, .04, .036, .045], ring=12, sub=3), uv=None)
+            add_part(lo, 'robo_trim', cyl_geo(.036, .07, 12, (0, -.395, .012), (0, 0, 90)), uv=None)
+            add_part(lo, 'robo_dark', loft([(0, -.42, .03), (0, -.45, .05), (0, -.495, .07), (0, -.505, .07)], [.036, .055, .07, .072], [.04, .06, .075, .077], ring=16, sub=2), uv=None)
+            add_part(lo, 'led_amber', cyl_geo(.073, .01, 16, (0, -.503, .07)), uv=None)
             parts.append(lo)
     return parts, par
 
 
 def robot_saddle(par):
     s = Part('saddle', (0, 1.55, -.02)); par['saddle'] = 'body'
-    add_part(s, 'robo_dark', loft([(0, 0, -.32), (0, .02, -.1), (0, .03, .1), (0, .05, .3)], [.14, .17, .16, .09], [.04, .05, .05, .05]), uv=None)
+    add_part(s, 'robo_dark', loft([(0, 0, -.32), (0, .02, -.1), (0, .03, .1), (0, .05, .3)], [.14, .17, .16, .09], [.04, .05, .05, .05], sub=3), uv=None)
     add_part(s, 'robo_metal', box_geo(.07, .12, .05, (0, .07, .3)), uv=None)
     add_part(s, 'led_cyan', box_geo(.2, .008, .01, (0, .05, -.33)), uv=None)
     for sx in (-1, 1):
