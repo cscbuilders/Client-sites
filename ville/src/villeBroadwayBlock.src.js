@@ -31,11 +31,11 @@
     }); return top;
   }
   function show(on) {
-    if (!E) return; st.on = on; E.enabled = on; if (L) L.enabled = on && far; if (Efac) Efac.enabled = !far;
+    if (!E) return; st.on = on; E.enabled = on; if (E2) E2.enabled = on; if (L) L.enabled = on && far; if (Efac) Efac.enabled = !far;
     hide.forEach(function (c) { c.enabled = !on; });
     signs.forEach(function (g) { g.e.setLocalPosition(g.x + (on ? g.d * .36 : 0), g.y, g.z); });
     bodies.forEach(function (o) { o.e.render.material = on ? o.neu : o.old; });
-    dirty(); if (chip) chip.innerHTML = '&#127959; Block: ' + (on ? 'new' : 'old');
+    dirty(); if (chip) chip.innerHTML = '&#127959; Draft art: ' + (on ? 'new' : 'old');
   }
   st.show = show;
   var chip = null;
@@ -78,8 +78,31 @@
       bodies.forEach(function (o) { var b = o.b, src = mats[b[3]]; if (!src) { o.neu = o.old; return; } var m = src.clone(); m.diffuseVertexColor = false; m.diffuse = new pc.Color(b[4][0], b[4][1], b[4][2]); tile(m, 12 / b[5], b[2] / 2.4); m.update(); o.neu = m; });
       st.hidden = hide.length; st.signs = signs.length; st.bodies = bodies.length;
       mkChip(); show(true); st.ready = true;
+      homes();
       glb('block_lod1.glb', function (lod) { L = lod; L.name = 'VilleBroadwayBlockFar'; L.enabled = false; world.addChild(L); st.lod = {}; prep(L, st.lod); });
     });
+  }
+  // ---- residential lane: eight real houses on the old 9 x 8 footprints, lane, cars, trees (homes.glb)
+  var E2 = null, cols = [];
+  function homes() {
+    glb('homes.glb', function (ent) {
+      E2 = ent; E2.name = 'VilleHomeBlock'; world.addChild(E2); st.homes = {}; prep(E2, st.homes); var n0 = hide.length;
+      world.children.forEach(function (c) {
+        if (!c.render || c.render.type !== 'box' || !c.enabled) return; var p = c.getLocalPosition(), s = c.getLocalScale();
+        if (p.x < 14 || p.x > 71 || (Math.abs(p.z - 44) > 4.2 && Math.abs(p.z - 64) > 4.2)) return;
+        if ((nr(s.x, 9) && nr(s.y, 4) && nr(s.z, 8)) || (nr(s.x, 10) && nr(s.y, 1.2) && nr(s.z, 9)) || (nr(s.z, .1) && (nr(s.x, 1.2) || nr(s.x, 1.6)))) { hide.push(c); note(c); }
+      });
+      st.homes.hidden = hide.length - n0; E2.enabled = st.on; for (var i = n0; i < hide.length; i++) hide[i].enabled = !st.on; dirty();
+      fetch(BASE + 'homes.json').then(function (r) { return r.json(); }).then(function (j) { cols = j.colliders || []; st.homes.colliders = cols.length; }).catch(function () { });
+    });
+  }
+  function collide() {           // keep the player out of the parked cars and tree trunks (soft push to the nearest side)
+    if (!st.on || !cols.length) return; var P = window.__v.P; if (P.room) return;
+    for (var i = 0; i < cols.length; i++) {
+      var c = cols[i], a = P.x - (c[0] - .35), b = (c[1] + .35) - P.x, d = P.z - (c[2] - .35), e = (c[3] + .35) - P.z; if (a <= 0 || b <= 0 || d <= 0 || e <= 0) continue;
+      var m = Math.min(a, b, d, e); if (m === a) P.x = c[0] - .35; else if (m === b) P.x = c[1] + .35; else if (m === d) P.z = c[2] - .35; else P.z = c[3] + .35;
+      if (P.goal) P.goal = null; st.bumps = (st.bumps || 0) + 1;
+    }
   }
   // far version: flat fronts (518 triangles) once the camera is more than about 70 units from the block
   function lodTick() {
@@ -88,6 +111,6 @@
   }
   st.lodNow = function (f) { if (L && Efac) { far = f; st.far = f; Efac.enabled = !f; L.enabled = f; } };
   app.on('update', function (dt) {
-    if (done) { lodTick(); return; } world = app.root.findByName('VilleWorld'); cam = app.root.findByName('VilleCam'); if (!window.__v || !world || !cam) return; wait -= dt; if (wait > 0) return; done = true; load();
+    if (done) { lodTick(); collide(); return; } world = app.root.findByName('VilleWorld'); cam = app.root.findByName('VilleCam'); if (!window.__v || !world || !cam) return; wait -= dt; if (wait > 0) return; done = true; load();
   });
 })();
