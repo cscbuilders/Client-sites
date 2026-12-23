@@ -571,12 +571,45 @@
 
   // ---------- UI ----------
   var ui = document.createElement('div'); ui.style.cssText = 'position:fixed;inset:0;pointer-events:none;font-family:-apple-system,Arial,sans-serif;z-index:8;user-select:none;-webkit-user-select:none;touch-action:none'; document.body.appendChild(ui);
-  var btn = document.createElement('div'); btn.id = 'wd-btn'; btn.style.cssText = 'position:absolute;pointer-events:auto;right:10px;bottom:94px;background:#ffd23f;color:#111;border-radius:12px;padding:11px 15px;font-weight:800;font-size:16px;display:none;min-height:44px;box-sizing:border-box;max-width:230px;text-align:center'; ui.appendChild(btn);
-  var btn2 = document.createElement('div'); btn2.id = 'wd-btn2'; btn2.style.cssText = btn.style.cssText.replace('bottom:94px', 'bottom:148px'); ui.appendChild(btn2);
+  var btn = document.createElement('div'); btn.id = 'wd-btn'; btn.style.cssText = 'position:absolute;pointer-events:auto;right:10px;bottom:162px;background:#ffd23f;color:#111;border-radius:12px;padding:11px 15px;font-weight:800;font-size:16px;display:none;min-height:44px;box-sizing:border-box;max-width:230px;text-align:center'; ui.appendChild(btn);
+  var btn2 = document.createElement('div'); btn2.id = 'wd-btn2'; btn2.style.cssText = btn.style.cssText.replace('bottom:162px', 'bottom:216px'); ui.appendChild(btn2);
   var act2 = null; btn2.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); if (act2) { try { act2(); } catch (er) { console.error('wd act2', er); } } });
-  var card = document.createElement('div'); card.id = 'wd-card'; card.style.cssText = 'position:absolute;pointer-events:auto;z-index:30;left:50%;top:200px;transform:translateX(-50%);width:min(88vw,360px);max-height:calc(100% - 222px);overflow:auto;background:#0f1320;color:#fff;border:1px solid #c79a45;border-radius:16px;padding:16px;display:none'; ui.appendChild(card);
+  var card = document.createElement('div'); card.id = 'wd-card'; card.style.cssText = 'position:absolute;pointer-events:auto;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,380px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:#0f1320;color:#fff;border:1px solid #c79a45;border-radius:16px;padding:16px;display:none'; ui.appendChild(card);
   card.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   card.addEventListener('click', function (e) { var t = e.target; while (t && t !== card && !(t.dataset && (t.dataset.x || t.dataset.pick))) t = t.parentNode; if (!t || !t.dataset) return; if (t.dataset.pick) { applyStudio(t.dataset.pick); studioCard(); } else if (t.dataset.x) card.style.display = 'none'; });
+  // ---- modal mode: while a studio card is open the game HUD (Menu, map, chips, joystick, buttons) is hidden and inert ----
+  (function () {
+    ui.setAttribute('data-wd-ui', '1');
+    var st = document.createElement('style');
+    st.textContent = 'body.wd-modal > :not(canvas):not(script):not(style):not([data-wd-ui]){visibility:hidden!important;pointer-events:none!important}' +
+      'body.wd-modal [data-wd-ui] #wd-btn,body.wd-modal [data-wd-ui] #wd-btn2{display:none!important}' +
+      '#wd-card [data-gi],#wd-card [data-amp],#wd-card [data-fret],#wd-card [data-sn],#wd-card [data-wave],#wd-card [data-cut],#wd-card [data-oct],#wd-card [data-st-hat],#wd-card [data-st-hrtf],#wd-card [data-st-midi],#wd-card [data-strum],#wd-card [data-bt="arm"],#wd-card [data-bt="chain"],#wd-card [data-bt="mon"],#wd-card [data-bt="on"],#wd-card [data-bt="rec"],#wd-card [data-bt="dev"]{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}' +
+      '#wd-card [data-str]{height:44px!important}#wd-card [data-x],#wd-card [data-pick]{min-height:44px;box-sizing:border-box}' +
+      '#wd-card:focus{outline:none}#wd-card :focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+    document.head.appendChild(st);
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', 'Studio'); card.tabIndex = -1;
+    var kids = [], lastFocus = null, open = false;
+    function setOpen(on) {
+      if (on === open) return; open = on;
+      if (on) {
+        lastFocus = document.activeElement; document.body.classList.add('wd-modal'); kids = [];
+        [].forEach.call(document.body.children, function (e) { if (e !== ui && e.tagName === 'DIV' && !e.inert) { e.inert = true; kids.push(e); } });
+        var h = card.querySelector('[data-x]'); try { card.focus({ preventScroll: true }); } catch (er) {} void h;
+      } else {
+        document.body.classList.remove('wd-modal'); kids.forEach(function (e) { e.inert = false; }); kids = [];
+        try { lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); } catch (er) {}
+      }
+    }
+    new MutationObserver(function () { setOpen(card.style.display !== 'none' && card.style.display !== ''); }).observe(card, { attributes: true, attributeFilter: ['style'] });
+    document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') { var x = card.querySelector('[data-x]'); if (x) x.click(); else card.style.display = 'none'; e.preventDefault(); } });
+    card.addEventListener('keydown', function (e) {   // keep Tab inside the card; Enter/Space press the focused control
+      if (e.key === 'Tab') { var f = [].filter.call(card.querySelectorAll('[tabindex="0"],a[href],select,button,input'), function (n) { return n.offsetParent; }); if (!f.length) return; var i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && e.target !== card && e.target.tagName !== 'SELECT' && e.target.click) { e.preventDefault(); var tg = e.target, ds = tg.dataset || {}; if (ds.pad !== undefined || ds.key !== undefined || ds.str !== undefined) { var r = tg.getBoundingClientRect(); tg.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); } else tg.click(); }
+    });
+    window.__wdHud = { isModal: function () { return open; } };
+    // make every control in a card reachable by keyboard whenever the card changes
+    new MutationObserver(function () { [].forEach.call(card.querySelectorAll('[data-x],[data-pick],[data-gi],[data-amp],[data-fret],[data-sn],[data-wave],[data-cut],[data-oct],[data-strum],[data-st-hat],[data-st-hrtf],[data-st-midi],[data-bt],[data-mode]:not([data-off]),[data-play],[data-pad],[data-key],[data-str]'), function (n) { if (!n.hasAttribute('tabindex') && !n.hasAttribute('data-off')) { n.tabIndex = 0; if (!n.getAttribute('role')) n.setAttribute('role', 'button'); } }); }).observe(card, { childList: true, subtree: true });
+  })();
   var act = null;
   btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); if (act) { try { act(); } catch (er) { console.error('wd act', er); } } });
   var bridgeState = 0;
