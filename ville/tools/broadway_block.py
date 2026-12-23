@@ -31,7 +31,10 @@ def normal_from_height(h, strength):
     return ((n * .5 + .5) * 255).clip(0, 255).astype(np.uint8)
 
 def to_jpg(a, q=88):
-    b = io.BytesIO(); Image.fromarray(a).save(b, 'JPEG', quality=q, subsampling=0 if q >= 90 else 2); return b.getvalue()
+    """Lossy colour texture. WebP (decoded by the browser) is about half the size of JPEG at the same look."""
+    b = io.BytesIO(); Image.fromarray(a).save(b, 'WEBP', quality=max(60, q - 8), method=5); return b.getvalue()
+
+def mime(d): return 'image/png' if d[:4] == b'\x89PNG' else 'image/webp' if d[:4] == b'RIFF' else 'image/jpeg'
 
 def to_png(a):
     b = io.BytesIO(); Image.fromarray(a).save(b, 'PNG'); return b.getvalue()
@@ -66,7 +69,8 @@ def u8(a): return (a.clip(0, 1) * 255).astype(np.uint8)
 def build_textures():
     T = {}
     reds = [(.56, .25, .19), (.52, .22, .17), (.61, .29, .21), (.47, .21, .17), (.58, .31, .24)]
-    a, h = masonry(1024, 32, 12, 4.5, reds, (.74, .71, .66), 11)
+    reds = [tuple((.56 * c + .44 * (sum(col) / 3)) * .93 for c in col) for col in reds]      # less saturated, a touch browner
+    a, h = masonry(1024, 32, 12, 4.5, reds, (.7, .68, .64), 11)
     T['brick_a'] = to_jpg(u8(a)); T['brick_n'] = to_jpg(normal_from_height(h, 3.2), 88); T['brick_orm'] = to_jpg(orm(h, .86, .95), 85)
     neutral = [(.86, .84, .8), (.82, .8, .77), (.9, .88, .84), (.78, .76, .73)]
     a2, _ = masonry(1024, 32, 12, 4.5, neutral, (.7, .69, .67), 11, tone=.1)   # same pattern, so it shares the normal and ORM maps
@@ -105,6 +109,11 @@ def build_textures():
     for sx in range(30, 500, 56): room[196:256, sx:sx + 7] *= .35; room[188:196, sx - 8:sx + 15] *= .35
     room *= (1 - .35 * ((xx / W_ - .5) ** 2 * 4))[..., None]
     T['room_a'] = to_jpg(u8(room), 86)
+    sy_, sx_ = np.mgrid[0:128, 0:64].astype(np.float32); t = (sy_ / 127)[..., None]
+    sky = np.array([.2, .27, .4]) * (1 - t) + np.array([.62, .45, .36]) * t                # cool top, warm horizon
+    sky = sky * (.8 + .4 * tnoise(128, 14, 55)[:, :64, None]); sky[70:, :] *= np.linspace(1, .35, 58)[:, None, None]   # the street below reflects dark
+    sky *= (1 - .5 * np.clip((sx_ - 40) / 24, 0, 1))[..., None]                            # a darker building edge in the reflection
+    T['sky_a'] = to_jpg(u8(sky), 84)
     gy = np.linspace(0, 1, 64)[:, None].repeat(64, 1); al = (np.clip(1 - gy, 0, 1) ** 1.6) * 255
     T['shadow'] = to_png(np.dstack([np.zeros((64, 64, 3)), al]).astype(np.uint8))
     return T
@@ -117,7 +126,9 @@ MATS = {
     'stone': dict(tex='stone_a', nrm='stone_n', scale=(1.4, 1.4), rough=.8),
     'paint': dict(tex='paint_a', scale=(1.0, 1.0), rough=.55),
     'awning': dict(tex='awning_a', scale=(1.6, 1.6), rough=.9, double=True),
-    'glass': dict(color=(.05, .065, .08), scale=(1, 1), rough=.06),
+    'glass': dict(tex='sky_a', scale=(1, 1), rough=.06, emissive_tex=True),
+    'room_up': dict(tex='room_a', scale=(1, 1), rough=.08, emissive_tex=True),
+    'grime': dict(tex='shadow', scale=(1, 1), rough=1, blend=True),
     'glass_lit': dict(color=(.1, .08, .05), scale=(1, 1), rough=.1, emissive=(1.0, .72, .38)),
     'room': dict(tex='room_a', scale=(1, 1), rough=.08, emissive_tex=True),
     'metal': dict(color=(.07, .075, .085), scale=(1, 1), rough=.45, metal=.7),
@@ -159,10 +170,13 @@ GLASS, FRAME, WALL, PIL = .04, .10, .30, .42
 
 def window(M, wm, tint, u0, u1, y0, y1, frame, lit, arch=0.0, stone=(1, 1, 1), lod=0):
     """Inset window in the wall plane: glass, frame, reveals, sill, lintel or arch band."""
+    if lit: cx = (80, 200, 320, 440)[int(abs(u0) * 7) % 4] / 512; guv = [(cx - .11, .44), (cx + .11, .44), (cx + .11, .02), (cx - .11, .02)]   # a lamp and shelves of the lit room
+    else: fl = int(abs(u0) * 5) % 2; guv = [(fl, 1), (1 - fl, 1), (1 - fl, 0), (fl, 0)]
     if lod:
-        M.quad('glass_lit' if lit else 'glass', [(u0, y0, WALL + .01), (u1, y0, WALL + .01), (u1, y1, WALL + .01), (u0, y1, WALL + .01)]); return
-    g = 'glass_lit' if lit else 'glass'; R = .62
-    M.quad(g, [(u0, y0, GLASS), (u1, y0, GLASS), (u1, y1 + arch, GLASS), (u0, y1 + arch, GLASS)], uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
+        M.quad('room_up' if lit else 'glass', [(u0, y0, WALL + .01), (u1, y0, WALL + .01), (u1, y1, WALL + .01), (u0, y1, WALL + .01)], uv=guv); return
+    g = 'room_up' if lit else 'glass'; R = .62
+    M.quad(g, [(u0, y0, GLASS), (u1, y0, GLASS), (u1, y1 + arch, GLASS), (u0, y1 + arch, GLASS)], uv=guv)
+    M.quad('grime', [(u0 - .1, y0 - .72, WALL + .006), (u1 + .1, y0 - .72, WALL + .006), (u1 + .1, y0 - .14, WALL + .006), (u0 - .1, y0 - .14, WALL + .006)], uv=[(0, 1), (1, 1), (1, 0), (0, 0)])   # rain streak under the sill
     # reveals (jambs, sill bed), darker toward the glass
     M.quad(wm, [(u0, y0, GLASS), (u0, y1, GLASS), (u0, y1, WALL), (u0, y0, WALL)], tint, [R * .8, R * .8, .95, .95])
     M.quad(wm, [(u1, y0, WALL), (u1, y1, WALL), (u1, y1, GLASS), (u1, y0, GLASS)], tint, [.95, .95, R * .8, R * .8])
@@ -219,6 +233,7 @@ def facade(M, W, H, spec, lod=0):
         y = nxt
     # ---- corbelled cornice, dentils, parapet coping
     if not lod:
+        M.quad('grime', [(-pe, H - 1.5, WALL + .006), (pe, H - 1.5, WALL + .006), (pe, H - .7, WALL + .006), (-pe, H - .7, WALL + .006)], uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
         for k, (c0, c1, d) in enumerate([(H - .7, H - .5, WALL + .08), (H - .5, H - .3, WALL + .16), (H - .3, H - .12, WALL + .24)]):
             M.box(wm, -hw - .02 * k, hw + .02 * k, c0, c1, 0, d, tint, aof=lambda q: .8 if q[1] < c0 + .01 else 1.0, faces='fbltr')
         nd = int((W + .2) / .34)
@@ -320,14 +335,15 @@ def write_glb(path, nodes, T):
         v = dict(buffer=0, byteOffset=off, byteLength=len(data));
         if target: v['target'] = target
         views.append(v); return len(views) - 1
-    def acc(arr, ctype, typ, target=None, mm=False):
+    def acc(arr, ctype, typ, target=None, mm=False, norm=False):
         a = dict(bufferView=view(arr.tobytes(), target), componentType=ctype, count=len(arr), type=typ)
+        if norm: a['normalized'] = True
         if mm: a['min'] = arr.min(0).tolist(); a['max'] = arr.max(0).tolist()
         accs.append(a); return len(accs) - 1
     tix = {}
     def tex(name):
         if name not in tix:
-            images.append(dict(bufferView=view(T[name]), mimeType='image/png' if name == 'shadow' else 'image/jpeg', name=name)); textures.append(dict(source=len(images) - 1, sampler=0)); tix[name] = len(textures) - 1
+            images.append(dict(bufferView=view(T[name]), mimeType=mime(T[name]), name=name)); textures.append(dict(source=len(images) - 1, sampler=0)); tix[name] = len(textures) - 1
         return dict(index=tix[name])
     mix = {}
     def mat(name):
@@ -347,7 +363,7 @@ def write_glb(path, nodes, T):
         prims = []
         for mname, a in M.p.items():
             pos = np.array(a['pos'], np.float32); idx = np.array(a['idx'], np.uint32 if len(pos) > 65535 else np.uint16)
-            prims.append(dict(attributes=dict(POSITION=acc(pos, 5126, 'VEC3', 34962, True), NORMAL=acc(np.array(a['nrm'], np.float32), 5126, 'VEC3', 34962), TEXCOORD_0=acc(np.array(a['uv'], np.float32), 5126, 'VEC2', 34962), COLOR_0=acc(np.array(a['col'], np.float32), 5126, 'VEC4', 34962)),
+            prims.append(dict(attributes=dict(POSITION=acc(pos, 5126, 'VEC3', 34962, True), NORMAL=acc(np.array(a['nrm'], np.float32), 5126, 'VEC3', 34962), TEXCOORD_0=acc(np.array(a['uv'], np.float32), 5126, 'VEC2', 34962), COLOR_0=acc((np.array(a['col'], np.float32).clip(0, 1) * 255 + .5).astype(np.uint8), 5121, 'VEC4', 34962, norm=True)),
                               indices=acc(idx, 5125 if idx.dtype == np.uint32 else 5123, 'SCALAR', 34963), material=mat(mname)))
             stats.setdefault(nname, {})[mname] = len(idx) // 3
         meshes.append(dict(name=nname, primitives=prims)); gnodes.append(dict(name=nname, mesh=len(meshes) - 1))
