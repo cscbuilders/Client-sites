@@ -783,3 +783,37 @@
     WING.WALLS.forEach(function (w) { var pa = w.ax === 'z' ? z : x, ca = w.ax === 'z' ? cz : cx, pb = w.ax === 'z' ? x : z; var between = (pa < w.at && ca > w.at - 0.7) || (pa > w.at && ca < w.at + 0.7); w.e.enabled = !(between && pb > w.a - 1 && pb < w.b + 1); });
   }
 })();
+/* Menu button + panel: keyboard and screen-reader use (the shared Menu add-on is pointer-only; it is NOT edited, this only adds attributes and key handling).
+   Enter/Space opens, Tab stays inside the panel, Escape closes, focus goes back to the Menu button. Skipped while a station card is open (the Menu is hidden then). */
+(function () {
+  'use strict';
+  if (window.__wdMenuKeys) return; window.__wdMenuKeys = 1;
+  var btn = null, ov = null, panel = null, wasOpen = false;
+  function find() {
+    ov = [].filter.call(document.querySelectorAll('body > div > div'), function (d) { return d.style.background.indexOf('rgba(4, 6, 12') === 0; })[0] || null;
+    btn = ov ? [].filter.call(ov.parentNode.children, function (d) { return d !== ov && /Menu/.test(d.textContent) && d.style.pointerEvents === 'auto'; })[0] || null : null;
+    panel = ov ? [].filter.call(ov.children, function (d) { return d.style.maxHeight; })[0] || null : null;
+  }
+  function tap(el) { el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); }
+  function isOpen() { return !!ov && ov.style.display === 'block'; }
+  function items() { return panel ? [].slice.call(panel.querySelectorAll('[data-i],[data-x]')) : []; }
+  function decorate() {
+    find(); if (!btn) return;
+    btn.tabIndex = 0; btn.setAttribute('role', 'button'); btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', isOpen() ? 'true' : 'false');
+    if (panel) { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu'); items().forEach(function (n) { n.tabIndex = 0; n.setAttribute('role', 'button'); }); }
+    var open = isOpen();
+    if (open && !wasOpen) { var it = items()[0]; if (it) it.focus({ preventScroll: true }); }
+    if (!open && wasOpen && document.activeElement && panel && panel.contains(document.activeElement)) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    if (!open && wasOpen && (!document.activeElement || document.activeElement === document.body)) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    wasOpen = open;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!btn || document.body.classList.contains('wd-modal')) return;
+    var open = isOpen(), a = document.activeElement;
+    if ((e.key === 'Enter' || e.key === ' ') && (a === btn || (open && panel && panel.contains(a)))) { e.preventDefault(); e.stopPropagation(); tap(a); setTimeout(decorate, 120); return; }
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tap(btn); setTimeout(decorate, 120); return; }
+    if (e.key === 'Tab') { var its = items(); if (!its.length) return; var i = its.indexOf(a), n = e.shiftKey ? (i <= 0 ? its.length - 1 : i - 1) : (i < 0 || i === its.length - 1 ? 0 : i + 1); e.preventDefault(); its[n].focus({ preventScroll: true }); }
+  }, true);
+  setInterval(decorate, 400);
+})();
