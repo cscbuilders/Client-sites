@@ -66,6 +66,12 @@
   "say": "Here's what that adds up to, with example numbers. At four thousand guests a week, with three in ten scanning, that's sixty-two thousand guests a year on the Palace's own list. A few more return visits, and the party inquiries that stop slipping, come to about a hundred and forty-five thousand dollars a year. Today, we'll slide these to the Palace's real numbers."
  },
  {
+  "id": "access",
+  "kicker": "Getting in",
+  "head": "How the Palace team gets into Penny",
+  "say": "So how does the Palace team get inside Penny? The Palace gets its own workspace in the Center Stage HQ app. Gabby and each teammate get an email with a link, and sign in with a free Center Stage HQ account, or just sign in with Google. On day one, the guest list from the door scans is already there, with sales and merch orders. Next, the Palace can connect its Gmail, so party inquiries that come in by email land on the board too."
+ },
+ {
   "id": "start",
   "kicker": "How it starts",
   "head": "Three steps, nothing new to install",

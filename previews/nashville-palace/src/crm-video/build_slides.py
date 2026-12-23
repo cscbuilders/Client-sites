@@ -176,19 +176,21 @@ def build(s):
         right_card(im, shot('cap/calc.jpg', (0, 0, 1438, 835), 1020, 760), cx=1350)
         sample_badge(im, 1350 - 120, 1000)
         text_col(im, s, w=600); return im
-    if i == 'start':
+    if i in ('start', 'access'):
         d = ImageDraw.Draw(im)
-        steps = [('STEP 1', 'We set up the Palace', 'Rooms, nights, stages and the guest list the Palace already has.'),
+        steps = [('THE WORKSPACE', "The Palace's own Penny", 'Its own workspace in the Center Stage HQ app. Only the Palace team sees it.'),
+                 ('SIGNING IN', 'A link in their inbox', 'A free Center Stage HQ account, or Sign in with Google.'),
+                 ('DAY ONE', 'Already filled in', 'Guest list from the door scans, sales and merch orders.')] if i == 'access' else [('STEP 1', 'We set up the Palace', 'Rooms, nights, stages and the guest list the Palace already has.'),
                  ('STEP 2', 'The team gets invites', 'Gabby and each teammate sign in and pick their own look.'),
                  ('STEP 3', 'The QR goes up', 'Door, tables and stage. Every scan lands on the Palace list.')]
         for k, (a, b, c) in enumerate(steps):
-            card = Image.new('RGB', (820, 230), CREAM); cd = ImageDraw.Draw(card)
+            card = Image.new('RGB', (820, 262), CREAM); cd = ImageDraw.Draw(card)
             cd.text((44, 30), a, font=F(OSW, 34), fill=RED)
             cd.text((44, 78), b, font=F(RYE, 50), fill=DEEP)
             cf, cl = fit_text(cd, c, INTER, 30, 740, 2, 24)
             yy = 150
             for l in cl: cd.text((44, yy), l, font=cf, fill=(80, 50, 40)); yy += int(cf.size * 1.3)
-            shadow_card(im, card, (1380 - 410, 130 + k * 280), border=GOLD)
+            shadow_card(im, card, (1380 - 410, 105 + k * 300), border=GOLD)
         text_col(im, s, w=700); return im
     text_col(im, s); return im
 
