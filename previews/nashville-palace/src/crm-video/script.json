@@ -1,15 +1,80 @@
 [
- {"id":"title","kicker":"Center Stage HQ","head":"Nashville Palace partnership","say":"Nashville Palace and Center Stage HQ. Here's how the Palace would run inside Penny, the CRM built into the Center Stage HQ app."},
- {"id":"why","kicker":"Why one place","head":"Guests and inquiries fall through the cracks","say":"Today, the front door, the party inquiries, the dance classes and the weekly email each keep their own list. Penny puts them all in one place."},
- {"id":"guests","kicker":"01 · The front door","head":"The guest list builds itself","say":"Getting in stays free. Guests scan the Palace code at the door or the table, and every scan lands on the Palace's own guest list."},
- {"id":"guests2","kicker":"Every scan counted","head":"Watch the list fill","say":"Each scan shows where it came from. Guests choose whether they want Palace emails, and only the ones who say yes ever get one."},
- {"id":"day","kicker":"02 · Home","head":"Penny says what's due today","say":"Gabby and the team open the app to Penny's line for the day. Three follow-ups are due, and the oldest is a party inquiry from Monday."},
- {"id":"day2","kicker":"Check it off","head":"Nobody has to remember who to call back","say":"Check one off, and Penny moves right to what's next. Nothing goes out to a guest until someone on the team sends it."},
- {"id":"board","kicker":"03 · Private events","head":"Every inquiry on one board","say":"Inquiries from the Palace's Book Now form land on one board, from new inquiry to walkthrough, deposit and booked. Penny flags the ones still waiting on a reply, so a big night doesn't go to the venue that wrote back first."},
- {"id":"week2","kicker":"04 · This week at the Palace","head":"The lineup knows who's coming","say":"The week's nights come from the Palace's own calendar. Tap a night, and Penny has an idea, like inviting the line dancers who haven't been back. The team decides what goes out."},
- {"id":"guest","kicker":"05 · One guest","head":"A regular, all in one record","say":"Every guest has one record: the nights they came, the classes they took, what they ordered, and the team's notes. The bartender, the events lead and the merch table all see the same guest."},
- {"id":"group","kicker":"06 · Cumberland Hospitality Group","head":"Each venue its own. The group sees the whole.","say":"Every Cumberland Hospitality venue gets its own Penny workspace, and the group view adds up the guest lists across all of them, from Music Valley to Orange Beach."},
- {"id":"calc","kicker":"What you're not seeing","head":"The guests and parties that slip by","say":"Here's what that adds up to, with example numbers. At four thousand guests a week, with three in ten scanning, that's sixty-two thousand guests a year on the Palace's own list. A few more return visits, and the party inquiries that stop slipping, come to about a hundred and forty-five thousand dollars a year. Today, we'll slide these to the Palace's real numbers."},
- {"id":"start","kicker":"How it starts","head":"Three steps, nothing new to install","say":"We set up the Palace workspace. The team gets their invites. And the QR codes go up on the door, the tables and the stage. From the first night, every scan lands on the Palace's list."},
- {"id":"end","kicker":"Penny CRM","head":"Every guest, every party, every band. One place.","say":"Nashville Palace and Center Stage HQ. Every guest, every party, every band, in one place."}
+ {
+  "id": "title",
+  "kicker": "Center Stage HQ",
+  "head": "Nashville Palace partnership",
+  "say": "Nashville Palace and Center Stage HQ. Here's how the Palace would run inside Penny, the CRM built into the Center Stage HQ app."
+ },
+ {
+  "id": "why",
+  "kicker": "Why one place",
+  "head": "Guests and inquiries fall through the cracks",
+  "say": "Today, the front door, the party inquiries, the dance classes and the weekly email each keep their own list. Penny puts them all in one place."
+ },
+ {
+  "id": "guests",
+  "kicker": "01 · The front door",
+  "head": "The guest list builds itself",
+  "say": "Getting in stays free. Guests scan the Palace code at the door or the table, and every scan lands on the Palace's own guest list."
+ },
+ {
+  "id": "guests2",
+  "kicker": "Every scan counted",
+  "head": "Watch the list fill",
+  "say": "Each scan shows where it came from, and every guest who walks in lands on the Palace email list. That's how the Palace builds its own database, and every email still carries an unsubscribe link."
+ },
+ {
+  "id": "day",
+  "kicker": "02 · Home",
+  "head": "Penny says what's due today",
+  "say": "Gabby and the team open the app to Penny's line for the day. Three follow-ups are due, and the oldest is a party inquiry from Monday."
+ },
+ {
+  "id": "day2",
+  "kicker": "Check it off",
+  "head": "Nobody has to remember who to call back",
+  "say": "Check one off, and Penny moves right to what's next. Nothing goes out to a guest until someone on the team sends it."
+ },
+ {
+  "id": "board",
+  "kicker": "03 · Private events",
+  "head": "Every inquiry on one board",
+  "say": "Inquiries from the Palace's Book Now form land on one board, from new inquiry to walkthrough, deposit and booked. Penny flags the ones still waiting on a reply, so a big night doesn't go to the venue that wrote back first."
+ },
+ {
+  "id": "week2",
+  "kicker": "04 · This week at the Palace",
+  "head": "The lineup knows who's coming",
+  "say": "The week's nights come from the Palace's own calendar. Tap a night, and Penny has an idea, like inviting the line dancers who haven't been back. The team decides what goes out."
+ },
+ {
+  "id": "guest",
+  "kicker": "05 · One guest",
+  "head": "A regular, all in one record",
+  "say": "Every guest has one record: the nights they came, the classes they took, what they ordered, and the team's notes. The bartender, the events lead and the merch table all see the same guest."
+ },
+ {
+  "id": "group",
+  "kicker": "06 · Cumberland Hospitality Group",
+  "head": "Each venue its own. The group sees the whole.",
+  "say": "Every Cumberland Hospitality venue gets its own Penny workspace, and the group view adds up the guest lists across all of them, from Music Valley to Orange Beach."
+ },
+ {
+  "id": "calc",
+  "kicker": "What you're not seeing",
+  "head": "The guests and parties that slip by",
+  "say": "Here's what that adds up to, with example numbers. At four thousand guests a week, with three in ten scanning, that's sixty-two thousand guests a year on the Palace's own list. A few more return visits, and the party inquiries that stop slipping, come to about a hundred and forty-five thousand dollars a year. Today, we'll slide these to the Palace's real numbers."
+ },
+ {
+  "id": "start",
+  "kicker": "How it starts",
+  "head": "Three steps, nothing new to install",
+  "say": "We set up the Palace workspace. The team gets their invites. And the QR codes go up on the door, the tables and the stage. From the first night, every scan lands on the Palace's list."
+ },
+ {
+  "id": "end",
+  "kicker": "Penny CRM",
+  "head": "Every guest, every party, every band. One place.",
+  "say": "Nashville Palace and Center Stage HQ. Every guest, every party, every band, in one place."
+ }
 ]

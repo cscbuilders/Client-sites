@@ -198,12 +198,12 @@ a{color:inherit}
     <p class="num">01 · THE FRONT DOOR</p>
     <h2 id="h1s">The guest list builds itself</h2>
     <p>Getting in stays free. Guests scan the Palace QR at the door or the table, and each scan lands on the Palace's guest list with where it came from. Tap "Next scan" to watch it fill.</p>
-    <p class="why"><b>Why it works:</b> the Palace finally knows who came. Guests choose whether they want Palace emails, and only the ones who say yes ever get one.</p>
+    <p class="why"><b>Why it works:</b> the Palace finally knows who came. Every scan puts that guest on the Palace email list, and that's how the Palace builds its own database. Each email carries an unsubscribe link, as the law requires.</p>
   </div>
   <div class="phone"><div class="scr look-A" data-look-target>
     <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Tonight · Front Room</p><div class="h">Guest list</div></div></div>
     <div class="bd">
-      <div class="card" style="text-align:center"><p class="lab" style="justify-content:center">Scanned in tonight</p><div class="tick" id="gCount">0</div><span class="sub" id="gOpt">0 said yes to Palace emails</span></div>
+      <div class="card" style="text-align:center"><p class="lab" style="justify-content:center">Scanned in tonight</p><div class="tick" id="gCount">0</div><span class="sub" id="gOpt">0 added to the Palace email list</span></div>
       <button class="btn" type="button" id="scanBtn">Next scan</button>
       <div><p class="lab"><span>Latest scans</span><span>Sample</span></p><div id="gList"></div></div>
     </div>
@@ -275,7 +275,7 @@ a{color:inherit}
   <div class="phone"><div class="scr look-A" data-look-target>
     <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Guest</p><div class="h">Sample Guest A</div></div></div>
     <div class="bd">
-      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag y">Regular</span><span class="tag">Line dance class</span><span class="tag y">Said yes to emails</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag y">Regular</span><span class="tag">Line dance class</span><span class="tag y">On the email list</span></div>
       <div class="grid3"><div class="stat"><b>9</b><span>Visits</span></div><div class="stat"><b>4</b><span>Classes</span></div><div class="stat"><b>2</b><span>Orders</span></div></div>
       <div class="card"><p class="lab">Orders</p><div class="row"><span style="flex:1"><strong style="display:block">Palace satin jacket</strong><span class="sub">In stock · ships from the Palace</span></span><span class="tag">Shipped</span></div><div class="row"><span style="flex:1"><strong style="display:block">Crown dad hat</strong><span class="sub">Made to order</span></span><span class="tag y">Making</span></div></div>
       <form class="card" id="noteForm"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Add a note<input class="in" id="noteIn" maxlength="140" placeholder="Asked about a birthday party in April"></label><button class="btn" style="margin-top:8px;width:100%">Save note</button></form>
@@ -347,12 +347,12 @@ a{color:inherit}
   var SRC=['Door scan','Table QR','Door scan','Stage QR','Door scan','Merch order'];
   var FROM=['Nashville, TN','Dallas, TX','Chicago, IL','Columbus, OH','Toronto, ON','Atlanta, GA','Denver, CO','Louisville, KY'];
   var g={n:0,opt:0,list:[]};
-  function scan(){g.n++;var yes=Math.random()<.55;if(yes)g.opt++;
+  function scan(){g.n++;var yes=true;g.opt++;
     var letter=String.fromCharCode(65+((g.n-1)%26));
     g.list.unshift({name:'Sample Guest '+letter+(g.n>26?Math.ceil(g.n/26):''),src:SRC[g.n%SRC.length],from:FROM[g.n%FROM.length],yes:yes});
     g.list=g.list.slice(0,5);
-    $('#gCount').textContent=fmt(g.n);$('#gOpt').textContent=fmt(g.opt)+' said yes to Palace emails';
-    $('#gList').innerHTML=g.list.map(function(x){return '<div class="row"><span class="av">'+esc(x.name.slice(-1))+'</span><span style="flex:1"><strong style="display:block">'+esc(x.name)+'</strong><span class="sub">'+esc(x.src)+' · '+esc(x.from)+'</span></span>'+(x.yes?'<span class="tag y">Emails: yes</span>':'<span class="tag">Emails: no</span>')+'</div>'}).join('');}
+    $('#gCount').textContent=fmt(g.n);$('#gOpt').textContent=fmt(g.n)+' added to the Palace email list';
+    $('#gList').innerHTML=g.list.map(function(x){return '<div class="row"><span class="av">'+esc(x.name.slice(-1))+'</span><span style="flex:1"><strong style="display:block">'+esc(x.name)+'</strong><span class="sub">'+esc(x.src)+' · '+esc(x.from)+'</span></span>'+'<span class="tag y">On email list</span>'+'</div>'}).join('');}
   for(var i=0;i<4;i++)scan();
   $('#scanBtn').addEventListener('click',function(){var k=1+Math.floor(Math.random()*3);while(k--)scan()});
 
@@ -389,10 +389,10 @@ a{color:inherit}
          ['Fri & Sat · 8:30 PM','Country dance lessons',143,'Point first-timers to the weekly classes.'],
          ['Sat & Sun · 10 AM–2 PM','Brunch in the front room',176,'Ask brunch regulars about private parties in the front room.']];
   $('#nights').innerHTML=N.map(function(n,i){return '<button type="button" class="row" data-n="'+i+'" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0"><span style="flex:1"><span class="sub">'+esc(n[0])+'</span><strong style="display:block">'+esc(n[1])+'</strong></span><span class="tag">'+n[2]+' in</span></button>'}).join('');
-  $('#nights').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=N[b.getAttribute('data-n')];$('#niT').textContent=n[1];$('#niB').textContent=n[3]+' Only guests who said yes to emails get it, and nothing sends until the team sends it.'});
+  $('#nights').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=N[b.getAttribute('data-n')];$('#niT').textContent=n[1];$('#niB').textContent=n[3]+' It goes to guests on the Palace email list, and nothing sends until the team sends it.'});
 
   // 5 · one guest
-  var H=[['Sat','Scanned in at the door'],['Wed','Line dance class, 4th time'],['Dec 12','Ordered the Palace satin jacket'],['Nov 28','Said yes to Palace emails'],['Nov 28','First visit · table QR']];
+  var H=[['Sat','Scanned in at the door'],['Wed','Line dance class, 4th time'],['Dec 12','Ordered the Palace satin jacket'],['Nov 28','Added to the Palace email list'],['Nov 28','First visit · table QR']];
   function renderH(){$('#hist').innerHTML=H.slice(0,6).map(function(a){return '<li style="display:flex;gap:10px"><span style="width:58px;flex:none;font-family:IBM Plex Mono,monospace;font-size:12px;color:var(--mu)">'+esc(a[0])+'</span><span>'+esc(a[1])+'</span></li>'}).join('')}
   renderH();
   $('#noteForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#noteIn').value.trim()||'Asked about a birthday party in April';H.unshift(['Now','Note: '+v]);$('#noteIn').value='';renderH()});
