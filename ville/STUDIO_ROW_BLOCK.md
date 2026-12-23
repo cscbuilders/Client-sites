@@ -37,3 +37,11 @@ Block: 479 renders, 93 materials, about 21k triangles, 5 lights. Draw calls at t
 - Geometry is original primitives. Textures are the shared CC0 set in `tex/wolves/`. Nothing touches audio, gear, the console model, collision or the door.
 - Measured (software-rendered desktop Chrome, same camera at the door): draw calls Wolves 223, Moon 252, Grizzly 221; entities Moon 149, Grizzly 110. Wolves after swapping through both: 223 again. 30 repeated swaps: texture memory flat, draw calls 212 to 214. Walking collision (console, sofa, rack, window, door side) identical in all three looks. No phone FPS measured.
 - Still below target: no real acoustic modelling; Moon's dome is not shown in the standard camera; Grizzly forest is a flat backdrop image; furniture is blocky; shadows are off; the rest of the catalog has no geometry.
+
+## Studio screen -> BRAIN workspace (draft routing adapter)
+Boundary: the game builds a link and hands over only `{mode, song id}`. It never reads or changes audio, samples, presets or the workspace's state, and it holds no restricted sample files.
+- Module: `ville/live/studios/brainBridge.js` (lazy-loaded when the studio screen card opens). Tests: `node ville/test/brainBridge.test.js`.
+- Contract v1: `https://www.centerstagehq.app<path>?ws=record|mix|split&from=ville&v=1[&song=<project uuid>]` (path must start `/backstage/`; song id must be a UUID, otherwise it is dropped).
+- OFF by default: every mode shows "Not connected yet". The app (or the BRAIN builder's branch) turns it on with `window.__WD_BRAIN = {enabled:true, path:'/backstage/demo-studio', modes:{record:1,mix:1,split:1}}` and may expose the member's current project as `window.__CSHQ_SONG = {id:'<uuid>'}` for "same song".
+- Not wired: no workspace route reads `ws=`/`song=` yet, and no return link is defined (`from=ville` is there so the workspace can offer one).
+- Realism pass (this commit): softer key light, gentler player fill, 18 extra contact/wall-base shadow decals. +11 draw calls, +18 entities, texture memory unchanged.

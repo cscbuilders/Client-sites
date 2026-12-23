@@ -404,15 +404,17 @@
     return h;
   }
   // soft contact shadow under furniture (baked-style blob decal, drawn flat on the floor)
-  var blobMat = null;
+  var blobTex = null, blobMats = {};
   function blob(x, z, w, d, a, ry) {
-    if (!blobMat) {
+    a = a == null ? 0.8 : a;
+    if (!blobTex) {
       var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 6, 64, 64, 62);
       gr.addColorStop(0, '#fff'); gr.addColorStop(0.55, '#777'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-      var t = new pc.Texture(app.graphicsDevice, { mipmaps: false }); t.setSource(c);
-      blobMat = new pc.StandardMaterial(); blobMat.diffuse = C('#000000'); blobMat.metalness = 0; blobMat.gloss = 0; blobMat.opacityMap = t; blobMat.opacityMapChannel = 'r'; blobMat.blendType = pc.BLEND_NORMAL; blobMat.depthWrite = false; blobMat.opacity = 1; blobMat.update();
+      blobTex = new pc.Texture(app.graphicsDevice, { mipmaps: false }); blobTex.setSource(c);
     }
-    var e = B('plane', blobMat, x, 0.012, z, w, 1, d, ry ? [0, ry, 0] : null); e.render.meshInstances[0].material = blobMat; e.render.opacity; return e;
+    var k = String(a), m = blobMats[k];
+    if (!m) { m = blobMats[k] = new pc.StandardMaterial(); m.diffuse = C('#000000'); m.metalness = 0; m.gloss = 0; m.opacityMap = blobTex; m.opacityMapChannel = 'r'; m.blendType = pc.BLEND_NORMAL; m.depthWrite = false; m.opacity = a; m.update(); }
+    var e = B('plane', m, x, 0.012, z, w, 1, d, ry ? [0, ry, 0] : null); e.render.meshInstances[0].material = m; return e;
   }
   function artMat(w, h, fn) { return canvasMat(w, h, fn, 0.55); }
 
@@ -506,7 +508,7 @@
         g.fillStyle = '#8fa3bf'; g.font = '16px Arial'; g.fillText('MASTER  \u00b7  MAIN MENU', 24, 70);
         for (var i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#141d2e' : '#18243a'; g.fillRect(24, 90 + i * 24, 300, 20); g.fillStyle = '#d7dde8'; g.font = '13px Arial'; g.fillText(['Drums', 'Bass', 'Guitar', 'Keys', 'Vocal', 'Mix'][i], 34, 105 + i * 24); g.fillStyle = '#4fd37a'; g.fillRect(150, 96 + i * 24, 40 + ((i * 53) % 110), 8); }
         g.fillStyle = '#d63a30'; g.beginPath(); g.arc(420, 130, 42, 0, 6.3); g.fill(); g.fillStyle = '#fff'; g.font = '700 20px Arial'; g.textAlign = 'center'; g.fillText('REC', 420, 137);
-        g.fillStyle = '#8fa3bf'; g.font = '14px Arial'; g.fillText('Tap to record', 420, 200); g.fillStyle = '#6b7b95'; g.fillText('Coming soon', 420, 222);
+        g.fillStyle = '#8fa3bf'; g.font = '14px Arial'; g.fillText('Record \u00b7 Mix \u00b7 Split', 420, 200); g.fillStyle = '#6b7b95'; g.fillText('Use the studio screen', 420, 222);
         g.fillStyle = '#4fd37a'; for (var k = 0; k < 20; k++) g.fillRect(24 + k * 14, 252, 10, 10 + ((k * 7) % 18));
       }, 1.0);
       B('box', flat('#08090b', { gloss: 0.6 }), 0, 2.3, -3.7, 1.5, 0.88, 0.06, null, GC);
@@ -532,13 +534,18 @@
     CRS.SOL.push([-HW, HW, -HD - 8.5, -HD + 0.2]);   // the live room is behind glass (no walking in)
     // ----- soft contact shadows (baked-style decals)
     blob(0, -2.7, 4.6, 1.8, 0.8); blob(0, -1.2, 0.9, 0.9, 0.8); blob(-4.37, 0.9, 1.4, 2.7, 0.8); blob(-3.0, 0.9, 1.0, 1.7, 0.7);
+    // grounding: stands, monitors, plants, gobos, guitar, mats, plus a soft occlusion band where each wall meets the floor
+    [[-2.4, -3.0, 0.7, 0.7, 0.7], [2.4, -3.0, 0.7, 0.7, 0.7], [4.3, 4.3, 1.1, 1.1, 0.7], [-4.35, -0.25, 0.9, 0.9, 0.6], [4.3, 2.6, 1.4, 1.6, 0.35], [-4.3, 3.4, 1.4, 1.6, 0.35]].forEach(function (o) { blob(o[0], o[1], o[2], o[3], o[4]); });
+    [[-0.9, -7.1, 1.3, 0.8, 0.6], [3.3, -8.0, 1.3, 0.8, 0.6], [-3.7, -6.6, 1.3, 0.8, 0.6], [0.2, -10.8, 1.1, 1.1, 0.6], [0.8, -8.0, 0.7, 0.7, 0.5]].forEach(function (o) { blob(o[0], o[1], o[2], o[3], o[4]); });
+    blob(-HW + 0.3, 0, 1.3, CD - 0.4, 0.38); blob(HW - 0.3, 0, 1.3, CD - 0.4, 0.38); blob(0, HD - 0.3, CW - 0.4, 1.3, 0.38); blob(0, -HD + 0.3, CW - 0.4, 1.3, 0.38);
+    blob(-HW + 0.3, -9.0, 1.3, 8.2, 0.38); blob(HW - 0.3, -9.0, 1.3, 8.2, 0.38); blob(0, -13.1, 10.2, 1.3, 0.38);
     blob(-4.72, -3.2, 0.9, 1.6, 0.8); blob(4.72, -3.2, 0.9, 1.6, 0.8); blob(-2.5, -9.3, 2.0, 2.6, 0.7); blob(2.3, -10.0, 2.4, 2.0, 0.7);
     // ----- lighting: five dynamic lights only; the rest is emissive fill + environment reflections
     function slight(x, y, z, col, inten, rng, inner, outer) {
       var e = new pc.Entity(); e.addComponent('light', { type: 'spot', color: C(col), intensity: inten, range: rng, innerConeAngle: inner, outerConeAngle: outer, castShadows: false });
       e.setLocalPosition(x, y, z); GC.addChild(e); CRS.lights.push(e);
     }
-    slight(0, CH - 0.2, -1.0, '#fff8f0', 2.4, 6, 34, 70); slight(-3.1, CH - 0.2, 0.9, '#fff8f0', 1.8, 5, 30, 66); slight(1.5, CH - 0.2, 2.6, '#fff8f0', 1.2, 6, 34, 72);
+    slight(0, CH - 0.2, -1.0, '#fff4e6', 1.7, 6.5, 40, 80); slight(-3.1, CH - 0.2, 0.9, '#fff8f0', 1.8, 5, 30, 66); slight(1.5, CH - 0.2, 2.6, '#fff8f0', 1.2, 6, 34, 72);
     light(0, 2.7, -8.6, '#ffedd6', 1.4, 9); light(0, 2.2, -4.0, '#fff1de', 0.7, 5);
     LOOKAPI = { app: app, pc: pc, BASE: BASE, CRS: CRS, GC: GC, GW: GW, GE: GE, GS: GS, ceilE: ceilE, GL: GL, pbr: pbr, flat: flat, canvasMat: canvasMat, BRASS: BRASS, dressing: [DW, DE, DS, DC, GD], liveLightBase: CRS.lights.filter(function (l) { return l.light && l.light.type === 'omni' && Math.abs(l.getLocalPosition().z + 8.6) < 0.01; })[0] };
     CUR = WING;
@@ -680,7 +687,7 @@
       if (!r && dd < 4.2) { lab = 'Enter Wolves Den'; fn = function () { P.back = { x: DOOR.x, z: DOOR.z }; crEnter(4.0, 2.6); }; }
     } else {
       indoorOn(); indoorTick(); hudClean(true);
-      if (!fillL) { fillL = new pc.Entity('wdFill'); fillL.addComponent('light', { type: 'omni', color: C('#fff1e0'), intensity: 0.9, range: 4.2, castShadows: false }); world.addChild(fillL); }
+      if (!fillL) { fillL = new pc.Entity('wdFill'); fillL.addComponent('light', { type: 'omni', color: C('#ffe9d2'), intensity: 0.4, range: 4.2, castShadows: false }); world.addChild(fillL); }
       fillL.enabled = true; fillL.setPosition(P.x, 2.6, P.z + 1.6);
       var set = inCR ? CRS : WING, other = inCR ? WING : CRS;
       if (inCR) { crBuild(); GC.enabled = true; if (WG) WG.enabled = false; } else { if (GC) GC.enabled = false; WG.enabled = true; }
