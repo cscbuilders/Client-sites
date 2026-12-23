@@ -564,12 +564,26 @@
   card.addEventListener('click', function (e) { var t = e.target; while (t && t !== card && !(t.dataset && (t.dataset.x || t.dataset.pick))) t = t.parentNode; if (!t || !t.dataset) return; if (t.dataset.pick) { applyStudio(t.dataset.pick); studioCard(); } else if (t.dataset.x) card.style.display = 'none'; });
   var act = null;
   btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); if (act) { try { act(); } catch (er) { console.error('wd act', er); } } });
-  function consoleCard() {
-    var live = !!CONSOLE_ROUTE;
-    card.innerHTML = '<div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#c79a45">WOLVES DEN STUDIO &middot; CONTROL ROOM</div><div style="font-size:22px;font-weight:900;margin:6px 0">The console</div>' +
-      '<div style="font-size:14px;line-height:1.45;opacity:.9">' + (live ? 'Your Studio session opens in the Center Stage HQ app.' : 'Studio sessions in the Center Stage HQ app are coming soon. This console is a preview: the real mixing happens in the app, not here.') + '</div>' +
-      (live ? '<a href="cshq://open' + CONSOLE_ROUTE + '" data-cshq="' + CONSOLE_ROUTE + '" style="display:block;margin-top:14px;text-align:center;padding:14px;border-radius:10px;font-weight:900;background:#ffd23f;color:#111;text-decoration:none">Open the Studio in the CSHQ app</a>' : '<div id="wd-soon" style="margin-top:14px;text-align:center;padding:12px;border-radius:10px;font-weight:900;background:#27324a;color:#c9d0d6">Coming soon</div>') +
-      '<div data-x="1" style="margin-top:10px;text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>';
+  var bridgeState = 0;
+  function ensureBridge(cb) {
+    if (window.__wdBrain) return cb();
+    if (bridgeState === 1) return; bridgeState = 1;
+    var sc = document.createElement('script'); sc.src = BASE + 'studios/brainBridge.js';
+    sc.onload = function () { bridgeState = 2; cb(); }; sc.onerror = function () { bridgeState = 0; cb(); };
+    document.body.appendChild(sc);
+  }
+  function consoleCard() { ensureBridge(drawConsoleCard); }
+  function drawConsoleCard() {
+    var B = window.__wdBrain, rows = '', any = false;
+    var blurb = { record: 'Lay down a take over your beat.', mix: 'Balance and polish what you recorded.', split: 'Record and mix side by side.' };
+    ['record', 'mix', 'split'].forEach(function (m) {
+      var h = B ? B.handoff(m) : { ok: false, state: 'unavailable' }, nm = B ? B.MODES[m] : m, st = 'display:block;margin-top:8px;padding:12px 14px;border-radius:10px;text-decoration:none;';
+      if (h.ok) { any = true; rows += '<a href="' + h.url + '" target="_blank" rel="noopener" data-mode="' + m + '" style="' + st + 'background:#ffd23f;color:#111;font-weight:900">' + nm + '<span style="display:block;font-weight:600;font-size:12px;opacity:.75">' + blurb[m] + (h.sameSong ? ' Same song.' : '') + '</span></a>'; }
+      else rows += '<div data-mode="' + m + '" data-off="1" style="' + st + 'background:#27324a;color:#c9d0d6;font-weight:900">' + nm + '<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet</span></div>';
+    });
+    card.innerHTML = '<div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#c79a45">WOLVES DEN STUDIO &middot; CONTROL ROOM</div><div style="font-size:22px;font-weight:900;margin:6px 0">Studio screen</div>' +
+      '<div style="font-size:14px;line-height:1.45;opacity:.9">' + (any ? 'Open your session in the Center Stage HQ app. Your sound, gear and mix stay exactly as they are.' : 'The studio workspace in the Center Stage HQ app is not connected to the game yet. Nothing is recorded or changed from here.') + '</div>' + rows +
+      '<div data-x="1" style="margin-top:12px;text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>';
     card.style.display = 'block';
   }
 
@@ -681,7 +695,7 @@
         if (card.style.display === 'none') {
           if (Math.hypot(x - 4.4, z - 2.6) < 1.7) { lab = 'Exit to street'; fn = exitStreet; }
           else if (Math.hypot(x + 4.4, z - 3.4) < 1.7) { lab = 'Live room, amp room, booth'; fn = enterWing; }
-          else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the console'; fn = consoleCard; }
+          else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the studio screen'; fn = consoleCard; }
           else if (Math.hypot(x - 3.6, z + 3.4) < 1.6) { lab = 'Pick your studio'; fn = studioCard; }
           else if (Math.hypot(x - 1.5, z - 4.0) < 1.6) { lab = 'Read the studio plaque'; fn = infoCard; }
         }
