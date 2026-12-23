@@ -23,11 +23,18 @@
     for (var i = 0; i < GAPS.length; i++) if (Math.abs(x - GAPS[i]) <= HALF) return false;
     return true;
   }
-  function sceneGain(s, l) { var d = Math.hypot(s[0] - l[0], s[1] - l[1]), g = 1.5 / (1.5 + 0.9 * Math.max(0, d - 1.5)); return occluded(s, l) ? g * 0.3 : g; }
+  // 0 = clear line through a doorway, 1 = fully behind the wall; a 1.2 m soft edge beside each doorway edge
+  function occlusion(s, l) {
+    if ((s[1] < WALL_Z) === (l[1] < WALL_Z)) return 0;
+    var t = (WALL_Z - s[1]) / (l[1] - s[1]), x = s[0] + (l[0] - s[0]) * t, best = 99;
+    for (var i = 0; i < GAPS.length; i++) best = Math.min(best, Math.abs(x - GAPS[i]) - HALF);   // <0 inside the doorway
+    return Math.max(0, Math.min(1, best / 1.2 + 0.0)) ;
+  }
+  function sceneGain(s, l) { var d = Math.hypot(s[0] - l[0], s[1] - l[1]), g = 1.5 / (1.5 + 0.9 * Math.max(0, d - 1.5)); return g * (1 - 0.7 * occlusion(s, l)); }
   function velocityFromHit(ox, oy, w, h) { var dx = (ox / w - 0.5) * 2, dy = (oy / h - 0.5) * 2, r = Math.min(1, Math.hypot(dx, dy)); return Math.max(0.15, Math.min(1, 1.05 - 0.9 * r)); }
   var GM = { 35: 'kick', 36: 'kick', 37: 'snare', 38: 'snare', 40: 'snare', 41: 'floor', 43: 'floor', 45: 'tom2', 47: 'tom2', 48: 'tom1', 50: 'tom1', 42: 'hatC', 44: 'hatP', 46: 'hatO', 49: 'crash', 57: 'crash', 51: 'ride', 53: 'ride', 59: 'ride' };
   function gmVoice(note) { return GM[note] || null; }
-  var api = { STATIONS: STATIONS, occluded: occluded, sceneGain: sceneGain, velocityFromHit: velocityFromHit, gmVoice: gmVoice };
+  var api = { STATIONS: STATIONS, occluded: occluded, occlusion: occlusion, sceneGain: sceneGain, velocityFromHit: velocityFromHit, gmVoice: gmVoice };
   root.__wdStationsPure = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
@@ -63,9 +70,9 @@
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     if (l.positionX) { l.positionX.value = p[0]; l.positionY.value = 1.6; l.positionZ.value = p[1]; l.forwardX.value = fx; l.forwardY.value = 0; l.forwardZ.value = fz; l.upX.value = 0; l.upY.value = 1; l.upZ.value = 0; }
     Object.keys(A.st).forEach(function (k) {
-      var s = A.st[k], q = s.pos, oc = occluded(q, p);
+      var s = A.st[k], q = s.pos, oc = occlusion(q, p);
       s.pan.positionX.value = q[0]; s.pan.positionY.value = 1.0; s.pan.positionZ.value = q[1];
-      s.gain.gain.value = oc ? 0.3 : 1; s.lp.frequency.value = oc ? 1400 : 20000;
+      s.gain.gain.value = 1 - 0.7 * oc; s.lp.frequency.value = 20000 * Math.pow(1400 / 20000, oc);
       s.pan.panningModel = hrtf ? 'HRTF' : 'equalpower';
     });
   }
@@ -88,6 +95,7 @@
   }
   var NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   function key(st, midi, vel) {
+    if (snd.synth) return synth(st, midi, vel);
     var a = audio(); if (!a) return; var c = a.c, t = c.currentTime + 0.005, g = c.createGain(), f = 440 * Math.pow(2, (midi - 69) / 12), v = Math.max(0.1, vel);
     g.connect(st.dry); env(g, t, 0.008, 0.3 * v, 1.2);
     [1, 2, 3].forEach(function (h, i) { var o = c.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = f * h; var hg = c.createGain(); hg.gain.value = [1, 0.35, 0.12][i]; o.connect(hg); hg.connect(g); o.start(t); o.stop(t + 1.4); });
@@ -132,15 +140,60 @@
     hit(st, v, vel); el.style.background = '#3b5a9c'; setTimeout(function () { el.style.background = '#1d2740'; }, 90); root.__wdLastHit = { voice: v, vel: +vel.toFixed(2), t: Date.now() };
   }
   // ---------- piano ----------
+  function synthRow() {
+    function chip(attr, val, label, on) { return '<div ' + attr + '="' + val + '" style="flex:1;padding:8px 3px;border-radius:9px;text-align:center;font-size:12px;font-weight:800;background:' + (on ? '#ffd23f;color:#111' : '#27324a;color:#c9d0d6') + '">' + label + '</div>'; }
+    var h = '<div style="display:flex;gap:6px;margin-top:10px">' + chip('data-sn', 'piano', 'Piano', !snd.synth) + chip('data-sn', 'synth', 'Synth', snd.synth) + '</div>';
+    if (snd.synth) h += '<div style="display:flex;gap:6px;margin-top:6px">' + [['sawtooth', 'Saw'], ['square', 'Square'], ['triangle', 'Soft']].map(function (w) { return chip('data-wave', w[0], w[1], snd.wave === w[0]); }).join('') + '</div>' +
+      '<div style="display:flex;gap:6px;margin-top:6px">' + chip('data-cut', 'dn', 'Duller', false) + '<div style="flex:1.2;padding:8px 3px;text-align:center;font-size:12px;font-weight:800">Tone: ' + CUTN[snd.cut] + '</div>' + chip('data-cut', 'up', 'Brighter', false) + '</div>' +
+      '<div style="display:flex;gap:6px;margin-top:6px">' + chip('data-oct', '-1', 'Octave down', false) + '<div style="flex:1;padding:8px 3px;text-align:center;font-size:12px;font-weight:800">Octave ' + (snd.oct >= 0 ? '+' : '') + snd.oct + '</div>' + chip('data-oct', '1', 'Octave up', false) + '</div>';
+    return h;
+  }
   function pianoCard(id) {
     var whites = [0, 2, 4, 5, 7, 9, 11, 12], keys = whites.map(function (n, i) { return '<div data-key="' + (60 + n) + '" style="touch-action:none;flex:1;height:96px;border-radius:0 0 7px 7px;background:#f3efe6;color:#222;font-size:10px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;border:1px solid #999">' + NOTES[n % 12] + '</div>'; }).join('');
     var blacks = [1, 3, 6, 8, 10], bk = blacks.map(function (n) { var wi = whites.indexOf(n - 1); return '<div data-key="' + (60 + n) + '" style="touch-action:none;position:absolute;left:calc(' + ((wi + 1) * 12.5) + '% - 4.2%);top:0;width:8.4%;height:58px;background:#111;border-radius:0 0 5px 5px;z-index:2"></div>'; }).join('');
-    card.innerHTML = head(id, '<div style="font-size:13px;opacity:.85;margin-top:6px">One octave of onscreen keys, or plug in a MIDI keyboard.</div>') + '<div style="position:relative;display:flex;gap:2px;margin-top:10px">' + keys + bk + '</div>' + midiRow() + soundRow() +
+    card.innerHTML = head(id, '<div style="font-size:13px;opacity:.85;margin-top:6px">One octave of onscreen keys, or plug in a MIDI keyboard.</div>') + synthRow() + '<div style="position:relative;display:flex;gap:2px;margin-top:10px">' + keys + bk + '</div>' + midiRow() + soundRow() +
       '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet.</span></div>' + back();
   }
-  function guitarCard(id) {
-    card.innerHTML = head(id, '<div style="font-size:14px;line-height:1.45;opacity:.9;margin-top:8px">Three guitars are on the rack, one acoustic and two electric. They can\'t be played in the game yet. Playing through an amp needs a USB audio interface or a virtual amp, and neither is connected.</div><div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Guitar and bass input<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not available yet</span></div>') + back();
+  // ---------- synth (piano card, second sound) ----------
+  var snd = { synth: false, wave: 'sawtooth', cut: 2, oct: 0 }, CUTS = [500, 1200, 3000, 8000], CUTN = ['dark', 'warm', 'bright', 'open'];
+  function synth(st, midi, vel) {
+    var a = audio(); if (!a) return; var c = a.c, t = c.currentTime + 0.005, f = 440 * Math.pow(2, (midi + 12 * snd.oct - 69) / 12), v = Math.max(0.1, vel);
+    var g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = CUTS[snd.cut]; lp.Q.value = 3; lp.connect(g); g.connect(st.dry);
+    env(g, t, 0.01, 0.16 * v, 0.9);
+    [-6, 6].forEach(function (dt) { var o = c.createOscillator(); o.type = snd.wave; o.frequency.value = f; o.detune.value = dt; o.connect(lp); o.start(t); o.stop(t + 1.1); });
+    spatial();
   }
+  // ---------- guitar / bass (original plucked-string demo voice) ----------
+  var GT = { guitar: { names: ['E', 'A', 'D', 'G', 'B', 'e'], midi: [40, 45, 50, 55, 59, 64] }, bass: { names: ['E', 'A', 'D', 'G'], midi: [28, 33, 38, 43] } };
+  var gs = { instr: 'guitar', amp: 'clean', fret: 0 }, AMPS = { clean: 'Clean', crunch: 'Crunch', bassdi: 'Bass DI' };
+  function curve(k) { var n = 256, c = new Float32Array(n); for (var i = 0; i < n; i++) { var x = i * 2 / (n - 1) - 1; c[i] = k ? Math.tanh(x * k) / Math.tanh(k) : x; } return c; }
+  function pluck(st, midi, vel, amp) {
+    var a = audio(); if (!a) return; var c = a.c, t = c.currentTime + 0.005, f = 440 * Math.pow(2, (midi - 69) / 12), v = Math.max(0.1, vel), dur = midi < 40 ? 2.2 : 1.8;
+    var burst = noiseSrc(t, 0.012), bg = c.createGain(); bg.gain.setValueAtTime(1, t); bg.gain.setValueAtTime(0, t + 0.01);
+    var d = c.createDelay(0.1); d.delayTime.value = Math.max(0.0005, 1 / f - 0.0004); var fb = c.createGain(); fb.gain.value = 0.985; var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f * 9); 
+    burst.connect(bg); bg.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d);
+    var out = c.createGain(); lp.connect(out);
+    var ws = c.createWaveShaper(), k = (amp || gs.amp) === 'crunch' ? 6 : (amp || gs.amp) === 'bassdi' ? 1.5 : 0; ws.curve = curve(k); ws.oversample = '2x';
+    var cab = c.createBiquadFilter(); cab.type = 'lowpass'; cab.frequency.value = k > 3 ? 3800 : (amp || gs.amp) === 'bassdi' ? 2500 : 6500;
+    out.connect(ws); ws.connect(cab); var g = c.createGain(); cab.connect(g); g.connect(st.dry);
+    env(g, t, 0.003, (0.5 + 0.5 * v) * (k > 3 ? 0.35 : 0.9), dur);
+    setTimeout(function () { try { d.disconnect(); fb.disconnect(); } catch (e) {} }, (dur + 0.4) * 1000); spatial();
+  }
+  function guitarCard(id) {
+    var T = GT[gs.instr], frets = [0, 2, 3, 5, 7, 9, 12];
+    var strings = T.names.map(function (n, i) { var idx = T.names.length - 1 - i; return '<div data-str="' + idx + '" style="touch-action:none;height:34px;display:flex;align-items:center;border-bottom:1px solid #3a4a6e;position:relative"><span style="width:26px;text-align:center;font-weight:800;font-size:12px;opacity:.8">' + T.names[idx] + '</span><span style="flex:1;height:' + (1 + (idx < 3 ? 2 : 0)) + 'px;background:#d9c9a0;opacity:.85"></span></div>'; }).join('');
+    function chip(attr, val, label, on) { return '<div ' + attr + '="' + val + '" style="flex:1;padding:9px 4px;border-radius:9px;text-align:center;font-size:12px;font-weight:800;background:' + (on ? '#ffd23f;color:#111' : '#27324a;color:#c9d0d6') + '">' + label + '</div>'; }
+    card.innerHTML = head(id, '<div style="font-size:13px;opacity:.85;margin-top:6px">Demo instrument in the game. Tap a string to pluck it; pick a fret first to change the note.</div>') +
+      '<div style="display:flex;gap:6px;margin-top:10px">' + chip('data-gi', 'guitar', 'Guitar', gs.instr === 'guitar') + chip('data-gi', 'bass', 'Bass', gs.instr === 'bass') + '</div>' +
+      '<div style="display:flex;gap:6px;margin-top:6px">' + Object.keys(AMPS).map(function (k) { return chip('data-amp', k, AMPS[k], gs.amp === k); }).join('') + '</div>' +
+      '<div style="font-size:11px;opacity:.65;margin-top:3px">The amp here only shapes this demo sound. It does not change the song\'s gear.</div>' +
+      '<div style="display:flex;gap:4px;margin-top:8px">' + frets.map(function (f) { return chip('data-fret', f, f === 0 ? 'Open' : f, gs.fret === f); }).join('') + '</div>' +
+      '<div style="margin-top:8px;border-top:1px solid #3a4a6e">' + strings + '</div>' +
+      '<div data-strum style="margin-top:8px;padding:10px;border-radius:9px;text-align:center;font-size:13px;font-weight:800;background:#1d2740;border:1px solid #3a4a6e">' + (gs.instr === 'guitar' ? 'Strum' : 'Play all strings') + '</div>' + midiRow() + soundRow() +
+      '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Real guitar or bass (USB interface)<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected in the game yet. Not tested with real hardware.</span></div>' +
+      '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet. Nothing is saved from here.</span></div>' + back();
+  }
+  function stringHit(idx, vel) { var st = station('WD-LIVE-GUITARS'); if (!st) return; var m = GT[gs.instr].midi[idx] + gs.fret; pluck(st, m, vel); root.__wdLastHit = { voice: gs.instr + ' string ' + idx, midi: m, vel: +vel.toFixed(2), amp: gs.amp, t: Date.now() }; }
   // ---------- vocal booth ----------
   function dB(v) { return 20 * Math.log10(Math.max(v, 1e-5)); }
   function boothCard(id) {
@@ -210,6 +263,7 @@
     var d = e.data, cmd = d[0] & 0xf0, note = d[1], vel = d[2] / 127; if (cmd !== 0x90 || !d[2] || !cur) return;
     if (cur === 'WD-LIVE-DRUMS') { var v = gmVoice(note), st = station(cur); if (v && st) { hit(st, v, vel); root.__wdLastHit = { voice: v, vel: +vel.toFixed(2), t: Date.now(), midi: note }; } }
     else if (cur === 'WD-LIVE-PIANO') { var s2 = station(cur); if (s2) key(s2, note, vel); }
+    else if (cur === 'WD-LIVE-GUITARS') { var s3 = station(cur); if (s3) { pluck(s3, note, vel); root.__wdLastHit = { voice: 'midi pluck', midi: note, vel: +vel.toFixed(2), t: Date.now() }; } }
   }
   // ---------- public ----------
   function open(id) {
@@ -227,13 +281,21 @@
   function init(ctx) {
     X = ctx; card = ctx.card; if (card.__wdSt) return; card.__wdSt = 1;
     card.addEventListener('pointerdown', function (e) {
-      var t = e.target, pad = t.closest && t.closest('[data-pad]'), k = t.closest && t.closest('[data-key]');
-      if (pad) { audio(); padHit(pad, e); } else if (k) { var s = station('WD-LIVE-PIANO'); if (s) { audio(); key(s, +k.dataset.key, 0.8); k.style.background = '#c9c4b8'; setTimeout(function () { k.style.background = ''; }, 120); } }
+      var t = e.target, pad = t.closest && t.closest('[data-pad]'), k = t.closest && t.closest('[data-key]'), sg = t.closest && t.closest('[data-str]');
+      if (pad) { audio(); padHit(pad, e); } else if (sg) { audio(); var r = sg.getBoundingClientRect(); stringHit(+sg.dataset.str, Math.max(0.2, Math.min(1, 0.4 + 0.6 * (e.clientX - r.left) / r.width))); sg.style.background = '#1d2740'; setTimeout(function () { sg.style.background = ''; }, 120); } else if (k) { var s = station('WD-LIVE-PIANO'); if (s) { audio(); key(s, +k.dataset.key, 0.8); var wasBlack = k.style.background.indexOf('rgb(17') === 0 || k.style.zIndex === '2'; k.style.background = wasBlack ? '#444' : '#c9c4b8'; setTimeout(function () { k.style.background = wasBlack ? '#111' : '#f3efe6'; }, 120); } }
     });
     card.addEventListener('click', function (e) {
       var t = e.target; function q(s) { return t.closest ? t.closest(s) : null; }
       if (q('[data-st-hat]')) { hatOpen = !hatOpen; drumsCard('WD-LIVE-DRUMS'); }
-      else if (q('[data-st-hrtf]')) { hrtf = !hrtf; spatial(); (cur === 'WD-LIVE-DRUMS' ? drumsCard : pianoCard)(cur); }
+      else if (q('[data-st-hrtf]')) { hrtf = !hrtf; spatial(); (cur === 'WD-LIVE-DRUMS' ? drumsCard : cur === 'WD-LIVE-GUITARS' ? guitarCard : pianoCard)(cur); }
+      else if (q('[data-sn]')) { snd.synth = q('[data-sn]').dataset.sn === 'synth'; pianoCard(cur); }
+      else if (q('[data-wave]')) { snd.wave = q('[data-wave]').dataset.wave; pianoCard(cur); }
+      else if (q('[data-cut]')) { snd.cut = Math.max(0, Math.min(3, snd.cut + (q('[data-cut]').dataset.cut === 'up' ? 1 : -1))); pianoCard(cur); }
+      else if (q('[data-oct]')) { snd.oct = Math.max(-2, Math.min(2, snd.oct + +q('[data-oct]').dataset.oct)); pianoCard(cur); }
+      else if (q('[data-gi]')) { gs.instr = q('[data-gi]').dataset.gi; guitarCard(cur); }
+      else if (q('[data-amp]')) { gs.amp = q('[data-amp]').dataset.amp; guitarCard(cur); }
+      else if (q('[data-fret]')) { gs.fret = +q('[data-fret]').dataset.fret; guitarCard(cur); }
+      else if (q('[data-strum]')) { audio(); var n = GT[gs.instr].midi.length; for (var i = 0; i < n; i++) (function (i) { setTimeout(function () { stringHit(i, 0.75); }, i * 35); })(i); }
       else if (q('[data-st-midi]')) midiOn();
       else if (q('[data-bt="on"]')) { audio(); micStart(); }
       else if (q('[data-bt="arm"]')) { if (!mic || !mic.stream) setNote('Turn on the mic first.'); else { mic.armed = !mic.armed; boothCard('WD-BOOTH-MIC'); } }
@@ -249,8 +311,8 @@
   function renderTest(o) {
     var OC = root.OfflineAudioContext || root.webkitOfflineAudioContext; if (!OC) return Promise.resolve(null);
     var saveA = A, saveL = lastStep, c = new OC(1, 24000, 48000); A = makeAudio(c); A.offline = true; A.tapMode = !!o.dry; lastStep = { l: o.listener, yaw: o.yaw || 0 };
-    var st = station(o.station || 'WD-LIVE-DRUMS'); spatial(); if (o.voice) hit(st, o.voice, o.vel); if (o.midi) key(st, o.midi, o.vel);
-    A = A; var p = c.startRendering().then(function (buf) { var d = buf.getChannelData(0), m = 0, e = 0; for (var i = 0; i < d.length; i++) { m = Math.max(m, Math.abs(d[i])); e += d[i] * d[i]; } return { peak: +m.toFixed(4), rms: +Math.sqrt(e / d.length).toFixed(4) }; });
+    var st = station(o.station || 'WD-LIVE-DRUMS'); spatial(); if (o.voice) hit(st, o.voice, o.vel); if (o.midi) key(st, o.midi, o.vel); if (o.pluck) pluck(st, o.pluck, o.vel, o.amp); if (o.synthNote) { var sv = snd.synth; snd.synth = true; key(st, o.synthNote, o.vel); snd.synth = sv; }
+    var p = c.startRendering().then(function (buf) { var d = buf.getChannelData(0), m = 0, e = 0; for (var i = 0; i < d.length; i++) { m = Math.max(m, Math.abs(d[i])); e += d[i] * d[i]; } return { peak: +m.toFixed(4), rms: +Math.sqrt(e / d.length).toFixed(4) }; });
     A = saveA; lastStep = saveL; return p;
   }
   function stats() {

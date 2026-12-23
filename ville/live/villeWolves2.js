@@ -733,7 +733,7 @@
           else if (Math.hypot(x + 9.6, z + 6) < 2.4) { lab = 'Use the console'; fn = consoleCard; }
           else if (Math.hypot(x - 4, z + 4.7) < 2.1) { lab = 'Play the drums'; fn = function () { openStation('WD-LIVE-DRUMS'); }; }
           else if (Math.hypot(x - 15.5, z + 5.9) < 2.0) { lab = 'Play the piano'; fn = function () { openStation('WD-LIVE-PIANO'); }; }
-          else if (Math.hypot(x - 20.8, z + 1.2) < 2.0) { lab = 'Look at the guitars'; fn = function () { openStation('WD-LIVE-GUITARS'); }; }
+          else if (Math.hypot(x - 20.8, z + 1.2) < 2.0) { lab = 'Play the guitar or bass'; fn = function () { openStation('WD-LIVE-GUITARS'); }; }
           else if (Math.hypot(x - 16.2, z - 8.0) < 1.9) { lab = 'Use the vocal booth'; fn = function () { openStation('WD-BOOTH-MIC'); }; }
         }
       }
