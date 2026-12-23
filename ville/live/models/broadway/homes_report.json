@@ -1,45 +1,26 @@
 {
- "bytes": 1652048,
- "triangles": {
-  "houses": 11670,
-  "vehicles": 7084,
-  "lane": 6804
- },
- "by_material": {
-  "houses": {
-   "stone": 276,
-   "paint": 8368,
-   "siding": 418,
-   "room_up": 44,
-   "glass": 124,
-   "chrome": 80,
-   "metal": 420,
-   "glow": 56,
-   "shingle": 84,
-   "brick_a": 80,
-   "deck": 56,
-   "walk": 32,
-   "shadow": 32,
-   "leaf": 1600
+ "homes.glb": {
+  "bytes": 1317636,
+  "triangles": {
+   "houses": 13238,
+   "vehicles": 7284,
+   "lane": 356,
+   "one_tree": 616,
+   "trees_drawn": 8008
   },
-  "vehicles": {
-   "carpaint": 3800,
-   "metal": 140,
-   "tire": 1492,
-   "chrome": 948,
-   "glow": 680,
-   "shadow": 24
-  },
-  "lane": {
-   "road": 36,
-   "walk": 14,
-   "stone": 8,
-   "shadow": 30,
-   "metal": 264,
-   "paint": 202,
-   "glow": 10,
-   "leaf": 6240
-  }
+  "mesh_parts": 31
  },
- "colliders": 19
+ "homes_lod1.glb": {
+  "bytes": 317748,
+  "triangles": {
+   "houses": 2228,
+   "vehicles": 2660,
+   "lane": 296,
+   "one_tree": 120,
+   "trees_drawn": 1560
+  },
+  "mesh_parts": 20
+ },
+ "colliders": 23,
+ "trees": 13
 }

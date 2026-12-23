@@ -66,15 +66,19 @@ def orm(height, rough_face, rough_joint):
 
 def u8(a): return (a.clip(0, 1) * 255).astype(np.uint8)
 
+def half(a):
+    """2 x 2 box filter: half-size texture (a quarter of the graphics memory)."""
+    a = a.astype(np.float32); return ((a[0::2, 0::2] + a[1::2, 0::2] + a[0::2, 1::2] + a[1::2, 1::2]) / 4 + .5).astype(np.uint8)
+
 def build_textures():
     T = {}
     reds = [(.56, .25, .19), (.52, .22, .17), (.61, .29, .21), (.47, .21, .17), (.58, .31, .24)]
     reds = [tuple((.56 * c + .44 * (sum(col) / 3)) * .93 for c in col) for col in reds]      # less saturated, a touch browner
     a, h = masonry(1024, 32, 12, 4.5, reds, (.7, .68, .64), 11)
-    T['brick_a'] = to_jpg(u8(a)); T['brick_n'] = to_jpg(normal_from_height(h, 3.2), 88); T['brick_orm'] = to_jpg(orm(h, .86, .95), 85)
+    T['brick_a'] = to_jpg(half(u8(a))); T['brick_n'] = to_jpg(half(normal_from_height(h, 3.2)), 88); T['brick_orm'] = to_jpg(half(orm(h, .86, .95)), 85)
     neutral = [(.86, .84, .8), (.82, .8, .77), (.9, .88, .84), (.78, .76, .73)]
     a2, _ = masonry(1024, 32, 12, 4.5, neutral, (.7, .69, .67), 11, tone=.1)   # same pattern, so it shares the normal and ORM maps
-    T['brick_b'] = to_jpg(u8(a2))
+    T['brick_b'] = to_jpg(half(u8(a2)))
     ash = [(.8, .77, .7), (.76, .73, .66), (.83, .8, .74)]
     a3, h3 = masonry(512, 8, 4, 3.5, ash, (.6, .58, .54), 23, bevel=4, tone=.08)
     T['ashlar_a'] = to_jpg(u8(a3)); T['ashlar_n'] = to_jpg(normal_from_height(h3 + .25 * fbm(512, 31), 2.4), 92)
@@ -90,12 +94,12 @@ def build_textures():
     joint = np.clip(jd / 5.0, 0, 1); broom = tnoise(n, .6, 61) * .5 + (tnoise(n, 3, 63)[:, :1] * .5)
     f = fbm(n, 65); ch = .62 + .12 * f + .05 * broom - .1 * (1 - joint)
     spots = (tnoise(n, 2.2, 67) > .78) * .05; conc = np.stack([ch + .012, ch + .006, ch - .012], -1) - spots[..., None]
-    T['walk_a'] = to_jpg(u8(conc)); T['walk_n'] = to_jpg(normal_from_height(joint * .9 + .12 * broom + .1 * f, 2.2)[::2, ::2], 88)
+    T['walk_a'] = to_jpg(half(u8(conc))); T['walk_n'] = to_jpg(normal_from_height(joint * .9 + .12 * broom + .1 * f, 2.2)[::2, ::2], 88)
     # asphalt (tile = 4 m): fine aggregate, lighter worn wheel paths, a few sealed cracks
     ag = tnoise(n, .55, 71); ag2 = tnoise(n, 1.6, 73); f2 = fbm(n, 75)
     v = .085 + .05 * ag + .035 * (ag2 > .66) + .05 * f2
     cn = tnoise(n, 60, 77); crack = (np.abs(cn - .5) < .0016) & (tnoise(n, 90, 79) > .55); v = np.where(crack, .035, v)
-    T['road_a'] = to_jpg(u8(np.stack([v * 1.0, v * 1.0, v * 1.04], -1))); T['road_n'] = to_jpg(normal_from_height(ag * .6 + ag2 * .3 - crack * .6, 1.4)[::2, ::2], 86)
+    T['road_a'] = to_jpg(half(u8(np.stack([v * 1.0, v * 1.0, v * 1.04], -1)))); T['road_n'] = to_jpg(normal_from_height(ag * .6 + ag2 * .3 - crack * .6, 1.4)[::2, ::2], 86)
     W_, H_ = 512, 256; yy, xx = np.mgrid[0:H_, 0:W_].astype(np.float32); rg = np.random.default_rng(91)
     room = np.stack([.34 + .1 * (1 - yy / H_), .2 + .06 * (1 - yy / H_), .1 + .02 * (1 - yy / H_)], -1) * (.8 + .3 * tnoise(512, 30, 93)[:H_, :, None])
     for sy in (70, 104, 138):                                              # back bar shelves with bottles
@@ -328,7 +332,8 @@ def build(lod=0):
     return F, S
 
 # ----------------------------------------------------------------------------- GLB writer
-def write_glb(path, nodes, T):
+def write_glb(path, nodes, T, bare=()):
+    """bare: material names written without textures (the add-on swaps in the copy another model already loaded)."""
     bufs = []; views = []; accs = []; images = []; textures = []; materials = []; meshes = []; gnodes = []
     def view(data, target=None):
         off = sum(len(b) for b in bufs); pad = (-len(data)) % 4; bufs.append(data + b'\0' * pad)
@@ -349,6 +354,7 @@ def write_glb(path, nodes, T):
     def mat(name):
         if name in mix: return mix[name]
         d = MATS[name]; pbr = dict(metallicFactor=d.get('metal', 0.0), roughnessFactor=d.get('rough', .8)); m = dict(name=name, pbrMetallicRoughness=pbr)
+        if name in bare or bare == 'all': materials.append(m); mix[name] = len(materials) - 1; return mix[name]
         if 'tex' in d: pbr['baseColorTexture'] = tex(d['tex'])
         if 'color' in d: pbr['baseColorFactor'] = list(d['color']) + [1.0]
         if 'nrm' in d: m['normalTexture'] = tex(d['nrm'])
@@ -357,6 +363,7 @@ def write_glb(path, nodes, T):
         if d.get('emissive_tex'): m['emissiveFactor'] = [1, 1, 1]; m['emissiveTexture'] = tex(d['tex']); pbr['baseColorFactor'] = [.04, .04, .04, 1]
         if d.get('blend'): m['alphaMode'] = 'BLEND'
         if d.get('double'): m['doubleSided'] = True
+        if d.get('clearcoat'): m['extensions'] = dict(KHR_materials_clearcoat=dict(clearcoatFactor=d['clearcoat'], clearcoatRoughnessFactor=d.get('ccrough', .08)))
         materials.append(m); mix[name] = len(materials) - 1; return mix[name]
     stats = {}
     for (nname, M) in nodes:
@@ -369,6 +376,7 @@ def write_glb(path, nodes, T):
         meshes.append(dict(name=nname, primitives=prims)); gnodes.append(dict(name=nname, mesh=len(meshes) - 1))
     g = dict(asset=dict(version='2.0', generator='ville broadway_block.py'), scene=0, scenes=[dict(nodes=list(range(len(gnodes))))], nodes=gnodes, meshes=meshes, materials=materials,
              textures=textures, images=images, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=accs, bufferViews=views, buffers=[dict(byteLength=sum(len(b) for b in bufs))])
+    if any('extensions' in m for m in materials): g['extensionsUsed'] = ['KHR_materials_clearcoat']
     js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * ((-len(js)) % 4); bin_ = b''.join(bufs)
     with open(path, 'wb') as f:
         f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_))); f.write(struct.pack('<II', len(js), 0x4E4F534A)); f.write(js); f.write(struct.pack('<II', len(bin_), 0x004E4942)); f.write(bin_)
@@ -378,7 +386,7 @@ if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     T = build_textures()
     F, S = build(0); st = write_glb(os.path.join(out, 'block.glb'), [('facades', F), ('street', S)], T)
-    F1, _ = build(1); st1 = write_glb(os.path.join(out, 'block_lod1.glb'), [('facades', F1)], T)
+    F1, _ = build(1); st1 = write_glb(os.path.join(out, 'block_lod1.glb'), [('facades', F1)], T, bare='all')
     rep = dict(block=dict(bytes=os.path.getsize(os.path.join(out, 'block.glb')), triangles=dict(facades=F.tris, street=S.tris), by_material=st),
                lod1=dict(bytes=os.path.getsize(os.path.join(out, 'block_lod1.glb')), triangles=F1.tris), textures={k: len(v) for k, v in T.items()})
     json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), indent=1); print(json.dumps(rep))

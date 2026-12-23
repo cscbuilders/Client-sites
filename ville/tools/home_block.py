@@ -14,27 +14,44 @@ import broadway_block as bb
 from broadway_block import Mesh, MATS, tnoise, fbm, normal_from_height, to_jpg, u8, write_glb
 
 MATS.update({
-    'siding': dict(tex='siding_a', nrm='siding_n', scale=(1.6, 1.6), rough=.72),
-    'shingle': dict(tex='shingle_a', nrm='shingle_n', scale=(2.0, 2.0), rough=.9),
+    'siding': dict(tex='siding_a', nrm='siding_n', orm='siding_orm', scale=(1.6, 1.6), rough=1.0),
+    'shingle': dict(tex='shingle_a', nrm='shingle_n', orm='shingle_orm', scale=(2.0, 2.0), rough=1.0),
+    'soft': dict(tex='soft', scale=(1, 1), rough=1, blend=True),
+    'plate': dict(tex='plate_a', scale=(1, 1), rough=.45),
     'deck': dict(tex='deck_a', scale=(1.2, 1.2), rough=.78),
     'leaf': dict(tex='leaf_a', scale=(1.4, 1.4), rough=.95),
-    'carpaint': dict(color=(1, 1, 1), scale=(1, 1), rough=.3, metal=.3),
+    'carpaint': dict(color=(1, 1, 1), scale=(1, 1), rough=.38, metal=.35, clearcoat=1.0, ccrough=.07),
     'tire': dict(color=(.045, .045, .05), scale=(1, 1), rough=.92),
     'chrome': dict(color=(.84, .85, .87), scale=(1, 1), rough=.2, metal=1.0),
 })
 COLLIDERS = []          # world rectangles [x0, x1, z0, z1] the add-on keeps the player out of
+TREES = []              # [x, z, yaw degrees, width scale, height scale] for the instanced tree
+LOD = False             # True while building the far version: no small parts, flat windows, coarse curves
+MATS['paint']['rough'] = .58
 
 def home_textures(T):
     n = 256; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-    fy = (yy % 32) / 32                                                     # clapboard: 8 boards per 1.6 m tile
-    grain = tnoise(n, 1.0, 201) * .05 + tnoise(n, 7, 203)[:, :1] * .05
-    a = (.84 + .1 * fy + grain) * np.where(fy < .1, .52, 1.0)
-    T['siding_a'] = to_jpg(u8(np.stack([a, a, a], -1)), 88); T['siding_n'] = to_jpg(normal_from_height(fy * .9 + grain, 2.2), 86)
+    fy = (yy % 25.6) / 25.6                                                 # lap siding: 10 boards per 1.6 m tile (16 cm exposure)
+    grain = tnoise(n, 1.0, 201) * .04 + tnoise(n, 7, 203)[:, :1] * .04 + tnoise(n, 40, 205)[:1, :] * .03
+    lap = np.clip(fy / .12, 0, 1)                                           # shadow under the board above
+    a = (.86 + .08 * fy + grain) * (.5 + .5 * lap)
+    T['siding_a'] = to_jpg(u8(np.stack([a, a, a], -1)), 88); T['siding_n'] = to_jpg(normal_from_height(fy * 1.1 + grain * .8, 2.6), 86)
+    T['siding_orm'] = to_jpg(u8(np.stack([.55 + .45 * lap, .56 + .5 * grain + .12 * (1 - lap), np.zeros_like(lap)], -1)), 84)
     n = 512; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32); row = (yy // 32).astype(int)       # shingles: 16 rows per 2 m tile
     xo = (xx + (row % 2) * 32) % n; tab = (xo // 64).astype(int); fy = (yy % 32) / 32; fx = (xo % 64)
     rg = np.random.default_rng(211); tone = rg.random((16, 8))[row % 16, tab % 8]
     a = (.66 + .22 * tone + .08 * tnoise(n, .8, 213)) * np.where(fy < .14, .5, 1.0) * np.where(fx < 2.5, .6, 1.0) * (.9 + .1 * fy)
-    T['shingle_a'] = to_jpg(u8(np.stack([a, a, a * 1.02], -1)), 86); T['shingle_n'] = to_jpg(normal_from_height(fy * .8 + .15 * tone + .1 * (fx > 2.5), 2.0)[::2, ::2], 84)
+    gran = tnoise(n, .5, 215)                                               # mineral granules
+    a = a * (.92 + .16 * gran)
+    T['shingle_a'] = to_jpg(u8(np.stack([a, a, a * 1.02], -1)), 86); T['shingle_n'] = to_jpg(normal_from_height(fy * 1.0 + .15 * tone + .12 * (fx > 2.5) + .12 * gran, 2.4), 84)
+    occ = np.where(fy < .14, .55, 1.0) * np.where(fx < 2.5, .7, 1.0)
+    T['shingle_orm'] = to_jpg(u8(np.stack([occ, .84 + .12 * gran, np.zeros_like(occ)], -1))[::2, ::2], 82)
+    t_ = np.linspace(0, 1, 64); f1 = np.clip(np.minimum(t_, 1 - t_) / .24, 0, 1); f1 = f1 * f1 * (3 - 2 * f1)   # soft rounded-rectangle contact shadow
+    T['soft'] = bb.to_png(np.dstack([np.zeros((64, 64, 3)), np.outer(f1, f1) * 255]).astype(np.uint8))
+    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+    im = _I.new('RGB', (128, 64), (232, 230, 222)); d_ = _D.Draw(im); d_.rectangle([2, 2, 125, 61], outline=(30, 40, 70), width=2)
+    d_.text((64, 26), 'VILLE', font=_F.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30), fill=(26, 38, 78), anchor='mm'); d_.text((64, 50), 'NASHVILLE 3050', font=_F.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 9), fill=(150, 60, 40), anchor='mm')
+    T['plate_a'] = to_jpg(np.array(im), 90)
     n = 256; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32); fx = (xx % 32)
     a = (.8 + .12 * tnoise(n, 9, 221)[:1, :] + .06 * tnoise(n, .9, 223)) * np.where(fx < 2, .45, 1.0)
     T['deck_a'] = to_jpg(u8(np.stack([a, a * .97, a * .93], -1)), 86)
@@ -47,6 +64,7 @@ def home_textures(T):
 def place(M, cx, cz, yaw=0.0):
     c, s = math.cos(yaw), math.sin(yaw)
     M.xf = lambda q: np.array([cx + c * q[0] + s * q[2], q[1], cz - s * q[0] + c * q[2]])
+    M.tw = lambda x, z: (cx + c * x + s * z, cz - s * x + c * z)
     return lambda x, z: (cx + c * x + s * z, cz - s * x + c * z)
 
 def cub(M, m, x0, x1, y0, y1, z0, z1, col=(1, 1, 1), faces='xXyYzZ', ao=None):
@@ -95,7 +113,12 @@ def fan(M, m, ring, n, col):
         I += [0, a, b] if np.dot(np.cross(ring[k] - c, ring[(k + 1) % len(ring)] - c), n) > 0 else [0, b, a]
     emit(M, m, P, [n] * len(P), col, I)
 
+def solid(M, x0, x1, z0, z1):
+    cs = [M.tw(a, b) for a in (x0, x1) for b in (z0, z1)]
+    COLLIDERS.append([round(min(c[0] for c in cs), 2), round(max(c[0] for c in cs), 2), round(min(c[1] for c in cs), 2), round(max(c[1] for c in cs), 2)])
+
 def blob(M, m, c, r, col, seed, ni=7, nj=10, jit=.14):
+    if LOD: ni, nj = min(ni, 4), min(nj, 6)
     rg = np.random.default_rng(seed); G = np.zeros((ni, nj, 3)); C = np.zeros((ni, nj, 3))
     for i in range(ni):
         th = math.pi * (i + .0) / (ni - 1)
@@ -138,6 +161,8 @@ def hwin(M, P, u0, u1, v0, v1, trim, lit, shut=None):
     g = 'room_up' if lit else 'glass'
     if lit: cx = (80, 200, 320, 440)[int(abs(u0) * 7) % 4] / 512; guv = [(cx - .1, .44), (cx + .1, .44), (cx + .1, .02), (cx - .1, .02)]
     else: guv = [(0, 1), (1, 1), (1, 0), (0, 0)]
+    if LOD:
+        M.quad(g, [P(u0, v0, .012), P(u1, v0, .012), P(u1, v1, .012), P(u0, v1, .012)], uv=guv); pbox(M, 'paint', P, u0 - .09, u1 + .09, v0 - .09, v0, 0, .05, trim, faces='f'); pbox(M, 'paint', P, u0 - .09, u1 + .09, v1, v1 + .1, 0, .05, trim, faces='f'); return
     I = -.07
     M.quad(g, [P(u0, v0, I), P(u1, v0, I), P(u1, v1, I), P(u0, v1, I)], uv=guv)
     dk = [c * .7 for c in trim]
@@ -156,6 +181,7 @@ def hwin(M, P, u0, u1, v0, v1, trim, lit, shut=None):
 
 def hdoor(M, P, uc, v0, col, trim, w=.95, h=2.05, lite=True):
     u0, u1 = uc - w / 2, uc + w / 2
+    if LOD: pbox(M, 'paint', P, u0, u1, v0, v0 + h, 0, .04, col, faces='f'); return
     pbox(M, 'paint', P, u0, u1, v0, v0 + h, 0, .04, col)
     for (a, b, c0, c1) in [(u0 - .1, u0, v0, v0 + h + .1), (u1, u1 + .1, v0, v0 + h + .1), (u0 - .1, u1 + .1, v0 + h, v0 + h + .13)]: pbox(M, 'paint', P, a, b, c0, c1, 0, .06, trim)
     dk = [c * .72 for c in col]
@@ -179,7 +205,7 @@ def gable(M, a0, a1, b0, b1, e, rise, axis, col, trim, ov=.35, T=.11, gable_col=
     Q('shingle', [(A0, B1, yA), (am, B1, yR), (am, B0, yR), (A0, B0, yA)], col, [(B1 / 2, s), (B1 / 2, 0), (B0 / 2, 0), (B0 / 2, s)])
     Q('shingle', [(am, B1, yR), (A1, B1, yA), (A1, B0, yA), (am, B0, yR)], col, [(B1 / 2, 0), (B1 / 2, s), (B0 / 2, s), (B0 / 2, 0)])
     so = [c * .8 for c in trim]
-    Q('paint', [(A0, B0, yA - T), (am, B0, yR - T), (am, B1, yR - T), (A0, B1, yA - T)], so, k=.75); Q('paint', [(am, B0, yR - T), (A1, B0, yA - T), (A1, B1, yA - T), (am, B1, yR - T)], so, k=.75)
+    if not LOD: Q('paint', [(A0, B0, yA - T), (am, B0, yR - T), (am, B1, yR - T), (A0, B1, yA - T)], so, k=.75); Q('paint', [(am, B0, yR - T), (A1, B0, yA - T), (A1, B1, yA - T), (am, B1, yR - T)], so, k=.75)
     Q('paint', [(A0, B0, yA - T), (A0, B1, yA - T), (A0, B1, yA), (A0, B0, yA)], trim); Q('paint', [(A1, B1, yA - T), (A1, B0, yA - T), (A1, B0, yA), (A1, B1, yA)], trim)
     Q('paint', [(A0, B1, yA - T), (am, B1, yR - T), (am, B1, yR), (A0, B1, yA)], trim); Q('paint', [(am, B1, yR - T), (A1, B1, yA - T), (A1, B1, yA), (am, B1, yR)], trim)
     Q('paint', [(am, B0, yR - T), (A0, B0, yA - T), (A0, B0, yA), (am, B0, yR)], trim); Q('paint', [(A1, B0, yA - T), (am, B0, yR - T), (am, B0, yR), (A1, B0, yA)], trim)
@@ -212,11 +238,11 @@ def house(M, S):
     x0, x1 = S['body']; zb = S['zb']; z0 = -4.0; hw = S['hw']; e = F + hw; col = S['col']; trim = S['trim']; wm = S.get('wall', 'siding'); lit = S.get('lit', ())
     ao = lambda q: (.78 + .22 * min(1, max(0, q[1]) / .9)) * (.8 + .2 * min(1, max(0, e - q[1]) / .6))
     cub(M, S.get('base', 'stone'), x0 - .04, x1 + .04, 0, F, z0 - .04, zb + .04, S.get('basec', (.7, .68, .64)), faces='xXzZ', ao=lambda q: .7 + .3 * min(1, q[1] / .4))
-    cub(M, 'paint', x0 - .06, x1 + .06, F - .04, F + .06, z0 - .06, zb + .06, trim, faces='xXzZY')                      # water table board
+    if not LOD: cub(M, 'paint', x0 - .06, x1 + .06, F - .04, F + .06, z0 - .06, zb + .06, trim, faces='xXzZY')          # water table board
     # windows: (centre, width, sill, height)
     W = S.get('ww', 1.0); ws = F + .85; wh = 1.35
     fw = [(u, W, ws, wh) for u in S['fwin']]; dx = S['door']
-    holes = lambda L: [(u - w / 2, u + w / 2, s, s + h) for (u, w, s, h) in L]
+    holes = lambda L: [] if LOD else [(u - w / 2, u + w / 2, s, s + h) for (u, w, s, h) in L]
     Pf, Pb, Pr, Pl = PF(zb), PB(z0), PR(x1), PL(x0)
     wall(M, wm, Pf, x0, x1, F, e, holes(fw), col, ao)
     for k, (u, w, s, h) in enumerate(fw): hwin(M, Pf, u - w / 2, u + w / 2, s, s + h, trim, ('f%d' % k) in lit, S.get('shut'))
@@ -231,7 +257,7 @@ def house(M, S):
     lw = [] if (g and g[1] <= x0 + .01) else [(u, .9, ws, wh) for u in (z0 + depth * .28, z0 + depth * .72)]
     wall(M, wm, Pl, z0, zb, F, e, holes(lw), col, ao)
     for k, (u, w, s, h) in enumerate(lw): hwin(M, Pl, u - w / 2, u + w / 2, s, s + h, trim, ('l%d' % k) in lit)
-    for (cx_, cz_) in [(x0, z0), (x1, z0), (x0, zb), (x1, zb)]:                                                         # corner boards
+    for (cx_, cz_) in ([] if LOD else [(x0, z0), (x1, z0), (x0, zb), (x1, zb)]):                                        # corner boards
         cub(M, 'paint', cx_ - .06, cx_ + .06, F, e, cz_ - .06, cz_ + .06, trim, faces='xXzZ')
     # ---- roof
     porch = S.get('porch'); rt = S['roof']; rise = S['rise']; rc = S['roofc']; under = porch and porch[0] == 'under'
@@ -241,14 +267,19 @@ def house(M, S):
         if under: cub(M, wm, x0, x1, e - .02, e + .0, zb, b1, col, faces='')
         gv = e + rise * .42; zf = b1                                                                                   # attic window in the front gable
         hwin(M, PF(zf), -.38, .38, gv, gv + .62, trim, 'a' in lit)
-        for xs_, sg in ((x0, -1), (x1, 1)):                                                                             # gutters along both eaves
+        cub(M, 'shingle', (x0 + x1) / 2 - .1, (x0 + x1) / 2 + .1, e + rise - .03, e + rise + .05, z0 - .36, b1 + .36, [c * .8 for c in rc], faces='xXYzZ')   # ridge cap
+        if not LOD: cyl(M, 'metal', (x0 + (x1 - x0) * .25, e + rise * .42, z0 + 1.6), .055, .5, (1, 1, 1), 6)
+        for xs_, sg in ([] if LOD else [(x0, -1), (x1, 1)]):                                                            # gutters along both eaves
             cub(M, 'metal', xs_ + sg * .37 - .06, xs_ + sg * .37 + .06, e - rise * .35 / ((x1 - x0) / 2) - .1, e - rise * .35 / ((x1 - x0) / 2) + .01, z0 - .3, b1 + .3)
-        cub(M, 'metal', x1 + .1, x1 + .18, 0.05, e - .15, z0 + .1, z0 + .18)
+        if not LOD: cub(M, 'metal', x1 + .1, x1 + .18, 0.05, e - .15, z0 + .1, z0 + .18)
     elif rt == 'gs':
         gable(M, z0, zb, x0, x1, e, rise, 'x', rc, trim, gable_col=S.get('gablec', col), wm=S.get('gablem', wm))
         yg = e - rise * .35 / ((zb - z0) / 2)
-        for zs_, sg in ((z0, -1), (zb, 1)): cub(M, 'metal', x0 - .3, x1 + .3, yg - .1, yg + .01, zs_ + sg * .37 - .06, zs_ + sg * .37 + .06)
-        cub(M, 'metal', x0 - .14, x0 - .06, .05, e - .1, zb + .2, zb + .28)
+        cub(M, 'shingle', x0 - .36, x1 + .36, e + rise - .03, e + rise + .05, (z0 + zb) / 2 - .1, (z0 + zb) / 2 + .1, [c * .8 for c in rc], faces='xXYzZ')   # ridge cap
+        if not LOD:
+            cyl(M, 'metal', (x1 - 1.3, e + rise * .42, z0 + (zb - z0) * .24), .055, .5, (1, 1, 1), 6)
+            for zs_, sg in ((z0, -1), (zb, 1)): cub(M, 'metal', x0 - .3, x1 + .3, yg - .1, yg + .01, zs_ + sg * .37 - .06, zs_ + sg * .37 + .06)
+            cub(M, 'metal', x0 - .14, x0 - .06, .05, e - .1, zb + .2, zb + .28)
         for dxm in S.get('dormers', ()):                                                                                # dormers on the front slope
             zm = (z0 + zb) / 2; zd = zb - .55; yd0 = e + rise * (1 - (zd - zm) / ((zb - z0) / 2)) - .15; yd1 = yd0 + 1.15
             cub(M, wm, dxm - .7, dxm + .7, yd0 - .5, yd1, zd - 1.5, zd, col, faces='xXZ')
@@ -256,7 +287,7 @@ def house(M, S):
             gable(M, dxm - .7, dxm + .7, zd - 1.7, zd, yd1, .42, 'z', rc, trim, ov=.16, gable_col=col, wm=wm, ends='f')
     else:
         hip(M, x0, x1, z0, zb, e, rise, 'z' if (zb - z0) > (x1 - x0) else 'x', rc, trim) if (zb - z0) > (x1 - x0) else hip(M, z0, zb, x0, x1, e, rise, 'x', rc, trim)
-        cub(M, 'metal', x0 - .14, x0 - .06, .05, e - .1, zb + .2, zb + .28)
+        if not LOD: cub(M, 'metal', x0 - .14, x0 - .06, .05, e - .1, zb + .2, zb + .28)
     if S.get('solar'):                                                                                                  # dark glass solar tiles on one slope (the 3050 layer)
         if rt == 'gs':
             zm = (z0 + zb) / 2; hf = (zb - z0) / 2; yy_ = lambda z: e + rise * (1 - (z - zm) / hf) + .035
@@ -281,6 +312,7 @@ def house(M, S):
         nb = max(2, int(round((px1 - px0) / 2.3)) + 1); posts = [px0 + .12 + k * (px1 - px0 - .24) / (nb - 1) for k in range(nb)]
         for px in posts:
             cub(M, 'paint', px - .08, px + .08, F, bh - .18, zp - .26, zp - .1, trim, faces='xXzZ')
+            if LOD: continue
             cub(M, 'paint', px - .12, px + .12, F, F + .22, zp - .3, zp - .06, trim, faces='xXzZY'); cub(M, 'paint', px - .12, px + .12, bh - .34, bh - .18, zp - .3, zp - .06, trim, faces='xXzZy')
         cub(M, 'paint', px0, px1, bh - .18, bh, zp - .28, zp - .08, trim, faces='xXzZy')
         if not under:
@@ -292,16 +324,20 @@ def house(M, S):
         # railing with a gap at the steps
         sx0, sx1 = dx - .75, dx + .75
         for (a_, b_) in [(px0 + .2, sx0), (sx1, px1 - .2)]:
-            if b_ - a_ < .5: continue
+            if b_ - a_ < .5 or LOD: continue
             cub(M, 'paint', a_, b_, F + .84, F + .9, zp - .22, zp - .14, trim, faces='zZYy'); cub(M, 'paint', a_, b_, F + .1, F + .15, zp - .21, zp - .15, trim, faces='zZY')
             nb_ = int((b_ - a_) / .15)
             for k in range(1, nb_): xb = a_ + k * (b_ - a_) / nb_; cub(M, 'paint', xb - .02, xb + .02, F + .15, F + .84, zp - .2, zp - .16, trim, faces='zZ')
-        for (zs0, zs1) in ((zb, zp - .2),):                                                                              # side rails
-            for xs_ in (px0 + .08, px1 - .08):
-                if abs(xs_ - x0) < .3 and px0 <= x0 + .01 or True:
+        for (zs0, zs1) in ((zb, zp - .2),):   # side rails                                                                              # side rails
+            for xs_ in (() if LOD else (px0 + .08, px1 - .08)):
+                if True:
                     cub(M, 'paint', xs_ - .04, xs_ + .04, F + .84, F + .9, zs0, zs1, trim, faces='xXYy')
                     for k in range(1, int((zs1 - zs0) / .15)): zz = zs0 + k * (zs1 - zs0) / int((zs1 - zs0) / .15); cub(M, 'paint', xs_ - .02, xs_ + .02, F + .15, F + .84, zz - .02, zz + .02, trim, faces='xX')
         for k in range(3): cub(M, 'stone', dx - .8, dx + .8, 0, F - .15 * (k + 1) + .0, zp + .3 * k, zp + .3 * (k + 1), (.72, .7, .66), faces='xXZY', ao=lambda q: .8 + .2 * min(1, q[1] / .2))
+        bx = S.get('bench')
+        if bx is not None and not LOD:                                                                                  # porch bench
+            bc = S.get('benchc', (.5, .34, .2)); cub(M, 'deck', bx - .65, bx + .65, F + .4, F + .46, zb + .12, zb + .58, bc); cub(M, 'deck', bx - .65, bx + .65, F + .46, F + .95, zb + .08, zb + .14, bc, faces='xXZY')
+            for lx in (bx - .6, bx + .55): cub(M, 'deck', lx, lx + .05, F, F + .4, zb + .14, zb + .19, bc, faces='xXzZ'); cub(M, 'deck', lx, lx + .05, F, F + .62, zb + .5, zb + .55, bc, faces='xXzZ'); cub(M, 'deck', lx, lx + .05, F + .58, F + .63, zb + .14, zb + .55, bc, faces='xXY')
         wz0 = zp + .9
     else:
         cub(M, 'stone', dx - .9, dx + .9, 0, F - .02, zb, zb + 1.0, (.72, .7, .66), faces='xXZY'); cub(M, 'stone', dx - .9, dx + .9, 0, F - .22, zb + 1.0, zb + 1.35, (.72, .7, .66), faces='xXZY')
@@ -328,12 +364,23 @@ def house(M, S):
         M.quad('walk', [(gd0 - .25, .035, 7.72), (gd1 + .25, .035, 7.72), (gd1 + .25, .035, zg), (gd0 - .25, .035, zg)], (.74, .74, .73))
     sd = S.get('side')
     if sd: M.quad('walk', [(sd[0], .035, 7.72), (sd[1], .035, 7.72), (sd[1], .035, -1.5), (sd[0], .035, -1.5)], (.74, .74, .73))
-    # ---- soft contact shadow around the foundation and shrubs
-    for (a_, b_, c_, d_, dirn) in [(x0, x1, zb, zb + .9, 'Z'), (x0, x1, z0 - .9, z0, 'z')]:
-        if dirn == 'Z': M.quad('shadow', [(a_, .02, d_), (b_, .02, d_), (b_, .02, c_), (a_, .02, c_)], (0, 0, 0), uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
-        else: M.quad('shadow', [(a_, .02, d_), (b_, .02, d_), (b_, .02, c_), (a_, .02, c_)], (0, 0, 0), uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    # ---- soft contact shadow under the whole house, flower boxes, bins and an AC unit
+    M.quad('soft', [(-5.7, .042, 5.4), (5.7, .042, 5.4), (5.7, .042, -5.2), (-5.7, .042, -5.2)], (0, 0, 0), uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
+    if S.get('boxes') and not LOD:
+        for k, (u, w, s_, h) in enumerate(fw):
+            pbox(M, 'paint', Pf, u - w / 2 - .06, u + w / 2 + .06, s_ - .36, s_ - .12, 0, .2, [c * .45 for c in trim])
+            for q in range(int(w / .26)): blob(M, 'leaf', (u - w / 2 + .13 + q * .26, s_ - .06, zb + .1), (.15, .13, .12), S['boxes'][q % len(S['boxes'])], S['seed'] * 50 + k * 9 + q, 4, 6)
+    if S.get('bins') and not LOD:
+        bx_, bz_ = S['bins']
+        for k, bc in enumerate(((.16, .34, .2), (.14, .26, .44))):
+            cub(M, 'paint', bx_ + k * .62, bx_ + k * .62 + .52, .04, .92, bz_, bz_ + .58, bc, faces='xXzZ'); cub(M, 'paint', bx_ + k * .62 - .02, bx_ + k * .62 + .54, .92, .98, bz_ - .02, bz_ + .62, [c * .8 for c in bc])
+        solid(M, bx_, bx_ + 1.14, bz_, bz_ + .58)
+    if S.get('ac') and not LOD:
+        ax_, az_ = S['ac']; cub(M, 'metal', ax_, ax_ + .8, .06, .8, az_, az_ + .8, (2.6, 2.6, 2.5), faces='xXzZY'); cub(M, 'stone', ax_ - .08, ax_ + .88, 0, .06, az_ - .08, az_ + .88, (.6, .6, .6), faces='xXzZY')
+        for k in range(5): cub(M, 'metal', ax_ - .004, ax_ + .804, .16 + k * .12, .2 + k * .12, az_ - .004, az_ + .804, (.5, .5, .5), faces='xXzZ')
+        solid(M, ax_, ax_ + .8, az_, az_ + .8)
     rg = np.random.default_rng(S['seed'])
-    for k, sx_ in enumerate(S.get('shrubs', ())):
+    for k, sx_ in enumerate(() if LOD else S.get('shrubs', ())):
         blob(M, 'leaf', (sx_, .42, zb + (.75 if not porch else 4.55 - zb + .0) if False else (zb + .7 if not porch or sx_ < porch[1] - 99 else 4.6)), (.55, .5, .45), S.get('shrubc', (.3, .5, .22)), S['seed'] * 10 + k, 5, 8)
     yd = S.get('yard')
     if yd == 'fence':                                                                                                  # picket fence at the sidewalk, gap at the walk
@@ -342,14 +389,15 @@ def house(M, S):
             if g and g[1] <= 0: a_ = max(a_, g[1] + .1)
             if b_ - a_ < .6: continue
             for yy_ in (.25, .72): cub(M, 'paint', a_, b_, yy_, yy_ + .07, 6.2, 6.24, (.93, .92, .88), faces='zZY')
-            for k in range(int((b_ - a_) / .16) + 1): xp = a_ + k * .16; cub(M, 'paint', xp, xp + .09, .06, .95, 6.24, 6.27, (.93, .92, .88), faces='zZY')
+            for k in range(0 if LOD else int((b_ - a_) / .16) + 1): xp = a_ + k * .16; cub(M, 'paint', xp, xp + .09, .06, .95, 6.24, 6.27, (.93, .92, .88), faces='zZY')
             for xp in (a_, b_ - .1): cub(M, 'paint', xp, xp + .1, 0, 1.05, 6.16, 6.28, (.93, .92, .88), faces='xXzZY')
     elif yd == 'hedge':
         for (a_, b_) in [(-4.4, dx - .8), (dx + .8, 4.4)]:
             if g: b_ = min(b_, g[0] - .2) if g[0] > 0 else b_
             if g and g[1] <= 0: a_ = max(a_, g[1] + .2)
-            n_ = int((b_ - a_) / .9)
+            n_ = 0 if LOD else int((b_ - a_) / .9)
             for k in range(n_): blob(M, 'leaf', (a_ + (k + .5) * (b_ - a_) / max(n_, 1), .4, 6.0), (.55, .46, .36), (.24, .42, .2), S['seed'] * 31 + k, 5, 8, jit=.1)
+    if LOD: return
     # mailbox at the curb with a small light, and a house number glow by the door
     mx = S.get('mail', -3.9); cub(M, 'paint', mx - .045, mx + .045, 0, .98, 6.26, 6.35, (.34, .26, .2), faces='xXzZ'); cub(M, 'paint', mx - .1, mx + .1, .98, 1.17, 6.2, 6.6, trim, faces='xXzZY'); cub(M, 'paint', mx - .07, mx + .07, 1.17, 1.21, 6.2, 6.6, trim, faces='xXzZY')
     M.quad('glow', [(mx - .06, 1.03, 6.602), (mx + .06, 1.03, 6.602), (mx + .06, 1.07, 6.602), (mx - .06, 1.07, 6.602)], S.get('glowc', (.3, .9, 1.0)))
@@ -364,11 +412,12 @@ def ring(w, yb, yt, ex, n=16):
     return out
 
 def wheel(M, x, z, r, w, side, hub=(.8, .8, .82), glow=None):
-    n = 16; G = [[(x + (side * w * (i - .5)), r + r * math.cos(2 * math.pi * j / n), z + r * math.sin(2 * math.pi * j / n)) for j in range(n)] for i in range(2)]
+    n = 8 if LOD else 16; G = [[(x + (side * w * (i - .5)), r + r * math.cos(2 * math.pi * j / n), z + r * math.sin(2 * math.pi * j / n)) for j in range(n)] for i in range(2)]
     surface(M, 'tire', G, (1, 1, 1))
     xo = x + side * w * .5
     fan(M, 'tire', [(xo, r + r * math.cos(2 * math.pi * j / n), z + r * math.sin(2 * math.pi * j / n)) for j in range(n)], (side, 0, 0), (1, 1, 1))
     fan(M, 'chrome', [(xo + side * .012, r + r * .58 * math.cos(2 * math.pi * j / n), z + r * .58 * math.sin(2 * math.pi * j / n)) for j in range(n)], (side, 0, 0), hub)
+    if LOD: return
     fan(M, 'tire', [(xo + side * .02, r + r * .2 * math.cos(2 * math.pi * j / 8), z + r * .2 * math.sin(2 * math.pi * j / 8)) for j in range(8)], (side, 0, 0), (1, 1, 1))
     if glow:
         for j in range(n):
@@ -378,6 +427,7 @@ def wheel(M, x, z, r, w, side, hub=(.8, .8, .82), glow=None):
 def loft(M, m, secs, col, cols=None, n=16, caps=True):
     """secs: [(z, half width, y bottom, y top, exponent)]. cols: optional per-section, per-ring-point colour function(z, x, y)."""
     G = []; C = []
+    if LOD: n = 8
     for (z, w, yb, yt, ex) in secs:
         r = ring(w, yb, yt, ex, n); G.append([(x, y, z) for (x, y) in r]); C.append([(cols(z, x, y) if cols else col) for (x, y) in r])
     surface(M, m, G, np.array(C, float))
@@ -398,14 +448,16 @@ def vehicle(M, kind, body, x, z, yaw, trimc=(.85, .85, .86)):
                 blob(M, 'carpaint', (sx_ * .86, r + .2, zw), (.27, .38, .66), body, 1, 7, 10, jit=0)
             cub(M, 'metal', sx_ * .86 - .14, sx_ * .86 + .14, .3, .36, zr + .6, zf - .6, faces='xXzZY')               # running board
             wheel(M, sx_ * .9, zf, r, .24, sx_, (.9, .88, .8)); wheel(M, sx_ * .9, zr, r, .24, sx_, (.9, .88, .8))
+            if LOD: continue
+            cub(M, 'carpaint', sx_ * .93 - .07, sx_ * .93 + .07, 1.2, 1.3, .8, .86, body); cub(M, 'chrome', sx_ * .9 - .02, sx_ * .9 + .02, 1.16, 1.22, .8, .84, trimc)     # mirror
             for zs_ in (-.5, .8): cub(M, 'metal', sx_ * .885 - .004, sx_ * .885 + .004, .5, 1.12, zs_ - .008, zs_ + .008, faces='xX')   # door seams
             cub(M, 'chrome', sx_ * .885 - .02, sx_ * .885 + .02, .98, 1.02, -.38, -.22, trimc, faces='xXzZYy')
             blob(M, 'chrome', (sx_ * .56, .92, 2.36), (.13, .13, .1), trimc, 2, 5, 8, jit=0); fan(M, 'glow', [(sx_ * .56 + .09 * math.cos(2 * math.pi * j / 10), .92 + .09 * math.sin(2 * math.pi * j / 10), 2.462) for j in range(10)], (0, 0, 1), (1.0, .9, .7))
             cub(M, 'glow', sx_ * .78 - .06, sx_ * .78 + .06, .78, .9, -2.47, -2.45, (1.0, .12, .08), faces='z')
-        for k in range(5): cub(M, 'chrome', -.36, .36, .6 + k * .075, .635 + k * .075, 2.4, 2.47 - k * .012, trimc, faces='xXZYy')       # grille bars
+        for k in range(0 if LOD else 5): cub(M, 'chrome', -.36, .36, .6 + k * .075, .635 + k * .075, 2.4, 2.47 - k * .012, trimc, faces='xXZYy')       # grille bars
         cub(M, 'chrome', -.92, .92, .4, .52, 2.46, 2.56, trimc); cub(M, 'chrome', -.92, .92, .42, .54, -2.58, -2.48, trimc)                # bumpers
         cub(M, 'tire', -.8, .8, .2, .42, -2.3, 2.2, faces='xXzZy')
-        hl = (.95, 2.6)
+        hl = (.95, 2.6); plates = (-2.586, 2.566, .46)
     elif kind == 'sedan':                                            # late-60s coupe
         r = .34; zf, zr = 1.42, -1.38
         loft(M, 'carpaint', [(-2.42, .74, .46, .84, .36), (-2.3, .88, .34, .94, .3), (-1.5, .93, .28, .98, .28), (-.5, .94, .27, 1.0, .28), (.7, .94, .27, 1.0, .28), (1.5, .93, .28, .97, .28), (2.25, .88, .34, .92, .3), (2.4, .74, .46, .82, .36)], body)
@@ -413,6 +465,8 @@ def vehicle(M, kind, body, x, z, yaw, trimc=(.85, .85, .86)):
              cols=lambda zz, xx, yy: body if (yy > 1.33 or yy < 1.0 or abs(zz + .2) < .06) else GLASSC, n=18)
         for sx_ in (-1, 1):
             wheel(M, sx_ * .88, zf, r, .22, sx_); wheel(M, sx_ * .88, zr, r, .22, sx_)
+            if LOD: continue
+            cub(M, 'chrome', sx_ * .99 - .06, sx_ * .99 + .06, 1.0, 1.08, .7, .76, trimc)                           # mirror
             for zw in (zf, zr): fan(M, 'tire', [(sx_ * .945, .3 + (r + .09) * max(0, math.sin(math.pi * j / 10)) + .0, zw + (r + .09) * math.cos(math.pi * j / 10)) for j in range(11)], (sx_, 0, 0), (1, 1, 1))   # wheel arch
             for zs_ in (-.75, .55): cub(M, 'metal', sx_ * .943 - .004, sx_ * .943 + .004, .4, .92, zs_ - .008, zs_ + .008, faces='xX')
             cub(M, 'chrome', sx_ * .943 - .02, sx_ * .943 + .02, .82, .85, .3, .46, trimc, faces='xXzZYy'); cub(M, 'chrome', sx_ * .945 - .006, sx_ * .945 + .006, .5, .53, -2.1, 2.1, trimc, faces='xX')
@@ -420,7 +474,7 @@ def vehicle(M, kind, body, x, z, yaw, trimc=(.85, .85, .86)):
             cub(M, 'glow', sx_ * .46 - .32, sx_ * .46 + .32, .62, .72, -2.435, -2.425, (1.0, .1, .06), faces='z')
         cub(M, 'chrome', -.9, .9, .36, .47, 2.38, 2.5, trimc); cub(M, 'chrome', -.9, .9, .36, .47, -2.52, -2.4, trimc)
         cub(M, 'metal', -.42, .42, .56, .78, 2.39, 2.41, faces='Z'); cub(M, 'tire', -.8, .8, .16, .32, -2.2, 2.2, faces='xXzZy')
-        hl = (.94, 2.55)
+        hl = (.94, 2.55); plates = (-2.526, 2.506, .36)
     else:                                                            # 3050 hybrid: low, smooth, light bars, glowing hubs
         r = .36; zf, zr = 1.5, -1.45
         loft(M, 'carpaint', [(-2.4, .7, .42, .8, .5), (-2.25, .9, .28, 1.02, .4), (-1.4, .96, .22, 1.08, .36), (-.2, .97, .2, 1.04, .36), (1.0, .96, .2, .96, .38), (1.9, .9, .24, .8, .42), (2.3, .78, .3, .66, .5), (2.42, .6, .36, .56, .55)], body)
@@ -428,49 +482,58 @@ def vehicle(M, kind, body, x, z, yaw, trimc=(.85, .85, .86)):
              cols=lambda zz, xx, yy: GLASSC if yy > 1.05 else body, n=18)
         for sx_ in (-1, 1):
             wheel(M, sx_ * .9, zf, r, .22, sx_, (.2, .22, .26), glow=(.3, .95, 1.0)); wheel(M, sx_ * .9, zr, r, .22, sx_, (.2, .22, .26), glow=(.3, .95, 1.0))
+            if LOD: continue
+            cub(M, 'carpaint', sx_ * 1.0 - .07, sx_ * 1.0 + .07, 1.0, 1.05, .88, .96, body)                           # camera pod in place of a mirror
             for zs_ in (-.9, .45): cub(M, 'metal', sx_ * .972 - .004, sx_ * .972 + .004, .36, .98, zs_ - .008, zs_ + .008, faces='xX')
             cub(M, 'glow', sx_ * .974 - .004, sx_ * .974 + .004, .3, .325, -1.0, 1.1, (.3, .95, 1.0), faces='xX')
         cub(M, 'glow', -.62, .62, .5, .53, 2.36, 2.4, (.85, .97, 1.0), faces='ZY'); cub(M, 'glow', -.78, .78, .72, .75, -2.36, -2.33, (1.0, .15, .1), faces='zY')
         cub(M, 'tire', -.82, .82, .14, .28, -2.2, 2.2, faces='xXzZy')
-        hl = (.98, 2.5)
-    for sx_ in (-1, 1):                                              # soft shadow under the body
-        pts = [(0, .045, hl[1]), (sx_ * (hl[0] + .45), .045, hl[1]), (sx_ * (hl[0] + .45), .045, -hl[1]), (0, .045, -hl[1])]; uv = [(0, 0), (0, 1), (1, 1), (1, 0)]
-        if sx_ > 0: pts = [pts[0], pts[3], pts[2], pts[1]]; uv = [uv[0], uv[3], uv[2], uv[1]]
-        M.quad('shadow', pts, (0, 0, 0), uv=uv)
+        hl = (.98, 2.5); plates = (-2.408, None, .44)
+    wq, lq = hl[0] + .55, hl[1] + .5                                  # soft contact shadow under the body
+    M.quad('soft', [(-wq, .046, lq), (wq, .046, lq), (wq, .046, -lq), (-wq, .046, -lq)], (0, 0, 0), uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
+    if not LOD:
+        zr_, zf_, py = plates; uvp = [(0, 1), (1, 1), (1, 0), (0, 0)]
+        M.quad('plate', [(.17, py, zr_), (-.17, py, zr_), (-.17, py + .15, zr_), (.17, py + .15, zr_)], uv=uvp)
+        if zf_ is not None: M.quad('plate', [(-.17, py, zf_), (.17, py, zf_), (.17, py + .15, zf_), (-.17, py + .15, zf_)], uv=uvp)
     cs = [tw(a, b) for a in (-hl[0], hl[0]) for b in (-hl[1], hl[1])]
     COLLIDERS.append([round(min(c[0] for c in cs), 2), round(max(c[0] for c in cs), 2), round(min(c[1] for c in cs), 2), round(max(c[1] for c in cs), 2)])
 
-def tree(M, x, z, h, r, col, seed, trunk=(.33, .25, .2)):
-    place(M, x, z, seed * 1.3); rg = np.random.default_rng(seed)
-    cyl(M, 'paint', (0, 0, 0), .2, h * .62, trunk, 7, .12)
-    for k in range(4):
+def tree_mesh():
+    """One tree at the origin (6.5 m tall, 2.6 m crown). The add-on draws every tree in the lane from this one mesh."""
+    M = Mesh(); place(M, 0, 0, 0); h, r = 6.5, 2.6; rg = np.random.default_rng(300); col = (.26, .44, .2)
+    cyl(M, 'paint', (0, 0, 0), .2, h * .62, (.33, .25, .2), 5 if LOD else 7, .12)
+    for k in range(3 if LOD else 5):
         a = k * 1.7 + rg.random(); d = r * .42 * (k > 0)
-        blob(M, 'leaf', (d * math.cos(a), h * (.62 + .1 * (k % 2)) + (r * .25 if k == 0 else 0), d * math.sin(a)), (r * (.8 if k else .9), r * (.62 if k else .7), r * (.8 if k else .9)), col, seed * 7 + k, 7, 10)
-    M.quad('shadow', [(-r, .03, 0), (0, .03, 0), (0, .03, 0), (0, .03, 0)], (0, 0, 0))
-    COLLIDERS.append([round(x - .3, 2), round(x + .3, 2), round(z - .3, 2), round(z + .3, 2)])
+        blob(M, 'leaf', (d * math.cos(a), h * (.62 + .1 * (k % 2)) + (r * .25 if k == 0 else 0), d * math.sin(a)), (r * (.8 if k else .9), r * (.62 if k else .7), r * (.8 if k else .9)), [c * (1 + .12 * (k % 3 - 1)) for c in col], 2100 + k, 7, 10)
+    M.quad('soft', [(-r * 1.25, .03, r * 1.25), (r * 1.25, .03, r * 1.25), (r * 1.25, .03, -r * 1.25), (-r * 1.25, .03, -r * 1.25)], (0, 0, 0), uv=[(0, 1), (1, 1), (1, 0), (0, 0)])
+    return M
+
+def tree(M, x, z, h, r, col, seed, trunk=None):
+    if not any(abs(t[0] - x) < .01 and abs(t[1] - z) < .01 for t in TREES):
+        TREES.append([x, z, int(seed * 77 % 360), round(r / 2.6, 3), round(h / 6.5, 3)]); COLLIDERS.append([round(x - .3, 2), round(x + .3, 2), round(z - .3, 2), round(z + .3, 2)])
 
 def lamp(M, x, z, yaw):
-    place(M, x, z, yaw); cyl(M, 'metal', (0, 0, 0), .09, .5, (1, 1, 1), 8, .06); cyl(M, 'metal', (0, .5, 0), .05, 3.5, (1, 1, 1), 8, .04)
+    place(M, x, z, yaw); cyl(M, 'metal', (0, 0, 0), .09, .5, (1, 1, 1), 5 if LOD else 8, .06); cyl(M, 'metal', (0, .5, 0), .05, 3.5, (1, 1, 1), 5 if LOD else 8, .04)
     cub(M, 'metal', -.03, .03, 3.9, 3.96, 0, .9, faces='xXZYy'); cub(M, 'metal', -.16, .16, 3.74, 3.9, .7, 1.06, faces='xXzZY'); cub(M, 'glow', -.13, .13, 3.72, 3.74, .73, 1.03, (1.0, .82, .55), faces='y')
 
 # ----------------------------------------------------------------------------- the block
 HOUSES = [
     # row 1 (z 40..48), fronts face the lane (+z)
     dict(at=(20, 44, 0), seed=1, body=(-4.3, 4.3), zb=2.2, hw=2.9, roof='gf', rise=2.1, porch=('under', -4.3, 4.3), col=(.5, .58, .46), trim=(.93, .91, .85), roofc=(.36, .33, .31), doorc=(.5, .2, .14), door=0.0, fwin=(-2.5, 2.5), ww=1.3,
-         chimney=3.0, side=(4.75, 7.45), yard='fence', shrubs=(), lit=('f0', 'a'), gablem='siding', gablec=(.86, .82, .72)),
+         chimney=3.0, side=(4.75, 7.45), yard='fence', shrubs=(), lit=('f0', 'a'), gablem='siding', gablec=(.86, .82, .72), bench=-2.5, boxes=None, ac=(-5.5, -2.6)),
     dict(at=(35, 44, 0), seed=2, body=(-4.3, 1.0), zb=2.5, hw=2.85, roof='gs', rise=1.9, porch=('shed', -4.3, 1.0), garage=(1.0, 4.4), col=(.9, .87, .78), trim=(.98, .97, .94), roofc=(.3, .34, .4), doorc=(.16, .3, .42), door=-.6, fwin=(-2.9,), ww=1.4,
-         dormers=(-1.65,), yard='hedge', shut=(.16, .3, .42), lit=('f0', 'd-2'), garc=(.96, .95, .92)),
+         dormers=(-1.65,), yard='hedge', shut=(.16, .3, .42), lit=('f0', 'd-2'), garc=(.96, .95, .92), boxes=((.85, .3, .4), (.95, .75, .3)), bins=(4.6, -1.8)),
     dict(at=(50, 44, 0), seed=3, body=(-4.3, 4.3), zb=2.4, hw=3.0, roof='gs', rise=2.3, porch=('shed', -4.3, 4.3), col=(.95, .95, .93), trim=(.98, .98, .96), roofc=(.2, .21, .23), doorc=(.1, .1, .11), door=0.0, fwin=(-2.7, 2.7), ww=1.1,
-         dormers=(-2.2, 2.2), shut=(.1, .1, .11), chimney=-3.3, side=(4.75, 7.45), yard='fence', lit=('f1', 'd2'), solar=False),
+         dormers=(-2.2, 2.2), shut=(.1, .1, .11), chimney=-3.3, side=(4.75, 7.45), yard='fence', lit=('f1', 'd2'), solar=False, bench=2.7, boxes=((.9, .9, .92), (.7, .3, .6))),
     dict(at=(65, 44, 0), seed=4, body=(-4.3, 1.1), zb=3.0, hw=2.8, roof='hip', rise=1.5, garage=(1.1, 4.4), wall='brick_a', col=(.86, .8, .76), trim=(.92, .9, .84), roofc=(.33, .3, .28), doorc=(.2, .34, .26), door=-.3, fwin=(-2.9,), ww=1.7,
-         yard='hedge', shut=(.2, .34, .26), base='brick_a', basec=(.6, .55, .52), lit=('f0',), garc=(.9, .88, .82), shrubs=(-3.6, 0.6)),
+         yard='hedge', shut=(.2, .34, .26), base='brick_a', basec=(.6, .55, .52), lit=('f0',), garc=(.9, .88, .82), shrubs=(-3.6, 0.6), ac=(-5.5, -1.0)),
     # row 2 (z 60..68), fronts face the lane (-z): yaw pi
     dict(at=(20, 64, math.pi), seed=5, body=(-1.0, 4.3), zb=2.5, hw=2.85, roof='gf', rise=2.0, porch=('shed', -1.0, 4.3), garage=(-4.4, -1.0), col=(.56, .2, .17), trim=(.95, .93, .88), roofc=(.26, .26, .28), doorc=(.93, .9, .82), door=.7, fwin=(2.9,), ww=1.4,
-         yard='fence', lit=('f0', 'a'), garc=(.95, .93, .88), gablec=(.56, .2, .17)),
+         yard='fence', lit=('f0', 'a'), garc=(.95, .93, .88), gablec=(.56, .2, .17), bench=2.9, boxes=((.95, .92, .85), (.9, .7, .2))),
     dict(at=(35, 64, math.pi), seed=6, body=(-4.3, 4.3), zb=2.3, hw=2.9, roof='hip', rise=1.7, porch=('shed', -2.4, 2.4), col=(.38, .47, .58), trim=(.95, .95, .93), roofc=(.3, .3, .32), doorc=(.86, .62, .2), door=0.0, fwin=(-3.0, 3.0), ww=1.2,
-         chimney=3.2, side=(-7.45, -4.75), yard='hedge', shut=(.95, .95, .93), lit=('f1',), shrubs=(-3.3, 3.3)),
+         chimney=3.2, side=(-7.45, -4.75), yard='hedge', shut=(.95, .95, .93), lit=('f1',), shrubs=(-3.3, 3.3), boxes=((.9, .35, .3), (.95, .85, .9)), bins=(4.6, -2.4)),
     dict(at=(50, 64, math.pi), seed=7, body=(-1.0, 4.3), zb=2.6, hw=2.9, roof='gs', rise=2.0, porch=('shed', -1.0, 4.3), garage=(-4.4, -1.0), col=(.82, .66, .3), trim=(.97, .96, .92), roofc=(.3, .26, .24), doorc=(.2, .32, .4), door=.5, fwin=(2.8,), ww=1.5,
-         dormers=(1.65,), yard='fence', lit=('f0', 'd2'), garc=(.97, .96, .92), solar=True),
+         dormers=(1.65,), yard='fence', lit=('f0', 'd2'), garc=(.97, .96, .92), solar=True, bench=3.3),
     dict(at=(65, 64, math.pi), seed=8, body=(-4.3, 4.3), zb=2.2, hw=3.1, roof='gf', rise=1.9, porch=('under', -4.3, 4.3), col=(.2, .22, .25), trim=(.7, .52, .3), roofc=(.16, .17, .19), doorc=(.72, .5, .26), door=1.6, fwin=(-2.4,), ww=2.2,
          side=(-7.45, -4.75), yard='hedge', lit=('f0', 'a'), solar=True, glowc=(1.0, .6, .2), gablec=(.2, .22, .25), deckc=(.45, .4, .36)),
 ]
@@ -510,13 +573,26 @@ def build():
                                          (13.5, 70.2, 7.2, 2.8, (.24, .42, .2)), (27.5, 70.8, 6.4, 2.6, (.3, .47, .22)), (42.5, 69.8, 7.8, 3.0, (.22, .4, .2)), (57.5, 70.6, 6.6, 2.6, (.28, .46, .2)), (72.5, 70, 7.4, 2.9, (.25, .43, .22)),
                                          (42.5, 46.2, 5.6, 1.9, (.42, .5, .2)), (12.6, 61.5, 5.8, 2.0, (.3, .5, .24)), (44.4, 62.2, 5.4, 1.8, (.5, .46, .2))]):
         tree(G, x, z, h, r, c, 300 + i)
-    return H, V, G
+    return H, V, G, tree_mesh()
+
+def merge(ms):
+    """One mesh from several (one draw per material instead of one per material per group)."""
+    M = Mesh()
+    for m in ms:
+        for k, a in m.p.items():
+            d = M._a(k); base = len(d['pos'])
+            d['pos'] += a['pos']; d['nrm'] += a['nrm']; d['uv'] += a['uv']; d['col'] += a['col']; d['idx'] += [i + base for i in a['idx']]
+        M.tris += m.tris
+    return M
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    T = home_textures(bb.build_textures())
-    H, V, G = build(); st = write_glb(os.path.join(out, 'homes.glb'), [('houses', H), ('vehicles', V), ('lane', G)], T)
-    meta = dict(colliders=COLLIDERS, houses=[[S['at'][0], S['at'][1]] for S in HOUSES])
-    json.dump(meta, open(os.path.join(out, 'homes.json'), 'w'), separators=(',', ':'))
-    rep = dict(bytes=os.path.getsize(os.path.join(out, 'homes.glb')), triangles=dict(houses=H.tris, vehicles=V.tris, lane=G.tris), by_material=st, colliders=len(COLLIDERS))
-    json.dump(rep, open(os.path.join(out, 'homes_report.json'), 'w'), indent=1); print(json.dumps(rep))
+    T = home_textures(bb.build_textures()); rep_ = {}
+    bf, bs = bb.build(0); BLK = set(bf.p.keys()) | set(bs.p.keys())          # materials block.glb already carries: homes.glb leaves their textures out
+    for (name, lod) in (('homes.glb', False), ('homes_lod1.glb', True)):
+        LOD = lod; del COLLIDERS[:]; del TREES[:]
+        H, V, G, TM = build(); st = write_glb(os.path.join(out, name), ([('far', merge([H, V, G])), ('tree', TM)] if lod else [('houses', H), ('vehicles', V), ('lane', G), ('tree', TM)]), T, bare='all' if lod else BLK)
+        if not lod: json.dump(dict(colliders=list(COLLIDERS), trees=list(TREES), houses=[[S['at'][0], S['at'][1]] for S in HOUSES]), open(os.path.join(out, 'homes.json'), 'w'), separators=(',', ':'))
+        rep_[name] = dict(bytes=os.path.getsize(os.path.join(out, name)), triangles=dict(houses=H.tris, vehicles=V.tris, lane=G.tris, one_tree=TM.tris, trees_drawn=TM.tris * len(TREES)), mesh_parts=sum(len(v) for v in st.values()))
+    rep_['colliders'] = len(json.load(open(os.path.join(out, 'homes.json')))['colliders']); rep_['trees'] = len(TREES)
+    json.dump(rep_, open(os.path.join(out, 'homes_report.json'), 'w'), indent=1); print(json.dumps(rep_))
