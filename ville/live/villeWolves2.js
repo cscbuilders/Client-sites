@@ -581,7 +581,7 @@
   (function () {
     ui.setAttribute('data-wd-ui', '1');
     var st = document.createElement('style');
-    st.textContent = 'body.wd-modal > :not(canvas):not(script):not(style):not([data-wd-ui]){visibility:hidden!important;pointer-events:none!important}' +
+    st.textContent = 'body.wd-modal > :not(canvas):not(script):not(style):not([data-wd-ui]):not(#wdBrain){visibility:hidden!important;pointer-events:none!important}' +
       'body.wd-modal [data-wd-ui] #wd-btn,body.wd-modal [data-wd-ui] #wd-btn2{display:none!important}' +
       '#wd-card [data-gi],#wd-card [data-amp],#wd-card [data-fret],#wd-card [data-sn],#wd-card [data-wave],#wd-card [data-cut],#wd-card [data-oct],#wd-card [data-st-hat],#wd-card [data-st-hrtf],#wd-card [data-st-midi],#wd-card [data-strum],#wd-card [data-bt="arm"],#wd-card [data-bt="chain"],#wd-card [data-bt="mon"],#wd-card [data-bt="on"],#wd-card [data-bt="rec"],#wd-card [data-bt="dev"]{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}' +
       '#wd-card [data-str]{height:44px!important}#wd-card [data-x],#wd-card [data-pick]{min-height:44px;box-sizing:border-box}' +
@@ -593,7 +593,7 @@
       if (on === open) return; open = on;
       if (on) {
         lastFocus = document.activeElement; document.body.classList.add('wd-modal'); kids = [];
-        [].forEach.call(document.body.children, function (e) { if (e !== ui && e.tagName === 'DIV' && !e.inert) { e.inert = true; kids.push(e); } });
+        [].forEach.call(document.body.children, function (e) { if (e !== ui && e.id !== 'wdBrain' && e.tagName === 'DIV' && !e.inert) { e.inert = true; kids.push(e); } });
         var h = card.querySelector('[data-x]'); try { card.focus({ preventScroll: true }); } catch (er) {} void h;
       } else {
         document.body.classList.remove('wd-modal'); kids.forEach(function (e) { e.inert = false; }); kids = [];
