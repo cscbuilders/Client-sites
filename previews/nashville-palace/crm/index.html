@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nashville Palace partnership · Penny CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Black+Ops+One&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Page uses the Palace's own colors (profile.json theme). Phone screens use the app's 3 looks; the logo never changes, only the colors. */
+:root{--maroon:#6b0f1f;--deep:#3d0812;--gold:#e0ad45;--cream:#f8f1e4;--paper:#fffaf1;--ink:#2a0d12;--soft:#6b5a4f;--rule:#e2d3bb}
+.look-A{--bg:#2a0a10;--card:#3d0812;--line:#6e2232;--tx:#fff4e0;--mu:#d9bfa8;--acc:#e0ad45;--on:#2a0d12;--alert:#ff8a7a}
+.look-B{--bg:#0B0B0D;--card:#1A1A1C;--line:#2C2C2F;--tx:#F5F4F0;--mu:#A8A6A0;--acc:#F5C300;--on:#0B0B0D;--alert:#FF5A4E}
+.look-C{--bg:#f8f1e4;--card:#ffffff;--line:#dccdb5;--tx:#2a0d12;--mu:#6b5a4f;--acc:#6b0f1f;--on:#fff4e0;--alert:#b8261d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.rye{font-family:"Rye",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h3{margin:0;font-weight:700;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{position:sticky;top:0;z-index:20;background:var(--maroon);color:#fff4e0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding-block:6px}
+.top .logo{height:46px;width:46px}
+.top .name{flex:1;font-weight:700;letter-spacing:.02em}
+.top .name small{display:block;font-weight:500;opacity:.8;font-size:13px}
+.looks{display:flex;gap:4px;border:1px solid rgba(255,244,224,.35);border-radius:10px;padding:4px}
+.looks button{min-height:36px;border:0;border-radius:6px;background:transparent;color:#f3dcc6;font:inherit;font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
+.looks button[aria-pressed=true]{background:var(--gold);color:#2a0d12}
+.tabs{background:var(--deep)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{color:#f3dcc6;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;white-space:nowrap}
+.tabs a:hover{color:#fff}
+/* hero */
+.hero{position:relative;color:#fff4e0;background:var(--deep) url(../img/palace-1977-wide.jpg) center 30%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,10,16,.96) 0%,rgba(42,10,16,.86) 55%,rgba(42,10,16,.55) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.kick{display:inline-block;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(224,173,69,.6);border-radius:999px;padding:7px 12px}
+.hero h1{font-size:clamp(36px,5.6vw,66px);margin-top:16px}
+.hero h1 span{color:var(--gold)}
+.hero .lead{color:#ecd2bd;font-size:19px;max-width:34em;margin:18px 0 0}
+.plate{background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center;justify-self:center;width:min(340px,80vw);border:3px solid var(--gold)}
+.plate .pl{width:100%;height:auto;display:block}
+.plate .x{font:700 14px "IBM Plex Mono",monospace;color:var(--soft);margin:4px 0 10px}
+.plate .pen{display:flex;gap:12px;align-items:center;text-align:left;border-top:1px solid var(--rule);padding-top:14px}
+.plate .pen img{width:64px;height:64px;border-radius:12px;flex:none}
+.plate .pen b{display:block;font-size:18px;color:var(--maroon)}
+.plate .pen span{font-size:14px;color:var(--soft)}
+.note{display:inline-block;margin-top:22px;border:1px solid rgba(255,244,224,.35);border-radius:8px;padding:6px 10px;color:#ecd2bd;font-size:14px}
+/* problem band */
+.band{padding-block:clamp(44px,6vw,72px)}
+.band h2{font-size:clamp(28px,4vw,42px);color:var(--maroon)}
+.band .lead{color:var(--soft);font-size:18px;max-width:40em;margin:12px 0 0}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.pair{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr;gap:8px}
+.pair .now{color:var(--soft);font-size:15px}
+.pair .now b{color:var(--ink)}
+.pair .fix{border-top:1px dashed var(--rule);padding-top:8px;font-size:15px}
+.pair .fix b{color:var(--maroon)}
+/* steps */
+.step{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center;padding-block:56px;border-top:1px solid var(--rule)}
+.step.flip .copy{order:2}
+.num{font-family:"IBM Plex Mono",monospace;color:var(--maroon);font-size:14px;letter-spacing:.12em;margin:0}
+.step h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 14px;color:var(--ink)}
+.step p{margin:0 0 12px;max-width:34em}
+.why{background:var(--paper);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;color:var(--soft);max-width:34em}
+.why b{color:var(--maroon)}
+/* phone */
+.phone{width:380px;max-width:100%;justify-self:center;border:10px solid #1d1416;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(42,13,18,.35),0 0 0 1px #3a2a2e}
+.scr{background:var(--bg);color:var(--tx);height:720px;display:flex;flex-direction:column;font-size:16px}
+.hd{padding:18px 18px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.hd .t{flex:1}
+.hd .k{margin:0;color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hd .h{font-family:"Rye",Georgia,serif;font-size:22px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.look-B .hd .h{font-family:"Black Ops One",Impact,sans-serif;text-transform:uppercase}
+.hd .lg{width:40px;height:40px;border-radius:50%;background:#2a0a10;padding:2px;flex:none}
+.bd{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.lab{margin:0 0 8px;color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;background:var(--acc);color:var(--on);border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:0 14px}
+.gh{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--card);color:var(--tx);border:1px solid var(--line);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0 10px}
+.in{min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;padding:0 12px}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:6px}
+.nav span{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mu);font-size:11px;font-weight:700}
+.nav span.on{color:var(--acc)}
+.nav svg{width:20px;height:20px}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.av{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.sub{display:block;font-size:13px;color:var(--mu)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}
+.tag.y{border-color:var(--acc);color:var(--acc)}
+.due{color:var(--alert);font-size:13px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-decoration:none;color:inherit}
+.stat b{font-family:"Rye",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1}
+.look-B .stat b{font-family:"Black Ops One",Impact,sans-serif}
+.stat span{font-size:12px;color:var(--mu);font-weight:700}
+.cols{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.col{width:210px;flex:none;display:flex;flex-direction:column;gap:8px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.mini{min-height:38px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--tx);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:0 8px}
+.seg{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{flex:1;min-height:34px;border:0;border-radius:6px;background:transparent;color:var(--mu);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.pen{width:50px;height:50px;border-radius:10px;object-fit:cover;flex:none}
+.tick{font-family:"Rye",Georgia,serif;font-size:44px;line-height:1;color:var(--acc)}
+.look-B .tick{font-family:"Black Ops One",Impact,sans-serif}
+.ven{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--line)}
+.ven:last-child{border-bottom:0}
+.ven img{width:44px;height:44px;border-radius:8px;background:#1c0a0e;object-fit:contain;padding:3px;flex:none}
+.ven .n{flex:1}
+.ven .c{font-weight:700;font-variant-numeric:tabular-nums}
+.chgplate{background:#fffaf1;border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:center}
+.chgplate img{height:44px;width:auto}
+/* calculator */
+.calc{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--gold);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;margin-top:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-bottom:14px}
+.calc label b{float:right;color:var(--maroon);font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;accent-color:var(--maroon);margin-top:6px;min-height:28px}
+.outs{display:flex;flex-direction:column;gap:10px}
+.outs div{background:#f3e8d6;border-radius:12px;padding:12px 14px}
+.outs b{display:block;font-family:"Rye",Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,34px);color:var(--maroon);font-variant-numeric:tabular-nums;line-height:1.15}
+.outs span{font-size:14px;color:var(--soft)}
+.outs .time{background:var(--maroon);color:#fff4e0}
+.outs .time b{color:var(--gold);font-size:22px}
+.outs .time span{color:#ecd2bd}
+.mnote{font-size:13px;color:var(--soft);margin:10px 0 0}
+/* start */
+.start{background:var(--deep);color:#fff4e0}
+.start h2{color:#fff4e0}
+.start .lead{color:#ecd2bd}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.three div{background:rgba(255,244,224,.06);border:1px solid rgba(255,244,224,.2);border-radius:14px;padding:18px}
+.three .n{font:500 13px "IBM Plex Mono",monospace;color:var(--gold);letter-spacing:.12em}
+.three h3{font-size:19px;margin:6px 0}
+.three p{margin:0;color:#ecd2bd;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.cta a.b{background:var(--gold);color:#2a0d12;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px}
+.cta a.g{color:#fff4e0;font-weight:700;border:2px solid rgba(255,244,224,.5);text-decoration:none;border-radius:999px;padding:10px 18px}
+.foot{background:#1c0a0e;color:#d9bfa8;padding-block:34px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot small{display:block;opacity:.75;margin-top:4px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.plate{order:-1}.step{grid-template-columns:1fr;gap:26px}.step.flip .copy{order:0}.pairs,.three,.calc{grid-template-columns:1fr}.top .name small{display:none}}
+@media (max-width:560px){.top .name{display:none}.looks{flex:1}.looks button{flex:1;padding:0 6px}}
+@media (max-width:420px){.phone{border-width:6px;border-radius:30px}.scr{height:680px}}
+@media print{.top,.tabs{position:static}.step{break-inside:avoid}.phone{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="logo" src="img/palace_circle.webp" alt="Nashville Palace" width="46" height="46">
+  <div class="name">Nashville Palace × Center Stage HQ · Partnership<small>Penny CRM, set up for the Palace</small></div>
+  <div class="looks" role="group" aria-label="Pick a look for every screen">
+    <button type="button" data-look="A" aria-pressed="true">A · Palace</button>
+    <button type="button" data-look="B" aria-pressed="false">B · Road Case</button>
+    <button type="button" data-look="C" aria-pressed="false">C · Daylight</button>
+  </div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#today">Today vs. Penny</a><a href="#s1">Guest list</a><a href="#s2">Penny's day</a><a href="#s3">Private events</a><a href="#s4">This week</a><a href="#s5">A regular</a><a href="#s6">The whole group</a><a href="#missing">What you're not seeing</a><a href="#start">How it starts</a>
+</div></nav>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kick">Nashville Palace partnership</span>
+    <h1>Every guest, every party, every band.<br><span>One place.</span></h1>
+    <p class="lead">Penny is the CRM inside the Center Stage HQ app. This is the Palace's own workspace: the guest list from the front door, private event inquiries, the weekly lineup and merch orders, with Penny telling the team what's due each day.</p>
+    <p class="note">Tap through the screens below. They work like the app. Every name and number on them is sample data.</p>
+  </div>
+  <figure class="plate" style="margin:0">
+    <img class="pl" src="img/palace.webp" alt="Nashville Palace logo" width="500" height="500" style="aspect-ratio:1;object-fit:contain;max-height:220px">
+    <p class="x">× CENTER STAGE HQ</p>
+    <div class="pen"><img src="../../penny-crm/penny.webp" alt="Penny" width="64" height="64"><div><b>Meet Penny</b><span>She keeps the Palace's guests, parties and follow-ups straight.</span></div></div>
+  </figure>
+</div></section>
+
+<section class="band" id="today"><div class="wrap">
+  <h2>Why the Palace needs one place</h2>
+  <p class="lead">The Palace already does a lot right: live music every day, two rooms for private events, line dance classes and a weekly email. The trouble is that each one lives somewhere different, so guests and inquiries fall through the cracks.</p>
+  <div class="pairs">
+    <div class="pair"><p class="now" style="margin:0"><b>Today:</b> thousands of guests a week walk out the door, and the Palace keeps no name for most of them.</p><p class="fix" style="margin:0"><b>With Penny:</b> one scan at the door or table puts them on the Palace's own guest list.</p></div>
+    <div class="pair"><p class="now" style="margin:0"><b>Today:</b> private event inquiries come in by form, phone and email, and each one waits on whoever saw it.</p><p class="fix" style="margin:0"><b>With Penny:</b> every inquiry lands on one board, and Penny flags any that sit too long.</p></div>
+    <div class="pair"><p class="now" style="margin:0"><b>Today:</b> the weekly email, the dance classes and the concert calendar each keep their own list.</p><p class="fix" style="margin:0"><b>With Penny:</b> one record per guest shows the nights they came, the classes they took and what they bought.</p></div>
+    <div class="pair"><p class="now" style="margin:0"><b>Today:</b> merch sells only at the counter, and nobody follows up after the night.</p><p class="fix" style="margin:0"><b>With Penny:</b> online orders and in-stock jackets sit on the same board as everything else.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section class="step" id="s1" aria-labelledby="h1s">
+  <div class="copy">
+    <p class="num">01 · THE FRONT DOOR</p>
+    <h2 id="h1s">The guest list builds itself</h2>
+    <p>Getting in stays free. Guests scan the Palace QR at the door or the table, and each scan lands on the Palace's guest list with where it came from. Tap "Next scan" to watch it fill.</p>
+    <p class="why"><b>Why it works:</b> the Palace finally knows who came. Guests choose whether they want Palace emails, and only the ones who say yes ever get one.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Tonight · Front Room</p><div class="h">Guest list</div></div></div>
+    <div class="bd">
+      <div class="card" style="text-align:center"><p class="lab" style="justify-content:center">Scanned in tonight</p><div class="tick" id="gCount">0</div><span class="sub" id="gOpt">0 said yes to Palace emails</span></div>
+      <button class="btn" type="button" id="scanBtn">Next scan</button>
+      <div><p class="lab"><span>Latest scans</span><span>Sample</span></p><div id="gList"></div></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="guests"></nav>
+  </div></div>
+</section>
+
+<!-- 2 -->
+<section class="step flip" id="s2" aria-labelledby="h2s">
+  <div class="copy">
+    <p class="num">02 · HOME</p>
+    <h2 id="h2s">Penny says what's due today</h2>
+    <p>Gabby and the team open the app to Penny's line for the day, then the counts that matter. Check off a follow-up and watch Penny's line change. Each person picks their own look; the Palace logo stays the same.</p>
+    <p class="why"><b>Why it works:</b> nobody has to remember who to call back. Penny only counts real tasks the team added, and nothing goes out to a guest until someone on the team sends it.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Penny CRM</p><div class="h">Nashville Palace</div></div></div>
+    <div class="bd">
+      <div class="seg" role="group" aria-label="Pick your look"><button type="button" data-look="A" aria-pressed="true">A · Palace</button><button type="button" data-look="B" aria-pressed="false">B · Road Case</button><button type="button" data-look="C" aria-pressed="false">C · Daylight</button></div>
+      <div class="card" style="display:flex;gap:12px;align-items:flex-start"><img class="pen" src="../../penny-crm/penny.webp" alt="Penny"><div><strong id="pLine">3 follow-ups are due today</strong><span class="sub" id="pSub">The oldest is a private event inquiry from Monday.</span></div></div>
+      <div class="grid3"><a class="stat" href="#s1"><b id="stG">1,240</b><span>Guests this week</span></a><a class="stat" href="#s3"><b id="stE">7</b><span>Open events</span></a><a class="stat" href="#s4"><b>212</b><span>Class sign-ups</span></a></div>
+      <div class="card"><p class="lab"><span>Due today</span><span id="dueN">3</span></p><div id="todos"></div></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="home"></nav>
+  </div></div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3" aria-labelledby="h3s">
+  <div class="copy">
+    <p class="num">03 · PRIVATE EVENTS</p>
+    <h2 id="h3s">Every inquiry on one board</h2>
+    <p>The Palace's Book Now form already asks for the date, guest count, budget and room. In Penny, each inquiry becomes a card that moves from first reply to booked. Tap a card's button to move it along.</p>
+    <p class="why"><b>Why it works:</b> a Back Room buyout or a convention after-party is the biggest ticket the Palace sells. Penny shows who's waiting on a reply, so a big night doesn't go to the venue that wrote back first.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Nashville Palace</p><div class="h">Private events</div></div></div>
+    <div class="bd"><div class="cols" id="cols"></div><p class="sub">Swipe across for every stage. Names are sample data.</p></div>
+    <nav class="nav" aria-hidden="true" data-nav="events"></nav>
+  </div></div>
+</section>
+
+<!-- 4 -->
+<section class="step flip" id="s4" aria-labelledby="h4s">
+  <div class="copy">
+    <p class="num">04 · THIS WEEK AT THE PALACE</p>
+    <h2 id="h4s">The lineup knows who's coming</h2>
+    <p>The week's nights come straight from the Palace's own calendar, from bingo to the writers' round to line dance classes. Each night shows who signed up or scanned in. Tap a night to see Penny's idea for it.</p>
+    <p class="why"><b>Why it works:</b> a guest who takes one line dance class is a regular in the making. Penny spots who hasn't been back and lines up an invite for the team to look over and send.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Nashville Palace</p><div class="h">This week</div></div></div>
+    <div class="bd">
+      <div id="nights"></div>
+      <div class="card" id="nightIdea" style="border-color:var(--acc)"><p class="lab">Penny's idea</p><strong id="niT">Tap a night</strong><span class="sub" id="niB">Penny suggests a follow-up for each night. The team decides what goes out.</span></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="week"></nav>
+  </div></div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5" aria-labelledby="h5s">
+  <div class="copy">
+    <p class="num">05 · ONE GUEST</p>
+    <h2 id="h5s">A regular, all in one record</h2>
+    <p>Every guest has one record: the nights they came, the classes they took, what they ordered and the team's notes. Add a note to try it.</p>
+    <p class="why"><b>Why it works:</b> the bartender, the events lead and the merch table all see the same guest. Their birthday party next spring starts with a name the Palace already knows.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><img class="lg" src="img/palace_circle.webp" alt=""><div class="t"><p class="k">Guest</p><div class="h">Sample Guest A</div></div></div>
+    <div class="bd">
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag y">Regular</span><span class="tag">Line dance class</span><span class="tag y">Said yes to emails</span></div>
+      <div class="grid3"><div class="stat"><b>9</b><span>Visits</span></div><div class="stat"><b>4</b><span>Classes</span></div><div class="stat"><b>2</b><span>Orders</span></div></div>
+      <div class="card"><p class="lab">Orders</p><div class="row"><span style="flex:1"><strong style="display:block">Palace satin jacket</strong><span class="sub">In stock · ships from the Palace</span></span><span class="tag">Shipped</span></div><div class="row"><span style="flex:1"><strong style="display:block">Crown dad hat</strong><span class="sub">Made to order</span></span><span class="tag y">Making</span></div></div>
+      <form class="card" id="noteForm"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Add a note<input class="in" id="noteIn" maxlength="140" placeholder="Asked about a birthday party in April"></label><button class="btn" style="margin-top:8px;width:100%">Save note</button></form>
+      <div><p class="lab">History</p><ul id="hist" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px"></ul></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="guests"></nav>
+  </div></div>
+</section>
+
+<!-- 6 -->
+<section class="step flip" id="s6" aria-labelledby="h6s">
+  <div class="copy">
+    <p class="num">06 · CUMBERLAND HOSPITALITY GROUP</p>
+    <h2 id="h6s">Each venue its own, the group sees the whole</h2>
+    <p>Every Cumberland Hospitality venue gets its own Penny workspace with its own team. The group view adds up guest lists, open events and orders across all of them.</p>
+    <p class="why"><b>Why it works:</b> each venue's team only sees its own guests. The group gets one picture of every room, from Music Valley to Orange Beach, without anyone sending spreadsheets around.</p>
+  </div>
+  <div class="phone"><div class="scr look-A" data-look-target>
+    <div class="hd"><div class="t"><p class="k">Group view</p><div class="h">All venues</div></div></div>
+    <div class="bd">
+      <div class="chgplate"><img src="img/chg.webp" alt="Cumberland Hospitality Group"></div>
+      <div class="seg" id="gSeg" role="group" aria-label="Show"><button type="button" data-k="0" aria-pressed="true">Guests</button><button type="button" data-k="1" aria-pressed="false">Events</button><button type="button" data-k="2" aria-pressed="false">Orders</button></div>
+      <div class="card"><p class="lab"><span id="gLab">Guest lists · this month</span><span>Sample</span></p><div id="vens"></div></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center"><strong>Group total</strong><span class="tick" style="font-size:30px" id="gTot">0</span></div>
+    </div>
+    <nav class="nav" aria-hidden="true" data-nav="home"></nav>
+  </div></div>
+</section>
+
+</div>
+
+<section class="band" id="missing" style="background:#f3e8d6"><div class="wrap">
+  <h2>What you're not seeing</h2>
+  <p class="lead">Slide these to the Palace's real numbers to see the guests and the private events that slip by today, before Penny keeps track of them.</p>
+  <div class="calc">
+    <div id="mIn"></div>
+    <div class="outs" id="mOut"></div>
+  </div>
+  <p class="mnote">Example numbers only, not a forecast. Sales the Palace already makes today aren't counted here.</p>
+</div></section>
+
+<section class="band start" id="start"><div class="wrap">
+  <h2>How it starts</h2>
+  <p class="lead">Nothing new to install at the Palace. The team uses the Center Stage HQ app they can already download.</p>
+  <div class="three">
+    <div><p class="n">STEP 1</p><h3>We set up the Palace</h3><p>Center Stage HQ builds the Palace workspace with its rooms, nights and stages, and brings in the guest list the Palace already has, like the weekly email list.</p></div>
+    <div><p class="n">STEP 2</p><h3>The team gets invites</h3><p>Gabby and each teammate get an email invite tied to their own address, then sign in to the app and pick their look.</p></div>
+    <div><p class="n">STEP 3</p><h3>The QR goes up</h3><p>QR codes go on the door, the tables and the stage. From the first night, every scan lands on the Palace's list.</p></div>
+  </div>
+  <div class="cta"><a class="b" href="../">Open the Palace page</a><a class="g" href="../call.mp4">Watch the partnership video</a></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>Nashville Palace × Center Stage HQ · Partnership<small>Penny CRM is part of the Center Stage HQ app. All names and numbers on this page are sample data.</small></span>
+  <a href="https://apps.apple.com/app/id6839295739"><img src="../../download-on-the-app-store.svg" alt="Download on the App Store" height="48"></a>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+  var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+  var ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',guests:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20c-.3-2-1.2-3.5-2.5-4.5"/>',events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',week:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',merch:'<path d="M4 7l4-3h8l4 3-3 3v10H7V10z"/>'};
+  var NAV=[['home','Home'],['guests','Guests'],['events','Events'],['week','This week'],['merch','Merch']];
+  $$('[data-nav]').forEach(function(n){var on=n.getAttribute('data-nav');n.innerHTML=NAV.map(function(x){return '<span class="'+(x[0]===on?'on':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[x[0]]+'</svg>'+x[1]+'</span>'}).join('')});
+
+  // 1 · guest list (sample)
+  var SRC=['Door scan','Table QR','Door scan','Stage QR','Door scan','Merch order'];
+  var FROM=['Nashville, TN','Dallas, TX','Chicago, IL','Columbus, OH','Toronto, ON','Atlanta, GA','Denver, CO','Louisville, KY'];
+  var g={n:0,opt:0,list:[]};
+  function scan(){g.n++;var yes=Math.random()<.55;if(yes)g.opt++;
+    var letter=String.fromCharCode(65+((g.n-1)%26));
+    g.list.unshift({name:'Sample Guest '+letter+(g.n>26?Math.ceil(g.n/26):''),src:SRC[g.n%SRC.length],from:FROM[g.n%FROM.length],yes:yes});
+    g.list=g.list.slice(0,5);
+    $('#gCount').textContent=fmt(g.n);$('#gOpt').textContent=fmt(g.opt)+' said yes to Palace emails';
+    $('#gList').innerHTML=g.list.map(function(x){return '<div class="row"><span class="av">'+esc(x.name.slice(-1))+'</span><span style="flex:1"><strong style="display:block">'+esc(x.name)+'</strong><span class="sub">'+esc(x.src)+' · '+esc(x.from)+'</span></span>'+(x.yes?'<span class="tag y">Emails: yes</span>':'<span class="tag">Emails: no</span>')+'</div>'}).join('');}
+  for(var i=0;i<4;i++)scan();
+  $('#scanBtn').addEventListener('click',function(){var k=1+Math.floor(Math.random()*3);while(k--)scan()});
+
+  // 2 · Penny's day
+  var T=[{t:'Reply to Sample Company B about the Back Room',s:'Holiday party · 120 guests · asked Monday',done:false},
+         {t:'Send Sample Party A the Front Room walkthrough times',s:'Birthday · 40 guests',done:false},
+         {t:'Confirm Friday night load-in with the band',s:'Concert night',done:false}];
+  function renderTodos(){var left=T.filter(function(x){return !x.done}).length;
+    $('#dueN').textContent=left;
+    $('#pLine').textContent=left?(left===1?'1 follow-up is due today':left+' follow-ups are due today'):'Nothing due today. Nice work.';
+    $('#pSub').textContent=left?(T[0].done?'Next up: '+T.filter(function(x){return !x.done})[0].t+'.':'The oldest is a private event inquiry from Monday.'):'The board is clear. Penny will flag anything new.';
+    $('#todos').innerHTML=T.map(function(x,i){return '<label style="display:flex;gap:10px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)"><input type="checkbox" data-t="'+i+'" '+(x.done?'checked':'')+' style="width:20px;height:20px;accent-color:var(--acc);flex:none"><span><span style="display:block;font-weight:700;font-size:15px;'+(x.done?'text-decoration:line-through;opacity:.6':'')+'">'+esc(x.t)+'</span><span class="sub">'+esc(x.s)+'</span>'+(x.done?'':'<span class="due">Due today</span>')+'</span></label>'}).join('')}
+  renderTodos();
+  $('#todos').addEventListener('change',function(e){var i=e.target.getAttribute('data-t');if(i==null)return;T[i].done=e.target.checked;renderTodos()});
+
+  // 3 · private events board (sample, fields from the Palace's own Book Now form)
+  var ST=['New inquiry','Walkthrough','Deposit','Booked'];
+  var D=[{t:'Sample Company B',d:'Holiday party · 120 · Back Room',s:0,late:true},{t:'Sample Convention C',d:'After-party · 600 · Back Room',s:0},
+         {t:'Sample Party A',d:'Birthday · 40 · Front Room',s:1},{t:'Sample Video D',d:'Music video shoot · Back Room',s:1},
+         {t:'Sample Nonprofit E',d:'Fundraiser · 250 · Front Room',s:2},{t:'Sample Wedding F',d:'Reception · 180 · Front Room + patio',s:3},{t:'Sample Reunion G',d:'Class reunion · 90 · Front Room',s:3}];
+  function renderCols(){$('#cols').innerHTML=ST.map(function(n,i){var ds=D.map(function(d,k){return [d,k]}).filter(function(x){return x[0].s===i});
+    return '<section class="col" aria-label="'+esc(n)+'"><p class="lab" style="margin:0"><span>'+esc(n)+'</span><span>'+ds.length+'</span></p>'+ds.map(function(x){var d=x[0],k=x[1];
+      return '<div class="deal"><strong>'+esc(d.t)+'</strong><span class="sub">'+esc(d.d)+'</span>'+(d.late&&i===0?'<span class="due">Waiting 2 days for a reply</span>':'')+(ST[i+1]?'<button class="mini" data-m="'+k+'" style="margin-top:4px">Move to '+esc(ST[i+1])+'</button>':'<span class="tag y" style="align-self:flex-start;margin-top:4px">On the calendar</span>')+'</div>'}).join('')+'</section>'}).join('');
+    $('#stE').textContent=D.filter(function(d){return d.s<3}).length;}
+  renderCols();
+  $('#cols').addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(!b)return;var d=D[b.getAttribute('data-m')];d.s++;d.late=false;renderCols()});
+
+  // 4 · this week (nights from the Palace's own calendar; counts are sample)
+  var N=[['Monday · 7–9 PM','Salsa & bachata night',64,'Invite last month\'s salsa guests who haven\'t been back.'],
+         ['Monday · 9 PM–12','Bingo night, cash prizes',118,'Thank-you note to the winners, with next Monday\'s date.'],
+         ['Tuesday · 6 PM',"Chasin' Melodies writers' round",86,'Send the writers their own sign-up count for the night.'],
+         ['Tue & Wed · 7 PM','Line dance classes',212,'38 people took one class and haven\'t been back. Invite them to Thursday\'s lesson.'],
+         ['Thursday · 7:30 PM',"Ladies' night lessons",97,'Remind the groups who came last week, so they bring friends.'],
+         ['Fri & Sat · 8:30 PM','Country dance lessons',143,'Point first-timers to the weekly classes.'],
+         ['Sat & Sun · 10 AM–2 PM','Brunch in the front room',176,'Ask brunch regulars about private parties in the front room.']];
+  $('#nights').innerHTML=N.map(function(n,i){return '<button type="button" class="row" data-n="'+i+'" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0"><span style="flex:1"><span class="sub">'+esc(n[0])+'</span><strong style="display:block">'+esc(n[1])+'</strong></span><span class="tag">'+n[2]+' in</span></button>'}).join('');
+  $('#nights').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=N[b.getAttribute('data-n')];$('#niT').textContent=n[1];$('#niB').textContent=n[3]+' Only guests who said yes to emails get it, and nothing sends until the team sends it.'});
+
+  // 5 · one guest
+  var H=[['Sat','Scanned in at the door'],['Wed','Line dance class, 4th time'],['Dec 12','Ordered the Palace satin jacket'],['Nov 28','Said yes to Palace emails'],['Nov 28','First visit · table QR']];
+  function renderH(){$('#hist').innerHTML=H.slice(0,6).map(function(a){return '<li style="display:flex;gap:10px"><span style="width:58px;flex:none;font-family:IBM Plex Mono,monospace;font-size:12px;color:var(--mu)">'+esc(a[0])+'</span><span>'+esc(a[1])+'</span></li>'}).join('')}
+  renderH();
+  $('#noteForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#noteIn').value.trim()||'Asked about a birthday party in April';H.unshift(['Now','Note: '+v]);$('#noteIn').value='';renderH()});
+
+  // 6 · group view (sample counts)
+  var V=[['Nashville Palace','Music Valley','img/palace_circle.webp',[4960,7,142]],['Scoreboard Bar & Grill','Music Valley','img/scoreboard.webp',[3120,3,88]],['Bootleggers Inn','Broadway','img/bootleggers.webp',[5480,2,131]],["Doc Holliday's Saloon",'2nd Avenue','img/docs.webp',[4210,2,97]],['Barometer Waterfront Grille','Orange Beach, AL','img/barometer.webp',[2870,4,64]],['Tiki & Raw Bar','Orange Beach, AL','img/tiki.webp',[1940,1,41]]];
+  var GL=['Guest lists · this month','Open private events','Merch orders · this month'];
+  function renderV(k){$('#gLab').textContent=GL[k];var tot=0;
+    $('#vens').innerHTML=V.map(function(v){tot+=v[3][k];return '<div class="ven"><img src="'+v[2]+'" alt=""><span class="n"><strong style="display:block;font-size:15px">'+esc(v[0])+'</strong><span class="sub">'+esc(v[1])+'</span></span><span class="c">'+fmt(v[3][k])+'</span></div>'}).join('');
+    $('#gTot').textContent=fmt(tot);
+    $$('#gSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-k')===k))})}
+  renderV(0);
+  $('#gSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)renderV(+b.getAttribute('data-k'))});
+
+  // What you're not seeing
+  var IN=[['g','Guests a week',500,15000,250,4000,function(v){return fmt(v)}],
+          ['s','Guests who scan the QR at the door or table',5,100,5,30,function(v){return v+'%'}],
+          ['r','Guests on the list who come back once more a year after an invite',1,30,1,5,function(v){return v+'%'}],
+          ['p','Average spend on a night out',10,100,5,35,function(v){return '$'+v}],
+          ['i','Private event inquiries a month',2,80,1,20,function(v){return fmt(v)}],
+          ['l','Inquiries that slip with no reply today',0,60,5,15,function(v){return v+'%'}],
+          ['e','Average private event',500,25000,500,4000,function(v){return '$'+fmt(v)}]];
+  $('#mIn').innerHTML=IN.map(function(n){return '<label for="mc_'+n[0]+'">'+n[1]+' <b id="mv_'+n[0]+'"></b><input type="range" id="mc_'+n[0]+'" min="'+n[2]+'" max="'+n[3]+'" step="'+n[4]+'" value="'+n[5]+'"></label>'}).join('');
+  function run(){var v={};IN.forEach(function(n){v[n[0]]=+$('#mc_'+n[0]).value;$('#mv_'+n[0]).textContent=n[6](v[n[0]])});
+    var list=v.g*52*v.s/100, back=list*v.r/100, inq=v.i*12*v.l/100, booked=inq/4;
+    $('#mOut').innerHTML=[[fmt(list),'guests a year on the Palace’s own guest list'],['$'+fmt(back*v.p),'a year from '+fmt(back)+' extra return visits'],[fmt(inq),'private event inquiries a year that get a reply instead of slipping'],['$'+fmt(booked*v.e),'a year if 1 in 4 of those book']].map(function(o){return '<div><b>'+o[0]+'</b><span>'+o[1]+'</span></div>'}).join('')+'<div class="time"><b>⏱ Hours back every week</b><span>Penny keeps the follow-ups and lists, so the team spends its time on the show, the floor and the guests.</span></div>';}
+  IN.forEach(function(n){$('#mc_'+n[0]).addEventListener('input',run)});run();
+
+  // Looks
+  function setLook(l){$$('[data-look-target]').forEach(function(el){el.className=el.className.replace(/look-[ABC]/,'look-'+l)});
+    $$('[data-look]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-look')===l))});
+    try{localStorage.setItem('palaceCrmLook',l)}catch(e){}}
+  $$('[data-look]').forEach(function(b){b.addEventListener('click',function(){setLook(b.getAttribute('data-look'))})});
+  try{var sv=localStorage.getItem('palaceCrmLook');if(sv==='A'||sv==='B'||sv==='C')setLook(sv)}catch(e){}
+})();
+</script>
+</body>
+</html>
