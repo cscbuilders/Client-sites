@@ -102,7 +102,18 @@
       '<div data-st-id style="font-size:11px;line-height:1.5;opacity:.8">Station ' + id + ' &middot; ' + esc(S.room) + ' &middot; ' + songInfo() + ' &middot; Mode: ' + esc(S.mode) + '</div>' + (extra || '');
   }
   function back() { return '<div data-x="1" style="margin-top:12px;text-align:center;padding:12px;border-radius:10px;font-weight:800;background:#c79a45;color:#1b1406">Back to the room</div>'; }
+  // ---------- the live link to BRAIN (brainLink.js). Without it every card keeps saying "Not connected yet" ----------
+  function link() { return root.__wdLink && root.__wdLink.on() ? root.__wdLink : null; }
+  function linkLine() { var L = link(), i = L && L.info(); if (!L) return ''; return L.state() === 'connected' && i ? 'Connected. Your song has ' + i.tracks + ' track' + (i.tracks === 1 ? '' : 's') + '.' : L.state() === 'failed' ? 'Last try did not work: ' + L.note() : 'Opens the studio on the song saved in this browser.'; }
+  function songRow(id, off, label) {
+    var L = link(); if (!L) return off;
+    return '<div data-link-st="' + id + '" role="button" tabindex="0" style="' + CSS_B + 'background:#ffd23f;color:#111">' + label + '<span style="display:block;font-weight:600;font-size:12px;opacity:.8">' + esc(linkLine()) + '</span></div>';
+  }
+  function goLink(id, mode) { var L = link(); if (!L) return; micStop(); L.open(id, mode, function () { if (card.style.display !== 'none') open(id); }); }
   function routeCard(id) {
+    if (link()) {
+      card.innerHTML = head(id, '<div style="font-size:14px;line-height:1.45;opacity:.9;margin-top:8px">' + esc(linkLine()) + ' Your sound, gear and mix stay as they are.</div>' + [['record', 'Full Record', 'Lay down a take over your song.'], ['mix', 'Full Mix', 'Balance what you recorded.'], ['split', 'Split', 'Record and mix side by side.']].map(function (m) { return '<div data-link-st="' + id + '" data-link-mode="' + m[0] + '" role="button" tabindex="0" style="' + CSS_B + 'background:#ffd23f;color:#111">' + m[1] + (STATIONS[id].mode === m[1] ? ' (suggested here)' : '') + '<span style="display:block;font-weight:600;font-size:12px;opacity:.75">' + m[2] + '</span></div>'; }).join('')) + back(); return;
+    }
     var B = root.__wdBrain, rows = '', any = false, blurb = { record: 'Lay down a take over your beat.', mix: 'Balance and polish what you recorded.', split: 'Record and mix side by side.' };
     ['record', 'mix', 'split'].forEach(function (m) {
       var h = B ? B.handoff(m) : { ok: false }, nm = B ? B.MODES[m] : m, lead = (STATIONS[id].mode === nm) ? ' (suggested here)' : '';
@@ -124,7 +135,7 @@
     card.innerHTML = head(id, '<div style="font-size:13px;opacity:.85;margin-top:6px">Tap the middle of a pad for a hard hit, the edge for a soft one.</div>') +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px">' + pads + '</div>' +
       '<div data-st-hat style="margin-top:7px;padding:9px;border-radius:9px;text-align:center;font-size:12px;font-weight:800;background:#27324a;color:#c9d0d6">Hi-hat: ' + (hatOpen ? 'open' : 'closed') + ' (tap to switch)</div>' + midiRow() + soundRow() +
-      '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet. Nothing is saved from here.</span></div>' + back();
+      songRow(id, '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet. Nothing is saved from here.</span></div>', 'Play the recorded kit in the studio') + back();
   }
   function padHit(el, ev) {
     var r = el.getBoundingClientRect(), vel = velocityFromHit(ev.clientX - r.left, ev.clientY - r.top, r.width, r.height), v = el.dataset.pad, st = station('WD-LIVE-DRUMS'); if (!st) return;
@@ -136,10 +147,10 @@
     var whites = [0, 2, 4, 5, 7, 9, 11, 12], keys = whites.map(function (n, i) { return '<div data-key="' + (60 + n) + '" style="touch-action:none;flex:1;height:96px;border-radius:0 0 7px 7px;background:#f3efe6;color:#222;font-size:10px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;border:1px solid #999">' + NOTES[n % 12] + '</div>'; }).join('');
     var blacks = [1, 3, 6, 8, 10], bk = blacks.map(function (n) { var wi = whites.indexOf(n - 1); return '<div data-key="' + (60 + n) + '" style="touch-action:none;position:absolute;left:calc(' + ((wi + 1) * 12.5) + '% - 4.2%);top:0;width:8.4%;height:58px;background:#111;border-radius:0 0 5px 5px;z-index:2"></div>'; }).join('');
     card.innerHTML = head(id, '<div style="font-size:13px;opacity:.85;margin-top:6px">One octave of onscreen keys, or plug in a MIDI keyboard.</div>') + '<div style="position:relative;display:flex;gap:2px;margin-top:10px">' + keys + bk + '</div>' + midiRow() + soundRow() +
-      '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet.</span></div>' + back();
+      songRow(id, '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet.</span></div>', 'Play the grand piano in the studio') + back();
   }
   function guitarCard(id) {
-    card.innerHTML = head(id, '<div style="font-size:14px;line-height:1.45;opacity:.9;margin-top:8px">Three guitars are on the rack, one acoustic and two electric. They can\'t be played in the game yet. Playing through an amp needs a USB audio interface or a virtual amp, and neither is connected.</div><div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Guitar and bass input<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not available yet</span></div>') + back();
+    card.innerHTML = head(id, '<div style="font-size:14px;line-height:1.45;opacity:.9;margin-top:8px">' + (link() ? 'Open the Guitar Room to play a guitar or bass on screen, or plug yours into an audio interface.' : 'Three guitars are on the rack, one acoustic and two electric. They can\'t be played in the game yet. Playing through an amp needs a USB audio interface or a virtual amp, and neither is connected.') + '</div>' + songRow(id, '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1">Guitar and bass input<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not available yet</span></div>', 'Play guitar or bass')) + back();
   }
   // ---------- vocal booth ----------
   function dB(v) { return 20 * Math.log10(Math.max(v, 1e-5)); }
@@ -154,7 +165,7 @@
       '<div data-bt="rec" style="' + CSS_B + (armed ? 'background:#d63a30;color:#fff' : 'background:#27324a;color:#c9d0d6') + ';text-align:center">' + (armed ? 'Record' : 'Record (arm first)') + '</div>' +
       '<div data-bt="takes" style="font-size:12px;margin-top:6px"></div>' +
       '<div style="font-size:11px;opacity:.65;margin-top:6px">Dry keeps your raw mic. Clean adds a gentle low-cut and level control. Monitoring is heard in the game only and is never in a take. Use headphones if you turn it on.</div>' +
-      '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1" data-bt="send">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet. Takes stay on this device.</span></div>' + back();
+      songRow(id, '<div style="' + CSS_B + 'background:#27324a;color:#c9d0d6" data-off="1" data-bt="send">Send to song track<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet. Takes stay on this device.</span></div>', 'Record in the studio booth') + (link() && takes.length ? '<div data-link-put="1" role="button" tabindex="0" style="' + CSS_B + 'background:#27324a;color:#e8ecf4">Send take ' + takes.length + ' to my song<span data-link-note style="display:block;font-weight:600;font-size:12px;opacity:.8">' + (link().state() === 'connected' ? 'It becomes a new track.' : 'Open the studio once first, so it knows which song.') + '</span></div>' : '') + back();
     drawTakes(); if (on) fillDevices();
   }
   function drawTakes() { var t = card.querySelector('[data-bt="takes"]'); if (!t) return; t.innerHTML = takes.map(function (k, i) { return '<div data-play="' + i + '" style="padding:8px;border-radius:8px;background:#1d2740;margin-top:4px">&#9654; Take ' + (i + 1) + ' &middot; ' + k.chain + ' &middot; ' + k.dur.toFixed(1) + 's</div>'; }).join(''); }
@@ -232,7 +243,9 @@
     });
     card.addEventListener('click', function (e) {
       var t = e.target; function q(s) { return t.closest ? t.closest(s) : null; }
-      if (q('[data-st-hat]')) { hatOpen = !hatOpen; drumsCard('WD-LIVE-DRUMS'); }
+      if (q('[data-link-st]')) { var ls = q('[data-link-st]'); goLink(ls.dataset.linkSt, ls.dataset.linkMode); }
+      else if (q('[data-link-put]')) { var ln = card.querySelector('[data-link-note]'), tk0 = takes[takes.length - 1], k0 = takes.length; ln.textContent = 'Sending'; fetch(tk0.url).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return audio().c.decodeAudioData(b); }).then(function (b) { return link().put('Booth take ' + k0, b); }).then(function (r) { ln.textContent = r.ok ? 'In your song, which now has ' + r.tracks + ' tracks.' : r.detail || 'That did not work.'; }).catch(function () { ln.textContent = 'That take could not be read.'; }); }
+      else if (q('[data-st-hat]')) { hatOpen = !hatOpen; drumsCard('WD-LIVE-DRUMS'); }
       else if (q('[data-st-hrtf]')) { hrtf = !hrtf; spatial(); (cur === 'WD-LIVE-DRUMS' ? drumsCard : pianoCard)(cur); }
       else if (q('[data-st-midi]')) midiOn();
       else if (q('[data-bt="on"]')) { audio(); micStart(); }

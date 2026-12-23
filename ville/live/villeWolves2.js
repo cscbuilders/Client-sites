@@ -589,12 +589,16 @@
   }
   var stState = 0;
   function ensureStations(cb, fail) {
-    if (window.__wdStations) { window.__wdStations.init({ card: card }); return cb(); }
+    if (window.__wdStations) { window.__wdStations.init({ card: card }); return ensureLink(cb); }
     if (stState === 1) return; stState = 1;
     var sc = document.createElement('script'); sc.src = BASE + 'studios/stations.js';
-    sc.onload = function () { stState = 2; ensureBridge(function () { window.__wdStations.init({ card: card }); cb(); }); };
+    sc.onload = function () { stState = 2; ensureBridge(function () { ensureLink(function () { window.__wdStations.init({ card: card }); cb(); }); }); };
     sc.onerror = function () { stState = 0; if (fail) fail(); };
     document.body.appendChild(sc);
+  }
+  function ensureLink(cb) {                                // the live link to BRAIN: only fetched when the page has switched it on
+    if (window.__wdLink || !window.__WD_BRAIN_LINK) return cb();
+    var sc = document.createElement('script'); sc.src = BASE + 'studios/brainLink.js'; sc.onload = cb; sc.onerror = cb; document.head.appendChild(sc);
   }
   function openStation(id, fallback) { ensureStations(function () { window.__wdStations.open(id); }, fallback); }
   function consoleCard() { openStation('WD-CTRL-CONSOLE', function () { ensureBridge(drawConsoleCard); }); }
