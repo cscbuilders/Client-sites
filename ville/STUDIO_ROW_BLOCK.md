@@ -45,3 +45,14 @@ Boundary: the game builds a link and hands over only `{mode, song id}`. It never
 - OFF by default: every mode shows "Not connected yet". The app (or the BRAIN builder's branch) turns it on with `window.__WD_BRAIN = {enabled:true, path:'/backstage/demo-studio', modes:{record:1,mix:1,split:1}}` and may expose the member's current project as `window.__CSHQ_SONG = {id:'<uuid>'}` for "same song".
 - Not wired: no workspace route reads `ws=`/`song=` yet, and no return link is defined (`from=ville` is there so the workspace can offer one).
 - Realism pass (this commit): softer key light, gentler player fill, 18 extra contact/wall-base shadow decals. +11 draw calls, +18 entities, texture memory unchanged.
+
+## Stations (Wolves Den control room + wing) — draft
+
+File: `ville/live/studios/stations.js`, opened from `villeWolves2.js`. Each station has an ID shown on its card: `WD-CTRL-CONSOLE` (Full Mix), `WD-CTRL-TV` (Split), `WD-LIVE-DRUMS`, `WD-LIVE-PIANO`, `WD-LIVE-GUITARS` (look only), `WD-BOOTH-MIC`. Cards show station, room, project ("No project linked" unless `window.__CSHQ_SONG`) and intended mode.
+
+- Drums: 9 pads, velocity from where you tap, open/closed hi-hat with choke, Web MIDI (GM drum map). Piano: on-screen keys + MIDI. Sounds are small original synthesized voices (no samples).
+- Vocal booth: mic is off until "Mic on" is tapped; device picker, input meter, arm, dry/clean take (clean = 80 Hz high-pass + gentle compressor), monitor off by default, takes stay on the device (nothing uploaded). Mic turns off when the card closes.
+- Audio separation: DRY path (what a recording would tap) vs SCENE path (distance gain, doorway/wall low-pass + gain cut, HRTF or stereo panner, footsteps). Scene effects are never on the dry path.
+- "Send to song track" is disabled and says "Not connected yet". The BRAIN route adapter (`brainBridge.js`) only enables links when `window.__WD_BRAIN` is set; the app route does not read `ws=` / `song=` yet.
+- Tests: `node ville/test/stations.test.js`; in-engine offline renders via `__wdStations.renderTest`.
+- Not done / not verified: guitar and bass are not playable; no real USB/MIDI hardware tested; no real phone; BRAIN workspace not found, so no handoff; collision and phone frame rate not measured.

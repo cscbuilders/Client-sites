@@ -321,6 +321,12 @@
     wallZ(-5, 3, 0, pm, false);            // control room | live room (south end, behind glass)
     wallZ(-5, -16, -12.1, pm, false); wallZ(-5, -0.8, 3, pm, false);
     lobbyBuild(); controlBuild(); liveBuild(); ampBuild(); boothBuild();
+    // station tags: ID + room, so each playable thing says what it is
+    function tag(txt, sub, x, y, z, ry) {
+      B('box', canvasMat(256, 96, function (g) { g.fillStyle = '#12100c'; g.fillRect(0, 0, 256, 96); g.strokeStyle = '#c79a45'; g.lineWidth = 3; g.strokeRect(4, 4, 248, 88); g.fillStyle = '#c79a45'; g.font = '700 24px Georgia'; g.textAlign = 'center'; g.fillText(txt, 128, 42); g.fillStyle = '#c9c1b0'; g.font = '16px Arial'; g.fillText(sub, 128, 72); }, 1.1), x, y, z, 0.8, 0.3, 0.03, [0, ry || 0, 0]);
+    }
+    tag('DRUM KIT', 'WD-LIVE-DRUMS \u00b7 Live room', 4, 1.0, -4.65, 0); tag('GRAND PIANO', 'WD-LIVE-PIANO \u00b7 Live room', 15.5, 1.0, -5.5, 0);
+    tag('GUITAR RACK', 'WD-LIVE-GUITARS \u00b7 Live room', 20.8, 1.2, -1.9, 0); tag('VOCAL MIC', 'WD-BOOTH-MIC \u00b7 Vocal booth', 16.2, 1.1, 8.55, 0);
   }
 
 
@@ -566,7 +572,9 @@
   // ---------- UI ----------
   var ui = document.createElement('div'); ui.style.cssText = 'position:fixed;inset:0;pointer-events:none;font-family:-apple-system,Arial,sans-serif;z-index:8;user-select:none;-webkit-user-select:none;touch-action:none'; document.body.appendChild(ui);
   var btn = document.createElement('div'); btn.id = 'wd-btn'; btn.style.cssText = 'position:absolute;pointer-events:auto;right:10px;bottom:94px;background:#ffd23f;color:#111;border-radius:12px;padding:11px 15px;font-weight:800;font-size:16px;display:none;min-height:44px;box-sizing:border-box;max-width:230px;text-align:center'; ui.appendChild(btn);
-  var card = document.createElement('div'); card.id = 'wd-card'; card.style.cssText = 'position:absolute;pointer-events:auto;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,360px);max-height:calc(100% - 96px);overflow:auto;background:#0f1320;color:#fff;border:1px solid #c79a45;border-radius:16px;padding:16px;display:none'; ui.appendChild(card);
+  var btn2 = document.createElement('div'); btn2.id = 'wd-btn2'; btn2.style.cssText = btn.style.cssText.replace('bottom:94px', 'bottom:148px'); ui.appendChild(btn2);
+  var act2 = null; btn2.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); if (act2) { try { act2(); } catch (er) { console.error('wd act2', er); } } });
+  var card = document.createElement('div'); card.id = 'wd-card'; card.style.cssText = 'position:absolute;pointer-events:auto;z-index:30;left:50%;top:200px;transform:translateX(-50%);width:min(88vw,360px);max-height:calc(100% - 222px);overflow:auto;background:#0f1320;color:#fff;border:1px solid #c79a45;border-radius:16px;padding:16px;display:none'; ui.appendChild(card);
   card.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   card.addEventListener('click', function (e) { var t = e.target; while (t && t !== card && !(t.dataset && (t.dataset.x || t.dataset.pick))) t = t.parentNode; if (!t || !t.dataset) return; if (t.dataset.pick) { applyStudio(t.dataset.pick); studioCard(); } else if (t.dataset.x) card.style.display = 'none'; });
   var act = null;
@@ -579,7 +587,18 @@
     sc.onload = function () { bridgeState = 2; cb(); }; sc.onerror = function () { bridgeState = 0; cb(); };
     document.body.appendChild(sc);
   }
-  function consoleCard() { ensureBridge(drawConsoleCard); }
+  var stState = 0;
+  function ensureStations(cb, fail) {
+    if (window.__wdStations) { window.__wdStations.init({ card: card }); return cb(); }
+    if (stState === 1) return; stState = 1;
+    var sc = document.createElement('script'); sc.src = BASE + 'studios/stations.js';
+    sc.onload = function () { stState = 2; ensureBridge(function () { window.__wdStations.init({ card: card }); cb(); }); };
+    sc.onerror = function () { stState = 0; if (fail) fail(); };
+    document.body.appendChild(sc);
+  }
+  function openStation(id, fallback) { ensureStations(function () { window.__wdStations.open(id); }, fallback); }
+  function consoleCard() { openStation('WD-CTRL-CONSOLE', function () { ensureBridge(drawConsoleCard); }); }
+  function tvCard() { openStation('WD-CTRL-TV', function () { ensureBridge(drawConsoleCard); }); }
   function drawConsoleCard() {
     var B = window.__wdBrain, rows = '', any = false;
     var blurb = { record: 'Lay down a take over your beat.', mix: 'Balance and polish what you recorded.', split: 'Record and mix side by side.' };
@@ -674,7 +693,7 @@
   }
   app.on('update', function () {
     if (!v) { v = window.__v; world = app.root.findByName('VilleWorld'); if (!v || !world) { v = null; return; } }
-    var P = v.P, r = P.room, lab = '', fn = null;
+    var P = v.P, r = P.room, lab = '', fn = null, lab2 = '', fn2 = null;
     var inCR = !!r && r.n === ROOM_CR.n, inWG = !!r && r.n === ROOM_OLD.n;
     if (!inCR && !inWG) {
       if (fillL) fillL.enabled = false; hudClean(false);
@@ -696,13 +715,14 @@
       var x = P.x - rx, z = P.z - rz, ox = lx - rx, oz = lz - rz;
       if (lx && Math.abs(lx - rx) < 60 && Math.abs(lz - rz) < 60 && inSol(set, x, z)) { if (!inSol(set, x, oz)) z = oz; else if (!inSol(set, ox, z)) x = ox; else { x = ox; z = oz; } P.x = rx + x; P.z = rz + z; P.goal = null; }
       lx = P.x; lz = P.z; x = P.x - rx; z = P.z - rz;
+      if (window.__wdStations) window.__wdStations.tick(P, v.Z.yaw, rx, rz, inWG);
       var cpos = v.cam && v.cam.getPosition ? v.cam.getPosition() : null;
       if (inCR) {
         if (cpos) { var cxl = cpos.x - RX2, czl = cpos.z - RZ2; if (ceilE) ceilE.enabled = cpos.y < CH - 0.1; GE.enabled = cxl < CW / 2 - 0.25; GW.enabled = cxl > -CW / 2 + 0.25; GS.enabled = czl < CD / 2 - 0.25; }
         if (card.style.display === 'none') {
           if (Math.hypot(x - 4.4, z - 2.6) < 1.7) { lab = 'Exit to street'; fn = exitStreet; }
           else if (Math.hypot(x + 4.4, z - 3.4) < 1.7) { lab = 'Live room, amp room, booth'; fn = enterWing; }
-          else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the studio screen'; fn = consoleCard; }
+          else if ((Math.abs(x) < 2.6 && z < -0.5 && z > -2.1) || false) { lab = 'Use the console'; fn = consoleCard; lab2 = 'Open the TV screen'; fn2 = tvCard; }
           else if (Math.hypot(x - 3.6, z + 3.4) < 1.6) { lab = 'Pick your studio'; fn = studioCard; }
           else if (Math.hypot(x - 1.5, z - 4.0) < 1.6) { lab = 'Read the studio plaque'; fn = infoCard; }
         }
@@ -711,10 +731,15 @@
         if (card.style.display === 'none') {
           if (Math.hypot(x + 11, z - 13.6) < 2.4) { lab = 'Back to main studio'; fn = function () { crEnter(-4.0, 3.4); }; }
           else if (Math.hypot(x + 9.6, z + 6) < 2.4) { lab = 'Use the console'; fn = consoleCard; }
+          else if (Math.hypot(x - 4, z + 4.7) < 2.1) { lab = 'Play the drums'; fn = function () { openStation('WD-LIVE-DRUMS'); }; }
+          else if (Math.hypot(x - 15.5, z + 5.9) < 2.0) { lab = 'Play the piano'; fn = function () { openStation('WD-LIVE-PIANO'); }; }
+          else if (Math.hypot(x - 20.8, z + 1.2) < 2.0) { lab = 'Look at the guitars'; fn = function () { openStation('WD-LIVE-GUITARS'); }; }
+          else if (Math.hypot(x - 16.2, z - 8.0) < 1.9) { lab = 'Use the vocal booth'; fn = function () { openStation('WD-BOOTH-MIC'); }; }
         }
       }
     }
     if (lab !== btn.lab || fn !== act) { act = fn; if (btn.textContent !== lab) btn.textContent = lab; btn.style.display = lab ? 'block' : 'none'; }
+    if (fn2 !== act2 || lab2 !== btn2.textContent) { act2 = fn2; if (btn2.textContent !== lab2) btn2.textContent = lab2; btn2.style.display = lab2 ? 'block' : 'none'; }
   });
   function WALLS_cut(cpos, x, z) {
     var cx = cpos.x - RX, cz = cpos.z - RZ;
