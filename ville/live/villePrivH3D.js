@@ -111,7 +111,7 @@
   // quality: 'high' or 'low'. Low swaps the props to their lighter copies much sooner, stops them and the street people casting
   // shadows, pulls people in closer, and shortens the sun's shadow reach. Set by ?q=low or ?q=high; otherwise it drops to low by
   // itself after 5 slow seconds (under 20 fps). The game's own shadow values come back on high.
-  st.q = (location.search.match(/[?&]q=(low|high)/) || [])[1] || 'high'; setTimeout(function () { if (st.q === 'low') shade(); }, 3000); st.qAuto = !/[?&]q=/.test(location.search); var slow = 0, avg = .016;
+  st.q = (location.search.match(/[?&]q=(low|high)/) || [])[1] || 'high'; setTimeout(function () { if (st.q === 'low') shade(); }, 3000); st.qAuto = !/[?&]q=/.test(location.search); var slow = 0, avg = .016, qWait = 0, qGo = false;
   var sun = null, sun0 = null;
   function shade() { if (!sun) { var L = app.root.find(function (n) { return !!n.light && n.light.type === 'directional'; })[0]; if (!L) return; sun = L.light; sun0 = [sun.shadowDistance, sun.shadowResolution]; } var low = st.q === 'low'; sun.shadowDistance = low ? Math.min(sun0[0], 55) : sun0[0]; sun.shadowResolution = low ? Math.min(sun0[1], 1024) : sun0[1]; }
   function relod() { PROPS.forEach(function (p) { p.lod = -1; }); }
@@ -139,16 +139,17 @@
   function trimTick(dt) { if (st.q !== 'low' || trimStep > 2 || /[?&]trim=off/.test(location.search)) return; trimClock += dt; if (trimClock >= [0, 8, 22][trimStep]) { trimStep++; lowTex(); } }
   st.quality = function (q) { st.q = q; st.qAuto = false; relod(); shade(); };
   st.busForce = function (i) { busForce = i; relod(); };
-  function qTick(dt) { avg += (dt - avg) * .05; if (!st.qAuto || st.q === 'low') return; slow = avg > .05 ? slow + dt : 0; if (slow > 5) { st.q = 'low'; st.qWhy = 'auto: ' + Math.round(1 / avg) + ' fps'; relod(); shade(); } }
+  function qTick(dt) { avg += (dt - avg) * .05; if (!st.qAuto || st.q === 'low') return; if (!qGo) { if (window.__vcars) qWait += dt; if (qWait < 10) { slow = 0; return; } qGo = true; }       // loading is always slow: start judging the frame rate 10 s after the last part is in
+    slow = avg > .05 ? slow + dt : 0; if (slow > 5) { st.q = 'low'; st.qWhy = 'auto: ' + Math.round(1 / avg) + ' fps'; relod(); shade(); } }
   function busTick(c, vis) {
     var low = st.q === 'low';
     PROPS.forEach(function (p) {
-      if (!p.on || p.show === false) return; var near = low ? 9 : p.near, far = low ? 32 : p.far, hx = (p.col[1] - p.col[0]) / 2, hz = (p.col[3] - p.col[2]) / 2;
+      if (!p.on || p.show === false) return; var near = low ? 24 : p.near + 14, far = low ? 52 : p.far + 20, hx = (p.col[1] - p.col[0]) / 2, hz = (p.col[3] - p.col[2]) / 2;
       var dx = Math.max(Math.abs(c.x - p.x) - hx, 0), dz = Math.max(Math.abs(c.z - p.z) - hz, 0), d = Math.sqrt(dx * dx + dz * dz), k = p.lod;
       if (k < 0) k = d < near ? 0 : d < far ? 1 : 2; else if (k === 0 && d > near + 3) k = 1; else if (k === 1 && d < near - 3) k = 0; else if (k === 1 && d > far + 5) k = 2; else if (k === 2 && d < far - 5) k = 1;
       if (busForce >= 0 && p === BUS) k = busForce;
-      if (k === 0 && !p.e[0]) { if (!low && !p.want0) { p.want0 = true; one(p, 0, function () { p.lod = -1; }, null); } k = 1; }       // the full-detail copy arrives on first approach
-      p.lod = p.e[0] || k !== 1 ? k : -1; p.e.forEach(function (e, i) { var on = vis && i === k; if (e && e.enabled !== on) e.enabled = on; if (e && on) e.find(function (n) { return !!n.render; }).forEach(function (n) { var cs = !low && i < 2; if (n.render.castShadows !== cs) n.render.castShadows = cs; }); });
+      if (k === 0 && !p.e[0]) { if (!p.want0) { p.want0 = true; one(p, 0, function () { p.lod = -1; }, null); } k = 1; }       // the full-detail copy arrives on first approach
+      p.lod = p.e[0] || k !== 1 ? k : -1; p.e.forEach(function (e, i) { var on = vis && i === k; if (e && e.enabled !== on) e.enabled = on; if (e && on) e.find(function (n) { return !!n.render; }).forEach(function (n) { var cs = low ? i === 0 : i < 2; if (n.render.castShadows !== cs) n.render.castShadows = cs; }); });
     });
     st.busLod = BUS.lod; st.propLods = PROPS.map(function (p) { return p.lod; });
   }
