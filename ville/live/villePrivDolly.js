@@ -1,4 +1,3 @@
-// PRIVATE SCRATCH ONLY. Never commit or publish from here.
 // Dolly the Diva: a small apricot Shih-poo who trots along with the player, sits and wags when you stop, and offers short
 // optional tips near doors that really exist. Original geometry from tools/dolly_block.py (no outside art, no photos).
 // She has no collider and never moves, blocks or traps the player. Nothing here reads or invents profile state.
@@ -8,15 +7,30 @@
   var BASE = (window.__VL || 'https://raw.githubusercontent.com/cscbuilders/client-sites/ville/ville/live/') + 'models/private/dolly/', DEG = 180 / Math.PI, RAD = Math.PI / 180, R = null, root, sets = [], world, cam, started = false, clock = 0;
   var D = { x: 0, z: 0, yaw: 0, sp: 0, ph: 0, idle: 0, sit: 0, look: 0, moving: false, hy: 0, lx: 0, lz: 0, room: null, wagT: 0 };
   function fail(w) { return function (e) { st.err = w + ': ' + e; }; }
+  // What Dolly is wearing (set at Dolly's Pet Salon): a sweater colour, or null for her own peach sweater; a bow colour, or null for none.
+  var knit = [], bows = [], bowMat = new pc.StandardMaterial(); bowMat.diffuse = new pc.Color(1, .31, .64); bowMat.useMetalness = true; bowMat.metalness = 0; bowMat.gloss = .35; bowMat.update();
+  st.worn = { coat: null, bow: null };
+  try { var wr = JSON.parse(localStorage.getItem('dollyWear') || 'null'); if (wr) st.worn = { coat: /^#[0-9a-f]{6}$/i.test(wr.coat) ? wr.coat : null, bow: /^#[0-9a-f]{6}$/i.test(wr.bow) ? wr.bow : null }; } catch (e) { }
+  function dress() {
+    var w = st.worn; knit.forEach(function (m) { m.diffuseVertexColor = !w.coat; m.diffuse = w.coat ? new pc.Color().fromString(w.coat) : new pc.Color(1, 1, 1); m.update(); });
+    if (w.bow) { bowMat.diffuse = new pc.Color().fromString(w.bow); bowMat.update(); } bows.forEach(function (b) { if (b) b.enabled = !!w.bow; });
+  }
+  st.wear = function (o) { o = o || {}; ['coat', 'bow'].forEach(function (k) { if (k in o) st.worn[k] = /^#[0-9a-f]{6}$/i.test(o[k]) ? o[k] : null; }); dress(); try { localStorage.setItem('dollyWear', JSON.stringify(st.worn)); } catch (e) { } return st.worn; };
+  st.free = function () { if (!st.pin) return; st.pin = null; try { var q = spot(); D.x = q[0]; D.z = q[1]; D.idle = 0; } catch (e) { } };
+  st.joy = function (secs) { D.joy = Math.max(D.joy || 0, secs || 3); };          // a few seconds of very happy tail
   function load(name, cb) { var a = new pc.Asset('dolly-' + name, 'container', { url: BASE + name + '.glb' }); a.on('error', fail(name)); a.on('load', function () { cb(a); }); app.assets.add(a); app.assets.load(a); }
   function build(a, i) {
     var e = a.resource.instantiateRenderEntity({ castShadows: i === 0, receiveShadows: true }), B = {}; e.name = 'DollyCoat' + i; root.addChild(e); e.enabled = false;
     R.joints.forEach(function (j) { var n = e.findByName(j[0]); if (!n) throw new Error('no joint ' + j[0]); B[j[0]] = n; });
     e.find(function (n) { return !!n.render; }).forEach(function (n) { n.render.meshInstances.forEach(function (mi) {
       var m = mi.material; m.diffuseVertexColor = true; m.useMetalness = true; m.metalness = 0;
+      if (m.name === 'knit' && knit.indexOf(m) < 0) knit.push(m);
       if (m.name === 'dark') m.gloss = .85; else { m.gloss = .12; try { m.useSheen = true; m.sheen = m.name === 'knit' ? new pc.Color(.25, .12, .1) : new pc.Color(.3, .16, .07); m.sheenGloss = .3; } catch (er) { } if (m.diffuseMap) m.diffuseMap.anisotropy = 4; }
       m.update();
     }); });
+    var bw = new pc.Entity('DollyBow'); bw.setLocalPosition(.05, .135, .045); bw.setLocalEulerAngles(0, 0, -20); bw.enabled = false; B.head.addChild(bw);
+    [[-.04, 0, .075, .058, .03], [.04, 0, .075, .058, .03], [0, 0, .034, .04, .038]].forEach(function (q) { var k = new pc.Entity(); k.addComponent('render', { type: 'sphere', material: bowMat, castShadows: i === 0 }); k.setLocalPosition(q[0], q[1], 0); k.setLocalScale(q[2], q[3], q[4]); bw.addChild(k); });
+    bows[i] = bw;
     sets[i] = { e: e, B: B };
   }
   function solid(x, z) {
@@ -25,7 +39,7 @@
   }
   function spot() { var P = window.__v.P, h = D.hy * RAD; return [P.x - Math.sin(h) * st.back + Math.cos(h) * st.side, P.z - Math.cos(h) * st.back - Math.sin(h) * st.side]; }     // a step behind and to one side of the player
   function move(dt) {
-    if (st.pin) { var q = st.pin; D.x = q.x; D.z = q.z; D.yaw = q.yaw; D.sp = q.sp || 0; D.lx = window.__v.P.x; D.lz = window.__v.P.z; if (q.sp) { D.S = Math.max(.05, Math.min(.15, q.sp * .09)); D.ph = (D.ph + q.sp * dt / st.sc / (2 * D.S)) % 1; D.idle = 0; } else D.idle = q.sit ? 99 : 0; return; }      // test aid: hold her on a spot for a photo
+    if (st.pin) { var q = st.pin; D.x = q.x; D.z = q.z; D.yaw = q.yaw; D.sp = q.sp || 0; D.lx = window.__v.P.x; D.lz = window.__v.P.z; if (q.sp) { D.S = Math.max(.05, Math.min(.15, q.sp * .09)); D.ph = (D.ph + q.sp * dt / st.sc / (2 * D.S)) % 1; D.idle = 0; } else D.idle = q.sit ? 99 : 0; return; }      // hold her on a spot: a test photo, or the styling stool at the Pet Salon (y lifts her onto it)
     var P = window.__v.P, pdx = P.x - D.lx, pdz = P.z - D.lz, pd = Math.hypot(pdx, pdz); D.lx = P.x; D.lz = P.z;
     if (pd > 1e-4 && pd < 8 && pd / dt > .3) D.hy = Math.atan2(pdx, pdz) * DEG;                 // which way the player is heading
     var t = spot(), dx = t[0] - D.x, dz = t[1] - D.z, d = Math.hypot(dx, dz);
@@ -57,7 +71,7 @@
     var tilt = Math.max(0, Math.sin(t * .5 + 1) - .8) * 60 * (1 - w); B.head.setLocalEulerAngles(-pitch * DEG * .85 - sit * 8 + Math.sin(ph * 4 * Math.PI + 1) * 3 * w - 4 * (1 - w), D.look, tilt);
     var flop = Math.sin(ph * 4 * Math.PI + 2) * 9 * w; B.ear_l.setLocalEulerAngles(D.sp * 6 + flop, 0, -6 - Math.abs(flop) * .6 - D.sp * 3); B.ear_r.setLocalEulerAngles(D.sp * 6 + flop, 0, 6 + Math.abs(flop) * .6 + D.sp * 3);
     // tail: a happy wag when she is near you and still, a looser sway on the move
-    var close = Math.hypot(P.x - D.x, P.z - D.z) < 3.2, hz2 = w > .3 ? 2.2 : close ? 5.2 : 1.1, amp = w > .3 ? 14 : close ? 30 : 9; D.wagT += dt * hz2 * 2 * Math.PI; var wg = Math.sin(D.wagT) * amp;
+    var close = Math.hypot(P.x - D.x, P.z - D.z) < 3.2, hz2 = w > .3 ? 2.2 : close ? 5.2 : 1.1, amp = w > .3 ? 14 : close ? 30 : 9; if (D.joy > 0) { D.joy -= dt; hz2 = 7.5; amp = 38; } D.wagT += dt * hz2 * 2 * Math.PI; var wg = Math.sin(D.wagT) * amp;
     B.tail1.setLocalEulerAngles(8 - D.sp * 5 + sit * 22, 0, wg); B.tail2.setLocalEulerAngles(-6, 0, Math.sin(D.wagT - .9) * amp * .9);
   }
   // ---- guide bubbles: short, optional, only about doors that exist in this build; never over the controls, never indoors
@@ -137,7 +151,8 @@
     var P = window.__v.P, c = cam.getPosition(); clock += dt;
     var n = Math.max(1, Math.ceil(dt / st.step - 1e-6)), h = dt / n, k; for (k = 0; k < n; k++) move(h);
     D.sit += ((D.idle > 4 ? 1 : 0) - D.sit) * Math.min(1, dt * 3.5); st.mode = D.sp > .25 ? 'trot' : D.sit > .5 ? 'sit' : 'stand';
-    var gy = P.room ? .02 : (window.__vpeople && window.__vpeople.groundY ? window.__vpeople.groundY(D.x, D.z) : .02), d = Math.hypot(c.x - D.x, c.z - D.z), vis = st.on && d < st.hide, low = window.__h3d && window.__h3d.q === 'low', i = d > (low ? 6 : st.far) ? 1 : 0;
+    var gy = st.pin && st.pin.y !== undefined ? st.pin.y : P.room ? .02 : (window.__vpeople && window.__vpeople.groundY ? window.__vpeople.groundY(D.x, D.z) : .02), d = Math.hypot(c.x - D.x, c.z - D.z), vis = st.on && d < st.hide, low = window.__h3d && window.__h3d.q === 'low', i = !st.pin && d > (low ? 6 : st.far) ? 1 : 0;
+    var ps = st.pin && st.pin.s || 1; if (root._ps !== ps) { root.setLocalScale(ps, ps, ps); root._ps = ps; }
     root.enabled = vis; if (vis) { root.setLocalPosition(D.x, gy, D.z); root.setLocalEulerAngles(0, D.yaw, 0); sets.forEach(function (s, j) { if (s.e.enabled !== (j === i)) s.e.enabled = j === i; }); pose(sets[i], dt); }
     st.lod = i; st.pos = [+D.x.toFixed(2), +D.z.toFixed(2)]; guide(dt); blockDogTick();
   }
@@ -149,7 +164,7 @@
       world = app.root.findByName('VilleWorld'); cam = app.root.findByName('VilleCam'); if (!world || !cam || !window.__v || !window.__h3d || !window.__h3d.all) return; started = true;
       fetch(BASE + 'dolly.json').then(function (r) { return r.json(); }).then(function (j) {
         R = j; root = new pc.Entity('DollyRoot'); root.setLocalScale(st.sc, st.sc, st.sc); world.addChild(root);
-        load('dolly', function (a) { try { build(a, 0); load('dolly_far', function (b) { try { build(b, 1); var s = spot(); D.x = s[0]; D.z = s[1]; D.lx = window.__v.P.x; D.lz = window.__v.P.z; D.room = window.__v.P.room; st.ready = true; } catch (e) { st.err = 'far: ' + e.message; } }); } catch (e) { st.err = 'setup: ' + e.message; } });
+        load('dolly', function (a) { try { build(a, 0); load('dolly_far', function (b) { try { build(b, 1); dress(); var s = spot(); D.x = s[0]; D.z = s[1]; D.lx = window.__v.P.x; D.lz = window.__v.P.z; D.room = window.__v.P.room; st.ready = true; } catch (e) { st.err = 'far: ' + e.message; } }); } catch (e) { st.err = 'setup: ' + e.message; } });
       }).catch(fail('json')); return;
     }
     if (st.ready) { try { tick(Math.min(st.maxDt, dt || .016)); } catch (e) { st.err = 'tick: ' + e.message; } }
