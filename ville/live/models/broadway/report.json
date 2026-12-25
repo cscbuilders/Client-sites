@@ -1,0 +1,57 @@
+{
+ "block": {
+  "bytes": 949296,
+  "triangles": {
+   "facades": 8468,
+   "street": 26
+  },
+  "by_material": {
+   "facades": {
+    "brick_a": 562,
+    "stone": 2924,
+    "room_up": 12,
+    "grime": 70,
+    "paint": 2832,
+    "glass": 70,
+    "metal": 1404,
+    "glow": 84,
+    "room": 60,
+    "awning": 96,
+    "brick_b": 274,
+    "ashlar": 80
+   },
+   "street": {
+    "road": 2,
+    "paint": 8,
+    "stone": 4,
+    "walk": 4,
+    "shadow": 8
+   }
+  }
+ },
+ "lod1": {
+  "bytes": 48348,
+  "triangles": 518
+ },
+ "textures": {
+  "brick_a": 23184,
+  "brick_n": 26166,
+  "brick_orm": 16488,
+  "brick_b": 15708,
+  "ashlar_a": 9314,
+  "ashlar_n": 9630,
+  "stone_a": 2800,
+  "stone_n": 39944,
+  "paint_a": 942,
+  "awning_a": 1180,
+  "walk_orm": 2536,
+  "walk_a": 2798,
+  "walk_n": 1952,
+  "road_orm": 6372,
+  "road_a": 5080,
+  "road_n": 95990,
+  "room_a": 5718,
+  "sky_a": 236,
+  "shadow": 229
+ }
+}

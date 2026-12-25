@@ -1,0 +1,14 @@
+Line Dance Hall dancers
+
+The dancers are built from these free 3D packs by Quaternius (https://quaternius.com).
+All are released under CC0 1.0 (public domain). No credit is required; we give it anyway.
+
+- Universal Base Characters (male and female bodies, eyes, brows)
+- Modular Character Outfits - Fantasy (the boots, cut down)
+- Universal Base Characters hair pieces
+
+The clothes (plaid and pearl-snap shirts, tees, tank tops, bootcut jeans, belts) are painted
+onto the bodies by scripts/build-line-dancers.mjs. The hats are made in code.
+They are generic people, not likenesses of anyone real.
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

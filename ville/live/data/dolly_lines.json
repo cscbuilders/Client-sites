@@ -1,0 +1,605 @@
+{
+ "version": 1,
+ "note": "Dolly the Diva line bank. Text only. A line is eligible only when every tag in its group needs and its own needs is a verified fact in the running build; unknown state falls back to ambient.",
+ "cooldown": {
+  "ambient": [
+   60,
+   120
+  ],
+  "context": 20,
+  "door_repeat": 90,
+  "show": 6.5
+ },
+ "recent_kept": 10,
+ "groups": {
+  "HELLO": {
+   "context": "ambient",
+   "priority": 1,
+   "near": null,
+   "needs": []
+  },
+  "RANDOM": {
+   "context": "ambient",
+   "priority": 1,
+   "near": null,
+   "needs": []
+  },
+  "DANCE": {
+   "context": "door",
+   "priority": 3,
+   "near": "line dance",
+   "needs": [
+    "door:line dance"
+   ]
+  },
+  "STUDIO": {
+   "context": "door",
+   "priority": 3,
+   "near": "studio",
+   "needs": [
+    "door:studio"
+   ]
+  },
+  "ARCADE": {
+   "context": "door",
+   "priority": 3,
+   "near": "arcade",
+   "needs": [
+    "door:arcade"
+   ]
+  },
+  "GOLF": {
+   "context": "door",
+   "priority": 3,
+   "near": "golf",
+   "needs": [
+    "door:golf"
+   ]
+  },
+  "MERCH": {
+   "context": "door",
+   "priority": 3,
+   "near": "merch",
+   "needs": [
+    "door:merch",
+    "state:merch_open"
+   ]
+  },
+  "PROFILE": {
+   "context": "account",
+   "priority": 4,
+   "near": null,
+   "needs": [
+    "verified:profile_incomplete"
+   ]
+  },
+  "LOT": {
+   "context": "account",
+   "priority": 4,
+   "near": null,
+   "needs": [
+    "verified:own_lot"
+   ]
+  },
+  "MILESTONES": {
+   "context": "account",
+   "priority": 5,
+   "near": null,
+   "needs": [
+    "verified:milestone"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "hello-01",
+   "g": "HELLO",
+   "t": "Well, look who finally showed up!",
+   "needs": []
+  },
+  {
+   "id": "hello-02",
+   "g": "HELLO",
+   "t": "Morning, superstar. My hair is already done.",
+   "needs": []
+  },
+  {
+   "id": "hello-03",
+   "g": "HELLO",
+   "t": "Welcome to my town. Yes, MY town.",
+   "needs": []
+  },
+  {
+   "id": "hello-04",
+   "g": "HELLO",
+   "t": "You bring the talent; I bring the fluff.",
+   "needs": []
+  },
+  {
+   "id": "hello-05",
+   "g": "HELLO",
+   "t": "Let's go make some noise, sugar.",
+   "needs": []
+  },
+  {
+   "id": "hello-06",
+   "g": "HELLO",
+   "t": "Did somebody say walk? I'm ready.",
+   "needs": []
+  },
+  {
+   "id": "hello-07",
+   "g": "HELLO",
+   "t": "I dressed up for this, you know.",
+   "needs": []
+  },
+  {
+   "id": "hello-08",
+   "g": "HELLO",
+   "t": "Big day, little paws.",
+   "needs": []
+  },
+  {
+   "id": "dance-01",
+   "g": "DANCE",
+   "t": "Boots on! Line Dance Hall is calling.",
+   "needs": []
+  },
+  {
+   "id": "dance-02",
+   "g": "DANCE",
+   "t": "Two left feet? That's four fewer than I've got!",
+   "needs": []
+  },
+  {
+   "id": "dance-03",
+   "g": "DANCE",
+   "t": "A little heel-toe never hurt anybody.",
+   "needs": []
+  },
+  {
+   "id": "dance-04",
+   "g": "DANCE",
+   "t": "Honey, this is a dance floor, not a parking lot.",
+   "needs": []
+  },
+  {
+   "id": "dance-05",
+   "g": "DANCE",
+   "t": "Follow the teacher; I'll supervise.",
+   "needs": []
+  },
+  {
+   "id": "dance-06",
+   "g": "DANCE",
+   "t": "The floor's waiting for your fancy feet.",
+   "needs": []
+  },
+  {
+   "id": "dance-07",
+   "g": "DANCE",
+   "t": "Practice makes better, not perfect.",
+   "needs": []
+  },
+  {
+   "id": "dance-08",
+   "g": "DANCE",
+   "t": "Let's see those boot scoots!",
+   "needs": []
+  },
+  {
+   "id": "studio-01",
+   "g": "STUDIO",
+   "t": "Quit howling and start practicing!",
+   "needs": []
+  },
+  {
+   "id": "studio-02",
+   "g": "STUDIO",
+   "t": "A clean take is worth its weight in treats.",
+   "needs": []
+  },
+  {
+   "id": "studio-03",
+   "g": "STUDIO",
+   "t": "Less knob turning, more playing.",
+   "needs": []
+  },
+  {
+   "id": "studio-04",
+   "g": "STUDIO",
+   "t": "You can't put talent in a rack, sugar.",
+   "needs": []
+  },
+  {
+   "id": "studio-05",
+   "g": "STUDIO",
+   "t": "Check your levels before you hit record.",
+   "needs": []
+  },
+  {
+   "id": "studio-06",
+   "g": "STUDIO",
+   "t": "Make room for the bass, darling.",
+   "needs": []
+  },
+  {
+   "id": "studio-07",
+   "g": "STUDIO",
+   "t": "The best take might be the next one.",
+   "needs": []
+  },
+  {
+   "id": "studio-08",
+   "g": "STUDIO",
+   "t": "Go learn what's in the Wolves Den.",
+   "needs": [
+    "door:wolves den"
+   ]
+  },
+  {
+   "id": "profile-01",
+   "g": "PROFILE",
+   "t": "Your artist profile needs a little sparkle.",
+   "needs": []
+  },
+  {
+   "id": "profile-02",
+   "g": "PROFILE",
+   "t": "Put your best paw forward. Add that bio!",
+   "needs": []
+  },
+  {
+   "id": "profile-03",
+   "g": "PROFILE",
+   "t": "A good photo is worth a thousand tail wags.",
+   "needs": []
+  },
+  {
+   "id": "profile-04",
+   "g": "PROFILE",
+   "t": "Give fans somewhere to find you.",
+   "needs": []
+  },
+  {
+   "id": "profile-05",
+   "g": "PROFILE",
+   "t": "Let's polish that press kit, honey.",
+   "needs": []
+  },
+  {
+   "id": "profile-06",
+   "g": "PROFILE",
+   "t": "Make sure your booking info is current.",
+   "needs": []
+  },
+  {
+   "id": "profile-07",
+   "g": "PROFILE",
+   "t": "A little hometown pride looks good on a profile.",
+   "needs": []
+  },
+  {
+   "id": "profile-08",
+   "g": "PROFILE",
+   "t": "Finish the missing details, then strut your stuff.",
+   "needs": []
+  },
+  {
+   "id": "lot-01",
+   "g": "LOT",
+   "t": "Honey, that porch needs a makeover.",
+   "needs": []
+  },
+  {
+   "id": "lot-02",
+   "g": "LOT",
+   "t": "Every superstar needs a little home base.",
+   "needs": []
+  },
+  {
+   "id": "lot-03",
+   "g": "LOT",
+   "t": "Plant something; I'll inspect it.",
+   "needs": []
+  },
+  {
+   "id": "lot-04",
+   "g": "LOT",
+   "t": "Those porch lights could shine a little brighter.",
+   "needs": []
+  },
+  {
+   "id": "lot-05",
+   "g": "LOT",
+   "t": "A welcome mat would be simply delicious.",
+   "needs": []
+  },
+  {
+   "id": "lot-06",
+   "g": "LOT",
+   "t": "Pick a color that feels like YOU.",
+   "needs": []
+  },
+  {
+   "id": "lot-07",
+   "g": "LOT",
+   "t": "Let's get that lawn looking tour-ready.",
+   "needs": []
+  },
+  {
+   "id": "lot-08",
+   "g": "LOT",
+   "t": "There's no place like home, except the snack aisle.",
+   "needs": []
+  },
+  {
+   "id": "merch-01",
+   "g": "MERCH",
+   "t": "Cute shirts? I'd model one.",
+   "needs": []
+  },
+  {
+   "id": "merch-02",
+   "g": "MERCH",
+   "t": "Every good logo deserves a little stage time.",
+   "needs": []
+  },
+  {
+   "id": "merch-03",
+   "g": "MERCH",
+   "t": "Simple designs make a mighty fine statement.",
+   "needs": []
+  },
+  {
+   "id": "merch-04",
+   "g": "MERCH",
+   "t": "Put your name where fans can find it.",
+   "needs": []
+  },
+  {
+   "id": "merch-05",
+   "g": "MERCH",
+   "t": "Got your merch ready? Let's review it.",
+   "needs": []
+  },
+  {
+   "id": "merch-06",
+   "g": "MERCH",
+   "t": "Make your QR easy to spot, sugar.",
+   "needs": []
+  },
+  {
+   "id": "merch-07",
+   "g": "MERCH",
+   "t": "A hat can be the whole outfit. Ask me how I know.",
+   "needs": []
+  },
+  {
+   "id": "merch-08",
+   "g": "MERCH",
+   "t": "Keep the storefront looking as sharp as my sweater.",
+   "needs": []
+  },
+  {
+   "id": "arcade-01",
+   "g": "ARCADE",
+   "t": "First round's on talent, not luck.",
+   "needs": []
+  },
+  {
+   "id": "arcade-02",
+   "g": "ARCADE",
+   "t": "Let me see those cornhole skills.",
+   "needs": [
+    "fact:arcade_cornhole"
+   ]
+  },
+  {
+   "id": "arcade-03",
+   "g": "ARCADE",
+   "t": "Bowling shoes aren't my color, but go ahead.",
+   "needs": [
+    "fact:arcade_bowling"
+   ]
+  },
+  {
+   "id": "arcade-04",
+   "g": "ARCADE",
+   "t": "Aim for the pocket, not the pretty lights.",
+   "needs": [
+    "fact:arcade_bowling"
+   ]
+  },
+  {
+   "id": "arcade-05",
+   "g": "ARCADE",
+   "t": "A little friendly competition never hurt a diva.",
+   "needs": []
+  },
+  {
+   "id": "arcade-06",
+   "g": "ARCADE",
+   "t": "It's okay to miss; try one more time.",
+   "needs": []
+  },
+  {
+   "id": "arcade-07",
+   "g": "ARCADE",
+   "t": "Nice pace. No need to rush your shot.",
+   "needs": []
+  },
+  {
+   "id": "arcade-08",
+   "g": "ARCADE",
+   "t": "I'll be over here judging the pinball cabinet.",
+   "needs": [
+    "fact:arcade_pinball"
+   ]
+  },
+  {
+   "id": "golf-01",
+   "g": "GOLF",
+   "t": "Fore! That means duck, apparently.",
+   "needs": []
+  },
+  {
+   "id": "golf-02",
+   "g": "GOLF",
+   "t": "Slow hands, smooth swing, sugar.",
+   "needs": []
+  },
+  {
+   "id": "golf-03",
+   "g": "GOLF",
+   "t": "The green is not a chew toy.",
+   "needs": []
+  },
+  {
+   "id": "golf-04",
+   "g": "GOLF",
+   "t": "Keep your eye on the ball. I've got the squirrels.",
+   "needs": []
+  },
+  {
+   "id": "golf-05",
+   "g": "GOLF",
+   "t": "A putt is a whisper, not a guitar solo.",
+   "needs": []
+  },
+  {
+   "id": "golf-06",
+   "g": "GOLF",
+   "t": "Straight is pretty, too.",
+   "needs": []
+  },
+  {
+   "id": "golf-07",
+   "g": "GOLF",
+   "t": "Let's give that driving range a visit.",
+   "needs": [
+    "fact:driving_range"
+   ]
+  },
+  {
+   "id": "golf-08",
+   "g": "GOLF",
+   "t": "A good round starts with a deep breath.",
+   "needs": []
+  },
+  {
+   "id": "milestones-01",
+   "g": "MILESTONES",
+   "t": "Look at you! Now that's star power.",
+   "needs": []
+  },
+  {
+   "id": "milestones-02",
+   "g": "MILESTONES",
+   "t": "That deserves a tail wag and a victory lap.",
+   "needs": []
+  },
+  {
+   "id": "milestones-03",
+   "g": "MILESTONES",
+   "t": "You just made my little heart proud.",
+   "needs": []
+  },
+  {
+   "id": "milestones-04",
+   "g": "MILESTONES",
+   "t": "One more thing crossed off the list!",
+   "needs": []
+  },
+  {
+   "id": "milestones-05",
+   "g": "MILESTONES",
+   "t": "That's what I call show business.",
+   "needs": []
+  },
+  {
+   "id": "milestones-06",
+   "g": "MILESTONES",
+   "t": "You earned that smile, sugar.",
+   "needs": []
+  },
+  {
+   "id": "milestones-07",
+   "g": "MILESTONES",
+   "t": "Good job. Take a breath and enjoy it.",
+   "needs": []
+  },
+  {
+   "id": "milestones-08",
+   "g": "MILESTONES",
+   "t": "You're building something special, one paw at a time.",
+   "needs": []
+  },
+  {
+   "id": "random-01",
+   "g": "RANDOM",
+   "t": "I'm tiny, not unimportant.",
+   "needs": []
+  },
+  {
+   "id": "random-02",
+   "g": "RANDOM",
+   "t": "No one told my curls about humidity.",
+   "needs": []
+  },
+  {
+   "id": "random-03",
+   "g": "RANDOM",
+   "t": "If fame smells like cheese, I'm in.",
+   "needs": []
+  },
+  {
+   "id": "random-04",
+   "g": "RANDOM",
+   "t": "My rider says one water bowl and a really cute bed.",
+   "needs": []
+  },
+  {
+   "id": "random-05",
+   "g": "RANDOM",
+   "t": "Don't mind me; I'm on neighborhood sniff patrol.",
+   "needs": []
+  },
+  {
+   "id": "random-06",
+   "g": "RANDOM",
+   "t": "A diva never skips her beauty nap.",
+   "needs": []
+  },
+  {
+   "id": "random-07",
+   "g": "RANDOM",
+   "t": "I don't herd cats. I delegate.",
+   "needs": []
+  },
+  {
+   "id": "random-08",
+   "g": "RANDOM",
+   "t": "Remember: confidence looks good with any outfit.",
+   "needs": []
+  },
+  {
+   "id": "sys-merch-closed",
+   "g": "SYSTEM",
+   "t": "CSHQ Merch isn't open yet. I'll bark when it is.",
+   "needs": []
+  },
+  {
+   "id": "sys-brick-corner",
+   "g": "SYSTEM",
+   "t": "The Brick Corner lounge is open. Paws off the piano.",
+   "needs": []
+  },
+  {
+   "id": "sys-intro",
+   "g": "SYSTEM",
+   "t": "I'm Dolly. Walk up to a door and I'll tell you what's inside.",
+   "needs": []
+  }
+ ]
+}

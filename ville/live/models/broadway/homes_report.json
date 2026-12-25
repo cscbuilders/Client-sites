@@ -1,0 +1,26 @@
+{
+ "homes.glb": {
+  "bytes": 1177472,
+  "triangles": {
+   "houses": 11436,
+   "vehicles": 7284,
+   "lane": 356,
+   "one_tree": 616,
+   "trees_drawn": 6776
+  },
+  "mesh_parts": 31
+ },
+ "homes_lod1.glb": {
+  "bytes": 296352,
+  "triangles": {
+   "houses": 1954,
+   "vehicles": 2660,
+   "lane": 296,
+   "one_tree": 120,
+   "trees_drawn": 1320
+  },
+  "mesh_parts": 20
+ },
+ "colliders": 20,
+ "trees": 11
+}
