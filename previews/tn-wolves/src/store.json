@@ -1,0 +1,274 @@
+[
+ {
+  "id": "wolf-tee",
+  "set": "Wolf",
+  "name": "Wolf tee",
+  "price": 34,
+  "text": "Heavyweight tee. Big wolf logo on the front, the name across your shoulders.",
+  "hat": false,
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "wolf-tee-black-front.webp",
+     "wolf-tee-black-back.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wolf-hoodie",
+  "set": "Wolf",
+  "name": "Wolf hoodie",
+  "price": 68,
+  "text": "Pullover hoodie. Wolf head on the chest, the full logo on the back.",
+  "hat": false,
+  "colors": [
+   {
+    "name": "Navy",
+    "hex": "#1b2440",
+    "img": [
+     "wolf-hoodie-navy-front.webp",
+     "wolf-hoodie-navy-back.webp"
+    ]
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "wolf-hoodie-black-front.webp",
+     "wolf-hoodie-black-back.webp"
+    ]
+   },
+   {
+    "name": "Forest green",
+    "hex": "#24402f",
+    "img": [
+     "wolf-hoodie-forest-front.webp",
+     "wolf-hoodie-forest-back.webp"
+    ]
+   },
+   {
+    "name": "Maroon",
+    "hex": "#5e1a24",
+    "img": [
+     "wolf-hoodie-maroon-front.webp",
+     "wolf-hoodie-maroon-back.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wolf-hat",
+  "set": "Wolf",
+  "name": "Wolf dad hat",
+  "price": 32,
+  "text": "Washed dad hat with the wolf head stitched up front.",
+  "hat": true,
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "wolf-hat-black-front.webp"
+    ]
+   },
+   {
+    "name": "Navy",
+    "hex": "#1b2440",
+    "img": [
+     "wolf-hat-navy-front.webp"
+    ]
+   },
+   {
+    "name": "Maroon",
+    "hex": "#5e1a24",
+    "img": [
+     "wolf-hat-maroon-front.webp"
+    ]
+   },
+   {
+    "name": "Olive",
+    "hex": "#59603f",
+    "img": [
+     "wolf-hat-olive-front.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coin-tee",
+  "set": "Coin",
+  "name": "Coin tee",
+  "price": 34,
+  "text": "Heavyweight tee. Small coin on the chest, big coin on the back.",
+  "hat": false,
+  "colors": [
+   {
+    "name": "White",
+    "hex": "#f4f4f2",
+    "img": [
+     "coin-tee-white-front.webp",
+     "coin-tee-white-back.webp"
+    ]
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "coin-tee-black-front.webp",
+     "coin-tee-black-back.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coin-bomber",
+  "set": "Coin",
+  "name": "Coin bomber",
+  "price": 115,
+  "text": "Bomber jacket with the coin on the chest and across the back.",
+  "hat": false,
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "coin-bomber-black-front.webp",
+     "coin-bomber-black-back.webp"
+    ]
+   },
+   {
+    "name": "Army",
+    "hex": "#5b5a3c",
+    "img": [
+     "coin-bomber-army-front.webp",
+     "coin-bomber-army-back.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coin-beanie",
+  "set": "Coin",
+  "name": "Coin beanie",
+  "price": 30,
+  "text": "Chunky knit beanie with a sewn-on coin patch.",
+  "hat": true,
+  "colors": [
+   {
+    "name": "Maroon",
+    "hex": "#5e1a24",
+    "img": [
+     "coin-beanie-maroon-front.webp"
+    ]
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "coin-beanie-black-front.webp"
+    ]
+   },
+   {
+    "name": "Navy",
+    "hex": "#1b2440",
+    "img": [
+     "coin-beanie-navy-front.webp"
+    ]
+   },
+   {
+    "name": "Charcoal",
+    "hex": "#4b4b4f",
+    "img": [
+     "coin-beanie-char-front.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stare-tee",
+  "set": "Bullet Hole",
+  "name": "The Stare tee",
+  "price": 34,
+  "text": "Heavyweight tee. The name on the chest, and the eyes watching your back.",
+  "hat": false,
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "stare-tee-black-front.webp",
+     "stare-tee-black-back.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hole-hoodie",
+  "set": "Bullet Hole",
+  "name": "Bullet Hole hoodie",
+  "price": 68,
+  "text": "Pullover hoodie. The shot-up name on the front, the coin on the back.",
+  "hat": false,
+  "colors": [
+   {
+    "name": "Charcoal",
+    "hex": "#4b4b4f",
+    "img": [
+     "hole-hoodie-char-front.webp",
+     "hole-hoodie-char-back.webp"
+    ]
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1718",
+    "img": [
+     "hole-hoodie-black-front.webp",
+     "hole-hoodie-black-back.webp"
+    ]
+   },
+   {
+    "name": "Navy",
+    "hex": "#1b2440",
+    "img": [
+     "hole-hoodie-navy-front.webp",
+     "hole-hoodie-navy-back.webp"
+    ]
+   },
+   {
+    "name": "Forest green",
+    "hex": "#24402f",
+    "img": [
+     "hole-hoodie-forest-front.webp",
+     "hole-hoodie-forest-back.webp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hole-bucket",
+  "set": "Bullet Hole",
+  "name": "Bullet Hole bucket hat",
+  "price": 34,
+  "text": "Denim bucket hat with the name stitched on the front.",
+  "hat": true,
+  "colors": [
+   {
+    "name": "Black denim",
+    "hex": "#2c2d31",
+    "img": [
+     "hole-bucket-bdenim-front.webp"
+    ]
+   },
+   {
+    "name": "Indigo denim",
+    "hex": "#2f3e5c",
+    "img": [
+     "hole-bucket-indigo-front.webp"
+    ]
+   }
+  ]
+ }
+]
