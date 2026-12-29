@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0D0C;color:#F2E8D5;font-family:Barlow,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 18%,rgba(245,184,46,.22),transparent 55%),linear-gradient(#171412,#0b0a09)}
+.sc{position:absolute;inset:0;opacity:0}
+.kick{position:absolute;top:120px;left:0;right:0;text-align:center;font:800 30px Barlow;letter-spacing:8px;text-transform:uppercase;color:#F5B82E}
+.ttl{position:absolute;top:170px;left:60px;right:60px;text-align:center;font:900 92px/1 'Big Shoulders Display';text-transform:uppercase}
+.sub{position:absolute;top:290px;left:80px;right:80px;text-align:center;font:500 36px/1.3 Barlow;color:#c9bfb0}
+.phone{position:absolute;left:220px;top:420px;width:640px;height:1385px;border-radius:56px;overflow:hidden;box-shadow:0 0 0 6px #F5B82E,0 0 0 16px #111,0 40px 120px rgba(0,0,0,.7)}
+.phone img{width:640px;display:block}
+.hl{position:absolute;border:6px solid #F5B82E;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.0),0 0 40px rgba(245,184,46,.8);opacity:0}
+.lbl{position:absolute;bottom:40px;left:0;right:0;text-align:center;font:800 24px Barlow;letter-spacing:6px;color:#F5B82E;text-transform:uppercase}
+.bar{position:absolute;bottom:0;left:0;height:8px;background:#F5B82E}
+.chips{position:absolute;top:300px;left:40px;right:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chip{font:800 30px Barlow;padding:14px 22px;border-radius:999px;border:3px solid #3A3632;color:#9A928A;background:#1C1A18}
+.chip.on{background:#F5B82E;color:#0E0D0C;border-color:#F5B82E}
+.list{position:absolute;top:560px;left:120px;right:120px}
+.it{display:flex;gap:30px;align-items:center;background:#1C1A18;border:3px solid #3A3632;border-radius:26px;padding:34px 36px;margin-bottom:30px;font:700 42px/1.25 Barlow;opacity:0}
+.it b{flex:none;width:90px;height:90px;border-radius:50%;background:#F5B82E;color:#0E0D0C;display:grid;place-items:center;font:900 52px 'Big Shoulders Display'}
+.store{position:absolute;top:1440px;left:0;right:0;text-align:center}
+.pill{display:inline-block;background:#F5B82E;color:#0E0D0C;font:800 40px Barlow;padding:30px 50px;border-radius:24px}
+.mini{position:absolute;top:470px;width:300px;height:649px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 5px #F5B82E,0 30px 80px rgba(0,0,0,.6)}
+.mini img{width:300px}
+.minil{position:absolute;top:1150px;width:300px;text-align:center;font:800 32px Barlow;color:#F5B82E}
+.logo{position:absolute;left:290px;width:500px;height:500px;border-radius:40px;box-shadow:0 0 0 5px #d9a94e,0 0 90px rgba(217,169,78,.5)}
+.big{position:absolute;left:60px;right:60px;text-align:center;font:900 96px/1.02 'Big Shoulders Display';text-transform:uppercase;opacity:0}
+.west{font-family:Rye,serif;font-weight:400;text-transform:none}
+</style></head><body><div id="bg"></div>
+
+<div class="sc" id="s1">
+ <img class="logo" id="lg" src="logo.jpg" style="top:330px">
+ <div class="kick" style="top:930px">6 Strings &amp; Me × Center Stage HQ</div>
+ <div class="ttl" style="top:990px;font-size:104px">How your rounds<br>run in the app</div>
+ <div class="sub" style="top:1250px">Every round, every writer, every venue. One place.</div>
+</div>
+
+<div class="sc" id="s2">
+ <div class="kick">Step 1</div><div class="ttl">Writers sign up first</div>
+ <div class="list">
+  <div class="it" id="i1"><b>1</b>Download Center Stage HQ, free on the App Store</div>
+  <div class="it" id="i2"><b>2</b>Sign up with the email they use with Glenn</div>
+  <div class="it" id="i3"><b>3</b>They get their own artist page, too</div>
+ </div>
+ <div class="store"><span class="pill">Center Stage HQ · App Store</span></div>
+</div>
+
+<div class="sc" id="s3">
+ <div class="kick">Step 2</div><div class="ttl">Add your writers</div><div class="sub">Names, emails and your venues</div>
+ <div class="phone"><img src="Glenn CRM 3 Writers.png"><div class="hl" id="h3a"></div><div class="hl" id="h3b"></div></div>
+</div>
+
+<div class="sc" id="s4">
+ <div class="kick">Step 3</div><div class="ttl">Put it on the Round board</div><div class="sub">Name and date, venue, round #</div>
+ <div class="phone"><img src="Glenn CRM 2 Round board.png"><div class="hl" id="h4a"></div><div class="hl" id="h4b"></div></div>
+</div>
+
+<div class="sc" id="s5">
+ <div class="kick">Step 3</div><div class="ttl">Move it along</div>
+ <div class="chips"><span class="chip" id="c1">Requested</span><span class="chip" id="c2">Approved</span><span class="chip" id="c3">Confirmed</span><span class="chip" id="c4">Needs a cover</span><span class="chip" id="c5">Played</span></div>
+ <div class="phone"><img src="Glenn CRM 1 Home.png"><div class="hl" id="h5a"></div></div>
+</div>
+
+<div class="sc" id="s6">
+ <div class="kick">Step 4</div><div class="ttl">Penny keeps an eye on it</div><div class="sub">Follow-ups, and a heads-up when one's late</div>
+ <div class="phone"><img src="Glenn CRM 1 Home.png"><div class="hl" id="h6a"></div><div class="hl" id="h6b"></div></div>
+</div>
+
+<div class="sc" id="s7">
+ <div class="kick">Step 5</div><div class="ttl">Invite your help</div><div class="sub">A private link that only works for that email</div>
+ <div class="phone"><img id="tim" src="Glenn CRM 4 Team.png"><div class="hl" id="h7a"></div></div>
+</div>
+
+<div class="sc" id="s8">
+ <div class="kick">Your look</div><div class="ttl">Pick A, B or C</div><div class="sub">Only the colors change</div>
+ <div class="mini" style="left:45px" id="m1"><img src="Glenn CRM 1 Home.png"></div><div class="minil" style="left:45px">A · Road Case</div>
+ <div class="mini" style="left:390px" id="m2"><img src="Glenn CRM 5 Look B.png"></div><div class="minil" style="left:390px">B · Daylight</div>
+ <div class="mini" style="left:735px" id="m3"><img src="Glenn CRM 6 Look C.png"></div><div class="minil" style="left:735px">C · Set List</div>
+</div>
+
+<div class="sc" id="s9">
+ <img class="logo" src="logo.jpg" style="top:200px;left:340px;width:400px;height:400px">
+ <div class="big" id="b1" style="top:720px">No more mass emails.</div>
+ <div class="big" id="b2" style="top:850px">No more reply-all.</div>
+ <div class="big" id="b3" style="top:1010px;color:#F5B82E">Your rounds.<br>Your writers.<br>One room.</div>
+ <div class="store" id="b4" style="top:1420px;opacity:0"><span class="pill">Center Stage HQ · App Store</span></div>
+</div>
+
+<div class="lbl">6 Strings &amp; Me partnership</div><div class="bar" id="bar"></div>
+<script>
+const VO=[7.570,10.913,7.384,9.427,13.143,8.545,8.359,5.201,9.381],LEAD=.5,TAIL=[.9,.8,.8,.6,.8,.8,.8,.8,2.4];
+const S=[];let acc=0;VO.forEach((v,i)=>{const d=LEAD+v+TAIL[i];S.push(['s'+(i+1),acc,acc+d]);acc+=d});const TOTAL=acc;window.SCENES=S.map(x=>[x[1],x[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-cl(x),3),p=(t,a,d=.5)=>ease((t-a)/d),st=i=>S[i][1]+LEAD;
+const k=640/390;
+function box(id,r){const e=document.getElementById(id);e.style.left=(r[0]*k-8)+'px';e.style.top=(r[1]*k-8)+'px';e.style.width=(r[2]*k+16)+'px';e.style.height=(r[3]*k+16)+'px'}
+box('h3a',[16,141,358,44]);box('h3b',[16,245,358,370]);box('h4a',[16,141,358,257]);box('h4b',[16,418,240,338]);box('h5a',[16,396,358,162]);box('h6a',[16,102,358,130]);box('h6b',[16,612,358,66]);box('h7a',[16,504,358,272]);
+function hl(id,t,a,b){const e=document.getElementById(id);e.style.opacity=Math.min(p(t,a,.35),b?1-p(t,b,.35):1)}
+function setT(t){
+ for(const [id,a,b] of S){const e=document.getElementById(id);e.style.opacity=(t>=a&&t<b)?Math.min(p(t,a,.45),1-cl((t-(b-.4))/.4)):0;e.style.transform=`translateY(${(1-p(t,a,.6))*36}px)`}
+ document.getElementById('lg').style.transform=`scale(${.88+.12*p(t,.1,1.3)})`;
+ ['i1','i2','i3'].forEach((id,j)=>{const q=p(t,st(1)+[1.0,3.3,8.9][j],.45);const e=document.getElementById(id);e.style.opacity=q;e.style.transform=`translateX(${(1-q)*-60}px)`});
+ hl('h3b',t,st(2)+1.2,st(2)+5.1);hl('h3a',t,st(2)+5.2);
+ hl('h4a',t,st(3)+1.3,st(3)+7.8);hl('h4b',t,st(3)+7.9);
+ [0,1.9,2.9,3.8,6.3].forEach((d,j)=>document.getElementById('c'+(j+1)).classList.toggle('on',t>=st(4)+d));hl('h5a',t,st(4)+9.0);
+ hl('h6a',t,st(5)+1.2,st(5)+3.1);hl('h6b',t,st(5)+3.2);
+ hl('h7a',t,st(6)+1.2);
+ ['m1','m2','m3'].forEach((id,j)=>{const q=p(t,S[7][1]+.4+j*.6,.5);const e=document.getElementById(id);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*80}px)`});
+ [['b1',0.1],['b2',1.8],['b3',3.2],['b4',7.3]].forEach(([id,d])=>{const q=p(t,st(8)+d,.5);document.getElementById(id).style.opacity=q});
+ document.getElementById('bar').style.width=(t/TOTAL*100)+'%';
+}
+setT(0);
+</script></body></html>
