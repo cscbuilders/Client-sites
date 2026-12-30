@@ -1,0 +1,218 @@
+{
+ "tex/k/brick_a.ktx2": {
+  "from": "tex/brick_a.webp",
+  "bytes": 117149,
+  "sha256": "0f33c7e9812cc017e6eebc34d98e0c6331146ec213a193596bc7ffb584573e0c",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/brick_n.ktx2": {
+  "from": "tex/brick_n.webp",
+  "bytes": 416071,
+  "sha256": "b0c7bfb1300521607493dee303c21e25b9bd1b9db1c78a5af1892c52f3b079da",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex/k/brick_orm.ktx2": {
+  "from": "tex/brick_orm.webp",
+  "bytes": 87696,
+  "sha256": "4b0c2496619fa86aacfd3d1d5fb0efb942a6b27706862a01e68a354efedf0896",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/road_a.ktx2": {
+  "from": "tex/road_a.webp",
+  "bytes": 211828,
+  "sha256": "7ef665853b06d30b99049f87ac1d988a0f47f25b525b9ba36b2e964b5bcb354a",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/road_n.ktx2": {
+  "from": "tex/road_n.webp",
+  "bytes": 1205827,
+  "sha256": "c75ed232f919793e5614d4a7568f374ea2ef1244f9bb0f2d29edefa10dbf4543",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex/k/road_orm.ktx2": {
+  "from": "tex/road_orm.webp",
+  "bytes": 216965,
+  "sha256": "81d2e8cb84bd0bb969090afd8d770af7385a4e35ff73a05b379837f7b935e532",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/stone_a.ktx2": {
+  "from": "tex/stone_a.webp",
+  "bytes": 216345,
+  "sha256": "6ebb887d1a0dd03606acf6be396920429db0cd53c346c28b85a065e1e9d42020",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/stone_n.ktx2": {
+  "from": "tex/stone_n.webp",
+  "bytes": 1039517,
+  "sha256": "2f8cfecda3d04a648e37ffd47e153cbdbbb799dc25f3f5faede712aeb7699234",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex/k/stone_orm.ktx2": {
+  "from": "tex/stone_orm.webp",
+  "bytes": 199424,
+  "sha256": "ff9d3a34401ae458f5bcc4b7476c3d528b6a8a9f78cf1cbab45923db371f4ceb",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/tin_a.ktx2": {
+  "from": "tex/tin_a.webp",
+  "bytes": 45523,
+  "sha256": "ee4a22a80deb60f89846d071f36de65e810d905dbf1ac7ea80f3b604ec4d4664",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/tin_n.ktx2": {
+  "from": "tex/tin_n.webp",
+  "bytes": 610252,
+  "sha256": "eb7314de3a471a305541784b59523efb6d09bc71e71bb7a757aa241c53e30a38",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex/k/tin_orm.ktx2": {
+  "from": "tex/tin_orm.webp",
+  "bytes": 93614,
+  "sha256": "04765b0e7394b9faf11187ee1b718804e14dd4fc121ceb48275a0fd81d4de170",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/walk_a.ktx2": {
+  "from": "tex/walk_a.webp",
+  "bytes": 213758,
+  "sha256": "e7bc570c765ab2eddfbb2271e2373335fc6b483f129f7163ebe00f053e483b0f",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/walk_n.ktx2": {
+  "from": "tex/walk_n.webp",
+  "bytes": 1132719,
+  "sha256": "bcd13e12e691782ced24285a25604391c8699f08f4743a87d819306b04376b39",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex/k/walk_orm.ktx2": {
+  "from": "tex/walk_orm.webp",
+  "bytes": 153817,
+  "sha256": "0815bcc149dbdb1f790ffd2a3333315acc070c11e11849195196976a5f2f31b0",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/wood_a.ktx2": {
+  "from": "tex/wood_a.webp",
+  "bytes": 196705,
+  "sha256": "ebd97a8581ff9b85f556fd17cd0cc79f767a72604d3086390c1b85aa4bb56743",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex/k/wood_n.ktx2": {
+  "from": "tex/wood_n.webp",
+  "bytes": 532703,
+  "sha256": "bdee167943aec27eafd87614631165ac5e044d11958e646a7cd06947aa1e96f6",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex/k/wood_orm.ktx2": {
+  "from": "tex/wood_orm.webp",
+  "bytes": 146348,
+  "sha256": "56dd9977cd59c727539b1f12387cec349b12daf1b359d7e111166648b892dfc3",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/brick_a.ktx2": {
+  "from": "tex512/brick_a.webp",
+  "bytes": 38762,
+  "sha256": "78f5cccaba129a581c2b3395172e50bc63281c66f78e9174d5f6e12ad8beabb9",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/brick_n.ktx2": {
+  "from": "tex512/brick_n.webp",
+  "bytes": 111127,
+  "sha256": "7cd1f5c8266d46c0b9fac160a47945881f9efffd577579977a52f8089ed446fb",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex512/k/brick_orm.ktx2": {
+  "from": "tex512/brick_orm.webp",
+  "bytes": 28103,
+  "sha256": "7537cbdae2e34dbea69c6cddf026d9bd0b90697844fb8f7ef52e20fe1ced37f1",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/road_a.ktx2": {
+  "from": "tex512/road_a.webp",
+  "bytes": 71498,
+  "sha256": "69831d1c81e7c6e59bb055cc61ec9252453a82ccde3e45def7130431b51188d1",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/road_n.ktx2": {
+  "from": "tex512/road_n.webp",
+  "bytes": 281647,
+  "sha256": "6f753d156fa08866587570b219f71330b26ae28282a1bfece052e83f59295279",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex512/k/road_orm.ktx2": {
+  "from": "tex512/road_orm.webp",
+  "bytes": 68526,
+  "sha256": "d7ed8941ef71e75ad82aa2d567a15a722a6da698edb27e160b4eddfeac7ede88",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/stone_a.ktx2": {
+  "from": "tex512/stone_a.webp",
+  "bytes": 73232,
+  "sha256": "6badd70abcca91e491aa1ce6d7f1652ff71947bd4b7be7bf865163b36579dee7",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/stone_n.ktx2": {
+  "from": "tex512/stone_n.webp",
+  "bytes": 262492,
+  "sha256": "fcb4c2c8ada164702349d131bfbc21d667dd12ea67833ec0aa2817ab32fe6918",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex512/k/stone_orm.ktx2": {
+  "from": "tex512/stone_orm.webp",
+  "bytes": 64727,
+  "sha256": "fb9fec1b6a710fddb556df0554263a87cba4b7d646422cffd3a010f430dc93c7",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/tin_a.ktx2": {
+  "from": "tex512/tin_a.webp",
+  "bytes": 16538,
+  "sha256": "7db0b52e04466edbeef44ff52bb32f13b6cc729c1e72cdf085419abc1ef0ed12",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/tin_n.ktx2": {
+  "from": "tex512/tin_n.webp",
+  "bytes": 121609,
+  "sha256": "28d9a4240330163e6e093e8f5fcf3ab5d6ce4d58a4853b5f72d0654e31cbc900",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex512/k/tin_orm.ktx2": {
+  "from": "tex512/tin_orm.webp",
+  "bytes": 30669,
+  "sha256": "83fa23293bc3f7ea314c9d91a62c72f59d609fca1583180144cdb0f019e29b61",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/walk_a.ktx2": {
+  "from": "tex512/walk_a.webp",
+  "bytes": 70044,
+  "sha256": "c9028e18ee8843d5d0423e64162b2489e7410ef92d327500f2026c2207cd200e",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/walk_n.ktx2": {
+  "from": "tex512/walk_n.webp",
+  "bytes": 244149,
+  "sha256": "e481d88533ff683498e9bb5bb9a053918f72e366d0e4a31c5d7b7653691ec29d",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex512/k/walk_orm.ktx2": {
+  "from": "tex512/walk_orm.webp",
+  "bytes": 42814,
+  "sha256": "d9705f6c697714063c6641cf0eb371d8248887df466abdba9c888beebb0cef4b",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/wood_a.ktx2": {
+  "from": "tex512/wood_a.webp",
+  "bytes": 65309,
+  "sha256": "ea8da828a875bca6f6600df37d9edf025da0253f0634b26bd45d057d0e7ec137",
+  "encoding": "Basis-LZ (ETC1S)"
+ },
+ "tex512/k/wood_n.ktx2": {
+  "from": "tex512/wood_n.webp",
+  "bytes": 136432,
+  "sha256": "0c8dc1e12c422b8ab5959ba5d1cab2354ab9c76245ac4d695a687fca96d579d3",
+  "encoding": "UASTC + Zstandard"
+ },
+ "tex512/k/wood_orm.ktx2": {
+  "from": "tex512/wood_orm.webp",
+  "bytes": 49480,
+  "sha256": "7715b5d173f739f02bbfb07d930a88e7688796b0fffb6455b0120486fc440eb2",
+  "encoding": "Basis-LZ (ETC1S)"
+ }
+}

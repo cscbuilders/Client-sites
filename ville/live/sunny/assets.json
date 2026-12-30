@@ -1,0 +1,169 @@
+{
+ "fetched": "2026-12-29",
+ "materials": [
+  {
+   "use": "brick",
+   "asset": "Bricks105",
+   "name": "Bricks 105",
+   "source": "https://ambientcg.com/view?id=Bricks105",
+   "download": "https://ambientcg.com/get?file=Bricks105_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG, docs.ambientcg.com/license/)",
+   "zip_sha256": "d81326d3193b279c226d24eb0dd311fa0126ff208f9e7248adfb9f8dc94be0db",
+   "zip_bytes": 4840980,
+   "maps": [
+    "Bricks105_1K-JPG_AmbientOcclusion.jpg",
+    "Bricks105_1K-JPG_Color.jpg",
+    "Bricks105_1K-JPG_Displacement.jpg",
+    "Bricks105_1K-JPG_NormalDX.jpg",
+    "Bricks105_1K-JPG_NormalGL.jpg",
+    "Bricks105_1K-JPG_Roughness.jpg"
+   ],
+   "has_metal": false,
+   "mean_color_bgr": [
+    106,
+    148,
+    184
+   ],
+   "out_bytes": 526190
+  },
+  {
+   "use": "stone",
+   "asset": "Bricks109A",
+   "name": "Bricks 109 A",
+   "source": "https://ambientcg.com/view?id=Bricks109A",
+   "download": "https://ambientcg.com/get?file=Bricks109A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG, docs.ambientcg.com/license/)",
+   "zip_sha256": "0c5f3629feaed0b3d5ca19bd7a8dcc5cbc076cc7b826db956cce288e0080102e",
+   "zip_bytes": 7981834,
+   "maps": [
+    "Bricks109A_1K-JPG_AmbientOcclusion.jpg",
+    "Bricks109A_1K-JPG_Color.jpg",
+    "Bricks109A_1K-JPG_Displacement.jpg",
+    "Bricks109A_1K-JPG_NormalDX.jpg",
+    "Bricks109A_1K-JPG_NormalGL.jpg",
+    "Bricks109A_1K-JPG_Roughness.jpg"
+   ],
+   "has_metal": false,
+   "mean_color_bgr": [
+    88,
+    118,
+    137
+   ],
+   "out_bytes": 541934
+  },
+  {
+   "use": "road",
+   "asset": "Asphalt031",
+   "name": "Asphalt 031",
+   "source": "https://ambientcg.com/view?id=Asphalt031",
+   "download": "https://ambientcg.com/get?file=Asphalt031_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG, docs.ambientcg.com/license/)",
+   "zip_sha256": "f98114b8fb083fc65925c3b4568b131e37c9a23357d432a16e59676dbc69f964",
+   "zip_bytes": 8699189,
+   "maps": [
+    "Asphalt031_1K-JPG_AmbientOcclusion.jpg",
+    "Asphalt031_1K-JPG_Color.jpg",
+    "Asphalt031_1K-JPG_Displacement.jpg",
+    "Asphalt031_1K-JPG_NormalDX.jpg",
+    "Asphalt031_1K-JPG_NormalGL.jpg",
+    "Asphalt031_1K-JPG_Roughness.jpg"
+   ],
+   "has_metal": false,
+   "mean_color_bgr": [
+    120,
+    120,
+    120
+   ],
+   "out_bytes": 1164380
+  },
+  {
+   "use": "walk",
+   "asset": "PavingStones128",
+   "name": "Paving Stones 128",
+   "source": "https://ambientcg.com/view?id=PavingStones128",
+   "download": "https://ambientcg.com/get?file=PavingStones128_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG, docs.ambientcg.com/license/)",
+   "zip_sha256": "0a507f47fa86318ded7c128c1b7548ac5d6a50ae233905c2015dc2f704ac0d35",
+   "zip_bytes": 8382429,
+   "maps": [
+    "PavingStones128_1K-JPG_AmbientOcclusion.jpg",
+    "PavingStones128_1K-JPG_Color.jpg",
+    "PavingStones128_1K-JPG_Displacement.jpg",
+    "PavingStones128_1K-JPG_NormalDX.jpg",
+    "PavingStones128_1K-JPG_NormalGL.jpg",
+    "PavingStones128_1K-JPG_Roughness.jpg"
+   ],
+   "has_metal": false,
+   "mean_color_bgr": [
+    141,
+    154,
+    159
+   ],
+   "out_bytes": 652640
+  },
+  {
+   "use": "wood",
+   "asset": "Planks033B",
+   "name": "Planks 033 B",
+   "source": "https://ambientcg.com/view?id=Planks033B",
+   "download": "https://ambientcg.com/get?file=Planks033B_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG, docs.ambientcg.com/license/)",
+   "zip_sha256": "f134c620a2382284565db0b9d834ba96bccdb45cec53adfe5e947e6a1992b9e8",
+   "zip_bytes": 6128783,
+   "maps": [
+    "Planks033B_1K-JPG_AmbientOcclusion.jpg",
+    "Planks033B_1K-JPG_Color.jpg",
+    "Planks033B_1K-JPG_Displacement.jpg",
+    "Planks033B_1K-JPG_Metalness.jpg",
+    "Planks033B_1K-JPG_NormalDX.jpg",
+    "Planks033B_1K-JPG_NormalGL.jpg",
+    "Planks033B_1K-JPG_Roughness.jpg"
+   ],
+   "has_metal": false,
+   "mean_color_bgr": [
+    89,
+    119,
+    156
+   ],
+   "out_bytes": 281896
+  },
+  {
+   "use": "tin",
+   "asset": "CorrugatedSteel007A",
+   "name": "Corrugated Steel 007 A",
+   "source": "https://ambientcg.com/view?id=CorrugatedSteel007A",
+   "download": "https://ambientcg.com/get?file=CorrugatedSteel007A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG, docs.ambientcg.com/license/)",
+   "zip_sha256": "c70ff5a3a182ab14a010105bcfbdf26617877ca6985f95ef5c6677d0c3175899",
+   "zip_bytes": 5091909,
+   "maps": [
+    "CorrugatedSteel007A_1K-JPG_AmbientOcclusion.jpg",
+    "CorrugatedSteel007A_1K-JPG_Color.jpg",
+    "CorrugatedSteel007A_1K-JPG_Displacement.jpg",
+    "CorrugatedSteel007A_1K-JPG_Metalness.jpg",
+    "CorrugatedSteel007A_1K-JPG_NormalDX.jpg",
+    "CorrugatedSteel007A_1K-JPG_NormalGL.jpg",
+    "CorrugatedSteel007A_1K-JPG_Roughness.jpg"
+   ],
+   "has_metal": true,
+   "mean_color_bgr": [
+    182,
+    169,
+    126
+   ],
+   "out_bytes": 131078
+  }
+ ],
+ "sky": {
+  "use": "sky",
+  "asset": "kloofendal_48d_partly_cloudy_puresky",
+  "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "authors": "Greg Zaal (original), Jarod Guest (sky edits)",
+  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+  "license": "CC0 1.0 (Poly Haven, polyhaven.com/license)",
+  "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+  "sun_azimuth_deg": 34.1,
+  "sun_elevation_deg": 48.0
+ }
+}
