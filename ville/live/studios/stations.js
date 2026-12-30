@@ -125,10 +125,10 @@
     var B = root.__wdBrain, rows = '', any = false, blurb = { record: 'Lay down a take over your beat.', mix: 'Balance and polish what you recorded.', split: 'Record and mix side by side.' };
     ['record', 'mix', 'split'].forEach(function (m) {
       var h = B ? B.handoff(m) : { ok: false }, nm = B ? B.MODES[m] : m, lead = (STATIONS[id].mode === nm) ? ' (suggested here)' : '';
-      if (h.ok) { any = true; rows += '<a href="' + h.url + '" target="_blank" rel="noopener" data-mode="' + m + '" style="' + CSS_B + 'background:#ffd23f;color:#111">' + nm + lead + '<span style="display:block;font-weight:600;font-size:12px;opacity:.75">' + blurb[m] + (h.sameSong ? ' Same song.' : '') + '</span></a>'; }
+      if (h.ok) { any = true; rows += '<a href="' + h.url + '" target="_blank" rel="noopener" data-mode="' + m + '" style="' + CSS_B + (lead ? 'font-size:19px;padding:18px 14px;' : 'opacity:.85;') + 'background:#ffd23f;color:#111">' + (lead ? 'Go to Studio: ' : '') + nm + lead.replace(' (suggested here)', '') + '<span style="display:block;font-weight:600;font-size:12px;opacity:.75">' + blurb[m] + (h.sameSong ? ' Same song.' : '') + '</span></a>'; }
       else rows += '<div data-mode="' + m + '" data-off="1" style="' + CSS_B + 'background:#27324a;color:#c9d0d6">' + nm + lead + '<span style="display:block;font-weight:600;font-size:12px;opacity:.8">Not connected yet</span></div>';
     });
-    card.innerHTML = head(id, '<div style="font-size:14px;line-height:1.45;opacity:.9;margin-top:8px">' + (any ? 'Open your session in the Center Stage HQ app. Your sound, gear and mix stay exactly as they are.' : 'The studio workspace is not connected to the game yet. Nothing is recorded or changed from here.') + '</div>' + rows) + back();
+    card.innerHTML = head(id, '<div style="font-size:14px;line-height:1.45;opacity:.9;margin-top:8px">' + (any ? 'Go to your live Studio. Your song, plugins and mix are just as you left them.' : 'The studio workspace is not connected to the game yet. Nothing is recorded or changed from here.') + '</div>' + rows) + back();
   }
   function soundRow() {
     return '<div style="display:flex;gap:6px;margin-top:10px;font-size:12px;font-weight:800"><div data-st-hrtf style="flex:1;padding:9px;border-radius:9px;text-align:center;background:' + (hrtf ? '#ffd23f;color:#111' : '#27324a;color:#c9d0d6') + '">' + (hrtf ? 'Headphones 3D: on' : 'Speakers (stereo)') + '</div></div>' +
