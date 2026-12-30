@@ -1,5 +1,6 @@
 (function () {
   // SUNNY BROADWAY. A natural daytime look for the Broadway block. OFF unless the page address carries ?sunny=on
+  // ?sunny=fps shows only a frame-rate readout on the live look, for comparing on a device.
   // (nothing is downloaded and nothing is changed while it is off):
   //  - a real sky: Poly Haven "Kloofendal 48d Partly Cloudy (Pure Sky)" (CC0) lights the scene and is the sky picture
   //  - scanned surfaces from ambientCG (CC0) on the block's existing brick, stone, road and sidewalk materials
@@ -130,6 +131,16 @@
     var c = cam.getPosition(); bakeT += dt; if (!bakeAt || Math.hypot(c.x - bakeAt.x, c.z - bakeAt.z) > 9 || bakeT > 2.5) { bakeAt = { x: c.x, z: c.z }; bakeT = 0; sun.light.shadowUpdateMode = pc.SHADOWUPDATE_THISFRAME; st.info.bakes++; }
   }
   st.set = function (on) { st.on = !!on; };
+  // frame-rate readout for device tests: shown with ?sunny=on (sunny look) and ?sunny=fps (the live look, for comparison)
+  if (/[?&]sunny=(on|fps)/.test(location.search)) (function () {
+    var el = document.createElement('div'), t0 = performance.now(), n = 0, acc = 0, lows = [], last = 0;
+    el.style.cssText = 'position:fixed;left:50%;top:34px;transform:translateX(-50%);z-index:60;background:rgba(0,0,0,.6);color:#fff;font:700 12px -apple-system,Arial,sans-serif;padding:4px 10px;border-radius:9px;pointer-events:none;white-space:nowrap'; el.textContent = 'measuring\u2026'; document.body.appendChild(el);
+    app.on('frameend', function () {
+      var t = performance.now(), d = t - t0; t0 = t; if (d <= 0 || d > 5000) return; n++; acc += d;
+      if (acc >= 1000) { var f = n * 1000 / acc; n = 0; acc = 0; lows.push(f); if (lows.length > 10) lows.shift(); last = f; st.fps = Math.round(f); st.fpsLow = Math.round(Math.min.apply(null, lows));
+        var vt = window.__vtex; el.textContent = (st.active ? 'SUNNY TEST' : 'LIVE LOOK') + ' \u00b7 ' + st.fps + ' fps (low ' + st.fpsLow + ')' + (st.active ? ' \u00b7 ' + ({ low: 'Low', med: 'Medium', high: 'High' })[st.q] + (st.info.ktx ? ' \u00b7 compressed' : '') : '') + (st.err ? ' \u00b7 ' + st.err.slice(0, 40) : ''); }
+    });
+  })();
   app.on('update', function (dt) {
     if (st.err && !st.ready) return;
     try {
